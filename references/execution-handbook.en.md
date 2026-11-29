@@ -122,3 +122,6 @@ For deeper specifics use the task-specific documents already routed in SKILL.md.
 
 ## Mandatory S0 state and surface craft closure
 Run `scripts/audit_surface_edges.mjs` against real affected surfaces before/after, including selected/hover/focus states and shared legacy controls. Review warnings and all visual states; confirmed attached rails are non-waivable blockers, not merely advisory. Review repeated state emphasis, primary/supporting information hierarchy and container/content proportions using the [surface gate](surface-edge-accent-gate.md). A synthetic PASS is not a real product pass.
+
+## Form control and information review
+Run `scripts/audit_form_controls.mjs` on affected new/old routes and use `scripts/validate_form_control_review.mjs` for matched before/after candidate closure. Inspect actual expanded native menus on the target OS/browser; a lone native select is not exempt. Review co-row label alignment, control heights/radii and content width. Prefer audience-relevant labels to implementation IDs; compare lightweight rows to repeated framed cards, and use meaningful typography/badges. See `references/component-consistency-and-selection-gate.md`, `references/semantic-copy-hygiene.md` and `references/page-density-and-content-priority.md`.
