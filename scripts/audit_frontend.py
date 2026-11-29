@@ -9,6 +9,8 @@ from pathlib import Path
 EXT = {".html", ".css", ".scss", ".vue", ".jsx", ".tsx"}
 EXCLUDE = {"node_modules", "dist", "build", ".next", ".nuxt", ".git", "coverage", ".output"}
 FINDINGS = [
+    ("MF109", "high", re.compile(r"\b(?:border-(?:left|right|inline-start|inline-end)(?:-width)?\s*:\s*(?:[2-9](?:\.\d+)?|\d{2,}(?:\.\d+)?)px\b|border-(?:l|r|s|e)-(?:[248]|\[(?:[2-9]|\d{2,})px\])|box-shadow\s*:[^;{}]*\binset\s+-?(?:[2-9]|\d{2,})px\s+0(?:px)?\b)", re.I),
+     "Gate S0: possible attached edge rail. Inspect actual surface and selected/hover states; remove confirmed attached decoration."),
     ("MF101", "high", re.compile(r"<(?:div|span)\b[^>]*\bonClick\s*=", re.I | re.S),
      "Clickable non-interactive element; use semantic button or verify keyboard behavior."),
     ("MF102", "medium", re.compile(r"<img\b(?![^>]*\balt\s*=)[^>]*>", re.I | re.S),
@@ -43,7 +45,7 @@ def scan(base: Path) -> list[dict]:
         for code, severity, pattern, message in FINDINGS:
             for match in pattern.finditer(content):
                 line = content.count("\n", 0, match.start()) + 1
-                if "mauforma-ignore" in content.splitlines()[line-1]:
+                if code != "MF109" and "mauforma-ignore" in content.splitlines()[line-1]:
                     continue
                 findings.append({"code": code, "severity": severity,
                                  "path": display, "line": line, "message": message})
