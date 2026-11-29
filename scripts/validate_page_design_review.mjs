@@ -1,0 +1,74 @@
+#!/usr/bin/env node
+/** Whole-page and component integration review contract; never certifies aesthetics. */
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {validateFormControlReview} from './validate_form_control_review.mjs';
+
+const key=c=>JSON.stringify([c.code,[...c.paths].sort()]);
+const useful=s=>typeof s==='string'&&s.trim().length>=8&&!/^(looks good|looks fine|better ux|consistent|not a problem|正常|没问题|更美观|统一风格)$/i.test(s.trim());
+export function validatePageDesignReview(before,after,review){
+ const issues=[];
+ function collect(report,label){
+  const m=new Map();
+  if(report?.verification!=='NOT_VERIFIED'||!report.coverage?.rootFound||!Array.isArray(report.candidates)){issues.push(label+': missing composition audit');return m}
+  for(const c of report.candidates){
+   if(typeof c?.code!=='string'||!Array.isArray(c.paths)||!c.paths.length||c.paths.some(p=>typeof p!=='string'||!p)){issues.push(label+': malformed candidate');continue}
+   const k=key(c);if(m.has(k))issues.push(label+': duplicate candidate '+k);m.set(k,c);
+  }
+  return m;
+ }
+ const b=collect(before?.composition,'before'),a=collect(after?.composition,'after'),d=new Map();
+ if(!useful(review?.scope)||!useful(review?.activeSkillEvidence))issues.push('Missing scope or actual loaded Skill path/revision evidence');
+ for(const field of ['productTask','layoutContract','shapeContract','actionProportions','wholePageEvidence','contentReview','scrollAndResponsiveEvidence']){
+  if(!useful(review?.[field]))issues.push('Missing '+field);
+ }
+ if(!Array.isArray(review?.decisions))issues.push('Missing composition decisions');
+ else for(const x of review.decisions){
+  if(typeof x?.code!=='string'||!Array.isArray(x.paths)||!x.paths.length||x.paths.some(p=>typeof p!=='string'||!p)){issues.push('Malformed decision');continue}
+  const k=key(x);if(d.has(k))issues.push('Duplicate decision '+k);d.set(k,x);
+  if(!b.has(k)&&!a.has(k))issues.push('Unobserved decision '+k);
+ }
+ for(const k of new Set([...b.keys(),...a.keys()])){
+  const x=d.get(k);
+  if(!x){issues.push('UNREVIEWED '+k);continue}
+  if(!useful(x.reason)||!useful(x.evidence))issues.push('MISSING_EVIDENCE '+k);
+  if(x.decision==='fixed'){if(a.has(k))issues.push('STILL_PRESENT '+k)}
+  else if(x.decision==='intentional'){if(!a.has(k))issues.push('STALE_EXCEPTION '+k);if(!useful(x.taskNecessity))issues.push('EXCEPTION_NEEDS_TASK_NECESSITY '+k)}
+  else issues.push('INVALID_DECISION '+k);
+ }
+ const form=validateFormControlReview(before?.forms,after?.forms,review?.forms);
+ issues.push(...form.issues.map(x=>'FORM: '+x));
+ const controls=after?.forms?.selectionInventory;
+ if(!controls||!Number.isInteger(controls.nativeSelect)||!Number.isInteger(controls.customOrLibrarySelection)||controls.nativeSelect<0||controls.customOrLibrarySelection<0)issues.push('Missing actual rendered selection inventory');
+ const implementations=review?.selectionImplementations;
+ const nativeCount=controls?.nativeSelect||0,customCount=controls?.customOrLibrarySelection||0;
+ if(!Array.isArray(implementations))issues.push('Missing selection implementation inventory');
+ else {
+  const seen=new Set();let native=0,custom=0;
+  for(const x of implementations){
+   if(typeof x?.path!=='string'||!x.path.trim()||seen.has(x.path)){issues.push('Missing or duplicate rendered control path');continue}
+   seen.add(x.path);
+   if(!useful(x.sourceEvidence)||!useful(x.openEvidence)||!useful(x.behaviorEvidence))issues.push('Missing actual source/open/behavior evidence: '+x.path);
+   if(x.strategy==='native'){native++;if(!useful(x.nativeNecessity))issues.push('Native selection needs explicit necessity: '+x.path)}
+   else if(x.strategy==='component'){custom++;if(!useful(x.componentOwner)||!useful(x.importOrPrimitiveEvidence))issues.push('Missing actual component import/wrapper/primitive evidence: '+x.path)}
+   else issues.push('Unknown selection implementation strategy: '+x.path);
+  }
+  if(native!==nativeCount||custom!==customCount)issues.push('Rendered selection counts do not match source implementation inventory');
+  const inventory=after?.forms?.selectionControls;
+  if(!Array.isArray(inventory))issues.push('Missing rendered selection paths');
+  else {
+   const expected=new Map(inventory.map(x=>[x.path,x.implementation]));
+   if(expected.size!==inventory.length||inventory.length!==nativeCount+customCount)issues.push('Invalid rendered selection path inventory');
+   for(const x of implementations)if(expected.get(x.path)!==(x.strategy==='native'?'native_select':'custom_or_library_selection'))issues.push('Source-to-rendered control mismatch: '+x.path);
+  }
+ }
+ return {passed:!issues.length,status:issues.length?'REVIEW_BLOCKED':'REVIEW_COMPLETE_NOT_VISUALLY_VERIFIED',issues,counts:{before:b.size,after:a.size,decisions:d.size},note:'Review completeness only. Actual source integration, screenshots, browser interaction and semantic judgment require independent verification.'};
+}
+function cli(){
+ const args=process.argv.slice(2),opts={};for(let i=0;i<args.length;i+=2)opts[args[i].slice(2)]=args[i+1];
+ if(!opts.before||!opts.after||!opts.review)throw Error('Usage: --before before.json --after after.json --review review.json');
+ const read=f=>JSON.parse(fs.readFileSync(path.resolve(f),'utf8'));
+ const result=validatePageDesignReview(read(opts.before),read(opts.after),read(opts.review));console.log(JSON.stringify(result,null,2));process.exitCode=result.passed?0:1;
+}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){try{cli()}catch(e){console.error(e);process.exitCode=2}}
