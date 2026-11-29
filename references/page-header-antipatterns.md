@@ -146,18 +146,18 @@ A fictional admin header shows a colorful small category label **“Accounts & P
 - **Good:** Match the platform and container's density, using a compact `UiPageHeader` and grouped headings. Keep real actions visible in narrow windows.
 - **Test:** Does the smaller window preserve reachable controls, full text and sensible focus order?
 
-## Recommended shared component: UiPageHeader
+## Optional shared component: UiPageHeader (only when a visible header is justified)
 
 | Input | Purpose | Default policy |
 | --- | --- | --- |
-| `title` | Actual page task heading | One visible H1, unless the host has already supplied it |
+| `title` | Actual page task heading | Meaningful semantic heading; render a visible title only if necessary |
 | `eyebrow` / `overline` / `kicker` | Decorative pretitle | **Never auto-render in task-oriented PageHeaders** |
 | `description?` | Optional incremental help | Omit if it contains no new information |
 | `breadcrumbs?` | Real navigation hierarchy | Breadcrumbs are navigation, not eyebrow decoration |
-| `actions` slot | Primary/secondary actions | Position with the title; prefer shared UiButton |
+| `actions` slot | Primary/secondary actions | Place with the useful title or task toolbar; prefer shared UiButton |
 | `density` | compact / comfortable | Admin/desktop often compact, showcase may use a separate Hero |
 
-**Preferred synthetic Vue structure:**
+**Synthetic Vue structure when a visible page title adds orientation:**
 
 ```vue
 <UiPageHeader title="User Management" density="compact">
@@ -186,13 +186,13 @@ A fictional admin header shows a colorful small category label **“Accounts & P
 - [ ] Distinguished official brand, real navigation/data status and useful narrative from decorative function labels?
 - [ ] Split mixed brand/description lines rather than blindly keeping or removing the entire string?
 - [ ] Revisited original findings in real rendered states; labeled static/unavailable cases accurately?
-- [ ] Main H1 directly describes the task, with one primary page heading by default?
+- [ ] Page identity is clear and accessible, with a visible primary heading only if justified?
 - [ ] **H0 first-pass blocker:** No explanatory eyebrow, generic English label or invented chapter number before an operational H1, even when wording differs from H1?
 - [ ] A smaller line genuinely provides navigation rather than a second headline with different styling?
 - [ ] Help copy adds real information rather than repeating the function?
 - [ ] First viewport includes important actions and some real data or an accurate state?
 - [ ] Title, actions, toolbar and content are ordered closely by task sequence?
-- [ ] Analogous functional pages share `UiPageHeader` (or equivalent) and coherent typography?
+- [ ] Analogous functional pages share optional header/toolbar components and coherent typography without forcing a visual title?
 - [ ] Avoided nested panel shells and arbitrary radius/alignment/spacing drift?
 - [ ] Avoided applying marketing Hero rules to administrative screens?
 - [ ] Any retained English words, paragraphs, breadcrumbs or oversized titles have a verified product reason?
