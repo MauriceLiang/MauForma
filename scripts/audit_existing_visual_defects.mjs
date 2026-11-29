@@ -16,6 +16,7 @@ import {auditPanelSpacing} from './audit_panel_spacing.mjs';
 import {auditLabelCollisions} from './audit_label_collisions.mjs';
 import {auditSurfaceEdges} from './audit_surface_edges.mjs';
 import {auditFormControls} from './audit_form_controls.mjs';
+import {auditPageComposition} from './audit_page_composition.mjs';
 
 export async function auditExistingVisualDefects(page,options={}){
  const broad=await page.evaluate((opt)=>{
@@ -96,7 +97,8 @@ export async function auditExistingVisualDefects(page,options={}){
  const labels=await auditLabelCollisions(page,{selector:options.selector||'main'});
  const edges=await auditSurfaceEdges(page,{selector:options.selector||'main'});
  const forms=await auditFormControls(page,{selector:options.selector||'main'});
- const issues=[...broad.issues,...forms.candidates.map(c=>({...c,severity:'warning',source:'form-control-review'})),...edges.issues.map(issue=>({...issue,source:'surface-edge-audit'})),...labels.issues.map(issue=>({...issue,source:'compact-label/readability-audit'}))];
+ const composition=await auditPageComposition(page,{selector:'body'});
+ const issues=[...broad.issues,...composition.candidates.map(c=>({...c,severity:'warning',source:'whole-page-composition'})),...forms.candidates.map(c=>({...c,severity:'warning',source:'form-control-review'})),...edges.issues.map(issue=>({...issue,source:'surface-edge-audit'})),...labels.issues.map(issue=>({...issue,source:'compact-label/readability-audit'}))];
  for(const i of old.issues){
   if(['UNJUSTIFIED_PANEL_CONTACT','PANEL_OVERLAP','VERY_TIGHT_PANEL_GAP','ASYMMETRIC_GRID_SPACING','HORIZONTAL_OVERFLOW'].includes(i.code)){
    issues.push({...i,source:'direct-grid-flex-audit'});
@@ -110,7 +112,8 @@ export async function auditExistingVisualDefects(page,options={}){
  return{
   passed:labels.passed&&!issues.some(x=>x.severity==='error'),
   issues,coverage:{framedCandidates:broad.candidateCount,nearPairs:broad.measurements.length,directGridPairs:old.observations.length,compactLabelAudit:labels.coverage,surfaceEdgeAudit:edges.coverage},
-  measurements:broad.measurements,viewport:old.viewport,formControlReview:forms,
+  measurements:broad.measurements,viewport:old.viewport,formControlReview:forms,pageCompositionReview:composition,
+  reviewRequired:forms.status==='REVIEW_REQUIRED'||composition.status==='REVIEW_REQUIRED'||edges.issues.some(i=>i.severity==='warning'),
   scope:'baseline-free visual defect triage; not an aesthetic score, semantics or full-page coverage guarantee'
  };
 }
@@ -127,7 +130,7 @@ async function cli(){
   const result=await auditExistingVisualDefects(page,{selector:opts.selector||'main'});
   if(opts.out)fs.writeFileSync(path.resolve(opts.out),JSON.stringify(result,null,2)+'\n');
   console.log(JSON.stringify(result,null,2));
-  process.exitCode=result.passed?0:1;
+  process.exitCode=result.passed&&!result.reviewRequired?0:1;
  }finally{await browser.close()}
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))

@@ -17,6 +17,7 @@ import process from "node:process";
 import {auditLabelCollisions} from "./audit_label_collisions.mjs";
 import {auditSurfaceEdges} from "./audit_surface_edges.mjs";
 import {auditFormControls} from "./audit_form_controls.mjs";
+import {auditPageComposition} from "./audit_page_composition.mjs";
 
 const args=process.argv.slice(2);
 const take=(flag,fallback)=>{const i=args.indexOf(flag);return i>=0?args[i+1]:fallback;};
@@ -53,7 +54,9 @@ try{
    run.labelCollisionAudit={initial:initialLabelAudit};
    const initialEdges=await auditSurfaceEdges(page,{selector:mainSelector});
    run.surfaceEdgeAudit={initial:initialEdges};
-   run.formControlReview={initial:await auditFormControls(page,{selector:mainSelector})};
+   run.formControlReview={initial:await auditFormControls(page,{selector:'body'})};
+   run.pageCompositionReview={initial:await auditPageComposition(page,{selector:'body'})};
+   for(const c of run.pageCompositionReview.initial.candidates)run.warnings.push(c.code+': '+c.paths.join(' / '));
    for(const c of run.formControlReview.initial.candidates)run.warnings.push(c.code+': '+c.paths.join(' / '));
    for(const x of initialEdges.issues)(x.severity==='error'?run.issues:run.warnings).push(x.code+': '+(x.surface||'')+' '+x.detail);
    run.issues.push(...initialLabelAudit.issues.map(item=>item.code+": "+item.first+" versus "+item.second));
@@ -140,7 +143,9 @@ try{
    run.labelCollisionAudit.end=endingLabelAudit;
    const endingEdges=await auditSurfaceEdges(page,{selector:mainSelector});
    run.surfaceEdgeAudit.end=endingEdges;
-   run.formControlReview.end=await auditFormControls(page,{selector:mainSelector});
+   run.formControlReview.end=await auditFormControls(page,{selector:'body'});
+   run.pageCompositionReview.end=await auditPageComposition(page,{selector:'body'});
+   for(const c of run.pageCompositionReview.end.candidates){const detail=c.code+': '+c.paths.join(' / ');if(!run.warnings.includes(detail))run.warnings.push(detail);}
    for(const c of run.formControlReview.end.candidates){const detail=c.code+': '+c.paths.join(' / ');if(!run.warnings.includes(detail))run.warnings.push(detail);}
    for(const x of endingEdges.issues){const target=x.severity==='error'?run.issues:run.warnings;const detail=x.code+': '+(x.surface||'')+' '+x.detail;if(!target.includes(detail))target.push(detail);}
    for(const item of endingLabelAudit.issues){
@@ -151,7 +156,8 @@ try{
    Object.assign(run,measurement);
    run.issues.push(...measurement.errors);
    run.warnings.push(...measurement.warnings);
-   run.status=run.issues.length?"FAIL":"PASS";
+   const reviewRequired=[...Object.values(run.formControlReview),...Object.values(run.pageCompositionReview)].some(r=>r.status==="REVIEW_REQUIRED"||r.status==="NOT_AUDITED")||[...Object.values(run.surfaceEdgeAudit)].some(r=>r.issues.some(x=>x.severity==="warning"));
+   run.status=run.issues.length?"FAIL":reviewRequired?"REVIEW_REQUIRED":"PASS";
   }catch(e){run.status="NOT RUN";run.issues.push(e.message);}
   finally{await context.close();}
   audit.viewports.push(run);

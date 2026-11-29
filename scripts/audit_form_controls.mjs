@@ -68,7 +68,7 @@ export async function auditFormControls(page,{selector='body'}={}){
  for(const c of inventory.controls.filter(c=>c.implementation==='native_select'))
   candidates.push({code:'NATIVE_POPUP_EVIDENCE_REQUIRED',paths:[c.path],detail:'Native select popup may be OS-owned. Verify on actual target platform or migrate to accessible project component.'});
  if(inventory.candidates.some(c=>c.code==='MIXED_SELECTION_SOURCES'))candidates.push({code:'MIXED_SELECTION_OWNERSHIP_REVIEW',paths:inventory.controls.map(c=>c.path).sort(),detail:'Mixed selection implementations; resolve ownership and compare actual closed/open behavior.'});
- return {verification:'NOT_VERIFIED',status:!layout.coverage.rootFound?'NOT_AUDITED':candidates.length?'REVIEW_REQUIRED':'NO_CANDIDATES_OBSERVED',coverage:layout.coverage,candidates,pairs:layout.pairs||[],selectionInventory:inventory.counts,scope:'Geometry and ownership candidates only; actual platform popup, semantics, interaction and screenshots require review.'};
+ return {verification:'NOT_VERIFIED',status:!layout.coverage.rootFound?'NOT_AUDITED':candidates.length?'REVIEW_REQUIRED':'NO_CANDIDATES_OBSERVED',coverage:layout.coverage,candidates,pairs:layout.pairs||[],selectionInventory:inventory.counts,selectionControls:inventory.controls.map(({path,implementation})=>({path,implementation})),scope:'Geometry and ownership candidates only; actual platform popup, semantics, interaction and screenshots require review.'};
 }
 async function main(){
  const args=process.argv.slice(2),opts={};for(let i=0;i<args.length;i+=2)opts[args[i].slice(2)]=args[i+1];
