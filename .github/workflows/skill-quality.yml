@@ -69,6 +69,11 @@ jobs:
           node --check scripts/validate_form_control_review.mjs
           node --check tests/form_control_review_browser_smoke.mjs
           node tests/form_control_review_contract.mjs
+          node --check scripts/audit_page_composition.mjs
+          node --check scripts/audit_page_design.mjs
+          node --check scripts/validate_page_design_review.mjs
+          node --check tests/page_composition_browser_smoke.mjs
+          node tests/page_design_review_contract.mjs
           node --check tests/control_consistency_browser_smoke.mjs
           node --check tests/title_prefix_browser_smoke.mjs
           node --check tests/existing_visual_defect_browser_smoke.mjs
@@ -123,6 +128,8 @@ jobs:
         run: node tests/existing_visual_defect_browser_smoke.mjs
       - name: Reject attached surface edges in selected and inherited UI
         run: node tests/surface_edge_browser_smoke.mjs
+      - name: Validate whole-page layout, shape saturation and action proportions
+        run: node tests/page_composition_browser_smoke.mjs
       - name: Validate form alignment, native popup review and linked expanded states
         run: node tests/form_control_review_browser_smoke.mjs
       - name: Validate mixed native/library select candidate coverage in Chromium
