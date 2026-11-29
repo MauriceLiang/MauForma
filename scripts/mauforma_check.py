@@ -35,7 +35,7 @@ def inspect(root: Path, changed: list[str], waivers: list[dict]) -> dict:
             key = (file, x["line"], x["code"])
             if key in seen: continue
             seen.add(key)
-            match = next((w for w in accepted if w["rule_id"] == x["code"] and w["file"] == file), None)
+            match = None if x["code"] == "MF109" else next((w for w in accepted if w["rule_id"] == x["code"] and w["file"] == file), None)
             findings.append({
                 "file": file, "line": x["line"], "rule_id": x["code"], "severity": x["severity"],
                 "evidence": x["message"], "status": "WAIVED" if match else "STATIC_RISK",
