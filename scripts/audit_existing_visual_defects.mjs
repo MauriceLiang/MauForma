@@ -15,6 +15,7 @@ import {fileURLToPath} from 'node:url';
 import {auditPanelSpacing} from './audit_panel_spacing.mjs';
 import {auditLabelCollisions} from './audit_label_collisions.mjs';
 import {auditSurfaceEdges} from './audit_surface_edges.mjs';
+import {auditFormControls} from './audit_form_controls.mjs';
 
 export async function auditExistingVisualDefects(page,options={}){
  const broad=await page.evaluate((opt)=>{
@@ -94,7 +95,8 @@ export async function auditExistingVisualDefects(page,options={}){
  const old=await auditPanelSpacing(page,{selector:options.selector||'main',requirePairs:false});
  const labels=await auditLabelCollisions(page,{selector:options.selector||'main'});
  const edges=await auditSurfaceEdges(page,{selector:options.selector||'main'});
- const issues=[...broad.issues,...edges.issues.map(issue=>({...issue,source:'surface-edge-audit'})),...labels.issues.map(issue=>({...issue,source:'compact-label/readability-audit'}))];
+ const forms=await auditFormControls(page,{selector:options.selector||'main'});
+ const issues=[...broad.issues,...forms.candidates.map(c=>({...c,severity:'warning',source:'form-control-review'})),...edges.issues.map(issue=>({...issue,source:'surface-edge-audit'})),...labels.issues.map(issue=>({...issue,source:'compact-label/readability-audit'}))];
  for(const i of old.issues){
   if(['UNJUSTIFIED_PANEL_CONTACT','PANEL_OVERLAP','VERY_TIGHT_PANEL_GAP','ASYMMETRIC_GRID_SPACING','HORIZONTAL_OVERFLOW'].includes(i.code)){
    issues.push({...i,source:'direct-grid-flex-audit'});
@@ -108,7 +110,7 @@ export async function auditExistingVisualDefects(page,options={}){
  return{
   passed:labels.passed&&!issues.some(x=>x.severity==='error'),
   issues,coverage:{framedCandidates:broad.candidateCount,nearPairs:broad.measurements.length,directGridPairs:old.observations.length,compactLabelAudit:labels.coverage,surfaceEdgeAudit:edges.coverage},
-  measurements:broad.measurements,viewport:old.viewport,
+  measurements:broad.measurements,viewport:old.viewport,formControlReview:forms,
   scope:'baseline-free visual defect triage; not an aesthetic score, semantics or full-page coverage guarantee'
  };
 }
