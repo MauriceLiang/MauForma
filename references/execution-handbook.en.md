@@ -119,3 +119,6 @@ For every significant finding record route/selector, viewport/locale, expected v
 For a genuine scope, permission, locale or verification ambiguity, read **only the relevant numbered rule** in `references/semantic-boundaries.en.md`. A separate Chinese version and `assets/semantic-boundary-contract.json` support maintenance of translation parity; neither is needed for an ordinary task.
 
 For deeper specifics use the task-specific documents already routed in SKILL.md. The public Chinese `README.zh-CN.md` is an introduction, not a second Agent runtime contract.
+
+## Mandatory S0 state and surface craft closure
+Run `scripts/audit_surface_edges.mjs` against real affected surfaces before/after, including selected/hover/focus states and shared legacy controls. Review warnings and all visual states; confirmed attached rails are non-waivable blockers, not merely advisory. Review repeated state emphasis, primary/supporting information hierarchy and container/content proportions using the [surface gate](surface-edge-accent-gate.md). A synthetic PASS is not a real product pass.
