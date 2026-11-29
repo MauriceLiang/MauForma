@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {validateBenchmark} from '../scripts/validate_real_project_benchmark.mjs';
+const incomplete={schema:1,status:'INCOMPLETE',limitations:['No independent execution']};
+assert.deepEqual(validateBenchmark(incomplete),[]);
+const env={viewport:'1280x900',theme:'dark',locale:'zh-CN',dataMode:'fixture',model:'same',budget:'same'};
+const run={id:'a',mode:'maintainer',sourceRevision:'sha',sourceEvidence:'diff',beforeCapture:'before.png',afterCapture:'after.png',buildEvidence:'build log',interactionEvidence:'test log',executionEvidence:'author record',functionalStatus:'PASS',blockers:[]};
+const calibration={...incomplete,status:'CALIBRATION',project:'authorized target',baselineCommit:'base',skillRevision:'skill',task:'polish',environment:env,runs:[run]};
+assert.deepEqual(validateBenchmark(calibration),[]);
+assert.ok(validateBenchmark({...calibration,status:'INDEPENDENT_COMPARISON'}).length);
+assert.ok(validateBenchmark({...calibration,runs:[{...run,afterCapture:''}]}).length);
+const a={...run,mode:'previous-skill',independentSession:'one',worktree:'a',promptHash:'same',agentTranscript:'log-a'};
+const b={...a,id:'b',mode:'current-skill',independentSession:'two',worktree:'b',agentTranscript:'log-b'};
+const dimensions=Object.fromEntries(['hierarchy','composition','alignment','shapeSpacing','typography','taskClarity','componentConsistency','visualCraft'].map(k=>[k,{score:3,evidence:'review notes for '+k}]));
+const independent={...calibration,status:'INDEPENDENT_COMPARISON',runs:[a,b],review:{reviewer:'independent reviewer',method:'blind paired screenshots',ratings:[{runId:'a',dimensions},{runId:'b',dimensions}]}};
+assert.deepEqual(validateBenchmark(independent),[]);
+assert.ok(validateBenchmark({...independent,runs:[a,{...b,worktree:'a'}]}).length);
+assert.ok(validateBenchmark({...independent,review:null}).length);
+console.log('Benchmark report contract PASS; no independent design quality claim');
