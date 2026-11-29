@@ -13,7 +13,7 @@ export async function auditSurfaceEdges(page, {selector='body'}={}) {
   const style=(e,p)=>getComputedStyle(e,p);
   const rect=e=>e.getBoundingClientRect();
   const visible=(e,s=style(e))=>{const r=rect(e);return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility==='visible'&&Number(s.opacity)>0&&e.checkVisibility?.({checkOpacity:true,checkVisibilityCSS:true})!==false};
-  const label=e=>{const parts=[];for(let n=e;n&&n!==root;n=n.parentElement){if(n.id){parts.unshift('#'+CSS.escape(n.id));break}parts.unshift(n.localName+':nth-child('+([...n.parentElement.children].indexOf(n)+1)+')')}return parts.join(' > ')||selector};
+  const label=e=>{const parts=[];for(let n=e;n&&n!==root&&n.parentElement;n=n.parentElement){if(n.id){parts.unshift('#'+CSS.escape(n.id));break}parts.unshift(n.localName+':nth-child('+([...n.parentElement.children].indexOf(n)+1)+')')}return parts.join(' > ')||selector};
   const splitLayers=value=>{let level=0,start=0,out=[];for(let i=0;i<value.length;i++){if(value[i]==='(')level++;else if(value[i]===')')level--;else if(value[i]===','&&level===0){out.push(value.slice(start,i));start=i+1}}out.push(value.slice(start));return out};
   const painted=s=>visibleColor(s.backgroundColor)||s.backgroundImage!=='none'||['Left','Right','Top','Bottom'].some(k=>px(s['border'+k+'Width'])>0&&visibleColor(s['border'+k+'Color']));
   const candidates=[root,...root.querySelectorAll('*')].filter(e=>{
@@ -50,7 +50,7 @@ export async function auditSurfaceEdges(page, {selector='body'}={}) {
     const p=style(e,pseudo);
     if(['none','normal'].includes(p.content)||!['absolute','fixed'].includes(p.position)||Number(p.opacity)===0||p.visibility==='hidden'||!painted(p))continue;
     const w=px(p.width),h=p.height==='auto'&&p.top!=='auto'&&p.bottom!=='auto'?r.height-px(p.top)-px(p.bottom):px(p.height);
-    if(thin(w,h)&&((p.left!=='auto'&&px(p.left)<=1)||(p.right!=='auto'&&px(p.right)<=1)))
+    if(thin(w,h)&&((p.left!=='auto'&&px(p.left)<=1&&px(p.left)+w>=-1)||(p.right!=='auto'&&px(p.right)<=1&&px(p.right)+w>=-1)))
      add('S0_PSEUDO_STRIPE',pseudo+' painted narrow strip at side; inspect visible attachment');
    }
    // Actual child/sibling geometry detects renamed/unnamed overlays and
