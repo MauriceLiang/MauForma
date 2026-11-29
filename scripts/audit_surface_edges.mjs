@@ -48,7 +48,7 @@ export async function auditSurfaceEdges(page, {selector='body'}={}) {
    const thin=(w,h)=>w>=1&&w<=Math.min(24,r.width*.22)&&h>=Math.min(16,r.height*.30)&&h>=w*1.5;
    for(const pseudo of ['::before','::after']){
     const p=style(e,pseudo);
-    if(['none','normal'].includes(p.content)||!['absolute','fixed'].includes(p.position)||Number(p.opacity)===0||p.visibility==='hidden'||!painted(p))continue;
+    if(p.display==='none'||['none','normal'].includes(p.content)||!['absolute','fixed'].includes(p.position)||Number(p.opacity)===0||p.visibility==='hidden'||!painted(p))continue;
     const w=px(p.width),h=p.height==='auto'&&p.top!=='auto'&&p.bottom!=='auto'?r.height-px(p.top)-px(p.bottom):px(p.height);
     if(thin(w,h)&&((p.left!=='auto'&&px(p.left)<=1&&px(p.left)+w>=-1)||(p.right!=='auto'&&px(p.right)<=1&&px(p.right)+w>=-1)))
      add('S0_PSEUDO_STRIPE',pseudo+' painted narrow strip at side; inspect visible attachment');
