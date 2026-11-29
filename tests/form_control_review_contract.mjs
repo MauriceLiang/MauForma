@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {validateFormControlReview as validate} from '../scripts/validate_form_control_review.mjs';
+const c={code:'NATIVE_POPUP_EVIDENCE_REQUIRED',paths:['#kind']};
+const report=(candidates)=>({verification:'NOT_VERIFIED',coverage:{rootFound:true},candidates});
+const before=report([c]),after=report([]),review={scope:'catalog desktop dark closed and expanded',interactionEvidence:'Opened menu and exercised keyboard selection and submit',decisions:[{...c,decision:'fixed',reason:'Reused the project accessible component',evidence:'Captured native before and themed expanded popup after'}]};
+assert.equal(validate(before,after,review).passed,true);
+assert.equal(validate(before,before,review).passed,false);
+assert.equal(validate(before,after,{...review,decisions:[]}).passed,false);
+const exception={...review,decisions:[{...review.decisions[0],decision:'intentional'}]};
+assert.equal(validate(before,before,exception).passed,false);
+Object.assign(exception.decisions[0],{platform:'Actual macOS Safari target',openPopupEvidence:'Observed expanded system menu on target device',nativeNecessity:'Platform native appearance explicitly approved by product owner'});
+assert.equal(validate(before,before,exception).passed,true);
+assert.equal(validate(before,{...after,coverage:{rootFound:false}},review).passed,false);
+assert.equal(validate(before,after,{...review,interactionEvidence:''}).passed,false);
+console.log('Form-control review closure contract PASS');
