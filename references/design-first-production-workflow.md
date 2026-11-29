@@ -1,0 +1,20 @@
+# Design-first production workflow
+
+The entrypoint is the five-stage loop. This guide is an implementation playbook, not another collection of pass/fail rules. Use only when the task is broad design or polish. Preserve approved product scope and behavior. If the task is a review, stop at actionable design decisions without editing.
+
+## 1. Product and baseline
+Read the actual route, shared layout, data shape, used components, styles and project constraints. Capture the whole rendered viewport and relevant states. Observe what the user can do, how many steps and how much space it takes. Identify the highest-impact problem. For recurring defects check the loaded skill version and source, not just remote rules.
+
+## 2. Make a design that can be built
+Produce a short design decision, with a region sketch or measured layout description and an actual component strategy. Choose what deserves space, what is supporting, what belongs in detail or a secondary state. Compare an open/compact structure with the current one when appropriate. Use a real, authorized reference from the same product mode if available; extract specific hierarchy, proportions and interaction decisions. Do not imitate visual assets or invent product data. For an existing UI, explicitly choose retain, restructure or replace for major regions. A decision must change the implementation when a material defect exists.
+
+## 3. Establish working components
+Inspect real imports and wrappers. For each high-risk control family, identify its actual source owner and intended component, not just the installed package. Prefer the existing compatible accessible library. Build one actual vertical slice of a field, selection popup and action before repeating it across pages. Confirm the popup, keyboard and application data behavior; retain intentional native UI only with specific need. Shared semantic tokens govern the visible component and its overlays. Avoid package bloat and conflicting libraries. Use the actual project APIs; no copied fictitious imports.
+
+## 4. Implement the design
+Change layout structure, CSS and component call sites as needed; do not treat broad redesign as merely a color/radius patch. Use real content and state handling. Keep functional contracts, route parameters, focus, keyboard, safety copy, responsive layout and motion policy intact. Prefer small shared abstractions over arbitrary per-page overrides. Run the actual build and tests.
+
+## 5. Iterate on the result
+Capture matched real before/after viewport and states. Independently inspect visual priority, layout, typography, spacing, shapes, controls, clarity and actual interaction; identify the largest residual defect. Repair and recapture; repeat as necessary within scope. Run applicable existing audit scripts and close candidates. If no real browser is available, report STATIC CHECK or NOT TESTED, never claim real visual success. Do not treat a successful scan as an attractive page. A manual or generated sample without actual application integration is not completion.
+
+Keep concise evidence in the target workspace: baseline, design decisions, actual changed sources, component mapping, build/test results, before/after/iteration screenshots and remaining risks. See real-project-benchmark.md for measuring the skill itself.
