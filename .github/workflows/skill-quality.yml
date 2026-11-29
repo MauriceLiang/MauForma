@@ -57,6 +57,9 @@ jobs:
           node --check scripts/audit_spacing_rhythm.mjs
           node --check scripts/audit_panel_spacing.mjs
           node --check scripts/audit_existing_visual_defects.mjs
+          node --check scripts/audit_surface_edges.mjs
+          node --check tests/surface_edge_browser_smoke.mjs
+          python3 scripts/validate_surface_edge_accent.py
           node --check scripts/audit_title_prefixes.mjs
           node --check scripts/validate_title_prefix_review.mjs
           node --check tests/title_prefix_review_contract.mjs
@@ -114,6 +117,8 @@ jobs:
         run: node tests/panel_spacing_browser_smoke.mjs
       - name: Validate detection of pre-existing visible defects in Chromium
         run: node tests/existing_visual_defect_browser_smoke.mjs
+      - name: Reject attached surface edges in selected and inherited UI
+        run: node tests/surface_edge_browser_smoke.mjs
       - name: Validate mixed native/library select candidate coverage in Chromium
         run: node tests/control_consistency_browser_smoke.mjs
       - name: Validate style-agnostic title-prefix candidates at all heading levels
