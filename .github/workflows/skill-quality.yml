@@ -74,6 +74,8 @@ jobs:
           node --check scripts/validate_page_design_review.mjs
           node --check tests/page_composition_browser_smoke.mjs
           node tests/page_design_review_contract.mjs
+          node --check scripts/validate_real_project_benchmark.mjs
+          node tests/real_project_benchmark_contract.mjs
           node --check tests/control_consistency_browser_smoke.mjs
           node --check tests/title_prefix_browser_smoke.mjs
           node --check tests/existing_visual_defect_browser_smoke.mjs
