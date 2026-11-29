@@ -125,3 +125,6 @@ Run `scripts/audit_surface_edges.mjs` against real affected surfaces before/afte
 
 ## Form control and information review
 Run `scripts/audit_form_controls.mjs` on affected new/old routes and use `scripts/validate_form_control_review.mjs` for matched before/after candidate closure. Inspect actual expanded native menus on the target OS/browser; a lone native select is not exempt. Review co-row label alignment, control heights/radii and content width. Prefer audience-relevant labels to implementation IDs; compare lightweight rows to repeated framed cards, and use meaningful typography/badges. See `references/component-consistency-and-selection-gate.md`, `references/semantic-copy-hygiene.md` and `references/page-density-and-content-priority.md`.
+
+## Whole-page design and implementation review
+For new or visually polished pages, use `references/page-design-review-gate.md`. Capture the actual loaded Skill revision, whole shell/page, matched layout/shape/content and viewport evidence, and map every rendered selection to its actual source owner and open/behavior evidence. `scripts/audit_page_design.mjs` collects composition and form candidates; `scripts/validate_page_design_review.mjs` checks closure. Never claim VERIFIED merely because an integrated scanner has no geometry errors.
