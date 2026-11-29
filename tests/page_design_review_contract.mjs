@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {validatePageDesignReview as validate} from '../scripts/validate_page_design_review.mjs';
+const candidate={code:'ACTION_PROPORTION_REVIEW',paths:['#apply']};
+const composition=candidates=>({verification:'NOT_VERIFIED',coverage:{rootFound:true},candidates});
+const forms={verification:'NOT_VERIFIED',coverage:{rootFound:true},candidates:[],selectionInventory:{nativeSelect:0,customOrLibrarySelection:1},selectionControls:[{path:'#kind',implementation:'custom_or_library_selection'}]};
+const before={composition:composition([candidate]),forms},after={composition:composition([]),forms};
+const review={scope:'Browse page desktop dark default state',activeSkillEvidence:'Read active local skill and verify checkout revision',productTask:'Browse a user-facing catalog',layoutContract:'One shared content edge and intentional shell inset',shapeContract:'Shared compact control radius and semantic surface variants',actionProportions:'Compare short label and neighbor dimensions',wholePageEvidence:'Matched full-page before and after screenshots',contentReview:'Reviewed audience labels and repeated sections',scrollAndResponsiveEvidence:'Narrow reflow and independently scrollable content tested',decisions:[{...candidate,decision:'fixed',reason:'Reduced excess padding while preserving target',evidence:'Compared actual control with adjacent field'}],forms:{scope:'Same catalog desktop dark viewport',interactionEvidence:'Opened selection by pointer and keyboard',decisions:[]},selectionImplementations:[{path:'#kind',strategy:'component',sourceEvidence:'src/Field.vue uses SharedSelect',componentOwner:'Shared accessible select wrapper',importOrPrimitiveEvidence:'Actual wrapper imports project accessible primitive',openEvidence:'Captured open linked listbox on target platform',behaviorEvidence:'Verified selected value and filter submission'}]};
+assert.equal(validate(before,after,review).passed,true);
+assert.equal(validate(before,before,review).passed,false);
+assert.equal(validate(before,after,{...review,activeSkillEvidence:''}).passed,false);
+assert.equal(validate(before,after,{...review,selectionImplementations:[]}).passed,false);
+assert.equal(validate(before,after,{...review,selectionImplementations:[{...review.selectionImplementations[0],path:'#other'}]}).passed,false);
+assert.equal(validate(before,after,{...review,selectionImplementations:[{...review.selectionImplementations[0],importOrPrimitiveEvidence:''}]}).passed,false);
+assert.equal(validate(before,after,{...review,decisions:[]}).passed,false);
+assert.equal(validate(before,after,{...review,wholePageEvidence:''}).passed,false);
+console.log('Page design review closure PASS');
