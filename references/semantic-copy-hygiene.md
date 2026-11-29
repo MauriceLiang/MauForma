@@ -63,3 +63,6 @@ Each sentence may be meaningful yet the entire container may be out of place. Fi
 - Recheck rendered heading hierarchy, mixed-language content, chart sources and help copy. If not executed, report `NOT TESTED`.
 
 Related: `references/typography-hierarchy.md`, `references/page-header-antipatterns.md`, `references/visual-critique-loop.md`.
+
+## Product-facing data versus implementation identifiers
+For every existing or new list, detail, filter, label and tooltip, identify the audience and the task before rendering API fields. Internal entity keys, dotted namespaces, raw enum names, UUIDs, database keys, translation keys and debug/implementation strings are not default user-facing labels. Show a meaningful localized name or available real description; do not invent explanatory data. Keep technical identifiers in copyable secondary details, debug/admin/technical workflows or other discoverable places only where the audience has a real lookup, traceability, support or engineering need. Preserve underlying IDs, API contracts, accessibility associations and routing. Technical products may legitimately expose identifiers, codes or paths as primary content; never hide required references or data integrity constraints. Review actual data and screenshots, including empty/missing descriptions.
