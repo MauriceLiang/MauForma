@@ -24,7 +24,6 @@ export async function auditInformationNecessity(page,{selector='body'}={}){
   const nav=all(document.body,'nav a[aria-current]:not([aria-current="false"]),[role="navigation"] [aria-current]:not([aria-current="false"]),[role="tab"][aria-selected="true"],nav [aria-selected="true"]');
   const headings=all(main,'h1,h2,h3,h4,h5,h6,[role="heading"]');
   const introNodes=new Set(),noticeNodes=new Set();
-  const isNotice=e=>e.matches('[role="alert"],[role="status"],[data-mf-required-notice]')||!!e.closest('[role="alert"],[role="status"],[data-mf-required-notice]');
   const isPageHeading=e=>e.matches('h1,[role="heading"][aria-level="1"]')||!!e.closest('[data-mf-page-header],.page-header,.page-heading,.page-intro,.workspace-header');
   const adjacentCopy=e=>{
    const out=[];
