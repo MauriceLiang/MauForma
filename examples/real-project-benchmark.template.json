@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "status": "INCOMPLETE",
+  "project": "",
+  "baselineCommit": "",
+  "skillRevision": "",
+  "task": "",
+  "environment": {
+    "viewport": "",
+    "theme": "",
+    "locale": "",
+    "dataMode": "",
+    "model": "",
+    "budget": ""
+  },
+  "runs": [],
+  "review": null,
+  "limitations": [
+    "Fill using the actual project; no fabricated evidence."
+  ]
+}
