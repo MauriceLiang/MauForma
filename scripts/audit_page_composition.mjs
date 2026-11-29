@@ -3,9 +3,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {auditInformationNecessity} from './audit_information_necessity.mjs';
 
 export async function auditPageComposition(page,{selector='body'}={}){
- return page.evaluate(selector=>{
+ const report=await page.evaluate(selector=>{
   const root=document.querySelector(selector),candidates=[];
   if(!root)return {verification:'NOT_VERIFIED',status:'NOT_AUDITED',coverage:{rootFound:false},candidates};
   const style=e=>getComputedStyle(e),rect=e=>e.getBoundingClientRect(),px=v=>parseFloat(v)||0;
@@ -91,6 +92,12 @@ export async function auditPageComposition(page,{selector='body'}={}){
   for(const e of leaves)if(technical.test((e.textContent||'').trim()))add('INTERNAL_IDENTIFIER_AUDIENCE_REVIEW',[e],'Machine-shaped identifier: verify audience/task relevance; keep necessary technical references and underlying data.');
   return {verification:'NOT_VERIFIED',status:candidates.length?'REVIEW_REQUIRED':'NO_CANDIDATES_OBSERVED',coverage:{rootFound:true,controls:controls.length,fields:fields.length,regions:major.length,surfaces:framed.length,headings:titles.length},candidates,scope:'Whole-page heuristic review; visual design intent, source ownership, real data and screenshot judgment still required.'};
  },selector);
+ if(report.status==='NOT_AUDITED')return report;
+ const information=await auditInformationNecessity(page,{selector});
+ report.informationNecessity=information.coverage;
+ report.candidates.push(...information.candidates);
+ report.status=!information.rootFound?'NOT_AUDITED':report.candidates.length?'REVIEW_REQUIRED':'NO_CANDIDATES_OBSERVED';
+ return report;
 }
 async function cli(){
  const args=process.argv.slice(2),opts={};for(let i=0;i<args.length;i+=2)opts[args[i].slice(2)]=args[i+1];

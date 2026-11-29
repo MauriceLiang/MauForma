@@ -6,6 +6,8 @@ The entrypoint is the five-stage loop. This guide is an implementation playbook,
 Read the actual route, shared layout, data shape, used components, styles and project constraints. Capture the whole rendered viewport and relevant states. Observe what the user can do, how many steps and how much space it takes. Identify the highest-impact problem. For recurring defects check the loaded skill version and source, not just remote rules.
 
 ## 2. Make a design that can be built
+First run the information-necessity removal test in `semantic-copy-hygiene.md`: compare active global/local navigation, titles, introductory copy, duplicate actions and actual content. Remove redundant visual header groups (including wrapper space), preserve distinct content titles, necessary notice clauses and accessible orientation. Do not build a title/description block by default. Check compact/collapsed navigation and direct entry before choosing a headerless composition.
+
 Produce a short design decision, with a region sketch or measured layout description and an actual component strategy. Choose what deserves space, what is supporting, what belongs in detail or a secondary state. Compare an open/compact structure with the current one when appropriate. Use a real, authorized reference from the same product mode if available; extract specific hierarchy, proportions and interaction decisions. Do not imitate visual assets or invent product data. For an existing UI, explicitly choose retain, restructure or replace for major regions. A decision must change the implementation when a material defect exists.
 
 ## 3. Establish working components

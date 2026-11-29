@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {validateFormControlReview} from './validate_form_control_review.mjs';
 
 const key=c=>JSON.stringify([c.code,[...c.paths].sort()]);
+const informationCodes=new Set(['PAGE_IDENTITY_NECESSITY_REVIEW','NAV_HEADING_SEMANTIC_REVIEW','PAGE_INTRO_NECESSITY_REVIEW','NOTICE_PRESERVATION_REVIEW','DUPLICATE_NAV_ENTRY_REVIEW','REPEATED_TITLE_ROLE_REVIEW']);
 const useful=s=>typeof s==='string'&&s.trim().length>=8&&!/^(looks good|looks fine|better ux|consistent|not a problem|正常|没问题|更美观|统一风格)$/i.test(s.trim());
 export function validatePageDesignReview(before,after,review){
  const issues=[];
@@ -23,6 +24,7 @@ export function validatePageDesignReview(before,after,review){
  for(const field of ['productTask','layoutContract','shapeContract','actionProportions','wholePageEvidence','contentReview','scrollAndResponsiveEvidence']){
   if(!useful(review?.[field]))issues.push('Missing '+field);
  }
+ for(const field of ['orientationEvidence','semanticStructureEvidence','protectedMeaningEvidence'])if(!useful(review?.informationNecessity?.[field]))issues.push('Missing information necessity '+field);
  if(!Array.isArray(review?.decisions))issues.push('Missing composition decisions');
  else for(const x of review.decisions){
   if(typeof x?.code!=='string'||!Array.isArray(x.paths)||!x.paths.length||x.paths.some(p=>typeof p!=='string'||!p)){issues.push('Malformed decision');continue}
@@ -33,8 +35,8 @@ export function validatePageDesignReview(before,after,review){
   const x=d.get(k);
   if(!x){issues.push('UNREVIEWED '+k);continue}
   if(!useful(x.reason)||!useful(x.evidence))issues.push('MISSING_EVIDENCE '+k);
-  if(x.decision==='fixed'){if(a.has(k))issues.push('STILL_PRESENT '+k)}
-  else if(x.decision==='intentional'){if(!a.has(k))issues.push('STALE_EXCEPTION '+k);if(!useful(x.taskNecessity))issues.push('EXCEPTION_NEEDS_TASK_NECESSITY '+k)}
+  if(x.decision==='fixed'){if(a.has(k))issues.push('STILL_PRESENT '+k);if(['PAGE_INTRO_NECESSITY_REVIEW','NOTICE_PRESERVATION_REVIEW'].includes(x.code)&&!useful(x.preservationEvidence))issues.push('MISSING_REQUIRED_MEANING_REVIEW '+k)}
+  else if(x.decision==='intentional'){if(!a.has(k))issues.push('STALE_EXCEPTION '+k);if(!useful(x.taskNecessity))issues.push('EXCEPTION_NEEDS_TASK_NECESSITY '+k);if(informationCodes.has(x.code)&&(!useful(x.informationLoss)||!useful(x.placementReason)))issues.push('NECESSITY_AND_PLACEMENT_EVIDENCE_REQUIRED '+k)}
   else issues.push('INVALID_DECISION '+k);
  }
  const form=validateFormControlReview(before?.forms,after?.forms,review?.forms);
