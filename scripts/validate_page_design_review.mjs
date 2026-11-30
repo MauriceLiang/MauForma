@@ -19,6 +19,8 @@ export function validatePageDesignReview(before,after,review){
   if(!Number.isInteger(report.regionalComposition?.regions)||report.regionalComposition.regions<1)issues.push(label+': missing regional composition inventory');
   for(const field of ['cardCollections','cardShells'])if(!Number.isInteger(report.regionalComposition?.[field])||report.regionalComposition[field]<0)issues.push(label+': missing card inventory '+field);
   if(Number.isInteger(report.regionalComposition?.cardCollections)&&report.regionalComposition.cardCollections!==report.candidates.filter(c=>c?.code==='LOCAL_CARD_COLLECTION_REVIEW').length)issues.push(label+': card collection inventory mismatch');
+  for(const field of ['gradientSurfaces','translucentSurfaces','backdropFilteredSurfaces'])if(!Number.isInteger(report.regionalComposition?.material?.[field])||report.regionalComposition.material[field]<0)issues.push(label+': missing material inventory '+field);
+  if(!Number.isInteger(report.regionalComposition?.paintedBadges)||report.regionalComposition.paintedBadges<0)issues.push(label+': missing auxiliary inventory');
   for(const c of report.candidates){
    if(typeof c?.code!=='string'||!Array.isArray(c.paths)||!c.paths.length||c.paths.some(p=>typeof p!=='string'||!p)){issues.push(label+': malformed candidate');continue}
    const k=key(c);if(m.has(k))issues.push(label+': duplicate candidate '+k);m.set(k,c);
@@ -34,6 +36,8 @@ export function validatePageDesignReview(before,after,review){
  for(const field of ['ownershipEvidence','groupingEvidence','boundaryEvidence','rhythmEvidence','localVisualEvidence','componentStateEvidence'])if(!useful(review?.regionalComposition?.[field]))issues.push('Missing regional composition '+field);
  if(!patterns.has(review?.layoutSelection?.primaryPattern))issues.push('Missing or unknown primary layout archetype');
  for(const field of ['dataTaskEvidence','alternativeEvidence','surfaceStrategy','disclosureEvidence','implementationEvidence'])if(!useful(review?.layoutSelection?.[field]))issues.push('Missing layout selection '+field);
+ for(const field of ['taskTrace','chosenPattern','alternativeEvidence','riskRecoveryEvidence','responsiveInteractionEvidence','actualBehaviorEvidence'])if(!useful(review?.interactionSelection?.[field]))issues.push('Missing interaction selection '+field);
+ for(const field of ['shapeEvidence','auxiliaryEvidence','typographyEvidence','colorMaterialEvidence','fallbackEvidence'])if(!useful(review?.visualLanguage?.[field]))issues.push('Missing contextual visual language '+field);
  if(!Array.isArray(review?.decisions))issues.push('Missing composition decisions');
  else for(const x of review.decisions){
   if(typeof x?.code!=='string'||!Array.isArray(x.paths)||!x.paths.length||x.paths.some(p=>typeof p!=='string'||!p)){issues.push('Malformed decision');continue}
