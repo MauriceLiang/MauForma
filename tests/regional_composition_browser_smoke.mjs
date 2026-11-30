@@ -25,5 +25,9 @@ try{
  await page.setContent('<main><table><tbody>'+Array.from({length:12},(_,i)=>'<tr style="border-bottom:1px solid gray"><td>Record '+i+'</td></tr>').join('')+'</tbody></table><fieldset><legend>Settings</legend><input></fieldset></main>');
  const valid=await auditRegionalComposition(page);
  assert.ok(!valid.candidates.some(x=>x.code==='LOCAL_SEPARATOR_SATURATION_REVIEW'),JSON.stringify(valid));
+ await page.setContent('<main><aside style="width:300px"><div class="row" style="height:30px;margin-bottom:4px">One</div><div class="row" style="height:30px;margin-bottom:32px">Two</div><div class="row" style="height:30px">Three</div><div style="border-bottom:1px solid gray">Group A</div><div style="border-top:1px solid gray">Group B</div></aside></main>');
+ const rhythm=await auditRegionalComposition(page);
+ assert.ok(rhythm.candidates.some(x=>x.code==='LOCAL_PEER_RHYTHM_REVIEW'),JSON.stringify(rhythm));
+ assert.ok(rhythm.candidates.some(x=>x.code==='LOCAL_REDUNDANT_BOUNDARY_REVIEW'),JSON.stringify(rhythm));
  console.log('Regional composition regression PASS');
 }finally{await browser.close()}
