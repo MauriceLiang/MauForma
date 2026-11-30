@@ -68,7 +68,7 @@ Example commands (run from the MauForma repository root; target paths are exampl
 
 [Motion Continuity Lab](assets/motion-continuity-lab.html) is an **original synthetic demonstration**, showing selected state, spatial transition and input feedback. To inspect motion with Playwright, run a local static HTTP server and the bundled example [scenario](assets/motion-continuity-lab.scenario.json); this proves only the lab behavior and does not verify a real product.
 
-Liquid Glass is an **optional** experimental visual material, not a default product skin. Read [optics guidance](references/liquid-glass-optics.md) and [the isolated optical lab](assets/liquid-glass-layer-lab.html) only when a user requests that visual direction. Respect browser compatibility and accessibility fallbacks.
+[Contextual visual language](references/contextual-visual-language.md) supports role-based shape, typography, gradients and ordinary translucent/frosted materials as normal design choices. Experimental optical Liquid Glass is optional and needs specific authorization; see [optics guidance](references/liquid-glass-optics.md) and [the isolated optical lab](assets/liquid-glass-layer-lab.html). Respect contrast, browser compatibility, performance and fallbacks. [Interaction archetypes](references/interaction-archetype-selection.md) guide actual workflow, risk/recovery and responsive interaction decisions.
 
 ## Efficient execution and boundaries
 
