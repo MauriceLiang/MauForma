@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {auditInformationNecessity} from './audit_information_necessity.mjs';
+import {auditRegionalComposition} from './audit_regional_composition.mjs';
 
 export async function auditPageComposition(page,{selector='body'}={}){
  const report=await page.evaluate(selector=>{
@@ -96,7 +97,10 @@ export async function auditPageComposition(page,{selector='body'}={}){
  const information=await auditInformationNecessity(page,{selector});
  report.informationNecessity=information.coverage;
  report.candidates.push(...information.candidates);
- report.status=!information.rootFound?'NOT_AUDITED':report.candidates.length?'REVIEW_REQUIRED':'NO_CANDIDATES_OBSERVED';
+ const regional=await auditRegionalComposition(page,{selector});
+ report.regionalComposition=regional.coverage;
+ report.candidates.push(...regional.candidates);
+ report.status=!information.rootFound||!regional.rootFound?'NOT_AUDITED':report.candidates.length?'REVIEW_REQUIRED':'NO_CANDIDATES_OBSERVED';
  return report;
 }
 async function cli(){
