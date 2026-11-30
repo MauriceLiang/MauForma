@@ -68,6 +68,25 @@ export async function auditRegionalComposition(page,{selector='body'}={}){
    if(br.top>=ar.bottom&&br.top-ar.bottom<=Math.max(120,ar.height*4)&&px(style(a).fontSize)>px(style(b).fontSize)*1.15)
     add('LOCAL_SUBJECT_HIERARCHY_REVIEW',[a,b],'Outer region heading visually dominates nearby nested subject. Identify actual user-facing subject versus generic container label.');
   }
+  // Same-parent, vertically stacked peers with equivalent tag/role and comparable footprint.
+  // Compare actual gaps; do not compare unrelated title/body, intentional sections or responsive columns.
+  for(const p of [root,...all]){
+   if(excluded(p)||p.children.length<3||p.children.length>100)continue;
+   const children=[...p.children].filter(e=>shown(e)&&!e.matches('hr,script,style,[role="separator"]')&&['static','relative','sticky'].includes(style(e).position));
+   const key=e=>e.tagName+'|'+(e.getAttribute('role')||'')+'|'+(typeof e.className==='string'?e.className.trim().split(/\s+/).sort().join(' '):'');
+   const pairs=[];
+   for(let i=1;i<children.length;i++){
+    const a=children[i-1],b=children[i],x=rect(a),y=rect(b);
+    if(key(a)!==key(b)||x.height<12||y.height<12||Math.min(x.width,y.width)<60||Math.abs(x.width-y.width)>Math.min(x.width,y.width)*.15)continue;
+    if(Math.min(x.right,y.right)-Math.max(x.left,y.left)<Math.min(x.width,y.width)*.8)continue;
+    const gap=y.top-x.bottom;if(gap>=-1)pairs.push({a,b,gap:Math.max(0,gap),key:key(a)});
+   }
+   const groups=new Map();for(const q of pairs){if(!groups.has(q.key))groups.set(q.key,[]);groups.get(q.key).push(q)}
+   for(const group of groups.values()){
+    if(group.length<2)continue;const lo=Math.min(...group.map(q=>q.gap)),hi=Math.max(...group.map(q=>q.gap));
+    if(hi-lo>=12&&hi>Math.max(1,lo)*2.5)add('LOCAL_PEER_RHYTHM_REVIEW',[p,...new Set(group.flatMap(q=>[q.a,q.b]))],'Comparable stacked peers have markedly different rendered gaps. Verify semantic grouping and intentional section breaks before normalizing.',{minGap:Math.round(lo),maxGap:Math.round(hi)});
+   }
+  }
   // Repeated short field fragments within peer rows, with differing remaining text.
   // Keep full labels/qualifiers/sources when rows need independent interpretation.
   for(const p of [root,...all]){
