@@ -53,11 +53,11 @@ Prefer a suitable **platform font stack**; do not bundle proprietary fonts arbit
 - Workbenches often start at H1 22–30px, H2 16–20px, body 14–16px, chart ticks/KPI labels/important metadata 12–14px with sufficient contrast. See [typography hierarchy](typography-hierarchy.md). These are **design suggestions, not WCAG minimum font sizes**; test real screens.
 - Body line height often 1.45–1.65. Long measure increases reading cost; constrain width instead of arbitrarily shrinking type.
 - Type roles, weights and spacing derive from one shared scale, never independent page-level heading treatment.
-- Emphasis color comes from semantic theme. **Titles default to high-contrast solid text**; gradients are optional expressive moments.
+- Emphasis color comes from semantic theme. **Titles default to high-contrast solid text**; readable gradient display type is a valid expressive choice, with a solid fallback.
 
 ## E. Shape and spacing
 
-- Outer surfaces generally have larger radii than their children, with visible padding.
+- Outer and inner surfaces use role-specific radii. For deliberately concentric inset frames consider the outer radius minus the actual inset; independent controls are not required to follow that geometry. See contextual-visual-language.md.
 - Larger rounded Cards may suit showrooms; compact controls and clearer splits suit developer tools.
 - An illustrative **4px spacing primitive** supports 4/8/12/16/24/32/40, but role-consistent grouping matters more than fixed universal values.
 - Space must distinguish closely related, ordinary related and independent sections; don't give everything the same gap.
@@ -69,7 +69,7 @@ Prefer a suitable **platform font stack**; do not bundle proprietary fonts arbit
 - Showcase example: `3px 5px 30px rgba(0,0,0,.08)`, a low-intensity candidate **not a default**.
 - Desktop example: `0 2px 12px rgba(0,0,0,.055)`; dark/native shells may use even less and favor fine edges.
 - Overlays should separate from panels but need not use intimidating pure-black shadows.
-- Liquid Glass, huge blurs, neon glow and permanently moving backgrounds are **opt-in exceptions**, not universal quality signals.
+- Ordinary translucent or frosted surfaces are legitimate contextual visual choices. Experimental optical refraction, expensive effects and expressive looping motion remain opt-in or specifically authorized within delegation. No universal glass or solid skin; see contextual-visual-language.md.
 
 ## G. Component coherence
 
