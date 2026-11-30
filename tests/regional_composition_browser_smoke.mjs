@@ -29,5 +29,25 @@ try{
  const rhythm=await auditRegionalComposition(page);
  assert.ok(rhythm.candidates.some(x=>x.code==='LOCAL_PEER_RHYTHM_REVIEW'),JSON.stringify(rhythm));
  assert.ok(rhythm.candidates.some(x=>x.code==='LOCAL_REDUNDANT_BOUNDARY_REVIEW'),JSON.stringify(rhythm));
- console.log('Regional composition regression PASS');
+ // Identical engineering components may render with or without visible shells.
+ for(const width of [1280,390]){
+  await page.setViewportSize({width,height:900});
+  await page.setContent('<style>*{box-sizing:border-box}body{margin:0;font:16px system-ui}main{padding:16px}#records,#gallery,#metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:24px}#records article{border:1px solid #bbb;padding:12px;border-radius:8px}#gallery a{display:block;background:#eee;padding:12px;border-radius:6px;color:#111}#metrics li{list-style:none;box-shadow:0 0 0 1px #ccc;padding:12px}#records.flat{display:block}#records.flat article{border:0;border-radius:0;padding:8px 0}#gallery a img{display:block;width:100%;height:60px}ul{padding:0}@media(max-width:500px){#records,#gallery,#metrics{grid-template-columns:1fr}}</style><main><section id="records">'+[1,2,3,4].map(i=>'<article><strong>Record '+i+'</strong><p>Updated today</p></article>').join('')+'</section><section id="gallery">'+[1,2,3].map(i=>'<a href="#preview'+i+'"><img alt="" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2260%22/%3E">Preview '+i+'</a>').join('')+'</section><ul id="metrics">'+[1,2,3].map(i=>'<li>Metric '+i+'<br>42</li>').join('')+'</ul></main>');
+  const candidatesFor=(r,id)=>r.candidates.find(c=>c.code==='LOCAL_CARD_COLLECTION_REVIEW'&&c.paths.includes(id));
+  const before=await auditRegionalComposition(page);
+  assert.equal(candidatesFor(before,'#records')?.metrics.cardCount,4,JSON.stringify(before));
+  assert.equal(candidatesFor(before,'#gallery')?.metrics.mediaCount,3,JSON.stringify(before));
+  assert.equal(candidatesFor(before,'#gallery')?.metrics.interactiveCount,3,JSON.stringify(before));
+  assert.equal(candidatesFor(before,'#metrics')?.metrics.cardCount,3,JSON.stringify(before));
+  assert.equal(before.coverage.cardCollections,3,JSON.stringify(before));
+  assert.ok(candidatesFor(await auditPageComposition(page),'#records'));
+  await page.locator('#records').evaluate(e=>e.classList.add('flat'));
+  const after=await auditRegionalComposition(page);
+  assert.ok(!candidatesFor(after,'#records'),JSON.stringify(after));
+  assert.ok(candidatesFor(after,'#gallery'),JSON.stringify(after)); // candidate, not a prohibition
+  assert.equal(after.coverage.cardCollections,2,JSON.stringify(after));
+  assert.equal(await page.locator('#records article').count(),4);
+  assert.equal(await page.locator('#gallery a').count(),3);
+ }
+ console.log('Regional composition and card collection regression PASS');
 }finally{await browser.close()}

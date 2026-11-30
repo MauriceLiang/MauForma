@@ -59,6 +59,33 @@ export async function auditRegionalComposition(page,{selector='body'}={}){
    if(rect(e).width>=rect(p).width*.6&&framed(e)&&(framed(p)||style(p).boxShadow!=='none'))
     add('LOCAL_NESTED_FRAME_REVIEW',[p,e],'Nested wide framed surface: compare open flow, one surface, or a genuine independent state/task boundary.');
   }
+  // A card-like visual shell is not the same as an engineering component.
+  // Include sibling list items and anchors, background-only and shadow-only frames.
+  // Treat collections as candidates even if a media gallery may be intentional.
+  const cardLike=e=>{
+   const r=rect(e),s=style(e);
+   if(!shown(e)||excluded(e)||!e.matches('article,section,div,li,a,[role="listitem"]')||e.closest('nav,[role="navigation"],[role="tablist"],form,fieldset,dialog,[role="dialog"]')||r.width<70||r.height<36)return false;
+   const radius=Math.max(...['TopLeft','TopRight','BottomLeft','BottomRight'].map(k=>px(s['border'+k+'Radius'])));
+   const padding=px(s.paddingTop)+px(s.paddingBottom)+px(s.paddingLeft)+px(s.paddingRight);
+   const fill=color(s.backgroundColor)&&s.backgroundColor!==style(e.parentElement).backgroundColor;
+   // Avoid plain full-bleed color bands and unpainted layout wrappers.
+   return (framed(e)||s.boxShadow!=='none'||(fill&&(radius>=3||padding>=12)))&&!!text(e);
+  };
+  let cardCollections=0,cardShells=0;
+  const cardSet=new Set(all.filter(cardLike));cardShells=cardSet.size;
+  for(const p of [root,...all]){
+   if(excluded(p))continue;
+   const peers=[...p.children].filter(shown);
+   const cards=peers.filter(e=>cardSet.has(e));
+   if(cards.length<3||cards.length/peers.length<.6)continue;
+   const media=cards.filter(e=>!!e.querySelector('img,picture,video,canvas,svg[role="img"]')).length;
+   const interactive=cards.filter(e=>e.matches('a[href]')||!!e.querySelector('a[href],button,input,select,[role="button"]')).length;
+   const short=cards.filter(e=>text(e).length<=100).length;
+   cardCollections++;
+   add('LOCAL_CARD_COLLECTION_REVIEW',[p,...cards],
+    'Repeated painted shells: compare list/table/open flow or gallery/dashboard based on actual task. Independent objects can justify cards, but assess whether each visible frame is needed.',
+    {cardCount:cards.length,visiblePeerCount:peers.length,mediaCount:media,interactiveCount:interactive,shortContentCount:short});
+  }
   const heading=e=>e.matches('h1,h2,h3,h4,h5,h6,[role="heading"]');
   const heads=all.filter(heading);
   for(const p of regions){
@@ -111,6 +138,6 @@ export async function auditRegionalComposition(page,{selector='body'}={}){
    const s=style(e),r=rect(e);
    if(framed(e)&&r.height>=32&&px(s.borderTopLeftRadius)>=r.height*.43)add('LOCAL_LINK_SHAPE_REVIEW',[e],'Navigation link rendered as a capsule action. Compare its actual priority, target size, shape language and a lighter alternative.');
   }
-  return {rootFound:true,candidates,coverage:{regions:regions.length,surfaces:surfaces.length,horizontalEdges:lines.length,headingCount:heads.length},scope:'Local geometry/semantic candidates, not aesthetic verdicts. Inspect all meaningful regions, spacing, data, styles and states manually; no raw visible text exported.'};
+  return {rootFound:true,candidates,coverage:{regions:regions.length,surfaces:surfaces.length,horizontalEdges:lines.length,headingCount:heads.length,cardCollections,cardShells},scope:'Local geometry/semantic candidates, not aesthetic verdicts. Inspect all meaningful regions, spacing, data, styles and states manually; no raw visible text exported.'};
  },selector);
 }
