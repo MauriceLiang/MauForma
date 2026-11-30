@@ -26,7 +26,7 @@ Respect source licensing and original API names. Store attribution in README rat
 
 Start with content and the primary action, then compose the layout, then choose styling. Favor strong typographic roles, intentional information focus and coherent whitespace over cosmetic card proliferation.
 
-Build a single source of truth for semantic tokens: background, surface, text, muted text, accent, focus, state colors, type, spacing, radius, elevation, layer and motion. In existing projects, inherited tokens and accepted brand decisions outrank any Skill recommendation. Do not impose blue-purple gradients, generic white-gray workbenches or arbitrary banned-font lists.
+Choose actual task-driven interaction patterns and compare task paths/recovery (references/interaction-archetype-selection.md). Use contextual visual language (references/contextual-visual-language.md); ordinary CSS translucency, static frosting and gradients are normal delegated choices, while experimental optics and expressive motion retain specific authorization. Build a single source of truth for semantic tokens: background, surface, text, muted text, accent, focus, state colors, type, spacing, radius, elevation, layer and motion. In existing projects, inherited tokens and accepted brand decisions outrank any Skill recommendation. Do not impose blue-purple gradients, generic white-gray workbenches or arbitrary banned-font lists.
 
 Creative media projects can be cinematic and asymmetric. Dense business UI can be restrained and compact. Quality means visual purpose, not universal minimalism. State colors mean real system state; decorative color does not substitute for hierarchy.
 
