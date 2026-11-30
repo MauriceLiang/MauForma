@@ -77,3 +77,6 @@ Starting roles live in `assets/typography-role-guidelines.json`. This helps Agen
 - Without a real-browser run, report **static recommendations** rather than claiming acceptance on an actual screen.
 
 `assets/typography-reading-lab.html` is a synthetic demonstration, not the user's product source. For copy necessity, see `references/semantic-copy-hygiene.md`.
+
+## Perceptual weight and material
+Review actual distribution of bold text, optical baselines, reading measure and contrast against the real rendered gradient/image/translucent background. Do not turn all labels into heavy headlines or dim important secondary information. A deliberately bold editorial design is not a defect by itself. See contextual-visual-language.md.

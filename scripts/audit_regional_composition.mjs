@@ -86,6 +86,41 @@ export async function auditRegionalComposition(page,{selector='body'}={}){
     'Repeated painted shells: compare list/table/open flow or gallery/dashboard based on actual task. Independent objects can justify cards, but assess whether each visible frame is needed.',
     {cardCount:cards.length,visiblePeerCount:peers.length,mediaCount:media,interactiveCount:interactive,shortContentCount:short});
   }
+  // Only compare genuinely nested, evenly inset circular corners; independent
+  // controls, elliptical and asymmetrical corners are not forced into this geometry.
+  const uniformRadius=e=>{
+   const s=style(e),r=rect(e);
+   const vals=['TopLeft','TopRight','BottomRight','BottomLeft'].map(k=>s['border'+k+'Radius']);
+   if(vals.some(v=>!/^(\d+(?:\.\d+)?)px$/.test(v)))return null;
+   const rs=vals.map(px);
+   if(Math.max(...rs)-Math.min(...rs)>1)return null;
+   return Math.min(rs[0],r.width/2,r.height/2);
+  };
+  for(const e of surfaces){
+   const p=owner(e);if(p===e||!surfaces.includes(p)||!framed(e)||!framed(p))continue;
+   const a=rect(p),b=rect(e),outer=uniformRadius(p),inner=uniformRadius(e);
+   const inset=[b.left-a.left,a.right-b.right,b.top-a.top,a.bottom-b.bottom];
+   if(outer===null||inner===null||outer<12||Math.min(...inset)<4||Math.max(...inset)-Math.min(...inset)>3)continue;
+   const d=inset.reduce((x,y)=>x+y,0)/4,expected=Math.max(0,outer-d);
+   if(Math.abs(inner-expected)>=6)add('LOCAL_INSET_SHAPE_REVIEW',[p,e],'Evenly inset painted frames have visibly different corner geometry. Check whether concentric treatment or removing the inner frame serves the actual design; independent shapes are valid.',{outerRadius:+outer.toFixed(1),innerRadius:+inner.toFixed(1),inset:+d.toFixed(1),concentricRadius:+expected.toFixed(1)});
+  }
+  // Inventory real painted auxiliary marks, without assuming that status labels
+  // or brand/category illustrations are wrong. Only inspect explicit badge/chip hints.
+  const badges=all.filter(e=>e.matches('[data-mf-badge],[class~="badge"],[class~="chip"],[class*="-badge"],[class*="-chip"]')&&!e.closest('button,input,select,[role="button"],[role="tab"],[role="option"]')&&!!text(e)&&text(e).length<=50&&(framed(e)||color(style(e).backgroundColor))&&rect(e).height<=40);
+  const byRegion=new Map();
+  for(const e of badges){const p=owner(e);if(!byRegion.has(p))byRegion.set(p,[]);byRegion.get(p).push(e);}
+  for(const [p,items] of byRegion)if(items.length>=4)add('LOCAL_AUXILIARY_EMPHASIS_REVIEW',[p,...items],'Repeated painted badges/chips: inspect status, category, filter, count and plain metadata roles, and compare plain text. Legitimate taxonomy and state systems may retain them.',{paintedBadges:items.length});
+  const material={gradientSurfaces:0,translucentSurfaces:0,backdropFilteredSurfaces:0};
+  for(const e of all){
+   const s=style(e),r=rect(e);
+   if(r.width<24||r.height<16||e.closest('svg,canvas,pre'))continue;
+   if(/(?:linear|radial|conic)-gradient\(/i.test(s.backgroundImage))material.gradientSurfaces++;
+   const alpha=s.backgroundColor.match(/^rgba\([^,]+,[^,]+,[^,]+,\s*([0-9.]+)\)$/);
+   if(alpha&&Number(alpha[1])>0&&Number(alpha[1])<1)material.translucentSurfaces++;
+   const backdrop=s.backdropFilter||s.webkitBackdropFilter;
+   if(backdrop&&backdrop!=='none')material.backdropFilteredSurfaces++;
+  }
+  // Material counts are informational only, never style penalties.
   const heading=e=>e.matches('h1,h2,h3,h4,h5,h6,[role="heading"]');
   const heads=all.filter(heading);
   for(const p of regions){
@@ -138,6 +173,6 @@ export async function auditRegionalComposition(page,{selector='body'}={}){
    const s=style(e),r=rect(e);
    if(framed(e)&&r.height>=32&&px(s.borderTopLeftRadius)>=r.height*.43)add('LOCAL_LINK_SHAPE_REVIEW',[e],'Navigation link rendered as a capsule action. Compare its actual priority, target size, shape language and a lighter alternative.');
   }
-  return {rootFound:true,candidates,coverage:{regions:regions.length,surfaces:surfaces.length,horizontalEdges:lines.length,headingCount:heads.length,cardCollections,cardShells},scope:'Local geometry/semantic candidates, not aesthetic verdicts. Inspect all meaningful regions, spacing, data, styles and states manually; no raw visible text exported.'};
+  return {rootFound:true,candidates,coverage:{regions:regions.length,surfaces:surfaces.length,horizontalEdges:lines.length,headingCount:heads.length,cardCollections,cardShells,material,paintedBadges:badges.length},scope:'Local geometry/semantic candidates, not aesthetic verdicts. Inspect all meaningful regions, spacing, data, styles and states manually; no raw visible text exported.'};
  },selector);
 }

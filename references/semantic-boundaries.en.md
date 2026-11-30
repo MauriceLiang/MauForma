@@ -31,8 +31,8 @@ This is a **task-specific interpretation aid**, not a second entrypoint. Start w
 - **Deep references**: `references/component-library-first-gate.md`, `references/execution-handbook.en.md`
 
 ## B05 — Optional visual effects
-- **Trigger**: Liquid glass, cinematic/looping motion or experimental effects appear in a task
-- **Required**: Use such effects only when explicitly requested or clearly inherited from an approved product brief; test fallback and accessibility.
+- **Trigger**: Ordinary material selection, optical glass, cinematic/looping motion or experimental effects appear in a task
+- **Required**: Ordinary CSS translucency, static frosting and gradients are normal choices within confirmed, inherited or delegated visual direction. Experimental optical effects, cinematic/looping motion and expensive effects require explicit request, approved inheritance or specific delegated authorization; test fallback, accessibility and performance.
 - **Exception**: When authorized, a marketing illustration may be deliberately expressive; a dense workbench may remain static and compact.
 - **Forbidden**: Never make a demo effect or aesthetic preset a global default for all pages.
 - **Deep references**: `references/liquid-glass-optics.md`, `references/motion-craft-and-continuity.md`

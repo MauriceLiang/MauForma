@@ -118,7 +118,7 @@ node scripts/motion_rehearsal.mjs \
 
 ## 可选视觉技术：Liquid Glass
 
-MauForma 可以按需分析和设计液态玻璃的**透明、折射、高光、阴影**四层光学近似，模糊作为可选额外效果，而不是全站默认皮肤。Web 端 SVG 背景折射具有浏览器兼容限制，重要按钮与文字必须保持 DOM 语义与静态降级。详见 [液态玻璃光学规范](references/liquid-glass-optics.md) 与 [独立交互教学实验](assets/liquid-glass-layer-lab.html)。
+[场景化视觉语言](references/contextual-visual-language.md) 支持合理的圆角角色、排版、渐变、半透明与磨砂材质，不强制极简或玻璃皮肤；常规 CSS 材质在授权设计范围内无需额外确认。复杂光学折射仍需明确授权与性能、兼容验证。[交互原型选择](references/interaction-archetype-selection.md) 根据任务、风险、上下文与设备选择交互方式并验证真实操作路径。MauForma 可以按需分析和设计液态玻璃的**透明、折射、高光、阴影**四层光学近似，模糊作为可选额外效果，而不是全站默认皮肤。Web 端 SVG 背景折射具有浏览器兼容限制，重要按钮与文字必须保持 DOM 语义与静态降级。详见 [液态玻璃光学规范](references/liquid-glass-optics.md) 与 [独立交互教学实验](assets/liquid-glass-layer-lab.html)。
 
 ## 快速开始
 

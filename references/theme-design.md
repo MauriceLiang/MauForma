@@ -35,9 +35,9 @@ These are **structurally valid examples, not the only six allowed themes**. If c
 
 ## 4. Accent and gradients
 
-**Good:** `--spui-accent` governs important Buttons, usable links, focus and selection. A decorative gradient can be limited to a Hero, data-specific chart usage or onboarding moment when contrast remains sufficient. Marketing pages may use **no gradients at all**. Gradient colors should share a coherent palette logic rather than jumping among three unrelated saturated hues.
+**Good:** `--spui-accent` governs important Buttons, usable links, focus and selection. A gradient can support a Hero, data encoding, onboarding, or an intentional broader material/brand language when contrast remains sufficient. Evaluate hue, lightness, chroma, intermediate stops and direction in actual context; see contextual-visual-language.md. Marketing pages may use **no gradients at all**. Gradient colors should share a coherent palette logic rather than jumping among three unrelated saturated hues.
 
-**Bad:** Blue buttons, pink badges, green navigation, purple dialog and random orange-red charts; white body text on a pale pink→yellow gradient; gradient body text; or wall-to-wall saturated backgrounds that tire readers.
+**Bad:** Blue buttons, pink badges, green navigation, purple dialog and random orange-red charts; white body text on a pale pink→yellow gradient; unreadable gradient body text; or saturated backgrounds that impair sustained reading. These are contextual readability problems, not bans on specific colors or techniques.
 
 ## 5. Contrast — WCAG 2.2 AA baseline
 

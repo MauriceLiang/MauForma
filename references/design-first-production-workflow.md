@@ -12,6 +12,8 @@ Choose task-driven layout archetypes before components (`layout-archetype-select
 
 For every meaningful local region apply `recursive-composition.md`: identify owner and subject, group real data, choose semantic gaps, and only then decide which visual boundaries and controls are necessary. Compare an open alternative before adding frames or separators; preserve real interaction and data meaning.
 
+Choose an interaction pattern and compare key task traces using interaction-archetype-selection.md; preserve legitimate confirmation/recovery and adapt on supported devices. Use contextual-visual-language.md to choose coherent shape, type, color and material roles without imposing a minimalist or glass skin.
+
 Produce a short design decision, with a region sketch or measured layout description and an actual component strategy. Choose what deserves space, what is supporting, what belongs in detail or a secondary state. Compare an open/compact structure with the current one when appropriate. Use a real, authorized reference from the same product mode if available; extract specific hierarchy, proportions and interaction decisions. Do not imitate visual assets or invent product data. For an existing UI, explicitly choose retain, restructure or replace for major regions. A decision must change the implementation when a material defect exists.
 
 ## 3. Establish working components

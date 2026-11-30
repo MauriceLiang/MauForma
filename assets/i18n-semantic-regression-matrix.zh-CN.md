@@ -83,8 +83,8 @@
 
 | 对照维度 | 中文规则 | 英文执行含义 |
 | --- | --- | --- |
-| 触发条件 | 任务涉及液态玻璃、电影化循环动效或实验效果 | Liquid glass, cinematic/looping motion or experimental effects appear in a task |
-| 必须行为 | 仅在用户明确要求或已批准设计方案明确继承时采用，并验证降级与可访问性。 | Use such effects only when explicitly requested or clearly inherited from an approved product brief; test fallback and accessibility. |
+| 触发条件 | 任务涉及常规材质选择、光学玻璃、电影化循环动效或实验效果 | Ordinary material selection, optical glass, cinematic/looping motion or experimental effects appear in a task |
+| 必须行为 | 常规 CSS 半透明、静态磨砂与渐变属于已确认、继承或授权设计范围内的正常选择。实验性光学效果、电影化循环动效及高成本特效需要明确要求、已批准的继承方案或具体授权，并验证降级、可访问性与性能。 | Ordinary CSS translucency, static frosting and gradients are normal choices within confirmed, inherited or delegated visual direction. Experimental optical effects, cinematic/looping motion and expensive effects require explicit request, approved inheritance or specific delegated authorization; test fallback, accessibility and performance. |
 | 允许例外 | 营销插画可以经授权采用强动效；高频操作工作台可以保持静态与紧凑。 | When authorized, a marketing illustration may be deliberately expressive; a dense workbench may remain static and compact. |
 | 禁止行为 | 不得把演示特效或配色预设强加为全站通用样式。 | Never make a demo effect or aesthetic preset a global default for all pages. |
 
@@ -354,3 +354,7 @@
 **重点防回归：**英文不能把“标签背景重叠”弱化为“只有字压住字时才算问题”；不能把“新旧页面”缩成“仅新生成的页面”；不能省去文字完整性、阅读路径、可访问性和视觉感受的人工/Agent 评审。对多语言或长元数据，优先换行、栅格/弹性布局和合理分组，不得以静默省略真实来源、版权或状态信息作为修复。
 
 **测试边界：**`scripts/audit_label_collisions.mjs` 识别可见 DOM 中紧凑标签和文字的几何重叠，不检测 Canvas/图片内文字，也不证明字体、颜色与布局审美合格。回归用例覆盖多视口、100%/200% 字体与重叠/修复对比，真实产品依旧要检查路由、状态和屏幕截图。
+
+## 2026-11-30 B05 场景化材质与交互升级
+
+用户明确批准扩大正常视觉语言的创作空间：常规渐变、半透明与静态磨砂属于授权范围内的正常设计；实验性光学折射、高成本特效及电影化循环动效保留明确授权与降级、性能、可访问性边界。原始中文基线保持不变。本次是经批准的规则升级，不是翻译纠错。英文与中文 B05 及结构化契约同步；新增交互和场景化视觉语言参考。禁止将任意皮肤强加全站，也不能将正常 CSS 材质一律视为高成本实验特效。静态字段检查及合成浏览器回归不代表实际 Agent 行为验收。

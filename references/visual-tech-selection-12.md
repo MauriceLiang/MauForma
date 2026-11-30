@@ -73,12 +73,12 @@ The search script suggests candidate technologies and their applicability. It do
 
 ## Optional optical material: four-layer Liquid Glass approximation
 
-Only when the user explicitly requests a lens-like Web glass treatment, consult references/liquid-glass-optics.md. Its layers are **transmission**, **background refraction**, **directional specular/Fresnel-like highlights** and **elevation**, with optional blur. This does **not** introduce a thirteenth standalone JavaScript animation library; existing CSS/SVG/WebGL tools can implement the effect.
+For a specifically authorized lens-like Web glass treatment, consult references/liquid-glass-optics.md. Ordinary translucent or frosted CSS materials are normal contextual choices; see contextual-visual-language.md. Its layers are **transmission**, **background refraction**, **directional specular/Fresnel-like highlights** and **elevation**, with optional blur. This does **not** introduce a thirteenth standalone JavaScript animation library; existing CSS/SVG/WebGL tools can implement the effect.
 
 - **Ordinary frosted glass:** backdrop-filter: blur(...) is **not refraction**. CSS transmission, gradients and shadows can provide a coherent static fallback.
 - **Experimental Web refraction:** Canvas can produce R/G-channel displacement maps, SVG feDisplacementMap can offset a backdrop by channel, and CSS backdrop-filter:url(#filter) may be attempted. **Do not infer Safari/Firefox support** simply because ordinary backdrop-filter and SVG filters each work separately. Verify screenshots in the actual browsers.
 - **Higher fidelity:** WebGL shaders require a *sampleable background texture* and may add dispersion and moving highlights. An arbitrary DOM node passed to a shader does not automatically provide its background image as a texture.
-- **Appropriate surfaces:** Floating toolbars, players, search capsules and a limited-area material Hero. Do not proactively use this on ordinary forms, tables or long articles.
+- **Appropriate surfaces:** Floating toolbars, players, search capsules and a limited-area material Hero. Avoid expensive refraction behind dense forms, tables and long articles unless justified by a real product need and verified. A coherent ordinary translucent navigation or shell remains valid.
 - **Non-negotiable engineering:** Keep component-library interaction ownership intact; test prefers-reduced-motion, readable light/dark backgrounds, SSR/client lifecycle, measured performance and a fallback without refraction.
 
 The original synthetic four-layer interactive lab is assets/liquid-glass-layer-lab.html. It illustrates layers, controls and enhancement attempts; it **does not prove successful refraction in every browser**.

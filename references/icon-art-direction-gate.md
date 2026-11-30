@@ -89,3 +89,6 @@ Linked gates: `references/perceptual-hierarchy-gate.md`, `references/component-c
 - Icons added beside every ordinary empty-state/caption for decoration. Real status should not rely on icon alone either.
 
 **This Skill supplies a decision process and test guidance. It never mandates Lucide, 20px, outline-only icons, or a single global art style.**
+
+## Auxiliary emphasis in context
+Inspect icon backplates, badges, counts and repeated marks with their actual labels in the region. Remove redundant decoration when it contributes neither recognition, action, state nor intentional brand expression; keep genuinely useful icons and accessible icon-only controls. See contextual-visual-language.md.

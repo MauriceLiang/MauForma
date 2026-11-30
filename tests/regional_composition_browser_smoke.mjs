@@ -49,5 +49,19 @@ try{
   assert.equal(await page.locator('#records article').count(),4);
   assert.equal(await page.locator('#gallery a').count(),3);
  }
- console.log('Regional composition and card collection regression PASS');
+ await page.setViewportSize({width:900,height:700});
+ await page.setContent('<style>*{box-sizing:border-box}#outer{width:300px;height:200px;padding:11px;border:1px solid #777;border-radius:28px}#inner{width:100%;height:100%;border:1px solid #777;border-radius:28px}#marks{display:flex;gap:8px}.badge{display:inline-block;background:#ddd;padding:4px 8px;border-radius:14px}#material{width:220px;height:80px;background:rgba(40,60,80,.4);backdrop-filter:blur(8px)}#gradient{width:220px;height:80px;background:linear-gradient(90deg,#124,#78a)}</style><main><section id="outer"><section id="inner">Nested object</section></section><section id="marks">'+[1,2,3,4].map(i=>'<span class="badge">Label '+i+'</span>').join('')+'</section><div id="material">Frosted surface</div><div id="gradient">Gradient surface</div></main>');
+ const visual=await auditRegionalComposition(page);
+ const has=(r,c)=>r.candidates.some(x=>x.code===c);
+ assert.ok(has(visual,'LOCAL_INSET_SHAPE_REVIEW'),JSON.stringify(visual));
+ assert.ok(has(visual,'LOCAL_AUXILIARY_EMPHASIS_REVIEW'),JSON.stringify(visual));
+ assert.ok(visual.coverage.material.gradientSurfaces>=1);
+ assert.ok(visual.coverage.material.translucentSurfaces>=1);
+ assert.ok(visual.coverage.material.backdropFilteredSurfaces>=1);
+ await page.evaluate(()=>{document.querySelector('#inner').style.borderRadius='16px';document.querySelectorAll('.badge').forEach(e=>e.classList.remove('badge'));});
+ const refined=await auditRegionalComposition(page);
+ assert.ok(!has(refined,'LOCAL_INSET_SHAPE_REVIEW'),JSON.stringify(refined));
+ assert.ok(!has(refined,'LOCAL_AUXILIARY_EMPHASIS_REVIEW'),JSON.stringify(refined));
+ assert.deepEqual(refined.coverage.material,visual.coverage.material);
+ console.log('Regional composition, shape and material regression PASS');
 }finally{await browser.close()}
