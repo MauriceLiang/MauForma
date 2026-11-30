@@ -7,12 +7,15 @@ import {validateFormControlReview} from './validate_form_control_review.mjs';
 
 const key=c=>JSON.stringify([c.code,[...c.paths].sort()]);
 const informationCodes=new Set(['PAGE_IDENTITY_NECESSITY_REVIEW','NAV_HEADING_SEMANTIC_REVIEW','PAGE_INTRO_NECESSITY_REVIEW','NOTICE_PRESERVATION_REVIEW','DUPLICATE_NAV_ENTRY_REVIEW','REPEATED_TITLE_ROLE_REVIEW']);
+const boundaryCodes=new Set(['LOCAL_REDUNDANT_BOUNDARY_REVIEW','LOCAL_SEPARATOR_SATURATION_REVIEW','LOCAL_NESTED_FRAME_REVIEW']);
+const groupingCodes=new Set(['LOCAL_REPEATED_FIELD_REVIEW','LOCAL_INFORMATION_OWNER_REVIEW']);
 const useful=s=>typeof s==='string'&&s.trim().length>=8&&!/^(looks good|looks fine|better ux|consistent|not a problem|正常|没问题|更美观|统一风格)$/i.test(s.trim());
 export function validatePageDesignReview(before,after,review){
  const issues=[];
  function collect(report,label){
   const m=new Map();
   if(report?.verification!=='NOT_VERIFIED'||!report.coverage?.rootFound||!Array.isArray(report.candidates)){issues.push(label+': missing composition audit');return m}
+  if(!Number.isInteger(report.regionalComposition?.regions)||report.regionalComposition.regions<1)issues.push(label+': missing regional composition inventory');
   for(const c of report.candidates){
    if(typeof c?.code!=='string'||!Array.isArray(c.paths)||!c.paths.length||c.paths.some(p=>typeof p!=='string'||!p)){issues.push(label+': malformed candidate');continue}
    const k=key(c);if(m.has(k))issues.push(label+': duplicate candidate '+k);m.set(k,c);
@@ -25,6 +28,7 @@ export function validatePageDesignReview(before,after,review){
   if(!useful(review?.[field]))issues.push('Missing '+field);
  }
  for(const field of ['orientationEvidence','semanticStructureEvidence','protectedMeaningEvidence'])if(!useful(review?.informationNecessity?.[field]))issues.push('Missing information necessity '+field);
+ for(const field of ['ownershipEvidence','groupingEvidence','boundaryEvidence','rhythmEvidence','localVisualEvidence','componentStateEvidence'])if(!useful(review?.regionalComposition?.[field]))issues.push('Missing regional composition '+field);
  if(!Array.isArray(review?.decisions))issues.push('Missing composition decisions');
  else for(const x of review.decisions){
   if(typeof x?.code!=='string'||!Array.isArray(x.paths)||!x.paths.length||x.paths.some(p=>typeof p!=='string'||!p)){issues.push('Malformed decision');continue}
@@ -38,6 +42,9 @@ export function validatePageDesignReview(before,after,review){
   if(x.decision==='fixed'){if(a.has(k))issues.push('STILL_PRESENT '+k);if(['PAGE_INTRO_NECESSITY_REVIEW','NOTICE_PRESERVATION_REVIEW'].includes(x.code)&&!useful(x.preservationEvidence))issues.push('MISSING_REQUIRED_MEANING_REVIEW '+k)}
   else if(x.decision==='intentional'){if(!a.has(k))issues.push('STALE_EXCEPTION '+k);if(!useful(x.taskNecessity))issues.push('EXCEPTION_NEEDS_TASK_NECESSITY '+k);if(informationCodes.has(x.code)&&(!useful(x.informationLoss)||!useful(x.placementReason)))issues.push('NECESSITY_AND_PLACEMENT_EVIDENCE_REQUIRED '+k)}
   else issues.push('INVALID_DECISION '+k);
+  if(x.decision==='intentional'&&boundaryCodes.has(x.code)&&!useful(x.boundaryNecessity))issues.push('BOUNDARY_NECESSITY_EVIDENCE_REQUIRED '+k);
+  if(x.decision==='fixed'&&groupingCodes.has(x.code)&&!useful(x.preservationEvidence))issues.push('LOCAL_DATA_PRESERVATION_REQUIRED '+k);
+  if(x.code==='LOCAL_DISCLOSURE_REVIEW'&&!useful(x.behaviorEvidence))issues.push('DISCLOSURE_BEHAVIOR_EVIDENCE_REQUIRED '+k);
  }
  const form=validateFormControlReview(before?.forms,after?.forms,review?.forms);
  issues.push(...form.issues.map(x=>'FORM: '+x));

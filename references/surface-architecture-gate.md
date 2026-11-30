@@ -63,3 +63,6 @@ There are **no universal numeric cutoffs** for container count, radius or border
 **Gate D:** Compare full-page **real browser screenshots** across supported wide/short/narrow windows, 200% text and edge data (long labels, empty/error). Confirm focus, rhythm, attached inherited/new accent bars and final scroll access. Large creative or brand panels can remain if actual content justifies them. **A passing static design plan does not prove visual quality.**
 
 Related: `references/whitespace-and-surface-composition.md`, `references/component-craft-gate.md`, `references/perceptual-hierarchy-gate.md`.
+
+## Visual boundaries are a combined system
+Evaluate frames, separators, background shifts and shadows together inside each region and its parent. Start with open flow and semantic spacing; keep a line or frame only where it adds distinct structural, scanning, state or interaction value. Do not replace unnecessary cards with a divider after every item. Dense lists/tables and functional edges remain valid. Use [recursive composition](recursive-composition.md) and regional candidates in the existing page audit; no universal line count.

@@ -1,0 +1,116 @@
+/** Inspect local composition without requiring project annotations. All findings are review candidates. */
+export async function auditRegionalComposition(page,{selector='body'}={}){
+ return page.evaluate(selector=>{
+  const root=document.querySelector(selector);
+  if(!root)return {rootFound:false,candidates:[],coverage:{regions:0}};
+  const style=e=>getComputedStyle(e),rect=e=>e.getBoundingClientRect(),px=v=>parseFloat(v)||0;
+  const shown=e=>{const r=rect(e),s=style(e);return r.width>2&&r.height>0&&!e.closest('[hidden],[inert],[aria-hidden="true"]')&&s.visibility==='visible'&&s.display!=='none'&&Number(s.opacity)>0&&e.checkVisibility?.({checkOpacity:true,checkVisibilityCSS:true})!==false};
+  const loc=e=>{if(e.id&&document.querySelectorAll('#'+CSS.escape(e.id)).length===1)return '#'+CSS.escape(e.id);
+   const a=[];for(let n=e;n&&n!==document.body&&n.parentElement;n=n.parentElement)a.unshift(n.localName+':nth-child('+([...n.parentElement.children].indexOf(n)+1)+')');return 'body'+(a.length?' > '+a.join(' > '):'')};
+  const candidates=[];
+  const add=(code,els,detail,metrics={})=>{const paths=[...new Set(els.map(loc))].sort();if(!candidates.some(c=>c.code===code&&JSON.stringify(c.paths)===JSON.stringify(paths)))candidates.push({code,paths,detail,metrics})};
+  const all=[...root.querySelectorAll('*')].filter(e=>e instanceof HTMLElement&&shown(e));
+  const text=e=>(e.innerText||e.textContent||'').trim().normalize('NFKC').replace(/\s+/g,' ');
+  const color=v=>!!v&&v!=='transparent'&&!/rgba\([^)]*,\s*0(?:\.0+)?\s*\)$/.test(v);
+  const border=(s,side)=>px(s['border'+side+'Width'])>0&&!['none','hidden'].includes(s['border'+side+'Style'])&&color(s['border'+side+'Color']);
+  const framed=e=>{const s=style(e);return ['Top','Right','Bottom','Left'].every(side=>border(s,side))};
+  const excluded=e=>e.closest('table,[role="grid"],[role="table"],[role="listbox"],[role="menu"],[role="tree"],pre,svg,canvas');
+  const surface=e=>{const r=rect(e),s=style(e);return r.width>=100&&r.height>=48&&!excluded(e)&&!e.matches('a,button,input,select,textarea,summary,li,[role="button"],[role="option"],[role="listitem"]')&&e.matches('div,aside,section,article,main,[role="region"],[role="dialog"]')&&(framed(e)||s.boxShadow!=='none'||(color(s.backgroundColor)&&e.parentElement&&s.backgroundColor!==style(e.parentElement).backgroundColor))};
+  const surfaces=all.filter(surface);
+  if(surface(root))surfaces.unshift(root);
+  const semantic=all.filter(e=>e.matches('main,aside,section,article,[role="region"],[role="dialog"],[data-mf-region]')&&rect(e).width>=100&&!excluded(e));
+  const regions=[...new Set([root,...semantic,...surfaces])];
+  const regionSet=new Set(regions);
+  const owner=e=>{for(let n=e.parentElement;n&&root.contains(n);n=n.parentElement)if(regionSet.has(n))return n;return root};
+  // Horizontal rules, one-sided CSS borders and common pseudo-element dividers.
+  // Exclude tab indicators, control outlines, chart geometry and tabular row rules.
+  const lines=[];
+  for(const e of all){
+   if(excluded(e)||e.closest('nav,[role="tablist"],[role="tab"],button,a,input,select,textarea,summary,[role="button"]'))continue;
+   const r=rect(e),s=style(e),p=owner(e),pr=rect(p);
+   if(r.width<Math.max(48,pr.width*.45))continue;
+   if(e.matches('hr,[role="separator"]:not([aria-orientation="vertical"])')&&r.height<=8){lines.push({e,p,y:r.top+r.height/2,kind:'separator'});continue;}
+   if(r.height<=3&&color(s.backgroundColor)){lines.push({e,p,y:r.top+r.height/2,kind:'painted-rule'});continue;}
+   if(!border(s,'Left')&&!border(s,'Right')){
+    if(border(s,'Top'))lines.push({e,p,y:r.top,kind:'border-top'});
+    if(border(s,'Bottom'))lines.push({e,p,y:r.bottom,kind:'border-bottom'});
+   }
+   for(const pseudo of ['::before','::after']){
+    const q=style(e,pseudo);if(q.display==='none'||['none','normal'].includes(q.content)||q.visibility==='hidden'||Number(q.opacity)===0||!['absolute','fixed'].includes(q.position))continue;
+    const h=px(q.height),w=px(q.width);
+    if(h>3||w<r.width*.45||!(color(q.backgroundColor)||border(q,'Top')||border(q,'Bottom')))continue;
+    if(q.top!=='auto'&&px(q.top)<=2&&px(q.top)+h>=-2)lines.push({e,p,y:r.top+px(q.top),kind:pseudo});
+    else if(q.bottom!=='auto'&&px(q.bottom)<=2&&px(q.bottom)+h>=-2)lines.push({e,p,y:r.bottom-px(q.bottom),kind:pseudo});
+   }
+  }
+  const lineGroups=new Map();
+  for(const l of lines){if(!lineGroups.has(l.p))lineGroups.set(l.p,[]);lineGroups.get(l.p).push(l)}
+  for(const [p,group] of lineGroups){
+   group.sort((a,b)=>a.y-b.y);
+   const unique=[];for(const l of group){const last=unique.at(-1);if(!last||Math.abs(l.y-last.y)>3)unique.push(l);}
+   for(let i=1;i<group.length;i++)if(group[i].e!==group[i-1].e&&Math.abs(group[i].y-group[i-1].y)<=3)add('LOCAL_REDUNDANT_BOUNDARY_REVIEW',[group[i-1].e,group[i].e],'Adjacent horizontal edges may describe the same boundary; compare a single edge or spacing.');
+   const localFrames=surfaces.filter(n=>n!==p&&owner(n)===p);
+   if(unique.length>=3||(unique.length>=2&&localFrames.length&&surfaces.includes(p)))
+    add('LOCAL_SEPARATOR_SATURATION_REVIEW',[p,...unique.map(l=>l.e)],'Several horizontal separators within one local region; inspect no-line alternative and combined frame/fill/spacing. Dense collections may need rules.',{distinctRules:unique.length,childSurfaces:localFrames.length});
+  }
+  for(const e of surfaces){
+   const p=owner(e);if(p===e||!surfaces.includes(p))continue;
+   // An intervening semantic region can justify a nested frame; leave that to review.
+   if(rect(e).width>=rect(p).width*.6&&framed(e)&&(framed(p)||style(p).boxShadow!=='none'))
+    add('LOCAL_NESTED_FRAME_REVIEW',[p,e],'Nested wide framed surface: compare open flow, one surface, or a genuine independent state/task boundary.');
+  }
+  const heading=e=>e.matches('h1,h2,h3,h4,h5,h6,[role="heading"]');
+  const heads=all.filter(heading);
+  for(const p of regions){
+   const hs=heads.filter(h=>owner(h)===p||owner(owner(h))===p&&owner(h)!==root);
+   const a=hs[0],b=hs[1];if(!a||!b||owner(a)!==p||owner(b)===p)continue;
+   const ar=rect(a),br=rect(b);
+   if(br.top>=ar.bottom&&br.top-ar.bottom<=Math.max(120,ar.height*4)&&px(style(a).fontSize)>px(style(b).fontSize)*1.15)
+    add('LOCAL_SUBJECT_HIERARCHY_REVIEW',[a,b],'Outer region heading visually dominates nearby nested subject. Identify actual user-facing subject versus generic container label.');
+  }
+  // Same-parent, vertically stacked peers with equivalent tag/role and comparable footprint.
+  // Compare actual gaps; do not compare unrelated title/body, intentional sections or responsive columns.
+  for(const p of [root,...all]){
+   if(excluded(p)||p.children.length<3||p.children.length>100)continue;
+   const children=[...p.children].filter(e=>shown(e)&&!e.matches('hr,script,style,[role="separator"]')&&['static','relative','sticky'].includes(style(e).position));
+   const key=e=>e.tagName+'|'+(e.getAttribute('role')||'')+'|'+(typeof e.className==='string'?e.className.trim().split(/\s+/).sort().join(' '):'');
+   const pairs=[];
+   for(let i=1;i<children.length;i++){
+    const a=children[i-1],b=children[i],x=rect(a),y=rect(b);
+    if(key(a)!==key(b)||x.height<12||y.height<12||Math.min(x.width,y.width)<60||Math.abs(x.width-y.width)>Math.min(x.width,y.width)*.15)continue;
+    if(Math.min(x.right,y.right)-Math.max(x.left,y.left)<Math.min(x.width,y.width)*.8)continue;
+    const gap=y.top-x.bottom;if(gap>=-1)pairs.push({a,b,gap:Math.max(0,gap),key:key(a)});
+   }
+   const groups=new Map();for(const q of pairs){if(!groups.has(q.key))groups.set(q.key,[]);groups.get(q.key).push(q)}
+   for(const group of groups.values()){
+    if(group.length<2)continue;const lo=Math.min(...group.map(q=>q.gap)),hi=Math.max(...group.map(q=>q.gap));
+    if(hi-lo>=12&&hi>Math.max(1,lo)*2.5)add('LOCAL_PEER_RHYTHM_REVIEW',[p,...new Set(group.flatMap(q=>[q.a,q.b]))],'Comparable stacked peers have markedly different rendered gaps. Verify semantic grouping and intentional section breaks before normalizing.',{minGap:Math.round(lo),maxGap:Math.round(hi)});
+   }
+  }
+  // Repeated short field fragments within peer rows, with differing remaining text.
+  // Keep full labels/qualifiers/sources when rows need independent interpretation.
+  for(const p of [root,...all]){
+   if(excluded(p))continue;
+   const rows=[...p.children].filter(e=>shown(e)&&e.matches('li,[role="listitem"],div,article,section')&&e.children.length>=2&&text(e).length<=500);
+   if(rows.length<2||rows.length>100)continue;
+   const buckets=new Map();
+   for(const row of rows){
+    const fragments=[...row.querySelectorAll('span,strong,b,small,label,dt')].filter(e=>shown(e)&&e.children.length===0).map(text).filter(t=>t.length>=2&&t.length<=80);
+    for(const t of new Set(fragments)){if(!buckets.has(t))buckets.set(t,[]);buckets.get(t).push(row);}
+   }
+   const repeated=[...buckets.values()].filter(rs=>rs.length>=2&&new Set(rs.map(text)).size>=2);
+   if(repeated.length)add('LOCAL_REPEATED_FIELD_REVIEW',[p,...new Set(repeated.flat())],'Peer records repeat short fields but contain different values. Consider shared context/grouping while preserving direction, qualifiers, per-record sources and accessible standalone meaning.',{repeatedFragments:repeated.length});
+  }
+  for(const e of all.filter(e=>e.matches('[class*="legend" i],[data-mf-legend]')&&!e.closest('fieldset')&&!e.parentElement?.matches('[class*="legend" i],[data-mf-legend]'))){
+   const p=owner(e);if(p!==root)add('LOCAL_INFORMATION_OWNER_REVIEW',[p,e],'Check legend ownership: does it describe this local region or another visualization? Preserve proximity, responsive access and the complete meaning.');
+  }
+  for(const e of all.filter(e=>e.matches('summary,button[aria-expanded],[role="button"][aria-expanded]')&&!e.closest('nav,[role="navigation"],[role="tablist"],[role="listbox"],[role="menu"]'))){
+   if(e.matches('summary')||e.getAttribute('aria-controls'))add('LOCAL_DISCLOSURE_REVIEW',[e],'Review disclosure marker/icon, open and closed states, focus, keyboard, content accessibility and shared component style. Semantic native details are valid.');
+  }
+  for(const e of all.filter(e=>e.matches('a[href]')&&!e.closest('nav,[role="navigation"],[role="tablist"]'))){
+   const s=style(e),r=rect(e);
+   if(framed(e)&&r.height>=32&&px(s.borderTopLeftRadius)>=r.height*.43)add('LOCAL_LINK_SHAPE_REVIEW',[e],'Navigation link rendered as a capsule action. Compare its actual priority, target size, shape language and a lighter alternative.');
+  }
+  return {rootFound:true,candidates,coverage:{regions:regions.length,surfaces:surfaces.length,horizontalEdges:lines.length,headingCount:heads.length},scope:'Local geometry/semantic candidates, not aesthetic verdicts. Inspect all meaningful regions, spacing, data, styles and states manually; no raw visible text exported.'};
+ },selector);
+}

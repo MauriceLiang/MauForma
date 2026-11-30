@@ -62,3 +62,6 @@ Repair order: **task semantics → information hierarchy → component purpose �
 **Gate A:** Identify actual product type, necessary components and confirmed visual direction. **Gate B:** Provide at least one shared component gallery and contract (purpose, states, tokens, edge cases). **Gate D:** Inspect the component *and its real composed page* in screenshots and interactive states. Different products may choose different shapes; never treat synthetic examples as actual source. Without real browser evidence report **RULE REVIEW ONLY / NOT VISUALLY VERIFIED**, not a finished quality claim.
 
 Use with `references/component-first.md`, `references/workspace-component-refinement.md`, `references/perceptual-hierarchy-gate.md`, `references/visual-qa.md`.
+
+## Local controls and context
+Review styled navigation links, disclosure/accordion, badges and legends as part of their owning region. Choose semantics before shape; preserve real anchor destinations, keyboard/focus and disclosure states. Native details/summary is valid when coherent and accessible. Inspect markers, content transitions where appropriate, and actual expanded content; do not force every native semantic element into a library. See recursive-composition.md.
