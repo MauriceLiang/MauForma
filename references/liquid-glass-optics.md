@@ -1,6 +1,6 @@
 # Liquid Glass Optical Effects — Optional Web Material Technique
 
-> **Scope:** A generic Web visual capability, **not** MauForma's default appearance, a UI component library, or an equivalent implementation of Apple's native rendering. Use only when the user requests glass/liquid effects, the confirmed brand direction requires them, or the user authorizes them after comparing options. Readable, performant, degradable **real interactions come first**.
+> **Scope:** A generic Web visual capability, **not** MauForma's default appearance, a UI component library, or an equivalent implementation of Apple's native rendering. Ordinary translucent and static frosted CSS materials may be selected as part of a confirmed, inherited or delegated visual language without separate opt-in. Experimental optical/dynamic refraction needs a user request, confirmed direction or specific delegated authorization. See contextual-visual-language.md. Readable, performant, degradable **real interactions come first**.
 
 ## 1. Four optical layers — blur is not refraction
 
@@ -127,7 +127,7 @@ Official support and issues:
 
 ### Gate: Should glass be enabled at all?
 
-1. Does the user or confirmed brand direction genuinely require optical glass? Otherwise retain ordinary surfaces.
+1. Does the actual product benefit from ordinary translucent/frosted material, or specifically authorized optical glass? Choose either where appropriate; no default skin. If optical authorization is absent, retain a readable ordinary material (solid or translucent).
 2. Does the component's role, size and backdrop texture support useful refraction? Skip heavy processing for flat backgrounds and dense data screens.
 3. Does the established library expose surface/theme slots? Use them without recreating interaction behavior.
 4. Is there a **readable ordinary-material fallback**, target browser evidence and a performance budget? If not, implement **only A**.
