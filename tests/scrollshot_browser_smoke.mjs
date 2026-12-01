@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -15,8 +15,16 @@ try {
   const report = JSON.parse(readFileSync(join(out,'report.json'),'utf8'));
   for(const key of ['desktop','mobile','reduced-desktop','reduced-mobile']){
     assert.ok(report.views[key],key);
-    assert.equal(report.views[key].shots.length,3);
-    assert.ok(report.views[key].shots.every(s=>s.reached));
+    const { shots } = report.views[key];
+    // First paint is a separate observation, not a scroll checkpoint.
+    const firstPaint = shots.filter(s => s.stop === 'first paint');
+    assert.equal(firstPaint.length, key === 'desktop' ? 1 : 0, key);
+    const checkpoints = shots.filter(s => s.stop !== 'first paint');
+    assert.deepEqual(checkpoints.map(s => s.stop), ['0%', '50%', '100%'], key);
+    assert.ok(checkpoints.every(s => s.reached === true), key);
+    assert.ok(checkpoints[0].scrollY < checkpoints[1].scrollY &&
+      checkpoints[1].scrollY < checkpoints[2].scrollY, key);
+    for (const shot of shots) assert.ok(statSync(shot.file).size > 0, shot.file);
     assert.equal(report.views[key].sideways.sideways,false);
   }
   const invalid = spawnSync(process.execPath,[script,page,out,'--only','invalid'],{encoding:'utf8'});
@@ -24,5 +32,7 @@ try {
   writeFileSync(page,'<!doctype html><title>Broken scene</title><script>throw new Error("test sentinel")</script><h1>Broken</h1>');
   const broken = spawnSync(process.execPath,[script,page,join(root,'broken'),'--only','desktop','--wait','50','--settle','50'],{encoding:'utf8',timeout:60000});
   assert.equal(broken.status,1,broken.stdout+'\n'+broken.stderr);
+  const brokenReport = JSON.parse(readFileSync(join(root,'broken','report.json'),'utf8'));
+  assert.ok(brokenReport.views.desktop.pageErrors.some(s => s.includes('test sentinel')));
   console.log('Scroll checkpoint synthetic fixture passed; not product verification.');
 } finally { rmSync(root,{recursive:true,force:true}); }
