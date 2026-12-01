@@ -16,6 +16,7 @@ Identify the main verb, actual data shape, object identity, number of records, s
 | Gallery / collection | Exploring independent media or heterogeneous previews | Open image/text groups or list if users switch to precise lookup; card semantics need not imply a painted frame |
 | Modular dashboard | Monitoring independently meaningful modules, contrasting signals or customizable widgets | Shared metric strip or one dominant chart plus supporting data if the task is coherent rather than modular |
 | Step / tree / timeline | Actual sequence, hierarchy or temporal relationships drive the task | Flat list if no meaningful order/hierarchy; never fabricate relations |
+| Conversation / evidence-led workspace | Sequential dialogue or an answer with real contextual evidence and user input | Open transcript, independent search/result view or contextual inspector when the task warrants it; see product-experience-integration.md |
 | Narrative / mixed composition | Persuasion, storytelling, immersive experiences with intentional reading order | Use real content/assets, not a generic grid; sections can vary in size and geometry |
 
 A page may combine several archetypes, with a clear principal task. Choose an archetype for each meaningful region, not one for every product. Compare at least one materially different structure for broad work with real trade-offs; for an already approved structure, compare within its scope and explain what must remain.
