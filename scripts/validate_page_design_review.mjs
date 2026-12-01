@@ -21,6 +21,7 @@ export function validatePageDesignReview(before,after,review){
   if(Number.isInteger(report.regionalComposition?.cardCollections)&&report.regionalComposition.cardCollections!==report.candidates.filter(c=>c?.code==='LOCAL_CARD_COLLECTION_REVIEW').length)issues.push(label+': card collection inventory mismatch');
   for(const field of ['gradientSurfaces','translucentSurfaces','backdropFilteredSurfaces'])if(!Number.isInteger(report.regionalComposition?.material?.[field])||report.regionalComposition.material[field]<0)issues.push(label+': missing material inventory '+field);
   if(!Number.isInteger(report.regionalComposition?.paintedBadges)||report.regionalComposition.paintedBadges<0)issues.push(label+': missing auxiliary inventory');
+  for(const field of ['multilineEditors','explicitActionTargets','explicitNotices'])if(!Number.isInteger(report.regionalComposition?.experience?.[field])||report.regionalComposition.experience[field]<0)issues.push(label+': missing experience inventory '+field);
   for(const c of report.candidates){
    if(typeof c?.code!=='string'||!Array.isArray(c.paths)||!c.paths.length||c.paths.some(p=>typeof p!=='string'||!p)){issues.push(label+': malformed candidate');continue}
    const k=key(c);if(m.has(k))issues.push(label+': duplicate candidate '+k);m.set(k,c);
@@ -38,6 +39,7 @@ export function validatePageDesignReview(before,after,review){
  for(const field of ['dataTaskEvidence','alternativeEvidence','surfaceStrategy','disclosureEvidence','implementationEvidence'])if(!useful(review?.layoutSelection?.[field]))issues.push('Missing layout selection '+field);
  for(const field of ['taskTrace','chosenPattern','alternativeEvidence','riskRecoveryEvidence','responsiveInteractionEvidence','actualBehaviorEvidence'])if(!useful(review?.interactionSelection?.[field]))issues.push('Missing interaction selection '+field);
  for(const field of ['shapeEvidence','auxiliaryEvidence','typographyEvidence','colorMaterialEvidence','fallbackEvidence'])if(!useful(review?.visualLanguage?.[field]))issues.push('Missing contextual visual language '+field);
+ for(const field of ['patternEvidence','capabilityScopeEvidence','workspaceEvidence','compositeEvidence','noticeTimingEvidence','outcomeEvidence'])if(!useful(review?.experienceIntegration?.[field]))issues.push('Missing product experience '+field);
  if(!Array.isArray(review?.decisions))issues.push('Missing composition decisions');
  else for(const x of review.decisions){
   if(typeof x?.code!=='string'||!Array.isArray(x.paths)||!x.paths.length||x.paths.some(p=>typeof p!=='string'||!p)){issues.push('Malformed decision');continue}
@@ -53,6 +55,9 @@ export function validatePageDesignReview(before,after,review){
   else issues.push('INVALID_DECISION '+k);
   if(x.decision==='intentional'&&boundaryCodes.has(x.code)&&!useful(x.boundaryNecessity))issues.push('BOUNDARY_NECESSITY_EVIDENCE_REQUIRED '+k);
   if(x.decision==='intentional'&&x.code==='LOCAL_CARD_COLLECTION_REVIEW'&&!useful(x.alternativeEvidence))issues.push('CARD_LAYOUT_ALTERNATIVE_REQUIRED '+k);
+  if(x.code==='CROSS_REGION_ACTION_TARGET_REVIEW'&&!useful(x.scopeEvidence))issues.push('CROSS_REGION_ACTION_SCOPE_REQUIRED '+k);
+  if(x.code==='CROSS_REGION_NOTICE_TIMING_REVIEW'&&(!useful(x.preservationEvidence)||!useful(x.timingEvidence)))issues.push('NOTICE_MEANING_AND_TIMING_REQUIRED '+k);
+  if(x.code==='LOCAL_COMPOSITE_EDITOR_REVIEW'&&!useful(x.behaviorEvidence))issues.push('COMPOSITE_EDITOR_BEHAVIOR_REQUIRED '+k);
   if(x.decision==='fixed'&&groupingCodes.has(x.code)&&!useful(x.preservationEvidence))issues.push('LOCAL_DATA_PRESERVATION_REQUIRED '+k);
   if(x.code==='LOCAL_DISCLOSURE_REVIEW'&&!useful(x.behaviorEvidence))issues.push('DISCLOSURE_BEHAVIOR_EVIDENCE_REQUIRED '+k);
  }
