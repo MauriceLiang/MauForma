@@ -19,6 +19,7 @@ MauForma does not infer layout solely from labels (“Dashboard/Home/Table”) o
 | Learning / Education | Learn, practice, receive feedback, retain progress | Next learning task, steps, progress and feedback | Admin template with “project” replaced by “course” |
 | Content / Media | Discover, select, read/watch | Content, search/recommendations, source and context | Card-only page with no discovery mechanism |
 | Commerce | Compare/buy and track orders | Products, price, availability and trust | Every CTA competing equally |
+| Conversational / Evidence-led Assistance | Ask, inspect evidence, refine or act on a result | Actual answer or work object, composer/query, source/context and recovery | Generic dashboard with disconnected chat or evidence chips |
 | Creative Tool | Edit, save, preview and publish | Work object, tools and save state | Marketing Cards crowd the canvas |
 | Marketing / Portfolio | Understand value, work and reason to act | Portfolio/claim, credible evidence, CTA | Default sidebar + stats Cards |
 
@@ -50,6 +51,8 @@ Also record first-screen **three likely first-glance elements**, and their relat
 If replacing “learn/course/review” with “issue/project/task” leaves all priorities/behavior unchanged, the layout **may** lack product-specific content and actions. Inspect task, path and feedback rather than injecting gamification, illustration or flashy Cards merely for differentiation.
 
 ## PX3 — Structure before skin
+
+For broad work, map actual capabilities, focal workspace, contextual entry/return, compound controls and notice timing using [product experience integration](product-experience-integration.md). Select or combine mature experience patterns; do not require a chatbot for every AI product or reproduce a brand.
 
 - For new products or **structurally failed** core pages, compare **at least two materially distinct IA candidates**, such as next-task-driven vs content-exploration-driven. Explain audience, first-screen order, navigation, available data, interaction cost and mobile layout.
 - Candidates must differ in focal subject, task order or area organization—not just white/blue palettes, radius or icon family.
