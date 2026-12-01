@@ -1,0 +1,146 @@
+{
+  "source": "https://github.com/scrolltide/ai-studio-skill/blob/986fb5684907d44624f9a0b7ba7933f3cad73c8f/plugins/ai-studio/skills/scrolltide-ai-studio/house-style.md",
+  "observed": "2026-11-23",
+  "status": "upstream-reported-not-independently-replicated",
+  "scope": "Optional creative site hypotheses only",
+  "sample": {
+    "total": 317,
+    "templates": 155,
+    "components": 124,
+    "sections": 24,
+    "ui_screens": 14
+  },
+  "observations": {
+    "dark": {
+      "total": 61,
+      "cool_near_black": 38,
+      "pure_black": 5
+    },
+    "light": {
+      "total": 57,
+      "warm_stone": 47,
+      "pure_white": 1
+    },
+    "font_inter_percent": 68,
+    "one_or_two_families_percent": 70,
+    "instrument_serif_percent": 17,
+    "mono_percent_at_least": 13,
+    "raf_percent": 63,
+    "scrolltrigger_percent": 1,
+    "motion_use_scroll_percent": 2,
+    "reduced_motion_percent": 75,
+    "frame_sequence_count": 62,
+    "video_scrub_count": 13,
+    "full_film_600vh_count": 50
+  },
+  "candidates": {
+    "duration_ms": {
+      "hover": 200,
+      "state": [
+        250,
+        400
+      ],
+      "entrance": [
+        600,
+        800
+      ],
+      "major_reveal": [
+        1200,
+        1600
+      ]
+    },
+    "curves": [
+      {
+        "use": "entrance",
+        "value": [
+          0.16,
+          1,
+          0.3,
+          1
+        ],
+        "count": 52
+      },
+      {
+        "use": "soft entrance",
+        "value": [
+          0.22,
+          1,
+          0.36,
+          1
+        ],
+        "count": 44
+      },
+      {
+        "use": "spring",
+        "value": [
+          0.34,
+          1.56,
+          0.64,
+          1
+        ],
+        "count": 27
+      },
+      {
+        "use": "swap",
+        "value": [
+          0.2,
+          0.7,
+          0.1,
+          1
+        ],
+        "count": 27
+      },
+      {
+        "use": "sheet",
+        "value": [
+          0.65,
+          0,
+          0.35,
+          1
+        ],
+        "count": 13
+      }
+    ],
+    "stage_svh": {
+      "single": [
+        200,
+        450
+      ],
+      "long_film": 600
+    },
+    "type": {
+      "display_tracking_em": [
+        -0.04,
+        -0.02
+      ],
+      "body_tracking_em": -0.01,
+      "mono_tracking_em": [
+        0.08,
+        0.14,
+        0.16,
+        0.2
+      ],
+      "display_line_height": [
+        0.9,
+        1
+      ],
+      "body_line_height": [
+        1.5,
+        1.6
+      ],
+      "hero_max_px": [
+        80,
+        104
+      ],
+      "section_max_px": 64
+    },
+    "radius_px": {
+      "card": 28,
+      "technical": [
+        2,
+        6
+      ]
+    },
+    "lenis_lerp": 0.09
+  }
+}
