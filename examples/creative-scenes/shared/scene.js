@@ -19,7 +19,8 @@ on(window,'scroll',schedule,{passive:true});on(window,'resize',mode);on(reduced,
 for(const group of document.querySelectorAll('[data-tabs]')){const buttons=[...group.querySelectorAll('button')],out=document.querySelector('[data-feature-detail]');for(const b of buttons)on(b,'click',()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));out.textContent=b.dataset.detail})}
 for(const media of document.querySelectorAll('[data-film]')){const video=media.querySelector('video'),button=media.querySelector('button');let requested=false;
 const set=()=>{button.textContent=video.paused?'Play film':'Pause film';button.setAttribute('aria-pressed',String(!video.paused))};
-on(video,'canplay',()=>{media.dataset.video='ready';if(!reduced.matches&&!requested)video.play().catch(()=>{});set()});
+const ready=()=>{media.dataset.video='ready';if(!reduced.matches&&!requested)video.play().catch(()=>{});set()};
+on(video,'canplay',ready);if(video.readyState>=2)ready();
 on(video,'play',set);on(video,'pause',set);on(video,'error',()=>{media.dataset.video='poster';button.hidden=true});on(button,'click',()=>{requested=true;if(video.paused)video.play().catch(()=>{});else video.pause()});on(reduced,'change',()=>{if(reduced.matches)video.pause()});on(document,'visibilitychange',()=>{if(document.hidden)video.pause()});on(window,'pagehide',()=>video.pause());}
 function webgl(canvas,type){const wrap=canvas.parentElement;const gl=canvas.getContext('webgl2',{alpha:false,antialias:true});if(!gl){wrap.dataset.renderer='fallback';return}
 const vs=type==='elastic'?'#version 300 es\nprecision highp float; in vec2 a; uniform vec2 uDrag,uAnchor; out vec2 v; void main(){v=a;float f=exp(-5.0*dot(a-uAnchor,a-uAnchor));gl_Position=vec4(a*.69+uDrag*f,0.,1.);}':'#version 300 es\nin vec2 a;out vec2 v;void main(){v=a;gl_Position=vec4(a,0.,1.);}';

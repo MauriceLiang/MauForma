@@ -2,3 +2,24 @@
 [data-renderer=fallback] canvas{visibility:hidden}.reel-stage{height:220svh;position:relative}.reel-pin{position:sticky;top:0;min-height:100svh;display:grid;align-content:center;overflow:hidden;gap:28px}.reel-track{display:flex;gap:18px;width:max-content;will-change:transform}.reel-track figure{width:min(64vw,620px);flex:none;margin:0}.reel-track .tile{height:min(48vh,390px)}.reel-stage:not(.is-active){height:auto}.reel-stage:not(.is-active) .reel-pin{position:relative;min-height:auto;overflow:visible}.reel-stage:not(.is-active) .reel-track{width:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));transform:none!important}.reel-stage:not(.is-active) figure{width:auto}.hardware .feature-tabs button{transform:rotate(-3deg);transform-origin:bottom center;background:var(--ground);transition:transform .25s}.hardware .feature-tabs button:nth-child(2){transform:translateY(-12px)}.hardware .feature-tabs button:nth-child(3){transform:rotate(3deg)}.hardware .feature-tabs button[aria-pressed=true]{transform:translateY(-18px)}@media(max-width:760px),(prefers-reduced-motion:reduce){.reel-stage{height:auto!important}.reel-pin{position:relative;min-height:auto;overflow:visible}.reel-track,.reel-stage:not(.is-active) .reel-track{width:auto;display:grid;grid-template-columns:1fr;transform:none!important}.reel-track figure{width:auto}.hardware .feature-tabs button{transform:none!important}}
 /* Grid tracks must shrink independently of an aspect-ratio item's minimum height. */
 .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.split>*{min-width:0}.elastic-wrap,.shader-wrap{width:100%;max-width:100%;min-width:0}.hero>.media{z-index:0}.hero>.cta{position:relative;z-index:1}.hero .media .video-control{pointer-events:auto}.hero .media::after{z-index:1}.hero .media .video-control{z-index:2}@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.elastic-wrap,.shader-wrap{min-height:0;aspect-ratio:4/3}.art-grid,.reel{grid-template-columns:minmax(0,1fr)}}
+
+/* Explicit track sizing prevents intrinsic media ratios from expanding the page.
+   Do not mask viewport overflow with body overflow-x:hidden. */
+main,.section,.hero,.pin,.stage-copy,.feature,.feature-tabs,.media,.art-grid,.art-grid article,.reel figure{min-width:0}
+.section,.hero,.feature,.stage-copy{grid-template-columns:minmax(0,1fr)}
+.section.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.section>*:not(.reel-track),.hero>*,.feature>*{min-width:0;max-width:100%}
+.media{width:100%;max-width:100%}
+.hardware .media{min-height:0;aspect-ratio:16/10}
+.hardware .feature-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hardware .feature-tabs button{min-width:0;overflow-wrap:anywhere}
+.art-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+header nav,footer span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+h2,h3,p,.cta{overflow-wrap:anywhere}
+.hero>.media{pointer-events:none}
+.hero>.media .video-control{pointer-events:auto}
+@media(max-width:760px){
+ .section.split,.art-grid,.hardware .feature-tabs{grid-template-columns:minmax(0,1fr)}
+ .hardware .media{aspect-ratio:16/10;min-height:0}
+ .hero>.media{min-height:0;height:100%}
+}
