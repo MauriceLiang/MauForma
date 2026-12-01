@@ -9,7 +9,7 @@ const key=c=>JSON.stringify([c.code,[...c.paths].sort()]);
 const informationCodes=new Set(['PAGE_IDENTITY_NECESSITY_REVIEW','NAV_HEADING_SEMANTIC_REVIEW','PAGE_INTRO_NECESSITY_REVIEW','NOTICE_PRESERVATION_REVIEW','DUPLICATE_NAV_ENTRY_REVIEW','REPEATED_TITLE_ROLE_REVIEW']);
 const boundaryCodes=new Set(['LOCAL_REDUNDANT_BOUNDARY_REVIEW','LOCAL_SEPARATOR_SATURATION_REVIEW','LOCAL_NESTED_FRAME_REVIEW','LOCAL_CARD_COLLECTION_REVIEW']);
 const groupingCodes=new Set(['LOCAL_REPEATED_FIELD_REVIEW','LOCAL_INFORMATION_OWNER_REVIEW']);
-const patterns=new Set(['open-flow','list','table','master-detail','canvas','gallery','dashboard','sequence-hierarchy','narrative','mixed','other']);
+const patterns=new Set(['open-flow','list','table','master-detail','canvas','gallery','dashboard','sequence-hierarchy','conversation-evidence','narrative','mixed','other']);
 const useful=s=>typeof s==='string'&&s.trim().length>=8&&!/^(looks good|looks fine|better ux|consistent|not a problem|正常|没问题|更美观|统一风格)$/i.test(s.trim());
 export function validatePageDesignReview(before,after,review){
  const issues=[];
