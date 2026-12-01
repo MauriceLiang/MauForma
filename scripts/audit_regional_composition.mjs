@@ -173,6 +173,35 @@ export async function auditRegionalComposition(page,{selector='body'}={}){
    const s=style(e),r=rect(e);
    if(framed(e)&&r.height>=32&&px(s.borderTopLeftRadius)>=r.height*.43)add('LOCAL_LINK_SHAPE_REVIEW',[e],'Navigation link rendered as a capsule action. Compare its actual priority, target size, shape language and a lighter alternative.');
   }
-  return {rootFound:true,candidates,coverage:{regions:regions.length,surfaces:surfaces.length,horizontalEdges:lines.length,headingCount:heads.length,cardCollections,cardShells,material,paintedBadges:badges.length},scope:'Local geometry/semantic candidates, not aesthetic verdicts. Inspect all meaningful regions, spacing, data, styles and states manually; no raw visible text exported.'};
+  // Composite editor candidates: a painted textarea inside a painted surface
+  // with an independent action. Ordinary framed forms are not assumed wrong.
+  const editors=all.filter(e=>e.matches('textarea,[contenteditable="true"][role="textbox"][aria-multiline="true"]'));
+  for(const e of editors){
+   const p=owner(e),s=style(e),a=rect(e),b=rect(p);
+   if(!surfaces.includes(p)||p===e||!p.querySelector('button,[role="button"],input[type="submit"]')||a.width<b.width*.55)continue;
+   const fill=color(s.backgroundColor)&&s.backgroundColor!==style(p).backgroundColor;
+   if(framed(e)||fill||s.boxShadow!=='none')add('LOCAL_COMPOSITE_EDITOR_REVIEW',[p,e],'Painted multiline editor inside a painted action surface. Compare a unified composite with independently necessary field boundaries; preserve label, focus, validation, resize or controlled growth and submission.',{nativeResize:e.matches('textarea')&&s.resize!=='none'});
+  }
+  // Compare exact destinations or explicit controlled targets across local owners.
+  // Same text alone cannot establish that two controls have the same behavior.
+  const destinations=new Map();
+  for(const e of all.filter(e=>e.matches('a[href],button[aria-controls],[role="button"][aria-controls]'))){
+   const p=owner(e);
+   let k='';
+   if(e.matches('a[href]')){const href=e.getAttribute('href');if(href&&href!=='#'&&!/^(javascript:|mailto:|tel:)/i.test(href))k='href:'+e.href;}
+   else{const ids=(e.getAttribute('aria-controls')||'').trim().split(/\s+/).filter(Boolean);if(ids.length&&ids.every(id=>document.getElementById(id)))k='controls:'+ids.sort().join(' ');}
+   if(!k)continue;if(!destinations.has(k))destinations.set(k,[]);destinations.get(k).push({e,p});
+  }
+  for(const entries of destinations.values())if(new Set(entries.map(x=>x.p)).size>=2)
+   add('CROSS_REGION_ACTION_TARGET_REVIEW',entries.map(x=>x.e),'Multiple regions expose the same explicit destination or controlled target. Verify actual action scope, current selection, discovery and return; intentional shortcuts may remain.');
+  // Explicit notices only. Exact normalized text is a clue, not policy equivalence.
+  const notices=all.filter(e=>e.matches('[role="alert"],[role="status"],[data-mf-required-notice]')&&text(e).length>=12&&text(e).length<=1000);
+  const noticeGroups=new Map();
+  for(const e of notices){const t=text(e);if(!noticeGroups.has(t))noticeGroups.set(t,[]);noticeGroups.get(t).push(e);}
+  for(const items of noticeGroups.values()){
+   const separate=items.filter(e=>!items.some(o=>o!==e&&o.contains(e)));
+   if(new Set(separate.map(owner)).size>=2)add('CROSS_REGION_NOTICE_TIMING_REVIEW',separate,'Same explicit notice in separate regions. Review audience, trigger, severity and timing; preserve all safety, privacy, source and consent clauses and pre-action visibility. Repetition may be required.');
+  }
+  return {rootFound:true,candidates,coverage:{regions:regions.length,surfaces:surfaces.length,horizontalEdges:lines.length,headingCount:heads.length,cardCollections,cardShells,material,paintedBadges:badges.length,experience:{multilineEditors:editors.length,explicitActionTargets:destinations.size,explicitNotices:notices.length}},scope:'Local geometry/semantic candidates, not aesthetic verdicts. Inspect all meaningful regions, spacing, data, styles and states manually; no raw visible text exported.'};
  },selector);
 }
