@@ -185,6 +185,14 @@ python3 -m unittest discover -s tests -v
 
 参考图片及其变体不得未经授权存入公共 Skill。引用第三方技术、图标、字体或资源时核查来源、许可证与依赖版本。
 
+## 滚动叙事与高级创意场景
+
+在用户授权的品牌官网、产品展示、沉浸式作品中，按需读取 [滚动场景设计指南](references/scroll-scene-design.md)，支持参考案例推理、媒体构图、八类动效实现、可逆进度编排、性能治理与逐节点截图。目标工程已有 Playwright 时，可执行 `node scripts/scrollshot.mjs http://localhost:5173 ./scroll-evidence --reduced`；截图和自动诊断仍需人工视觉审查，不能代替真实交互验收。后台、表单、聊天等任务型页面不强制加入滚动叙事。
+
+### 原创创意案例与源码交付
+
+新增[九套原创可运行场景](examples/creative-scenes/README.md)、[场景检索与 WebGL 实现](references/creative-scene-selection.md)、[量化设计知识](references/measured-design-heuristics.md)、[完整源码交付](references/full-source-handoff.md)与[滚动性能采集](references/scroll-performance-evidence.md)。案例使用程序生成的原创示意素材，不包含上游商业模板，不能据此宣称真实项目达到同等审美品质。视频案例需先本地生成示例影片。
+
 ## 开源参考与致谢
 
 MauForma 的设计方法离不开开放的设计知识、工具与社区实践。感谢下列作者、维护者和贡献者公开自己的工作，让我们能够学习、比较和重新思考优秀的产品体验。
@@ -192,6 +200,9 @@ MauForma 的设计方法离不开开放的设计知识、工具与社区实践�
 **特别感谢 Benji Taylor 的 Stageshow。** 它对动效分镜、运动因果、状态连续性、视觉交接、逐帧检查以及独立复审的实践，为 MauForma 的高级动效规范带来了重要启发。MauForma 将这些思想整理为适用于真实 Web 产品和多种前端框架的通用工作流，而不是直接移植 Stageshow 的 React Kit、演示资产或脚本。
 
 ### 设计 Skill 与方法论启发
+
+- [Scrolltide AI Studio](https://github.com/scrolltide/ai-studio-skill)：借鉴 MIT 授权的滚动实现和检查脚本，[许可声明](assets/scroll-patterns-mit-license.txt)。不分发其商业模板及素材。
+
 
 | 项目及作者 | 主要学习方向 |
 | --- | --- |

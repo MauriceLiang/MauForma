@@ -119,11 +119,22 @@ Checks cover Skill structure, routing, token and UI design contracts, component 
 - Design QA: actual states, focus/keyboard behavior, supported locales, typography, scroll reachability, responsive bounds and motion preferences.
 - Locale QA: bilingual README presence and consistent English runtime boundaries, without assuming an English product UI.
 
+## Scroll-led creative production
+
+For authorized story-led sites, [scroll-scene design](references/scroll-scene-design.md) covers reference selection, original media direction, eight reusable implementations, reversible progress beats, performance and desktop/mobile checkpoint evidence. Run `node scripts/scrollshot.mjs http://localhost:5173 ./scroll-evidence --reduced` from the target project with Playwright available. Screenshots and diagnostics require visual review; they do not replace product interaction tests. Ordinary workspaces and dashboards retain task-first design.
+
+### Original creative references and handoff
+
+The [nine original runnable studies](examples/creative-scenes/README.md), [scene matching](references/creative-scene-selection.md), [measured heuristics](references/measured-design-heuristics.md), [source-complete handoff](references/full-source-handoff.md) and [scroll performance evidence](references/scroll-performance-evidence.md) extend creative implementation. These are procedural examples, not upstream commercial templates or evidence of equal production aesthetics. Generate the original sample video locally before testing video scenes.
+
 ## Open source influences and acknowledgments
 
 MauForma is informed by generous public design and frontend engineering work. Special thanks to **Benji Taylor's Stageshow** for its thoughtful treatment of motion narratives, causality, continuity, choreography, frame evidence and independent review. The general principles are adapted into original framework-agnostic guidance for real applications, not copied as a React animation kit or demo code.
 
 ### Design Skills and methodology
+
+- [Scrolltide AI Studio](https://github.com/scrolltide/ai-studio-skill) — MIT-licensed scroll patterns and checkpoint capture, adapted for contextual design; [MIT notice](assets/scroll-patterns-mit-license.txt). Commercial builds and media are excluded.
+
 
 | Project | Lessons and inspiration |
 | --- | --- |
