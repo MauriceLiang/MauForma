@@ -63,5 +63,33 @@ try{
  assert.ok(!has(refined,'LOCAL_INSET_SHAPE_REVIEW'),JSON.stringify(refined));
  assert.ok(!has(refined,'LOCAL_AUXILIARY_EMPHASIS_REVIEW'),JSON.stringify(refined));
  assert.deepEqual(refined.coverage.material,visual.coverage.material);
- console.log('Regional composition, shape and material regression PASS');
+ // Synthetic composite workspace; verify both useful repetition and real editor behavior.
+ for(const width of [900,390]){
+  await page.setViewportSize({width,height:700});
+  await page.setContent('<style>*{box-sizing:border-box}body{margin:0;font:16px system-ui}main{padding:12px}section,aside{padding:12px}#composer{width:100%;max-width:560px;border:1px solid #777;border-radius:12px;background:#eee;padding:12px}textarea{display:block;width:100%;min-height:56px;background:#fff;border:1px solid #777}#composer.unified textarea{background:transparent;border:0;resize:none}button{margin-top:8px}</style><main><section id="toolbar"><a id="overview" href="#sources">Sources</a><p id="globalNotice" role="status">Do not include private information.</p></section><section id="results"><a id="contextual" href="#sources">Inspect sources</a><a id="distinct" href="#other">Sources</a><div id="log" role="log" aria-label="Results"></div></section><aside id="sources">Source records</aside><section id="inputRegion"><p id="inputNotice" data-mf-required-notice>Do not include private information.</p><div id="composer"><form><label for="draft">Message</label><textarea id="draft"></textarea><button type="submit">Send</button></form></div></section><aside id="other">Other records</aside></main>');
+  await page.evaluate(()=>{const f=document.querySelector('form'),t=document.querySelector('textarea');f.addEventListener('submit',e=>{e.preventDefault();if(!t.value.trim())return;const p=document.createElement('p');p.textContent=t.value;document.querySelector('#log').append(p);t.value='';});t.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();f.requestSubmit();}});t.addEventListener('input',()=>{if(document.querySelector('#composer').classList.contains('unified')){t.style.height='auto';t.style.height=Math.min(160,t.scrollHeight)+'px';}});});
+  const initial=await auditRegionalComposition(page);
+  for(const c of ['LOCAL_COMPOSITE_EDITOR_REVIEW','CROSS_REGION_ACTION_TARGET_REVIEW','CROSS_REGION_NOTICE_TIMING_REVIEW'])assert.ok(has(initial,c),c+JSON.stringify(initial));
+  const shared=initial.candidates.find(c=>c.code==='CROSS_REGION_ACTION_TARGET_REVIEW');
+  assert.ok(shared.paths.includes('#overview')&&shared.paths.includes('#contextual')&&!shared.paths.includes('#distinct'));
+  assert.ok(has(await auditPageComposition(page),'LOCAL_COMPOSITE_EDITOR_REVIEW'));
+  await page.locator('#composer').evaluate(e=>e.classList.add('unified'));
+  const result=await auditRegionalComposition(page);
+  assert.ok(!has(result,'LOCAL_COMPOSITE_EDITOR_REVIEW'),JSON.stringify(result));
+  assert.ok(has(result,'CROSS_REGION_ACTION_TARGET_REVIEW'));
+  assert.ok(has(result,'CROSS_REGION_NOTICE_TIMING_REVIEW'));
+  const draft=page.locator('#draft');
+  await draft.fill('Example line');
+  await draft.press('Shift+Enter');
+  await draft.pressSequentially('second line');
+  assert.equal(await draft.inputValue(),'Example line\nsecond line');
+  await draft.evaluate(e=>e.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',isComposing:true,bubbles:true,cancelable:true})));
+  assert.equal(await page.locator('#log p').count(),0);
+  await draft.press('Enter');
+  assert.equal(await page.locator('#log p').count(),1);
+  assert.equal(await draft.inputValue(),'');
+  assert.equal(await page.locator('#inputNotice').isVisible(),true);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ }
+ console.log('Regional composition and integrated experience regression PASS');
 }finally{await browser.close()}
