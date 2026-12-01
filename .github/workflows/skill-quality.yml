@@ -116,6 +116,8 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.58.2
           npx playwright install chromium
+      - name: Validate scroll checkpoint capture and diagnostics
+        run: node tests/scrollshot_browser_smoke.mjs
       - name: Validate Design DNA capture and click-time rAF motion evidence
         run: node tests/skill_gap_browser_smoke.mjs
       - name: Validate comparison interactions and scroll-end in Chromium

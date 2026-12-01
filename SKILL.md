@@ -77,6 +77,7 @@ This is the single active Agent entrypoint. Start with one primary guide plus at
 | Charts, comparisons, run-monitor data states | `references/chart-interior-alignment.md`, `references/comparison-page-design.md`, `references/task-center-run-monitor-design.md` |
 | Motion policy, continuity and click-time frame evidence | `references/motion-consent-experience-gate.md`, `references/component-motion-choreography-gate.md`, `references/motion-craft-and-continuity.md`, `references/motion-rehearsal-and-evidence.md` |
 | Named Web motion effects, signature creative combinations, premium/immersive site direction | `references/expressive-motion-vocabulary.md` (22 curated terms, existing plus new effects); for actual implementation, only the relevant `references/animation-engine-selection.md` or `references/motion-craft-and-continuity.md` |
+| Scroll-led scenes, cinematic hero, parallax, frame film, path or reel | `references/scroll-scene-design.md` (only when appropriate/authorized) |
 | Animation engine selection | `references/animation-engine-selection.md`, `references/animejs-motion-recipes.md` |
 | **Optional** experimental optical refraction and dynamic liquid glass | `references/liquid-glass-optics.md`, `references/visual-tech-selection-12.md` — explicitly requested or inherited from a confirmed design brief, or specifically authorized within delegation; ordinary translucency/frosting is a normal visual choice |
 | Authorized reference site / Design DNA | `references/design-reference-learning-gate.md`, `references/design-dna-protocol.md` |
