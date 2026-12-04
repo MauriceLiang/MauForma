@@ -116,5 +116,22 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.close();
  }
+ // Two dispersed panels and a single enclosing shell also require review.
+ {
+  const page=await browser.newPage({viewport:{width:1000,height:800}});
+  await page.setContent('<style>*{box-sizing:border-box}body{margin:0}main{min-height:800px;padding:20px}section{padding:20px;height:340px;margin-bottom:12px;border-radius:16px}#first{background:linear-gradient(#eee,#ddd)}#second{background:#eee}#mega{height:720px;border:1px solid #888}.inner{height:180px;background:#ddd;padding:12px}</style><main id="scope"><div><section id="first"><h2>Usage</h2><p>97%</p></section></div><div><section id="second"><h2>Activity</h2><p>Daily tokens</p></section></div></main>');
+  let result=await auditRegionalComposition(page,{selector:'#scope'});
+  const dominant=r=>r.candidates.filter(x=>x.code==='CONTENT_SURFACE_DOMINANCE_REVIEW');
+  assert.equal(result.coverage.contentSurfaces.outerShellCount,2,JSON.stringify(result));
+  assert.equal(result.coverage.cardCollections,0);
+  assert.equal(dominant(result).length,2,JSON.stringify(result));
+  await page.locator('#scope').evaluate(e=>e.innerHTML='<section id="mega"><h2>Usage</h2><div class="inner"><h3>Activity</h3><p>Daily tokens</p></div><h3>Cost</h3><p>Estimate, not a bill</p></section>');
+  result=await auditRegionalComposition(page,{selector:'#scope'});
+  assert.equal(result.coverage.contentSurfaces.outerShellCount,1);
+  assert.equal(result.coverage.contentSurfaces.maxDepth,2);
+  assert.ok(result.coverage.contentSurfaces.scopeCoverage<=1);
+  assert.ok(dominant(result).some(x=>x.paths.includes('#mega')),JSON.stringify(result));
+  await page.close();
+ }
  console.log('Regional composition and integrated experience regression PASS');
 }finally{await browser.close()}

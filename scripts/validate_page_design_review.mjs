@@ -31,6 +31,7 @@ export function validatePageDesignReview(before,after,review){
   return m;
  }
  const b=collect(before?.composition,'before'),a=collect(after?.composition,'after'),d=new Map();
+ const afterShellPaths=new Set((after?.composition?.regionalComposition?.contentSurfaces?.shells||[]).map(s=>s.path));
  if(!useful(review?.scope)||!useful(review?.activeSkillEvidence))issues.push('Missing scope or actual loaded Skill path/revision evidence');
  for(const field of ['productTask','layoutContract','shapeContract','actionProportions','wholePageEvidence','contentReview','scrollAndResponsiveEvidence']){
   if(!useful(review?.[field]))issues.push('Missing '+field);
@@ -53,8 +54,9 @@ export function validatePageDesignReview(before,after,review){
   const x=d.get(k);
   if(!x){issues.push('UNREVIEWED '+k);continue}
   if(!useful(x.reason)||!useful(x.evidence))issues.push('MISSING_EVIDENCE '+k);
-  if(x.decision==='fixed'){if(a.has(k))issues.push('STILL_PRESENT '+k);if(['PAGE_INTRO_NECESSITY_REVIEW','NOTICE_PRESERVATION_REVIEW'].includes(x.code)&&!useful(x.preservationEvidence))issues.push('MISSING_REQUIRED_MEANING_REVIEW '+k)}
-  else if(x.decision==='intentional'){if(!a.has(k))issues.push('STALE_EXCEPTION '+k);if(!useful(x.taskNecessity))issues.push('EXCEPTION_NEEDS_TASK_NECESSITY '+k);if(informationCodes.has(x.code)&&(!useful(x.informationLoss)||!useful(x.placementReason)))issues.push('NECESSITY_AND_PLACEMENT_EVIDENCE_REQUIRED '+k)}
+  const retainedSurface=x.code==='CONTENT_SURFACE_DOMINANCE_REVIEW'&&x.paths.some(p=>afterShellPaths.has(p));
+  if(x.decision==='fixed'){if(a.has(k)||retainedSurface)issues.push('STILL_PRESENT '+k);if(['PAGE_INTRO_NECESSITY_REVIEW','NOTICE_PRESERVATION_REVIEW'].includes(x.code)&&!useful(x.preservationEvidence))issues.push('MISSING_REQUIRED_MEANING_REVIEW '+k)}
+  else if(x.decision==='intentional'){if(!a.has(k)&&!retainedSurface)issues.push('STALE_EXCEPTION '+k);if(!useful(x.taskNecessity))issues.push('EXCEPTION_NEEDS_TASK_NECESSITY '+k);if(informationCodes.has(x.code)&&(!useful(x.informationLoss)||!useful(x.placementReason)))issues.push('NECESSITY_AND_PLACEMENT_EVIDENCE_REQUIRED '+k)}
   else issues.push('INVALID_DECISION '+k);
   if(x.decision==='intentional'&&boundaryCodes.has(x.code)&&!useful(x.boundaryNecessity))issues.push('BOUNDARY_NECESSITY_EVIDENCE_REQUIRED '+k);
   if(x.decision==='intentional'&&x.code==='LOCAL_CARD_COLLECTION_REVIEW'&&!useful(x.alternativeEvidence))issues.push('CARD_LAYOUT_ALTERNATIVE_REQUIRED '+k);

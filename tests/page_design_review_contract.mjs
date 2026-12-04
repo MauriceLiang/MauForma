@@ -60,6 +60,7 @@ assert.equal(validate(before,after,{...review,experienceIntegration:null}).passe
 assert.equal(validate(before,{...after,composition:{...after.composition,regionalComposition:{...after.composition.regionalComposition,experience:null}}},review).passed,false);
 const large={code:'CONTENT_SURFACE_DOMINANCE_REVIEW',paths:['#account']};
 const largeBefore={composition:composition([large]),forms};
+largeBefore.composition.regionalComposition.contentSurfaces={shellCount:1,outerShellCount:1,maxDepth:1,scopeCoverage:.65,viewportCoverage:.65,shells:[{path:'#account',scopeShare:.65,viewportShare:.65,nestedShells:0}]};
 const largeReview={...review,decisions:[{...large,decision:'fixed',reason:'Integrated quota with shared metrics',evidence:'Matched open and bounded captures',alternativeEvidence:'Rendered open content with shared alignment',preservationEvidence:'All quota values and account actions retained',sourceStructureEvidence:'Removed painted wrapper and recomposed grid'}]};
 const openAfter={composition:composition([]),forms};
 assert.equal(validate(largeBefore,openAfter,largeReview).passed,true);
@@ -67,6 +68,10 @@ assert.equal(validate(largeBefore,openAfter,{...largeReview,decisions:[{...large
 assert.equal(validate(largeBefore,openAfter,{...largeReview,contentDrivenComposition:null}).passed,false);
 const keepLarge={...largeReview,decisions:[{...largeReview.decisions[0],decision:'intentional',taskNecessity:'Independent account controls need separation',boundaryNecessity:'Persistent account state needs a distinct surface',independentObjectEvidence:'Account identity and switching are separately actionable'}]};
 assert.equal(validate(largeBefore,largeBefore,keepLarge).passed,true);
+const lessDominant={composition:composition([]),forms};
+lessDominant.composition.regionalComposition.contentSurfaces={shellCount:1,outerShellCount:1,maxDepth:1,scopeCoverage:.15,viewportCoverage:.15,shells:[{path:'#account',scopeShare:.15,viewportShare:.15,nestedShells:0}]};
+assert.equal(validate(largeBefore,lessDominant,largeReview).passed,false); // retained shell cannot be called removed merely because it fell below a heuristic threshold
+assert.equal(validate(largeBefore,lessDominant,keepLarge).passed,true);
 assert.equal(validate(largeBefore,largeBefore,{...keepLarge,decisions:[{...keepLarge.decisions[0],independentObjectEvidence:''}]}).passed,false);
 assert.equal(validate(before,{...after,composition:{...after.composition,regionalComposition:{...after.composition.regionalComposition,contentSurfaces:null}}},review).passed,false);
 console.log('Page design, interaction and product experience closure PASS');
