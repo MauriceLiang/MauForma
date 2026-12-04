@@ -48,7 +48,7 @@ Recommended script: verification/tools/motion_rehearsal.mjs. Provide the local r
 ~~~bash
 node verification/tools/motion_rehearsal.mjs \
   --url http://localhost:3000 \
-  --scenario resources/data/motion-rehearsal-scenario.example.json \
+  --scenario laboratory/fixtures/motion-rehearsal-scenario.example.json \
   --out ./artifacts/motion-review
 ~~~
 

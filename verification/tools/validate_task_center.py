@@ -18,7 +18,7 @@ REQUIRED=(
 "knowledge/guides/task-center-run-monitor-design.md",
 "knowledge/guides/run-monitor-case.md",
 "resources/data/task-center-reference-cases.json",
-"resources/data/task-center-run.schema.json",
+"resources/schemas/task-center-run.schema.json",
 "laboratory/diagnostics/task-center-layout-lab.html",
 "laboratory/examples/task-center-demo.json",
 "verification/tools/validate_task_center.py",

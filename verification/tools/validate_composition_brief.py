@@ -152,7 +152,7 @@ def validate_brief(data: dict) -> list[str]:
 
 def validate_repository() -> list[str]:
     paths = (
-        "resources/data/composition-brief.schema.json",
+        "resources/schemas/composition-brief.schema.json",
         "laboratory/examples/composition/repo-analysis.json",
         "knowledge/guides/composition-first-design.md",
         "knowledge/guides/palette-art-direction.md",

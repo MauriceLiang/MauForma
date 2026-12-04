@@ -392,7 +392,7 @@
       "type": "catalog",
       "domain": "composition",
       "title": "page-content-plan.schema.json",
-      "path": "resources/data/page-content-plan.schema.json",
+      "path": "resources/schemas/page-content-plan.schema.json",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
@@ -552,7 +552,7 @@
       "type": "catalog",
       "domain": "composition",
       "title": "layout-integrity.schema.json",
-      "path": "resources/data/layout-integrity.schema.json",
+      "path": "resources/schemas/layout-integrity.schema.json",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}

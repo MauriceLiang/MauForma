@@ -3,7 +3,7 @@
   "ownership": [
     {
       "path": "resources/data",
-      "role": "machine-readable catalogs, schemas and reusable style tokens; preview template only"
+      "role": "machine-readable catalogs, reusable decision data and compatibility contracts"
     },
     {
       "path": "resources/components",
@@ -24,6 +24,26 @@
     {
       "path": "laboratory/examples",
       "role": "authored studies and runnable examples"
+    },
+    {
+      "path": "resources/schemas",
+      "role": "machine-readable schema definitions"
+    },
+    {
+      "path": "resources/styles",
+      "role": "reusable CSS tokens and component/theme styles"
+    },
+    {
+      "path": "resources/templates",
+      "role": "generation-only source templates"
+    },
+    {
+      "path": "resources/references",
+      "role": "provenance documents and licenses"
+    },
+    {
+      "path": "laboratory/fixtures",
+      "role": "non-production example input records"
     }
   ],
   "migration": {
@@ -54,6 +74,26 @@
       "task-center-layout-lab.html",
       "typography-reading-lab.html"
     ],
-    "exception": "preview.template.html is a reusable generation template, not a runnable diagnostic"
+    "exception": "No runnable HTML or generation template remains in resources/data"
+  },
+  "typed_resources": {
+    "comparison-contract.schema.json": "resources/schemas/comparison-contract.schema.json",
+    "components.css": "resources/styles/components.css",
+    "composition-brief.schema.json": "resources/schemas/composition-brief.schema.json",
+    "design-brief.schema.json": "resources/schemas/design-brief.schema.json",
+    "design-variant-options.example.json": "laboratory/fixtures/design-variant-options.example.json",
+    "desktop-tokens.css": "resources/styles/desktop-tokens.css",
+    "i18n-phase2-semantic-review.md": "resources/references/i18n-phase2-semantic-review.md",
+    "i18n-semantic-regression-matrix.zh-CN.md": "resources/references/i18n-semantic-regression-matrix.zh-CN.md",
+    "layout-integrity.schema.json": "resources/schemas/layout-integrity.schema.json",
+    "motion-rehearsal-scenario.example.json": "laboratory/fixtures/motion-rehearsal-scenario.example.json",
+    "navigation-decision.schema.json": "resources/schemas/navigation-decision.schema.json",
+    "page-content-plan.schema.json": "resources/schemas/page-content-plan.schema.json",
+    "preview.template.html": "resources/templates/preview.template.html",
+    "scroll-patterns-mit-license.txt": "resources/references/scroll-patterns-mit-license.txt",
+    "sidebar-color-decision.schema.json": "resources/schemas/sidebar-color-decision.schema.json",
+    "task-center-run.schema.json": "resources/schemas/task-center-run.schema.json",
+    "themes.css": "resources/styles/themes.css",
+    "web-tokens.css": "resources/styles/web-tokens.css"
   }
 }

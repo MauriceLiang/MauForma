@@ -19,7 +19,7 @@ REQUIRED=(
  "knowledge/guides/chart-interior-alignment.md",
  "knowledge/guides/comparison-ux-case.md",
  "resources/data/comparison-reference-cases.json",
- "resources/data/comparison-contract.schema.json",
+ "resources/schemas/comparison-contract.schema.json",
  "laboratory/diagnostics/comparison-layout-lab.html",
  "laboratory/examples/comparison-contract-demo.json",
  "verification/tools/validate_comparison_contract.py",

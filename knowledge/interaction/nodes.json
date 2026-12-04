@@ -196,7 +196,7 @@
       "type": "catalog",
       "domain": "interaction",
       "title": "navigation-decision.schema.json",
-      "path": "resources/data/navigation-decision.schema.json",
+      "path": "resources/schemas/navigation-decision.schema.json",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
@@ -236,7 +236,7 @@
       "type": "catalog",
       "domain": "interaction",
       "title": "sidebar-color-decision.schema.json",
-      "path": "resources/data/sidebar-color-decision.schema.json",
+      "path": "resources/schemas/sidebar-color-decision.schema.json",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}

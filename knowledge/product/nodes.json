@@ -352,7 +352,7 @@
       "type": "catalog",
       "domain": "product",
       "title": "design-brief.schema.json",
-      "path": "resources/data/design-brief.schema.json",
+      "path": "resources/schemas/design-brief.schema.json",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
@@ -382,7 +382,7 @@
       "type": "catalog",
       "domain": "product",
       "title": "design-variant-options.example.json",
-      "path": "resources/data/design-variant-options.example.json",
+      "path": "laboratory/fixtures/design-variant-options.example.json",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
@@ -402,7 +402,7 @@
       "type": "catalog",
       "domain": "product",
       "title": "composition-brief.schema.json",
-      "path": "resources/data/composition-brief.schema.json",
+      "path": "resources/schemas/composition-brief.schema.json",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
@@ -432,7 +432,7 @@
       "type": "catalog",
       "domain": "product",
       "title": "task-center-run.schema.json",
-      "path": "resources/data/task-center-run.schema.json",
+      "path": "resources/schemas/task-center-run.schema.json",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}

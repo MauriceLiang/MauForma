@@ -13,7 +13,7 @@ Source: [resource.assets.framework-decision](../resources/data/framework-decisio
 
 resource.assets.preview.template · preview.template.html · diagnostic · review-required
 
-Source: [resource.assets.preview.template](../resources/data/preview.template.html)
+Source: [resource.assets.preview.template](../resources/templates/preview.template.html)
 
 
 ## guide-agent-team-handoff
@@ -201,5 +201,5 @@ topic.handoff · handoff · topic · legacy-unreviewed
 topic.maintenance · maintenance · topic · legacy-unreviewed
 
 - primary: [guide.skill-gap-workflows](../knowledge/guides/skill-gap-workflows.md)
-- related_to: [guide.ai-frontend-prompt-policy](../knowledge/guides/ai-frontend-prompt-policy.md), [resource.scripts.check-design-drift](../verification/tools/check_design_drift.py), [resource.scripts.plan-ui-hardening](../verification/tools/plan_ui_hardening.py), [resource.scripts.generate-preview](../verification/tools/generate_preview.py), [resource.assets.preview.template](../resources/data/preview.template.html)
+- related_to: [guide.ai-frontend-prompt-policy](../knowledge/guides/ai-frontend-prompt-policy.md), [resource.scripts.check-design-drift](../verification/tools/check_design_drift.py), [resource.scripts.plan-ui-hardening](../verification/tools/plan_ui_hardening.py), [resource.scripts.generate-preview](../verification/tools/generate_preview.py), [resource.assets.preview.template](../resources/templates/preview.template.html)
 

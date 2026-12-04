@@ -23,7 +23,7 @@ for n in ['vue3','nuxt','react','next','svelte','sveltekit','angular','solid','a
  if n not in dec['supported']: errors.append(f'Framework unsupported: {n}')
 for md in root.rglob('*.md'):
  source=md.read_text('utf-8')
- for path in re.findall(r'(?<![\w/])(?:knowledge/guides|laboratory/examples|laboratory/diagnostics|resources/data|verification/tools)/[a-zA-Z0-9_./-]+\.(?:md|css|html|json|vue|tsx|py)',source):
+ for path in re.findall(r'(?<![\w/])(?:knowledge/guides|laboratory/examples|laboratory/diagnostics|resources/data|resources/schemas|resources/styles|resources/templates|resources/references|laboratory/fixtures|verification/tools)/[a-zA-Z0-9_./-]+\.(?:md|css|html|json|vue|tsx|py)',source):
   path=path.rstrip('.,;')
   if not (root/path).exists(): errors.append(f'Broken link in {md.relative_to(root)}: {path}')
 # README syntax checks: GitHub renders escaped backticks literally,

@@ -973,7 +973,7 @@
       "type": "template",
       "domain": "visual",
       "title": "themes.css",
-      "path": "resources/data/themes.css",
+      "path": "resources/styles/themes.css",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
@@ -1053,7 +1053,7 @@
       "type": "catalog",
       "domain": "visual",
       "title": "comparison-contract.schema.json",
-      "path": "resources/data/comparison-contract.schema.json",
+      "path": "resources/schemas/comparison-contract.schema.json",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}

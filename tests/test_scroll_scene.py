@@ -13,7 +13,7 @@ class ScrollSceneTests(unittest.TestCase):
             self.assertIn(f"scroll-patterns/{p}.md", guide)
         self.assertIn("Ordinary Operate / Read", guide)
         self.assertIn("never infer motion smoothness", guide)
-        self.assertIn("MIT License", (ROOT / "resources/data/scroll-patterns-mit-license.txt").read_text("utf-8"))
+        self.assertIn("MIT License", (ROOT / "resources/references/scroll-patterns-mit-license.txt").read_text("utf-8"))
         self.assertIn("commercial templates", guide)
         self.assertIn("scrollshot_browser_smoke.mjs", (ROOT / ".github/workflows/skill-quality.yml").read_text("utf-8"))
 

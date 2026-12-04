@@ -1,6 +1,6 @@
 # Resource library
 
-Resources are actual sources, references, or runnable studies; they are not mandatory design rules. The graph IDs in knowledge/ are the retrieval authority. Keep pinned third-party files in resources/vendor/. See [layout policy](layout-policy.json) for ownership. Runnable diagnostic HTML and associated scenario/license assets live in laboratory/diagnostics/; only the reusable preview generation template remains here. No duplicate implementation or source copy.
+Resources are actual sources, references, or runnable studies; they are not mandatory design rules. The graph IDs in knowledge/ are the retrieval authority. Keep pinned third-party files in resources/vendor/. See [layout policy](layout-policy.json) for ownership. Runnable diagnostic HTML and associated scenario/license assets live in laboratory/diagnostics/; styles, schemas, generation templates, reference provenance and fixtures each have a dedicated directory. No duplicate implementation or source copy.
 
 - [Glisse component source index](components/glisse.md): 23 React component families, source paths and upstream provenance; other frameworks use mechanisms, not React dependencies.
 - [Study catalog](data/design-study-catalog.json): seven design studies plus nine technique studies. None is automatically an independently curated production result.

@@ -84,7 +84,7 @@ Do not fill available width with duplicated explanation. Appropriate content wid
 
 - Sources: `resources/data/task-center-reference-cases.json`
 - Synthetic review: `knowledge/guides/run-monitor-case.md`
-- Schema/examples: `resources/data/task-center-run.schema.json`, `laboratory/examples/task-center-demo.json`
+- Schema/examples: `resources/schemas/task-center-run.schema.json`, `laboratory/examples/task-center-demo.json`
 - Interaction demo: `laboratory/diagnostics/task-center-layout-lab.html` (filter/search/detail/simulated retry)
 - Contract validator: `python3 verification/tools/validate_task_center.py laboratory/examples/task-center-demo.json --repository`
 - Browser fixture: `tests/task_center_browser_smoke.mjs`. Real products require their own code/browser/API evidence.

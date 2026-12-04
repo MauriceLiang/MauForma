@@ -101,7 +101,7 @@ Do not auto-attach eyebrows, English subtitles, fake chapter numbers or slogans 
 
 Before new design or major recoloring, read existing branding and full-page palette. **User-specified HEX/brand decisions prevail**. If unresolved, after official reference research present 2–3 complete **Sidebar + Main + Topbar + Card + Data Chart** combinations for choice, rather than silently deciding. Sidebar may have distinct tokens but inherits from project MASTER, **not a separate unrelated brand system**. Record actual user choice, source and exact value; changing an approved color requires renewed consent.
 
-Rules: `knowledge/guides/sidebar-color-discovery.md`, `resources/data/sidebar-color-decision.schema.json`; preview: `laboratory/diagnostics/sidebar-color-preview.html`; numerical contrast: `verification/tools/validate_sidebar_color_decision.py`. Passing the calculator means the specified pairs have sufficient numerical contrast, **not** whole-page coordination or screenshot verification.
+Rules: `knowledge/guides/sidebar-color-discovery.md`, `resources/schemas/sidebar-color-decision.schema.json`; preview: `laboratory/diagnostics/sidebar-color-preview.html`; numerical contrast: `verification/tools/validate_sidebar_color_decision.py`. Passing the calculator means the specified pairs have sufficient numerical contrast, **not** whole-page coordination or screenshot verification.
 
 ## L. v6.8 — MASTER shared language, per-page density from task
 

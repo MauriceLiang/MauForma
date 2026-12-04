@@ -30,7 +30,7 @@ Offer 2–3 candidates matching this project, explaining:
 ### C. User approval and actual implementation
 
 - Offer “Recommended A (reason), B (tradeoffs), custom color (Chinese/name/HEX/screenshot).” **Agent recommendation is not user confirmation.**
-- Save project decision as `design-system/sidebar-color-decision.json` using `resources/data/sidebar-color-decision.schema.json`. While `status=pending`, a palette has **not** been approved; never apply it as the final site theme.
+- Save project decision as `design-system/sidebar-color-decision.json` using `resources/schemas/sidebar-color-decision.schema.json`. While `status=pending`, a palette has **not** been approved; never apply it as the final site theme.
 - After selection record `status=approved`, `source=confirmed`, selected candidate/custom value and the user's actual words. Explicit delegation permits `delegated`; previously approved retained setup can be `inherited`. Never invent a user quotation.
 - Integrate through existing theme variables or unified `MASTER`—do not establish a detached second brand palette for the sidebar. Sidebar may have separate semantic roles but derives from the same project theme.
 - Inspect **Sidebar ↔ Topbar ↔ Main ↔ Card ↔ Chart** together for temperature, surface hierarchy, boundary transitions, text contrast and chart-series meaning. A lone sidebar edit with other pages untouched is **not** proof of site-wide coordination.

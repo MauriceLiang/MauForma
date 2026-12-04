@@ -17,7 +17,7 @@ REQUIRED = (
  "knowledge/guides/grid-alignment-and-viewport-safety.md",
  "knowledge/guides/grid-alignment-case.md",
  "resources/data/layout-integrity-patterns.json",
- "resources/data/layout-integrity.schema.json",
+ "resources/schemas/layout-integrity.schema.json",
  "laboratory/diagnostics/grid-and-viewport-lab.html",
  "laboratory/examples/layout-integrity-demo.json",
  "verification/tools/validate_layout_integrity.py",

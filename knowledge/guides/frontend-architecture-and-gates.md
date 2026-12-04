@@ -134,7 +134,7 @@ For major tasks, list top-level destination count, nesting/frequency and devices
 
 ## Gate A0 — Content priority before building Card grids
 
-On new/major pages, per route inventory primary_task, visit state, content roles and conditional/deferred navigation (resources/data/page-content-plan.schema.json). Overview should **not simultaneously** generate full tutorial, feature directory and Cards for every action. Apply whole-block deletion reasoning, keeping secondary features findable. Analytical detail can be denser and include comparable charts/metrics/filters, but **never hide sources/errors**. Reusable FeatureGrid/Card is not justification to create extra intros everywhere. Gate D tests overview/detail and first/return visits separately.
+On new/major pages, per route inventory primary_task, visit state, content roles and conditional/deferred navigation (resources/schemas/page-content-plan.schema.json). Overview should **not simultaneously** generate full tutorial, feature directory and Cards for every action. Apply whole-block deletion reasoning, keeping secondary features findable. Analytical detail can be denser and include comparable charts/metrics/filters, but **never hide sources/errors**. Reusable FeatureGrid/Card is not justification to create extra intros everywhere. Gate D tests overview/detail and first/return visits separately.
 
 ## Gate A/B/D — Shared Grid rows and scroll-end evidence
 

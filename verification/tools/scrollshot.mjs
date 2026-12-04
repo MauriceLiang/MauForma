@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Adapted from MIT-licensed Scrolltide scrollshot; see resources/data/scroll-patterns-mit-license.txt.
+// Adapted from MIT-licensed Scrolltide scrollshot; see resources/references/scroll-patterns-mit-license.txt.
 // Output is evidence for review, never a visual or functional PASS.
 // scrollshot: photographs a page at scroll checkpoints, on a desktop and a phone, and writes a
 // QA report, so a scroll-driven page is checked where it actually changes, not only at the top.

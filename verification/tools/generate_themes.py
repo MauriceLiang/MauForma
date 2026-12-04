@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Rebuild resources/data/themes.css from resources/data/theme-presets.json (stdlib only)."""
+"""Rebuild resources/styles/themes.css from resources/data/theme-presets.json (stdlib only)."""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "resources/data" / "theme-presets.json"
-TARGET = ROOT / "resources/data" / "themes.css"
+TARGET = ROOT / "resources/styles/themes.css"
 
 
 def css_block(selector, properties):

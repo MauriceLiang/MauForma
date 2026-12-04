@@ -20,7 +20,7 @@ FILES = (
     "knowledge/guides/whitespace-and-surface-composition.md",
     "knowledge/guides/overview-density-case.md",
     "resources/data/page-density-profiles.json",
-    "resources/data/page-content-plan.schema.json",
+    "resources/schemas/page-content-plan.schema.json",
     "laboratory/diagnostics/page-density-lab.html",
     "laboratory/examples/page-content-plan-demo.json",
     "verification/tools/validate_page_content_plan.py",

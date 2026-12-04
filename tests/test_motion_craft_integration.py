@@ -24,7 +24,7 @@ class MotionCraftIntegrationTests(unittest.TestCase):
         for name in ("knowledge/guides/motion-craft-and-continuity.md",
                      "knowledge/guides/motion-rehearsal-and-evidence.md",
                      "verification/tools/motion_rehearsal.mjs",
-                     "resources/data/motion-rehearsal-scenario.example.json",
+                     "laboratory/fixtures/motion-rehearsal-scenario.example.json",
                      "laboratory/diagnostics/motion-continuity-lab.html",
                      "laboratory/diagnostics/motion-continuity-lab.scenario.json"):
             self.assertTrue((ROOT / name).is_file(), name)

@@ -6,21 +6,21 @@ Generated from canonical graph metadata; do not edit this index.
 
 resource.assets.composition-brief.schema · composition-brief.schema.json · catalog · engineering-reference
 
-Source: [resource.assets.composition-brief.schema](../resources/data/composition-brief.schema.json)
+Source: [resource.assets.composition-brief.schema](../resources/schemas/composition-brief.schema.json)
 
 
 ## resource-assets-design-brief-schema
 
 resource.assets.design-brief.schema · design-brief.schema.json · catalog · engineering-reference
 
-Source: [resource.assets.design-brief.schema](../resources/data/design-brief.schema.json)
+Source: [resource.assets.design-brief.schema](../resources/schemas/design-brief.schema.json)
 
 
 ## resource-assets-design-variant-options-example
 
 resource.assets.design-variant-options.example · design-variant-options.example.json · catalog · engineering-reference
 
-Source: [resource.assets.design-variant-options.example](../resources/data/design-variant-options.example.json)
+Source: [resource.assets.design-variant-options.example](../laboratory/fixtures/design-variant-options.example.json)
 
 
 ## resource-assets-product-experience-routes
@@ -41,7 +41,7 @@ Source: [resource.assets.task-center-reference-cases](../resources/data/task-cen
 
 resource.assets.task-center-run.schema · task-center-run.schema.json · catalog · engineering-reference
 
-Source: [resource.assets.task-center-run.schema](../resources/data/task-center-run.schema.json)
+Source: [resource.assets.task-center-run.schema](../resources/schemas/task-center-run.schema.json)
 
 
 ## resource-assets-task-center-layout-lab
@@ -197,21 +197,21 @@ Source: [resource.scripts.validate-task-center](../verification/tools/validate_t
 topic.design · design · topic · legacy-unreviewed
 
 - primary: [guide.design-first-production-workflow](../knowledge/guides/design-first-production-workflow.md)
-- related_to: [guide.design-craft-loop](../knowledge/guides/design-craft-loop.md), [guide.visual-critique-loop](../knowledge/guides/visual-critique-loop.md), [guide.aesthetic-authorship](../knowledge/guides/aesthetic-authorship.md), [guide.composition-first-design](../knowledge/guides/composition-first-design.md), [guide.perceptual-hierarchy-gate](../knowledge/guides/perceptual-hierarchy-gate.md), [guide.progressive-visual-refinement-gate](../knowledge/guides/progressive-visual-refinement-gate.md), [guide.project-design-hierarchy](../knowledge/guides/project-design-hierarchy.md), [guide.art-direction-critique](../knowledge/guides/art-direction-critique.md), [resource.scripts.preview-design-variants](../verification/tools/preview_design_variants.py), [resource.assets.design-variant-options.example](../resources/data/design-variant-options.example.json), [resource.scripts.validate-composition-brief](../verification/tools/validate_composition_brief.py), [resource.assets.composition-brief.schema](../resources/data/composition-brief.schema.json)
+- related_to: [guide.design-craft-loop](../knowledge/guides/design-craft-loop.md), [guide.visual-critique-loop](../knowledge/guides/visual-critique-loop.md), [guide.aesthetic-authorship](../knowledge/guides/aesthetic-authorship.md), [guide.composition-first-design](../knowledge/guides/composition-first-design.md), [guide.perceptual-hierarchy-gate](../knowledge/guides/perceptual-hierarchy-gate.md), [guide.progressive-visual-refinement-gate](../knowledge/guides/progressive-visual-refinement-gate.md), [guide.project-design-hierarchy](../knowledge/guides/project-design-hierarchy.md), [guide.art-direction-critique](../knowledge/guides/art-direction-critique.md), [resource.scripts.preview-design-variants](../verification/tools/preview_design_variants.py), [resource.assets.design-variant-options.example](../laboratory/fixtures/design-variant-options.example.json), [resource.scripts.validate-composition-brief](../verification/tools/validate_composition_brief.py), [resource.assets.composition-brief.schema](../resources/schemas/composition-brief.schema.json)
 
 ## topic-monitor
 
 topic.monitor · monitor · topic · legacy-unreviewed
 
 - primary: [guide.task-center-run-monitor-design](../knowledge/guides/task-center-run-monitor-design.md)
-- related_to: [guide.run-monitor-case](../knowledge/guides/run-monitor-case.md), [resource.scripts.validate-task-center](../verification/tools/validate_task_center.py), [resource.assets.task-center-run.schema](../resources/data/task-center-run.schema.json), [resource.assets.task-center-reference-cases](../resources/data/task-center-reference-cases.json), [resource.assets.task-center-layout-lab](../laboratory/diagnostics/task-center-layout-lab.html)
+- related_to: [guide.run-monitor-case](../knowledge/guides/run-monitor-case.md), [resource.scripts.validate-task-center](../verification/tools/validate_task_center.py), [resource.assets.task-center-run.schema](../resources/schemas/task-center-run.schema.json), [resource.assets.task-center-reference-cases](../resources/data/task-center-reference-cases.json), [resource.assets.task-center-layout-lab](../laboratory/diagnostics/task-center-layout-lab.html)
 
 ## topic-overview
 
 topic.overview · overview · topic · legacy-unreviewed
 
 - primary: [guide.design-discovery-interview](../knowledge/guides/design-discovery-interview.md)
-- related_to: [guide.product-experience-routing-gate](../knowledge/guides/product-experience-routing-gate.md), [guide.design-style-catalog](../knowledge/guides/design-style-catalog.md), [resource.scripts.feature-design-flow](../verification/tools/feature_design_flow.py), [resource.assets.design-brief.schema](../resources/data/design-brief.schema.json), [resource.assets.product-experience-routes](../resources/data/product-experience-routes.json)
+- related_to: [guide.product-experience-routing-gate](../knowledge/guides/product-experience-routing-gate.md), [guide.design-style-catalog](../knowledge/guides/design-style-catalog.md), [resource.scripts.feature-design-flow](../verification/tools/feature_design_flow.py), [resource.assets.design-brief.schema](../resources/schemas/design-brief.schema.json), [resource.assets.product-experience-routes](../resources/data/product-experience-routes.json)
 
 ## topic-workspace
 

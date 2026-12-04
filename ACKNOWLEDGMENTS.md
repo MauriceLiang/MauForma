@@ -10,7 +10,7 @@ MauForma is informed by generous public design and frontend engineering work. Sp
 
 ### Design Skills and methodology
 
-- [Scrolltide AI Studio](https://github.com/scrolltide/ai-studio-skill) — MIT-licensed scroll patterns and checkpoint capture, adapted for contextual design; [MIT notice](resources/data/scroll-patterns-mit-license.txt). Commercial builds and media are excluded.
+- [Scrolltide AI Studio](https://github.com/scrolltide/ai-studio-skill) — MIT-licensed scroll patterns and checkpoint capture, adapted for contextual design; [MIT notice](resources/references/scroll-patterns-mit-license.txt). Commercial builds and media are excluded.
 
 
 | Project | Lessons and inspiration |
@@ -48,7 +48,7 @@ MauForma 的设计方法离不开开放的设计知识、工具与社区实践�
 
 ### 设计 Skill 与方法论启发
 
-- [Scrolltide AI Studio](https://github.com/scrolltide/ai-studio-skill)：借鉴 MIT 授权的滚动实现和检查脚本，[许可声明](resources/data/scroll-patterns-mit-license.txt)。不分发其商业模板及素材。
+- [Scrolltide AI Studio](https://github.com/scrolltide/ai-studio-skill)：借鉴 MIT 授权的滚动实现和检查脚本，[许可声明](resources/references/scroll-patterns-mit-license.txt)。不分发其商业模板及素材。
 
 
 | 项目及作者 | 主要学习方向 |

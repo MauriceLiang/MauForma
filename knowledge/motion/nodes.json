@@ -691,7 +691,7 @@
       "type": "catalog",
       "domain": "motion",
       "title": "motion-rehearsal-scenario.example.json",
-      "path": "resources/data/motion-rehearsal-scenario.example.json",
+      "path": "laboratory/fixtures/motion-rehearsal-scenario.example.json",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}

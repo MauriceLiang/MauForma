@@ -9,7 +9,7 @@
 - **翻译范围**：原中文专项参考文档 83 份，原有英文文档 4 份，保留的中文语义核对文件 1 份。83 份的源 Git blob SHA 见下方索引，也存在 `resources/data/i18n-phase2-migration-inventory.json`。
 - **双语规范**：`knowledge/guides/semantic-boundaries.zh-CN.md` 与 `.en.md` 是 B01–B15 当前版本的两种表述；`resources/data/semantic-boundary-contract.json` 保存可机检的触发、必须、例外和禁止字段。
 - **翻译抽样锚点**：`resources/data/i18n-phase2-translation-contract.json` 包含 83 份文档的局部中文—英文短语配对。**短语存在性不是整句、整段或整篇语义等价的证明**，尤其不能把否定、授权、量化和例外压缩成关键词匹配。
-- **已记录的复核**：`resources/data/i18n-phase2-semantic-review.md` 记录第二轮有限范围检查及修复；结论只覆盖记录内核查项目，不自动涵盖未来修改或真实 Agent 行为。
+- **已记录的复核**：`resources/references/i18n-phase2-semantic-review.md` 记录第二轮有限范围检查及修复；结论只覆盖记录内核查项目，不自动涵盖未来修改或真实 Agent 行为。
 
 ### 规则优先级与回归基准
 

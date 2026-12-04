@@ -13,6 +13,7 @@ class LaboratoryCatalogTests(unittest.TestCase):
             self.assertNotEqual(row["status"],"curated")
         expected={p.relative_to(ROOT).as_posix() for p in (ROOT/"laboratory/diagnostics").glob("*.html") if not p.name.endswith(".template.html")}
         self.assertTrue(expected<={r["path"] for r in rows})
-        self.assertEqual({p.name for p in (ROOT/"resources/data").glob("*.html")},{"preview.template.html"})
+        self.assertFalse(list((ROOT/"resources/data").glob("*.html")))
+        self.assertTrue((ROOT/"resources/templates/preview.template.html").is_file())
         self.assertTrue(expected)
         self.assertEqual([r["id"] for r in rows if r["launch"]=="vite"],["glisse"])
