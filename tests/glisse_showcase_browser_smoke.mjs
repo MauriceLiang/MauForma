@@ -30,23 +30,22 @@ try{
   const off=await surface.screenshot({path:path.join(out,'calibration-off-'+width+'.png')});
   assert.notDeepEqual(on,off,'on and off should visibly differ on fixed calibration fixture; not a full optical quality score');
   await page.getByRole('switch',{name:'真实折射'}).click();
-  await page.getByText('切换透镜',{exact:true}).count(); // the actual button is named by aria-label
   await page.getByRole('button',{name:'切换透镜'}).click();
   assert.equal(await surface.evaluate(el=>el.classList.contains('lens')),true);
   await page.getByRole('button',{name:'切换透镜'}).click();
-  await page.getByText('Regular',{exact:true}).click();
+  await page.getByRole('radio',{name:'Regular',exact:true}).click();
   assert.equal(await surface.getAttribute('data-variant'),'regular');
   await page.getByRole('button',{name:'深色模式'}).click();
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await page.screenshot({path:path.join(out,'material-dark-'+width+'.png'),fullPage:true});
-  await page.getByText('组件交互',{exact:true}).click();
+  await page.getByRole('radio',{name:'组件交互',exact:true}).click();
   await page.getByRole('button',{name:'主要操作'}).click();
   assert.equal(await page.getByRole('status').textContent(),'已触发主要操作');
   await page.getByRole('textbox',{name:'名称'}).fill('MauForma');
   assert.equal(await page.getByRole('textbox',{name:'名称'}).inputValue(),'MauForma');
   const sw=page.getByRole('switch',{name:'示例开关'});const before=await sw.getAttribute('aria-checked');await sw.click();assert.notEqual(await sw.getAttribute('aria-checked'),before);
   await page.screenshot({path:path.join(out,'controls-'+width+'.png'),fullPage:true});
-  await page.getByText('导航与浮层',{exact:true}).click();
+  await page.getByRole('radio',{name:'导航与浮层',exact:true}).click();
   await page.getByRole('button',{name:'对话框',exact:true}).click();
   await page.getByText('移除本地示例？',{exact:true}).waitFor();
   await page.getByRole('button',{name:'取消',exact:true}).click();
