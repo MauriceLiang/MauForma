@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 from graph import compile_graph, read, retrieve
-from workflow import normalize, make_plan, initial_state, next_step, advance, rewind, mark_read, validate_catalogs
+from workflow import task_search, replan, make_plan, initial_state, next_step, advance, rewind, mark_read, validate_catalogs
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -17,6 +17,7 @@ def main():
     for cmd in ("search","plan"):
         pl=sub.add_parser(cmd);pl.add_argument("task",type=Path)
     st=sub.add_parser("init");st.add_argument("plan",type=Path)
+    rp=sub.add_parser("replan");rp.add_argument("plan",type=Path);rp.add_argument("state",type=Path);rp.add_argument("task",type=Path)
     for cmd in ("next","complete","rewind","read"):
         s=sub.add_parser(cmd);s.add_argument("plan",type=Path);s.add_argument("state",type=Path)
         if cmd in {"complete","rewind"}:s.add_argument("step")
@@ -43,7 +44,7 @@ def main():
                     if targets:print("- "+relation+": "+", ".join(label(k) for k in targets))
                 print()
             return 0
-        elif a.cmd=="search":result=retrieve(graph,normalize(read(a.task),graph))
+        elif a.cmd=="search":result=task_search(read(a.task),graph)
         elif a.cmd=="plan":result=make_plan(read(a.task),graph)
         else:
             plan=read(a.plan)
@@ -55,6 +56,7 @@ def main():
                 if a.cmd=="next":result=next_step(plan,state,graph)
                 elif a.cmd=="complete":result=advance(plan,state,graph,a.step,read(a.evidence))
                 elif a.cmd=="rewind":result=rewind(plan,state,a.step)
+                elif a.cmd=="replan":result=replan(plan,state,read(a.task),graph)
                 else:result=mark_read(plan,state,graph,a.ids)
         print(json.dumps(result,ensure_ascii=False,indent=2))
         return 0

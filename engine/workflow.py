@@ -15,11 +15,35 @@ def catalogs(root=ROOT):
         ("workflows/steps/catalog.json","steps"),
         ("workflows/modules/catalog.json","modules")))
 
+def suggest_templates(raw):
+    """Explicit context classification, never infer execution permission from free text."""
+    intent=raw.get("intent")
+    scope=raw.get("scope")
+    if intent not in {"create","redesign","refine","fix","component","motion","visual","review","fidelity"}:
+        raise ValueError("Before template selection, provide confirmed intent")
+    if scope not in {"product","page","local"}:raise ValueError("Confirm product, page or local scope")
+    chosen={"create":"product-creation" if scope=="product" else "page-creation",
+            "redesign":"product-redesign" if scope=="product" else "page-refinement",
+            "refine":"page-refinement" if scope!="local" else "localized-fix",
+            "fix":"localized-fix","component":"component-engineering","motion":"motion-engineering",
+            "visual":"visual-engineering","review":"design-audit","fidelity":"reference-fidelity"}[intent]
+    return [chosen]
+
+def task_search(raw,graph,root=ROOT):
+    raw=dict(raw)
+    choices=[raw["template"]] if "template" in raw else suggest_templates(raw)
+    raw["template"]=choices[0]
+    task=normalize(raw,graph,root)
+    return {**retrieve(graph,task),"suggested_templates":choices,"template_confirmed": "intent" not in raw,
+            "requires_agent_review":True}
+
 def normalize(raw,graph,root=ROOT):
     templates,_,_=catalogs(root);config=read(root/"core/architecture.json")
-    allowed={"template","query","signals","excluded","permissions","selected","observed","framework","mode","gpu","media","broad","ui"}
+    allowed={"intent","scope","template","query","signals","excluded","permissions","selected","observed","framework","mode","gpu","media","broad","ui"}
     if set(raw)-allowed:raise ValueError("Unknown task fields: "+str(sorted(set(raw)-allowed)))
     template=raw.get("template")
+    if "intent" in raw or "scope" in raw:
+        if template not in suggest_templates(raw):raise ValueError("Template conflicts with confirmed intent/scope")
     if template not in templates:raise ValueError("Choose an explicit workflow template")
     t=templates[template]
     query=raw.get("query","")
@@ -64,6 +88,10 @@ def make_plan(raw,graph,root=ROOT):
     templates,steps,modules=catalogs(root)
     t=templates[task["template"]]
     seq=list(t["steps"])
+    # Broad design branches share investigation and converge on one actual design decision.
+    branches=["composition-design","interaction-design","art-direction"]
+    if task["broad"] and "design" in seq:
+        at=seq.index("design");seq[at:at]=branches
     for cap in retrieval["selected"]:
         if cap not in modules:continue
         m=modules[cap]
@@ -75,6 +103,7 @@ def make_plan(raw,graph,root=ROOT):
         for name in m["steps"]:
             if name not in seq:seq.insert(pos,name);pos+=1
     plan=[]
+    specialist_steps={name for m in modules.values() for name in m["steps"]}
     for i,key in enumerate(seq):
         step=steps[key]
         ids=[]
@@ -87,7 +116,19 @@ def make_plan(raw,graph,root=ROOT):
         ids+=["topic."+x for x in step["topics"] if x not in task["excluded"] and "topic."+x not in retrieval["blocked"]]
         if key=="resources":ids+=retrieval["selected"]+retrieval["observed"]
         if key=="implement":ids+=retrieval["selected"]+retrieval["observed"]
-        plan.append({"id":key,"title":step["title"],"depends_on":[seq[i-1]] if i else [],"produces":step["produces"],
+        deps=[seq[i-1]] if i else []
+        if key in branches:
+            deps=[seq[seq.index(branches[0])-1]]
+        elif key=="design" and all(x in seq for x in branches):deps=branches[:]
+        elif key in specialist_steps and i and seq[i-1] in specialist_steps:
+            j=i-1
+            while j>=0 and seq[j] in specialist_steps:j-=1
+            deps=[seq[j]] if j>=0 else []
+        elif key=="resources" and i and seq[i-1] in specialist_steps:
+            j=i-1
+            while j>=0 and seq[j] in specialist_steps:j-=1
+            deps=seq[j+1:i]
+        plan.append({"id":key,"title":step["title"],"depends_on":deps,"produces":step["produces"],
                      "kind":step["kind"],"knowledge":list(dict.fromkeys(ids)),
                      "obligations":retrieval["verification"] if step["kind"]=="verification" and key=="verify" else []})
     result={"schema":1,"graph_revision":graph["revision"],"task":task,"retrieval":retrieval,"steps":plan,"edit_authorized":t["edit"]}
@@ -160,3 +201,15 @@ def mark_read(plan,state,graph,ids):
     allowed={x["id"] for x in available.get("read_now",[])}
     if not ids or set(ids)-allowed:raise ValueError("Mark only current reading batch after actually reading")
     return {**state,"loaded":list(dict.fromkeys([*state["loaded"],*ids]))}
+
+
+def replan(old,state,raw,graph,root=ROOT):
+    validate_state(old,state)
+    fresh=make_plan(raw,graph,root)
+    a=dict(old["task"]);b=dict(fresh["task"])
+    for item in (a,b):item.pop("selected",None);item.pop("observed",None)
+    new=initial_state(fresh)
+    if old["graph_revision"]==fresh["graph_revision"] and a==b:
+        new["loaded"]=state["loaded"][:]
+        if "investigate" in state["completed"]:new["completed"]["investigate"]=state["completed"]["investigate"]
+    return {"plan":fresh,"state":new,"invalidated":[k for k in state["completed"] if k not in new["completed"]]}

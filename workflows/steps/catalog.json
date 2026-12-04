@@ -143,6 +143,41 @@
       ],
       "topics": [],
       "kind": "delivery"
+    },
+    "composition-design": {
+      "title": "Map actual content and compare compositions",
+      "produces": [
+        "composition-plan"
+      ],
+      "topics": [
+        "layout",
+        "spacing",
+        "craft"
+      ],
+      "kind": "work"
+    },
+    "interaction-design": {
+      "title": "Design task paths, state and recovery",
+      "produces": [
+        "interaction-plan"
+      ],
+      "topics": [
+        "interaction",
+        "workspace",
+        "navigation"
+      ],
+      "kind": "work"
+    },
+    "art-direction": {
+      "title": "Choose product-specific hierarchy, typography, palette and material",
+      "produces": [
+        "art-direction"
+      ],
+      "topics": [
+        "visual",
+        "craft"
+      ],
+      "kind": "work"
     }
   }
 }

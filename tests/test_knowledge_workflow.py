@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"engine"))
 from graph import compile_graph,retrieve,node_resources
-from workflow import normalize,make_plan,initial_state,next_step,mark_read,advance,rewind,validate_catalogs
+from workflow import task_search,replan,normalize,make_plan,initial_state,next_step,mark_read,advance,rewind,validate_catalogs
 
 class KnowledgeWorkflowTests(unittest.TestCase):
     @classmethod
@@ -17,6 +17,16 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         task={"template":"page-refinement","query":"Improve layout and liquid glass","signals":["layout"],"framework":"react","mode":"Operate"}
         task.update(changes)
         return make_plan(task,self.graph)
+
+    def test_search_before_template_and_design_join(self):
+        result=task_search({"intent":"refine","scope":"page","query":"layout","signals":["layout"]},self.graph)
+        self.assertEqual(result["suggested_templates"],["page-refinement"])
+        self.assertFalse(result["template_confirmed"])
+        p=self.plan(signals=["layout","optics","continuity"],permissions=["optics"],selected=["capability.optics","capability.continuity"])
+        steps={s["id"]:s for s in p["steps"]}
+        self.assertEqual(set(steps["design"]["depends_on"]),{"composition-design","interaction-design","art-direction"})
+        self.assertEqual(set(steps["resources"]["depends_on"]),{"optics-design","motion-design"})
+        self.assertEqual(steps["optics-design"]["depends_on"],steps["motion-design"]["depends_on"])
 
     def test_complete_migration_and_backlinks(self):
         self.assertTrue(validate_catalogs(self.graph))
