@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-TYPES={"guide","topic","policy","principle","rule","method","pattern","technique","capability","reference","implementation","study","verification","repository-check"}
+TYPES={"guide","topic","policy","principle","rule","method","pattern","technique","capability","reference","implementation","study","verification","repository-check","tool","catalog","template","diagnostic"}
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -43,7 +43,7 @@ def compile_graph(root=ROOT,check_compatibility=True):
                 raise ValueError("Unknown permission: "+key)
             if set(n.get("frameworks",[]))-set(config["frameworks"]):
                 raise ValueError("Unknown framework: "+key)
-            if n["type"] in {"guide","reference","implementation","study","verification","repository-check"} and not n.get("path"):
+            if n["type"] in {"guide","reference","implementation","study","verification","repository-check","tool","catalog","template","diagnostic"} and not n.get("path"):
                 raise ValueError("Missing resource path: "+key)
             if n.get("path"):
                 p=root/n["path"]
@@ -210,7 +210,7 @@ def find_resources(graph,query,task,limit=8):
     if not query.strip():raise ValueError("Resource query required")
     q=query.casefold().strip();hits=[]
     for key,n in graph["nodes"].items():
-        if n["type"] not in {"implementation","reference","study"}:continue
+        if n["type"] not in {"implementation","reference","study","tool","catalog","template","diagnostic"}:continue
         labels=[key,n["title"],*n.get("aliases",[]),*n.get("facets",[])]
         score=max([100 if q==x.casefold() else 10+len(x) if match(q,x) else 0 for x in labels],default=0)
         if score:

@@ -176,7 +176,8 @@
         ],
         "related_to": [
           "guide.glisse-component-reference",
-          "guide.visual-tech-selection-12"
+          "guide.visual-tech-selection-12",
+          "resource.scripts.validate-liquid-glass"
         ],
         "verified_by": [
           "resource.scripts.validate-glisse-vendor",
@@ -941,6 +942,16 @@
         ]
       },
       "authority": "optional-resource"
+    },
+    {
+      "id": "resource.scripts.validate-liquid-glass",
+      "type": "tool",
+      "domain": "materials",
+      "title": "validate_liquid_glass.py",
+      "path": "scripts/validate_liquid_glass.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
     }
   ]
 }

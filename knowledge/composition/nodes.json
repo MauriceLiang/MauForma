@@ -208,7 +208,12 @@
         "related_to": [
           "guide.title-prefix-role-gate",
           "guide.page-header-antipatterns",
-          "guide.typography-hierarchy"
+          "guide.typography-hierarchy",
+          "resource.scripts.audit-readability",
+          "resource.scripts.validate-page-header-copy",
+          "resource.assets.page-header-copy-cases",
+          "resource.assets.page-header-antipattern-gallery",
+          "resource.assets.typography-role-guidelines"
         ],
         "verified_by": [
           "guide.title-prefix-role-gate",
@@ -264,7 +269,18 @@
           "guide.whitespace-and-surface-composition",
           "guide.surface-architecture-gate",
           "guide.page-density-and-content-priority",
-          "guide.overview-density-case"
+          "guide.overview-density-case",
+          "resource.scripts.audit-page-composition",
+          "resource.scripts.audit-regional-composition",
+          "resource.scripts.audit-information-necessity",
+          "resource.scripts.validate-page-content-plan",
+          "resource.scripts.validate-surface-control",
+          "resource.assets.page-density-profiles",
+          "resource.assets.page-content-plan.schema",
+          "resource.assets.surface-control-patterns",
+          "resource.assets.composition-layout-lab",
+          "resource.assets.page-density-lab",
+          "resource.assets.surface-control-layout-lab"
         ],
         "verified_by": [
           "resource.scripts.audit-regional-composition",
@@ -302,11 +318,260 @@
         "related_to": [
           "guide.grid-alignment-and-viewport-safety",
           "guide.spacing-regression-protection-gate",
-          "guide.grid-alignment-case"
+          "guide.grid-alignment-case",
+          "resource.scripts.validate-spacing-rhythm",
+          "resource.scripts.audit-spacing-rhythm",
+          "resource.scripts.audit-panel-spacing",
+          "resource.scripts.validate-layout-integrity",
+          "resource.assets.spacing-rhythm-patterns",
+          "resource.assets.spacing-rhythm-lab",
+          "resource.assets.layout-integrity.schema",
+          "resource.assets.layout-integrity-patterns",
+          "resource.assets.grid-and-viewport-lab"
         ]
       },
       "maturity": "legacy-unreviewed",
       "authority": "retrieval-only"
+    },
+    {
+      "id": "resource.scripts.audit-page-composition",
+      "type": "tool",
+      "domain": "composition",
+      "title": "audit_page_composition.mjs",
+      "path": "scripts/audit_page_composition.mjs",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.audit-information-necessity",
+      "type": "tool",
+      "domain": "composition",
+      "title": "audit_information_necessity.mjs",
+      "path": "scripts/audit_information_necessity.mjs",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-page-content-plan",
+      "type": "tool",
+      "domain": "composition",
+      "title": "validate_page_content_plan.py",
+      "path": "scripts/validate_page_content_plan.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-surface-control",
+      "type": "tool",
+      "domain": "composition",
+      "title": "validate_surface_control.py",
+      "path": "scripts/validate_surface_control.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.page-density-profiles",
+      "type": "catalog",
+      "domain": "composition",
+      "title": "page-density-profiles.json",
+      "path": "assets/page-density-profiles.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.page-content-plan.schema",
+      "type": "catalog",
+      "domain": "composition",
+      "title": "page-content-plan.schema.json",
+      "path": "assets/page-content-plan.schema.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.surface-control-patterns",
+      "type": "catalog",
+      "domain": "composition",
+      "title": "surface-control-patterns.json",
+      "path": "assets/surface-control-patterns.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.composition-layout-lab",
+      "type": "diagnostic",
+      "domain": "composition",
+      "title": "composition-layout-lab.html",
+      "path": "assets/composition-layout-lab.html",
+      "maturity": "review-required",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.page-density-lab",
+      "type": "diagnostic",
+      "domain": "composition",
+      "title": "page-density-lab.html",
+      "path": "assets/page-density-lab.html",
+      "maturity": "review-required",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.surface-control-layout-lab",
+      "type": "diagnostic",
+      "domain": "composition",
+      "title": "surface-control-layout-lab.html",
+      "path": "assets/surface-control-layout-lab.html",
+      "maturity": "review-required",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.audit-readability",
+      "type": "tool",
+      "domain": "composition",
+      "title": "audit_readability.py",
+      "path": "scripts/audit_readability.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-page-header-copy",
+      "type": "tool",
+      "domain": "composition",
+      "title": "validate_page_header_copy.py",
+      "path": "scripts/validate_page_header_copy.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.page-header-copy-cases",
+      "type": "catalog",
+      "domain": "composition",
+      "title": "page-header-copy-cases.json",
+      "path": "assets/page-header-copy-cases.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.page-header-antipattern-gallery",
+      "type": "diagnostic",
+      "domain": "composition",
+      "title": "page-header-antipattern-gallery.html",
+      "path": "assets/page-header-antipattern-gallery.html",
+      "maturity": "review-required",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.typography-role-guidelines",
+      "type": "catalog",
+      "domain": "composition",
+      "title": "typography-role-guidelines.json",
+      "path": "assets/typography-role-guidelines.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-spacing-rhythm",
+      "type": "tool",
+      "domain": "composition",
+      "title": "validate_spacing_rhythm.py",
+      "path": "scripts/validate_spacing_rhythm.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.audit-spacing-rhythm",
+      "type": "tool",
+      "domain": "composition",
+      "title": "audit_spacing_rhythm.mjs",
+      "path": "scripts/audit_spacing_rhythm.mjs",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.audit-panel-spacing",
+      "type": "tool",
+      "domain": "composition",
+      "title": "audit_panel_spacing.mjs",
+      "path": "scripts/audit_panel_spacing.mjs",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-layout-integrity",
+      "type": "tool",
+      "domain": "composition",
+      "title": "validate_layout_integrity.py",
+      "path": "scripts/validate_layout_integrity.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.spacing-rhythm-patterns",
+      "type": "catalog",
+      "domain": "composition",
+      "title": "spacing-rhythm-patterns.json",
+      "path": "assets/spacing-rhythm-patterns.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.spacing-rhythm-lab",
+      "type": "diagnostic",
+      "domain": "composition",
+      "title": "spacing-rhythm-lab.html",
+      "path": "assets/spacing-rhythm-lab.html",
+      "maturity": "review-required",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.layout-integrity.schema",
+      "type": "catalog",
+      "domain": "composition",
+      "title": "layout-integrity.schema.json",
+      "path": "assets/layout-integrity.schema.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.layout-integrity-patterns",
+      "type": "catalog",
+      "domain": "composition",
+      "title": "layout-integrity-patterns.json",
+      "path": "assets/layout-integrity-patterns.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.grid-and-viewport-lab",
+      "type": "diagnostic",
+      "domain": "composition",
+      "title": "grid-and-viewport-lab.html",
+      "path": "assets/grid-and-viewport-lab.html",
+      "maturity": "review-required",
+      "authority": "optional-resource",
+      "relations": {}
     }
   ]
 }

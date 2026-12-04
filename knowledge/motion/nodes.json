@@ -454,7 +454,10 @@
           "guide.motion-craft-and-continuity",
           "guide.motion-consent-experience-gate",
           "guide.motion-rehearsal-and-evidence",
-          "guide.animation-engine-selection"
+          "guide.animation-engine-selection",
+          "resource.assets.continuity-graph.example",
+          "resource.assets.motion-continuity-lab",
+          "resource.assets.motion-continuity-lab.scenario"
         ],
         "verified_by": [
           "resource.scripts.validate-continuity-graph",
@@ -493,7 +496,10 @@
           "guide.animejs-easing-complete",
           "guide.animejs-official-capabilities",
           "guide.animation-engine-extension",
-          "guide.creative-component-libraries"
+          "guide.creative-component-libraries",
+          "resource.assets.motion-gallery",
+          "resource.assets.creative-effects-gallery",
+          "resource.assets.preview"
         ]
       },
       "maturity": "legacy-unreviewed",
@@ -535,7 +541,15 @@
           "guide.motion-and-interaction",
           "guide.motion-governance",
           "guide.animation-integration-lifecycle",
-          "reference.motion-recipes"
+          "reference.motion-recipes",
+          "resource.scripts.validate-component-motion",
+          "resource.scripts.validate-motion-decision",
+          "resource.scripts.validate-motion-catalog",
+          "resource.assets.component-motion-patterns",
+          "resource.assets.motion-decision-patterns",
+          "resource.assets.component-motion-lab",
+          "resource.assets.motion-choice-layout-lab",
+          "resource.assets.motion-rehearsal-scenario.example"
         ],
         "verified_by": [
           "guide.motion-consent-experience-gate",
@@ -581,11 +595,195 @@
           "guide.scroll-patterns.reel",
           "guide.scroll-patterns.reveals",
           "guide.scroll-patterns.type",
-          "guide.scroll-patterns.video-hero"
+          "guide.scroll-patterns.video-hero",
+          "resource.scripts.scrollshot",
+          "resource.scripts.audit-scroll-performance",
+          "resource.scripts.generate-creative-media",
+          "resource.assets.measured-design-heuristics"
         ]
       },
       "maturity": "legacy-unreviewed",
       "authority": "retrieval-only"
+    },
+    {
+      "id": "resource.scripts.validate-component-motion",
+      "type": "tool",
+      "domain": "motion",
+      "title": "validate_component_motion.py",
+      "path": "scripts/validate_component_motion.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-motion-decision",
+      "type": "tool",
+      "domain": "motion",
+      "title": "validate_motion_decision.py",
+      "path": "scripts/validate_motion_decision.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-motion-catalog",
+      "type": "tool",
+      "domain": "motion",
+      "title": "validate_motion_catalog.py",
+      "path": "scripts/validate_motion_catalog.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.component-motion-patterns",
+      "type": "catalog",
+      "domain": "motion",
+      "title": "component-motion-patterns.json",
+      "path": "assets/component-motion-patterns.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.motion-decision-patterns",
+      "type": "catalog",
+      "domain": "motion",
+      "title": "motion-decision-patterns.json",
+      "path": "assets/motion-decision-patterns.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.component-motion-lab",
+      "type": "diagnostic",
+      "domain": "motion",
+      "title": "component-motion-lab.html",
+      "path": "assets/component-motion-lab.html",
+      "maturity": "review-required",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.motion-choice-layout-lab",
+      "type": "diagnostic",
+      "domain": "motion",
+      "title": "motion-choice-layout-lab.html",
+      "path": "assets/motion-choice-layout-lab.html",
+      "maturity": "review-required",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.motion-rehearsal-scenario.example",
+      "type": "catalog",
+      "domain": "motion",
+      "title": "motion-rehearsal-scenario.example.json",
+      "path": "assets/motion-rehearsal-scenario.example.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.continuity-graph.example",
+      "type": "catalog",
+      "domain": "motion",
+      "title": "continuity-graph.example.json",
+      "path": "assets/continuity-graph.example.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.motion-continuity-lab",
+      "type": "diagnostic",
+      "domain": "motion",
+      "title": "motion-continuity-lab.html",
+      "path": "assets/motion-continuity-lab.html",
+      "maturity": "review-required",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.motion-continuity-lab.scenario",
+      "type": "catalog",
+      "domain": "motion",
+      "title": "motion-continuity-lab.scenario.json",
+      "path": "assets/motion-continuity-lab.scenario.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.motion-gallery",
+      "type": "diagnostic",
+      "domain": "motion",
+      "title": "motion-gallery.html",
+      "path": "assets/motion-gallery.html",
+      "maturity": "review-required",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.creative-effects-gallery",
+      "type": "diagnostic",
+      "domain": "motion",
+      "title": "creative-effects-gallery.html",
+      "path": "assets/creative-effects-gallery.html",
+      "maturity": "review-required",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.preview",
+      "type": "diagnostic",
+      "domain": "motion",
+      "title": "preview.html",
+      "path": "assets/preview.html",
+      "maturity": "review-required",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.scrollshot",
+      "type": "tool",
+      "domain": "motion",
+      "title": "scrollshot.mjs",
+      "path": "scripts/scrollshot.mjs",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.audit-scroll-performance",
+      "type": "tool",
+      "domain": "motion",
+      "title": "audit_scroll_performance.mjs",
+      "path": "scripts/audit_scroll_performance.mjs",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.generate-creative-media",
+      "type": "tool",
+      "domain": "motion",
+      "title": "generate_creative_media.mjs",
+      "path": "scripts/generate_creative_media.mjs",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.measured-design-heuristics",
+      "type": "catalog",
+      "domain": "motion",
+      "title": "measured-design-heuristics.json",
+      "path": "assets/measured-design-heuristics.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
     }
   ]
 }

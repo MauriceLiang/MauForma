@@ -671,7 +671,12 @@
         ],
         "related_to": [
           "guide.comparison-page-design",
-          "guide.comparison-ux-case"
+          "guide.comparison-ux-case",
+          "resource.scripts.validate-comparison-contract",
+          "resource.scripts.audit-comparison-ui",
+          "resource.assets.comparison-contract.schema",
+          "resource.assets.comparison-reference-cases",
+          "resource.assets.comparison-layout-lab"
         ]
       },
       "maturity": "legacy-unreviewed",
@@ -711,7 +716,11 @@
         "related_to": [
           "guide.art-direction-critique",
           "guide.composition-first-design",
-          "reference.external-design-cases"
+          "reference.external-design-cases",
+          "resource.scripts.search-design-studies",
+          "resource.assets.design-study-catalog",
+          "resource.scripts.validate-design-craft",
+          "resource.scripts.validate-visual-priority"
         ]
       },
       "maturity": "legacy-unreviewed",
@@ -744,7 +753,9 @@
           "guide.visual-tech-selection-12",
           "guide.measured-design-heuristics",
           "guide.full-source-handoff",
-          "guide.scroll-performance-evidence"
+          "guide.scroll-performance-evidence",
+          "resource.scripts.search-creative-scenes",
+          "resource.assets.creative-scene-catalog"
         ]
       },
       "maturity": "legacy-unreviewed",
@@ -772,7 +783,11 @@
           "guide.icon-art-direction-gate"
         ],
         "related_to": [
-          "guide.component-craft-gate"
+          "guide.component-craft-gate",
+          "resource.scripts.validate-icon-curation",
+          "resource.scripts.audit-icon-consistency",
+          "resource.assets.icon-curation-patterns",
+          "resource.assets.icon-art-direction-lab"
         ]
       },
       "maturity": "legacy-unreviewed",
@@ -802,7 +817,10 @@
         ],
         "related_to": [
           "guide.design-dna-protocol",
-          "guide.external-design-case-library"
+          "guide.external-design-case-library",
+          "resource.scripts.search-design-cases",
+          "resource.scripts.extract-design-dna",
+          "resource.scripts.validate-design-reference"
         ]
       },
       "maturity": "legacy-unreviewed",
@@ -842,11 +860,280 @@
           "guide.clean-enterprise-design",
           "guide.typography-hierarchy",
           "guide.icon-art-direction-gate",
-          "reference.style-knowledge"
+          "reference.style-knowledge",
+          "resource.scripts.search-design-knowledge",
+          "resource.scripts.search-visual-tech",
+          "resource.scripts.validate-visual-priority",
+          "resource.scripts.generate-themes",
+          "resource.assets.visual-tech-catalog",
+          "resource.assets.visual-priority-patterns",
+          "resource.assets.theme-presets",
+          "resource.assets.themes",
+          "resource.assets.typography-reading-lab"
         ]
       },
       "maturity": "legacy-unreviewed",
       "authority": "retrieval-only"
+    },
+    {
+      "id": "resource.scripts.search-design-knowledge",
+      "type": "tool",
+      "domain": "visual",
+      "title": "search_design_knowledge.py",
+      "path": "scripts/search_design_knowledge.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.search-visual-tech",
+      "type": "tool",
+      "domain": "visual",
+      "title": "search_visual_tech.py",
+      "path": "scripts/search_visual_tech.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-visual-priority",
+      "type": "tool",
+      "domain": "visual",
+      "title": "validate_visual_priority.py",
+      "path": "scripts/validate_visual_priority.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.generate-themes",
+      "type": "tool",
+      "domain": "visual",
+      "title": "generate_themes.py",
+      "path": "scripts/generate_themes.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.visual-tech-catalog",
+      "type": "catalog",
+      "domain": "visual",
+      "title": "visual-tech-catalog.json",
+      "path": "assets/visual-tech-catalog.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.visual-priority-patterns",
+      "type": "catalog",
+      "domain": "visual",
+      "title": "visual-priority-patterns.json",
+      "path": "assets/visual-priority-patterns.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.theme-presets",
+      "type": "catalog",
+      "domain": "visual",
+      "title": "theme-presets.json",
+      "path": "assets/theme-presets.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.themes",
+      "type": "template",
+      "domain": "visual",
+      "title": "themes.css",
+      "path": "assets/themes.css",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.typography-reading-lab",
+      "type": "diagnostic",
+      "domain": "visual",
+      "title": "typography-reading-lab.html",
+      "path": "assets/typography-reading-lab.html",
+      "maturity": "review-required",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-icon-curation",
+      "type": "tool",
+      "domain": "visual",
+      "title": "validate_icon_curation.py",
+      "path": "scripts/validate_icon_curation.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.audit-icon-consistency",
+      "type": "tool",
+      "domain": "visual",
+      "title": "audit_icon_consistency.mjs",
+      "path": "scripts/audit_icon_consistency.mjs",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.icon-curation-patterns",
+      "type": "catalog",
+      "domain": "visual",
+      "title": "icon-curation-patterns.json",
+      "path": "assets/icon-curation-patterns.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.icon-art-direction-lab",
+      "type": "diagnostic",
+      "domain": "visual",
+      "title": "icon-art-direction-lab.html",
+      "path": "assets/icon-art-direction-lab.html",
+      "maturity": "review-required",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-comparison-contract",
+      "type": "tool",
+      "domain": "visual",
+      "title": "validate_comparison_contract.py",
+      "path": "scripts/validate_comparison_contract.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.audit-comparison-ui",
+      "type": "tool",
+      "domain": "visual",
+      "title": "audit_comparison_ui.mjs",
+      "path": "scripts/audit_comparison_ui.mjs",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.comparison-contract.schema",
+      "type": "catalog",
+      "domain": "visual",
+      "title": "comparison-contract.schema.json",
+      "path": "assets/comparison-contract.schema.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.comparison-reference-cases",
+      "type": "catalog",
+      "domain": "visual",
+      "title": "comparison-reference-cases.json",
+      "path": "assets/comparison-reference-cases.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.comparison-layout-lab",
+      "type": "diagnostic",
+      "domain": "visual",
+      "title": "comparison-layout-lab.html",
+      "path": "assets/comparison-layout-lab.html",
+      "maturity": "review-required",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.search-creative-scenes",
+      "type": "tool",
+      "domain": "visual",
+      "title": "search_creative_scenes.py",
+      "path": "scripts/search_creative_scenes.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.creative-scene-catalog",
+      "type": "catalog",
+      "domain": "visual",
+      "title": "creative-scene-catalog.json",
+      "path": "assets/creative-scene-catalog.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.search-design-cases",
+      "type": "tool",
+      "domain": "visual",
+      "title": "search_design_cases.py",
+      "path": "scripts/search_design_cases.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.extract-design-dna",
+      "type": "tool",
+      "domain": "visual",
+      "title": "extract_design_dna.mjs",
+      "path": "scripts/extract_design_dna.mjs",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-design-reference",
+      "type": "tool",
+      "domain": "visual",
+      "title": "validate_design_reference.py",
+      "path": "scripts/validate_design_reference.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.search-design-studies",
+      "type": "tool",
+      "domain": "visual",
+      "title": "search_design_studies.py",
+      "path": "scripts/search_design_studies.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.design-study-catalog",
+      "type": "catalog",
+      "domain": "visual",
+      "title": "design-study-catalog.json",
+      "path": "assets/design-study-catalog.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-design-craft",
+      "type": "tool",
+      "domain": "visual",
+      "title": "validate_design_craft.py",
+      "path": "scripts/validate_design_craft.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
     }
   ]
 }

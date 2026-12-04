@@ -217,7 +217,11 @@
           "guide.perceptual-hierarchy-gate",
           "guide.progressive-visual-refinement-gate",
           "guide.project-design-hierarchy",
-          "guide.art-direction-critique"
+          "guide.art-direction-critique",
+          "resource.scripts.preview-design-variants",
+          "resource.assets.design-variant-options.example",
+          "resource.scripts.validate-composition-brief",
+          "resource.assets.composition-brief.schema"
         ]
       },
       "maturity": "legacy-unreviewed",
@@ -247,7 +251,11 @@
           "guide.task-center-run-monitor-design"
         ],
         "related_to": [
-          "guide.run-monitor-case"
+          "guide.run-monitor-case",
+          "resource.scripts.validate-task-center",
+          "resource.assets.task-center-run.schema",
+          "resource.assets.task-center-reference-cases",
+          "resource.assets.task-center-layout-lab"
         ]
       },
       "maturity": "legacy-unreviewed",
@@ -277,7 +285,10 @@
         ],
         "related_to": [
           "guide.product-experience-routing-gate",
-          "guide.design-style-catalog"
+          "guide.design-style-catalog",
+          "resource.scripts.feature-design-flow",
+          "resource.assets.design-brief.schema",
+          "resource.assets.product-experience-routes"
         ]
       },
       "maturity": "legacy-unreviewed",
@@ -315,11 +326,132 @@
         ],
         "related_to": [
           "guide.workspace-component-refinement",
-          "guide.product-experience-routing-gate"
+          "guide.product-experience-routing-gate",
+          "resource.scripts.audit-control-consistency"
         ]
       },
       "maturity": "legacy-unreviewed",
       "authority": "retrieval-only"
+    },
+    {
+      "id": "resource.scripts.feature-design-flow",
+      "type": "tool",
+      "domain": "product",
+      "title": "feature_design_flow.py",
+      "path": "scripts/feature_design_flow.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.design-brief.schema",
+      "type": "catalog",
+      "domain": "product",
+      "title": "design-brief.schema.json",
+      "path": "assets/design-brief.schema.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.product-experience-routes",
+      "type": "catalog",
+      "domain": "product",
+      "title": "product-experience-routes.json",
+      "path": "assets/product-experience-routes.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.preview-design-variants",
+      "type": "tool",
+      "domain": "product",
+      "title": "preview_design_variants.py",
+      "path": "scripts/preview_design_variants.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.design-variant-options.example",
+      "type": "catalog",
+      "domain": "product",
+      "title": "design-variant-options.example.json",
+      "path": "assets/design-variant-options.example.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-composition-brief",
+      "type": "tool",
+      "domain": "product",
+      "title": "validate_composition_brief.py",
+      "path": "scripts/validate_composition_brief.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.composition-brief.schema",
+      "type": "catalog",
+      "domain": "product",
+      "title": "composition-brief.schema.json",
+      "path": "assets/composition-brief.schema.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.audit-control-consistency",
+      "type": "tool",
+      "domain": "product",
+      "title": "audit_control_consistency.mjs",
+      "path": "scripts/audit_control_consistency.mjs",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-task-center",
+      "type": "tool",
+      "domain": "product",
+      "title": "validate_task_center.py",
+      "path": "scripts/validate_task_center.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.task-center-run.schema",
+      "type": "catalog",
+      "domain": "product",
+      "title": "task-center-run.schema.json",
+      "path": "assets/task-center-run.schema.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.task-center-reference-cases",
+      "type": "catalog",
+      "domain": "product",
+      "title": "task-center-reference-cases.json",
+      "path": "assets/task-center-reference-cases.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.task-center-layout-lab",
+      "type": "diagnostic",
+      "domain": "product",
+      "title": "task-center-layout-lab.html",
+      "path": "assets/task-center-layout-lab.html",
+      "maturity": "review-required",
+      "authority": "optional-resource",
+      "relations": {}
     }
   ]
 }

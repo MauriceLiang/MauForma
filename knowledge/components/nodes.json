@@ -119,7 +119,14 @@
           "guide.enterprise-ui-library-guide",
           "guide.component-first",
           "guide.component-craft-gate",
-          "guide.control-geometry-gate"
+          "guide.control-geometry-gate",
+          "resource.scripts.validate-component-library-first",
+          "resource.scripts.init-design-system",
+          "resource.scripts.validate-design-system",
+          "resource.assets.components",
+          "resource.assets.web-tokens",
+          "resource.assets.desktop-tokens",
+          "resource.assets.component-contracts"
         ],
         "verified_by": [
           "guide.component-consistency-and-selection-gate",
@@ -160,7 +167,9 @@
           "guide.component-library-first-gate",
           "guide.control-geometry-gate",
           "guide.component-craft-gate",
-          "guide.component-consistency-and-selection-gate"
+          "guide.component-consistency-and-selection-gate",
+          "resource.scripts.validate-settings-form-layout",
+          "resource.assets.settings-form-layout-cases"
         ],
         "verified_by": [
           "guide.settings-form-layout-gate",
@@ -170,6 +179,86 @@
       },
       "maturity": "legacy-unreviewed",
       "authority": "retrieval-only"
+    },
+    {
+      "id": "resource.scripts.validate-settings-form-layout",
+      "type": "tool",
+      "domain": "components",
+      "title": "validate_settings_form_layout.py",
+      "path": "scripts/validate_settings_form_layout.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.settings-form-layout-cases",
+      "type": "catalog",
+      "domain": "components",
+      "title": "settings-form-layout-cases.json",
+      "path": "assets/settings-form-layout-cases.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-component-library-first",
+      "type": "tool",
+      "domain": "components",
+      "title": "validate_component_library_first.py",
+      "path": "scripts/validate_component_library_first.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.init-design-system",
+      "type": "tool",
+      "domain": "components",
+      "title": "init_design_system.py",
+      "path": "scripts/init_design_system.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-design-system",
+      "type": "tool",
+      "domain": "components",
+      "title": "validate_design_system.py",
+      "path": "scripts/validate_design_system.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.components",
+      "type": "template",
+      "domain": "components",
+      "title": "components.css",
+      "path": "assets/components.css",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.web-tokens",
+      "type": "template",
+      "domain": "components",
+      "title": "web-tokens.css",
+      "path": "assets/web-tokens.css",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.desktop-tokens",
+      "type": "template",
+      "domain": "components",
+      "title": "desktop-tokens.css",
+      "path": "assets/desktop-tokens.css",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
     }
   ]
 }

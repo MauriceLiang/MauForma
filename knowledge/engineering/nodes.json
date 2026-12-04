@@ -259,7 +259,8 @@
           "guide.figma-fidelity-workflow"
         ],
         "related_to": [
-          "guide.component-library-first-gate"
+          "guide.component-library-first-gate",
+          "resource.scripts.validate-design-reference"
         ]
       },
       "maturity": "legacy-unreviewed",
@@ -291,7 +292,8 @@
           "guide.vue-component-engineering",
           "guide.framework-vue-nuxt",
           "guide.framework-react-next",
-          "guide.framework-other-web"
+          "guide.framework-other-web",
+          "resource.assets.framework-decision"
         ]
       },
       "maturity": "legacy-unreviewed",
@@ -319,7 +321,8 @@
         ],
         "related_to": [
           "guide.agent-team-handoff",
-          "guide.skill-gap-workflows"
+          "guide.skill-gap-workflows",
+          "resource.scripts.export-source-handoff"
         ]
       },
       "maturity": "legacy-unreviewed",
@@ -346,11 +349,75 @@
           "guide.skill-gap-workflows"
         ],
         "related_to": [
-          "guide.ai-frontend-prompt-policy"
+          "guide.ai-frontend-prompt-policy",
+          "resource.scripts.check-design-drift",
+          "resource.scripts.plan-ui-hardening",
+          "resource.scripts.generate-preview",
+          "resource.assets.preview.template"
         ]
       },
       "maturity": "legacy-unreviewed",
       "authority": "retrieval-only"
+    },
+    {
+      "id": "resource.assets.framework-decision",
+      "type": "catalog",
+      "domain": "engineering",
+      "title": "framework-decision.json",
+      "path": "assets/framework-decision.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.export-source-handoff",
+      "type": "tool",
+      "domain": "engineering",
+      "title": "export_source_handoff.py",
+      "path": "scripts/export_source_handoff.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.check-design-drift",
+      "type": "tool",
+      "domain": "engineering",
+      "title": "check_design_drift.py",
+      "path": "scripts/check_design_drift.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.plan-ui-hardening",
+      "type": "tool",
+      "domain": "engineering",
+      "title": "plan_ui_hardening.py",
+      "path": "scripts/plan_ui_hardening.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.generate-preview",
+      "type": "tool",
+      "domain": "engineering",
+      "title": "generate_preview.py",
+      "path": "scripts/generate_preview.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.preview.template",
+      "type": "diagnostic",
+      "domain": "engineering",
+      "title": "preview.template.html",
+      "path": "assets/preview.template.html",
+      "maturity": "review-required",
+      "authority": "optional-resource",
+      "relations": {}
     }
   ]
 }
