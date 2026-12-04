@@ -37,6 +37,9 @@ def compile_graph(root=ROOT):
                 p=root/n["path"]
                 if not p.resolve().is_relative_to(root.resolve()) or not p.is_file():
                     raise ValueError("Missing/unsafe resource: "+n["path"])
+            for relpath in n.get("source_files",[]):
+                p=root/relpath
+                if not p.resolve().is_relative_to(root.resolve()) or not p.is_file():raise ValueError("Missing/unsafe source file: "+relpath)
             if n["type"] in {"policy","principle","rule"} and n.get("scope") not in {"global","ui","broad","conditional","capability"}:
                 raise ValueError("Invalid activation scope: "+key)
             nodes[key]=n
@@ -188,3 +191,15 @@ def node_resources(graph,task,ids,loaded=(),budget=3):
     pending=[key for key in ordered if key not in loaded and nodes[key]["path"] not in loaded_paths]
     describe=lambda key:{"id":key,"type":nodes[key]["type"],"path":nodes[key]["path"],"maturity":nodes[key]["maturity"]}
     return {"read_now":[describe(k) for k in pending[:budget]],"pending":[describe(k) for k in pending[budget:]],"related_lookup":{key:nodes[key].get("relations",{}).get("related_to",[]) for key in seen if nodes[key].get("relations",{}).get("related_to")}}
+
+
+def find_resources(graph,query,task,limit=8):
+    if not query.strip():raise ValueError("Resource query required")
+    q=query.casefold().strip();hits=[]
+    for key,n in graph["nodes"].items():
+        if n["type"] not in {"implementation","reference","study"}:continue
+        labels=[key,n["title"],*n.get("aliases",[]),*n.get("facets",[])]
+        score=max([100 if q==x.casefold() else 10+len(x) if match(q,x) else 0 for x in labels],default=0)
+        if score:
+            hits.append({"id":key,"title":n["title"],"type":n["type"],"path":n["path"],"maturity":n["maturity"],"compatible":compatible(n,task),"permission":n.get("permission"),"source_files":n.get("source_files",[]),"score":score,"selection_required":True})
+    return sorted(hits,key=lambda n:(not n["compatible"],-n["score"],n["id"]))[:limit]

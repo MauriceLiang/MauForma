@@ -76,7 +76,30 @@
       "maturity": "engineering-reference",
       "relations": {
         "related_to": [
-          "guide.glisse-component-reference"
+          "guide.glisse-component-reference",
+          "implementation.glisse.button",
+          "implementation.glisse.checkbox",
+          "implementation.glisse.combobox",
+          "implementation.glisse.context-menu",
+          "implementation.glisse.dialog",
+          "implementation.glisse.glass",
+          "implementation.glisse.input",
+          "implementation.glisse.menu",
+          "implementation.glisse.modal",
+          "implementation.glisse.progress",
+          "implementation.glisse.spinner",
+          "implementation.glisse.radio-group",
+          "implementation.glisse.scroll-area",
+          "implementation.glisse.search-field",
+          "implementation.glisse.segmented-control",
+          "implementation.glisse.select",
+          "implementation.glisse.sheet",
+          "implementation.glisse.sidebar",
+          "implementation.glisse.slider",
+          "implementation.glisse.stepper",
+          "implementation.glisse.switch",
+          "implementation.glisse.tab-bar",
+          "implementation.glisse.toolbar"
         ]
       },
       "frameworks": [
@@ -153,6 +176,739 @@
         ]
       },
       "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "implementation.glisse.button",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse Button",
+      "path": "vendor/glisse/src/button.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "Button",
+        "button",
+        "按钮"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/button.tsx",
+        "vendor/glisse/src/styles.css"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.checkbox",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse Checkbox",
+      "path": "vendor/glisse/src/checkbox.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "Checkbox",
+        "checkbox",
+        "复选框"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/checkbox.tsx",
+        "vendor/glisse/src/styles.css"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.combobox",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse Combobox",
+      "path": "vendor/glisse/src/combobox.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "Combobox",
+        "combobox",
+        "组合框",
+        "自动完成"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/combobox.tsx",
+        "vendor/glisse/src/styles.css"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.context-menu",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse ContextMenu",
+      "path": "vendor/glisse/src/context-menu.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "ContextMenu",
+        "context-menu",
+        "右键菜单"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/context-menu.tsx",
+        "vendor/glisse/src/styles.css",
+        "vendor/glisse/src/internal/menu-rows.tsx"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.dialog",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse Dialog",
+      "path": "vendor/glisse/src/dialog.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "Dialog",
+        "dialog",
+        "对话框"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/dialog.tsx",
+        "vendor/glisse/src/styles.css"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.glass",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse Glass",
+      "path": "vendor/glisse/src/glass.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "Glass",
+        "glass",
+        "玻璃",
+        "透镜"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/glass.tsx",
+        "vendor/glisse/src/styles.css",
+        "vendor/glisse/src/internal/optics.ts",
+        "vendor/glisse/src/internal/refraction.ts",
+        "vendor/glisse/src/internal/lens.ts"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.input",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse Input",
+      "path": "vendor/glisse/src/input.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "Input",
+        "input",
+        "输入框"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/input.tsx",
+        "vendor/glisse/src/styles.css"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.menu",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse Menu",
+      "path": "vendor/glisse/src/menu.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "Menu",
+        "menu",
+        "菜单"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/menu.tsx",
+        "vendor/glisse/src/styles.css",
+        "vendor/glisse/src/internal/menu-rows.tsx",
+        "vendor/glisse/src/internal/hold.ts"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.modal",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse Modal",
+      "path": "vendor/glisse/src/modal.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "Modal",
+        "modal",
+        "模态框"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/modal.tsx",
+        "vendor/glisse/src/styles.css"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.progress",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse Progress",
+      "path": "vendor/glisse/src/progress.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "Progress",
+        "progress",
+        "进度条"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/progress.tsx",
+        "vendor/glisse/src/styles.css"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.spinner",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse Spinner",
+      "path": "vendor/glisse/src/spinner.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "Spinner",
+        "spinner",
+        "加载指示器"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/spinner.tsx",
+        "vendor/glisse/src/styles.css"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.radio-group",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse RadioGroup",
+      "path": "vendor/glisse/src/radio-group.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "RadioGroup",
+        "radio-group",
+        "单选组"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/radio-group.tsx",
+        "vendor/glisse/src/styles.css"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.scroll-area",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse ScrollArea",
+      "path": "vendor/glisse/src/scroll-area.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "ScrollArea",
+        "scroll-area",
+        "滚动区域"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/scroll-area.tsx",
+        "vendor/glisse/src/styles.css"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.search-field",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse SearchField",
+      "path": "vendor/glisse/src/search-field.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "SearchField",
+        "search-field",
+        "搜索框"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/search-field.tsx",
+        "vendor/glisse/src/styles.css"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.segmented-control",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse SegmentedControl",
+      "path": "vendor/glisse/src/segmented-control.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "SegmentedControl",
+        "segmented-control",
+        "分段选择器",
+        "分段控制器"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/segmented-control.tsx",
+        "vendor/glisse/src/styles.css",
+        "vendor/glisse/src/internal/segments.tsx",
+        "vendor/glisse/src/internal/lens.ts",
+        "vendor/glisse/src/internal/spring.ts"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.select",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse Select",
+      "path": "vendor/glisse/src/select.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "Select",
+        "select",
+        "下拉选择"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/select.tsx",
+        "vendor/glisse/src/styles.css"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.sheet",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse Sheet",
+      "path": "vendor/glisse/src/sheet.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "Sheet",
+        "sheet",
+        "底部面板"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/sheet.tsx",
+        "vendor/glisse/src/styles.css"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.sidebar",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse Sidebar",
+      "path": "vendor/glisse/src/sidebar.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "Sidebar",
+        "sidebar",
+        "侧边栏"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/sidebar.tsx",
+        "vendor/glisse/src/styles.css",
+        "vendor/glisse/src/internal/refraction.ts"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.slider",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse Slider",
+      "path": "vendor/glisse/src/slider.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "Slider",
+        "slider",
+        "滑块"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/slider.tsx",
+        "vendor/glisse/src/styles.css",
+        "vendor/glisse/src/internal/press.ts"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.stepper",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse Stepper",
+      "path": "vendor/glisse/src/stepper.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "Stepper",
+        "stepper",
+        "步进器"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/stepper.tsx",
+        "vendor/glisse/src/styles.css"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.switch",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse Switch",
+      "path": "vendor/glisse/src/switch.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "Switch",
+        "switch",
+        "开关"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/switch.tsx",
+        "vendor/glisse/src/styles.css",
+        "vendor/glisse/src/internal/press.ts",
+        "vendor/glisse/src/internal/spring.ts"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.tab-bar",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse TabBar",
+      "path": "vendor/glisse/src/tab-bar.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "TabBar",
+        "tab-bar",
+        "标签栏",
+        "导航标签"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/tab-bar.tsx",
+        "vendor/glisse/src/styles.css",
+        "vendor/glisse/src/internal/segments.tsx",
+        "vendor/glisse/src/internal/lens.ts",
+        "vendor/glisse/src/internal/spring.ts"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
+    },
+    {
+      "id": "implementation.glisse.toolbar",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse Toolbar",
+      "path": "vendor/glisse/src/toolbar.tsx",
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "maturity": "engineering-reference",
+      "aliases": [
+        "Toolbar",
+        "toolbar",
+        "工具栏"
+      ],
+      "usage": "review-and-adapt",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json",
+      "source_files": [
+        "vendor/glisse/src/toolbar.tsx",
+        "vendor/glisse/src/styles.css"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "guide.glisse-component-reference",
+          "study.glisse"
+        ]
+      }
     }
   ]
 }

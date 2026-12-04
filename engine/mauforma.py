@@ -4,7 +4,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from graph import compile_graph, read, retrieve
+from graph import compile_graph, read, retrieve, find_resources, ROOT
 from workflow import task_search, replan, make_plan, initial_state, next_step, advance, rewind, mark_read, validate_catalogs
 
 def main():
@@ -14,6 +14,7 @@ def main():
     sub.add_parser("validate")
     n=sub.add_parser("node");n.add_argument("id")
     m=sub.add_parser("map");m.add_argument("domain")
+    resource=sub.add_parser("resource");resource.add_argument("query");resource.add_argument("--framework");resource.add_argument("--mode");resource.add_argument("--allow",action="append",default=[]);resource.add_argument("--media",action="append",default=[]);resource.add_argument("--gpu",action="store_true")
     sec=sub.add_parser("sections");sec.add_argument("id")
     excerpt=sub.add_parser("excerpt");excerpt.add_argument("id");excerpt.add_argument("section")
     for cmd in ("search","plan"):
@@ -32,11 +33,14 @@ def main():
             validate_catalogs(graph);result={"nodes":len(graph["nodes"]),"relations":len(graph["relations"]),"status":"PASS","scope":"graph and workflow contracts only"}
         elif a.cmd=="index":result=graph
         elif a.cmd=="node":result={"node":graph["nodes"][a.id],"backlinks":graph["backlinks"][a.id]}
+        elif a.cmd=="resource":
+            cfg=read(ROOT/"core/architecture.json")
+            if set(a.allow)-set(cfg["permissions"]) or a.framework and a.framework not in cfg["frameworks"] or a.mode and a.mode not in cfg["modes"]:raise ValueError("Unknown resource constraint")
+            result=find_resources(graph,a.query,{"framework":a.framework,"mode":a.mode,"permissions":a.allow,"media":a.media,"gpu":a.gpu})
         elif a.cmd=="sections":result=graph["sections"][a.id]
         elif a.cmd=="excerpt":
             h=next((h for h in graph["sections"][a.id] if h["id"]==a.section),None)
             if not h:raise ValueError("Unknown section")
-            from graph import ROOT
             lines=(ROOT/graph["nodes"][a.id]["path"]).read_text(encoding="utf-8").splitlines()
             print("\n".join(lines[h["start"]-1:h["end"]]))
             return 0
