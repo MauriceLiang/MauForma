@@ -1,0 +1,716 @@
+{
+  "version": 1,
+  "stages": [
+    "discover",
+    "design",
+    "implement",
+    "verify"
+  ],
+  "routes": [
+    {
+      "id": "overview",
+      "stages": [
+        "discover"
+      ],
+      "primary": "references/design-discovery-interview.md",
+      "related": [
+        "references/product-experience-routing-gate.md",
+        "references/design-style-catalog.md"
+      ],
+      "aliases": [
+        "brief",
+        "audience",
+        "unknown direction",
+        "需求不明确",
+        "受众",
+        "设计方向",
+        "产品定位"
+      ]
+    },
+    {
+      "id": "design",
+      "stages": [
+        "design"
+      ],
+      "primary": "references/design-first-production-workflow.md",
+      "related": [
+        "references/design-craft-loop.md",
+        "references/visual-critique-loop.md",
+        "references/aesthetic-authorship.md",
+        "references/composition-first-design.md",
+        "references/perceptual-hierarchy-gate.md",
+        "references/progressive-visual-refinement-gate.md",
+        "references/project-design-hierarchy.md",
+        "references/art-direction-critique.md"
+      ],
+      "aliases": [
+        "redesign",
+        "overhaul",
+        "new site",
+        "整体改版",
+        "整页设计",
+        "新建页面",
+        "设计方案"
+      ]
+    },
+    {
+      "id": "layout",
+      "stages": [
+        "design",
+        "verify"
+      ],
+      "primary": "references/layout-archetype-selection.md",
+      "related": [
+        "references/recursive-composition.md",
+        "references/whitespace-and-surface-composition.md",
+        "references/surface-architecture-gate.md",
+        "references/page-density-and-content-priority.md",
+        "references/overview-density-case.md"
+      ],
+      "aliases": [
+        "card",
+        "cards",
+        "divider",
+        "composition",
+        "layout",
+        "卡片",
+        "分割线",
+        "布局",
+        "容器",
+        "嵌套",
+        "留白"
+      ]
+    },
+    {
+      "id": "copy",
+      "stages": [
+        "design",
+        "verify"
+      ],
+      "primary": "references/semantic-copy-hygiene.md",
+      "related": [
+        "references/title-prefix-role-gate.md",
+        "references/page-header-antipatterns.md",
+        "references/typography-hierarchy.md"
+      ],
+      "aliases": [
+        "redundant copy",
+        "eyebrow",
+        "pretitle",
+        "title",
+        "文案",
+        "标题",
+        "眉题",
+        "副标题"
+      ],
+      "checks": [
+        "references/title-prefix-role-gate.md",
+        "references/page-header-antipatterns.md",
+        "scripts/audit_title_prefixes.mjs",
+        "scripts/validate_title_prefix_review.mjs"
+      ]
+    },
+    {
+      "id": "visual",
+      "stages": [
+        "design",
+        "verify"
+      ],
+      "primary": "references/contextual-visual-language.md",
+      "related": [
+        "references/palette-art-direction.md",
+        "references/theme-design.md",
+        "references/design-system.md",
+        "references/clean-enterprise-design.md",
+        "references/typography-hierarchy.md",
+        "references/icon-art-direction-gate.md"
+      ],
+      "aliases": [
+        "gradient",
+        "radius",
+        "glass",
+        "palette",
+        "visual style",
+        "渐变",
+        "圆角",
+        "玻璃",
+        "配色",
+        "视觉风格",
+        "字体"
+      ]
+    },
+    {
+      "id": "interaction",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "references/interaction-archetype-selection.md",
+      "related": [
+        "references/product-experience-integration.md",
+        "references/workspace-component-refinement.md"
+      ],
+      "aliases": [
+        "interaction",
+        "drawer",
+        "dialog",
+        "modal",
+        "交互",
+        "抽屉",
+        "弹窗",
+        "操作流程"
+      ]
+    },
+    {
+      "id": "workspace",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "references/product-experience-integration.md",
+      "related": [
+        "references/workspace-component-refinement.md",
+        "references/product-experience-routing-gate.md"
+      ],
+      "aliases": [
+        "chat",
+        "conversation",
+        "composer",
+        "knowledge graph",
+        "editor",
+        "workspace",
+        "rag",
+        "对话",
+        "聊天",
+        "问答",
+        "知识图谱",
+        "编辑器",
+        "工作台"
+      ]
+    },
+    {
+      "id": "navigation",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "references/navigation-architecture.md",
+      "related": [
+        "references/sidebar-navigation-design.md",
+        "references/sidebar-selection-indicator-gate.md",
+        "references/sidebar-color-discovery.md",
+        "references/sidebar-color-reference-cases.md"
+      ],
+      "aliases": [
+        "navigation",
+        "sidebar",
+        "breadcrumb",
+        "tabs",
+        "导航",
+        "侧栏",
+        "侧边栏",
+        "面包屑",
+        "标签页"
+      ]
+    },
+    {
+      "id": "forms",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "references/settings-form-layout-gate.md",
+      "related": [
+        "references/component-library-first-gate.md",
+        "references/control-geometry-gate.md",
+        "references/component-craft-gate.md",
+        "references/component-consistency-and-selection-gate.md"
+      ],
+      "aliases": [
+        "form",
+        "select",
+        "dropdown",
+        "settings",
+        "checkout",
+        "表单",
+        "下拉",
+        "选择器",
+        "设置页",
+        "输入框"
+      ],
+      "checks": [
+        "references/settings-form-layout-gate.md",
+        "scripts/audit_form_controls.mjs",
+        "scripts/validate_form_control_review.mjs"
+      ]
+    },
+    {
+      "id": "components",
+      "stages": [
+        "implement",
+        "verify"
+      ],
+      "primary": "references/component-library-first-gate.md",
+      "related": [
+        "references/component-consistency-and-selection-gate.md",
+        "references/enterprise-ui-library-guide.md",
+        "references/component-first.md",
+        "references/component-craft-gate.md",
+        "references/control-geometry-gate.md"
+      ],
+      "aliases": [
+        "component library",
+        "native select",
+        "component",
+        "组件库",
+        "原生选择器",
+        "组件",
+        "控件"
+      ],
+      "checks": [
+        "references/component-consistency-and-selection-gate.md",
+        "references/component-library-first-gate.md"
+      ]
+    },
+    {
+      "id": "spacing",
+      "stages": [
+        "design",
+        "verify"
+      ],
+      "primary": "references/semantic-spacing-rhythm-gate.md",
+      "related": [
+        "references/grid-alignment-and-viewport-safety.md",
+        "references/spacing-regression-protection-gate.md",
+        "references/grid-alignment-case.md"
+      ],
+      "aliases": [
+        "spacing",
+        "alignment",
+        "grid",
+        "overflow",
+        "间距",
+        "对齐",
+        "栅格",
+        "溢出"
+      ]
+    },
+    {
+      "id": "overlap",
+      "stages": [
+        "design",
+        "verify"
+      ],
+      "primary": "references/visual-overlap-and-legibility-gate.md",
+      "related": [
+        "references/grid-alignment-and-viewport-safety.md",
+        "references/typography-hierarchy.md"
+      ],
+      "aliases": [
+        "overlap",
+        "clipping",
+        "collision",
+        "重叠",
+        "遮挡",
+        "裁切",
+        "碰撞"
+      ],
+      "checks": [
+        "references/visual-overlap-and-legibility-gate.md",
+        "scripts/audit_label_collisions.mjs",
+        "scripts/audit_rendered_layout.mjs"
+      ]
+    },
+    {
+      "id": "edge",
+      "stages": [
+        "design",
+        "verify"
+      ],
+      "primary": "references/surface-edge-accent-gate.md",
+      "related": [
+        "references/sidebar-selection-indicator-gate.md"
+      ],
+      "aliases": [
+        "colored rail",
+        "side rail",
+        "color bar",
+        "彩边",
+        "彩色边条",
+        "左侧竖条",
+        "彩色竖条"
+      ],
+      "checks": [
+        "references/surface-edge-accent-gate.md",
+        "scripts/audit_surface_edges.mjs"
+      ]
+    },
+    {
+      "id": "icons",
+      "stages": [
+        "design",
+        "verify"
+      ],
+      "primary": "references/icon-art-direction-gate.md",
+      "related": [
+        "references/component-craft-gate.md"
+      ],
+      "aliases": [
+        "icon",
+        "icons",
+        "badge",
+        "图标",
+        "徽章"
+      ]
+    },
+    {
+      "id": "charts",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "references/chart-interior-alignment.md",
+      "related": [
+        "references/comparison-page-design.md",
+        "references/comparison-ux-case.md"
+      ],
+      "aliases": [
+        "chart",
+        "charts",
+        "graph chart",
+        "comparison",
+        "图表",
+        "数据可视化",
+        "雷达图",
+        "对比页"
+      ]
+    },
+    {
+      "id": "monitor",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "references/task-center-run-monitor-design.md",
+      "related": [
+        "references/run-monitor-case.md"
+      ],
+      "aliases": [
+        "run monitor",
+        "task center",
+        "monitoring",
+        "任务中心",
+        "监控",
+        "运行状态"
+      ]
+    },
+    {
+      "id": "motion",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "references/motion-craft-and-continuity.md",
+      "related": [
+        "references/motion-consent-experience-gate.md",
+        "references/component-motion-choreography-gate.md",
+        "references/motion-rehearsal-and-evidence.md",
+        "references/motion-and-interaction.md",
+        "references/motion-governance.md",
+        "references/animation-integration-lifecycle.md"
+      ],
+      "aliases": [
+        "motion",
+        "animation",
+        "transition",
+        "spring",
+        "drag",
+        "reversal",
+        "动效",
+        "动画",
+        "过渡",
+        "回弹",
+        "拖动",
+        "连贯"
+      ],
+      "checks": [
+        "references/motion-consent-experience-gate.md",
+        "scripts/motion_rehearsal.mjs"
+      ]
+    },
+    {
+      "id": "effects",
+      "stages": [
+        "design",
+        "implement"
+      ],
+      "primary": "references/expressive-motion-vocabulary.md",
+      "related": [
+        "references/animation-engine-selection.md",
+        "references/animejs-motion-recipes.md",
+        "references/animejs-easing-complete.md",
+        "references/animejs-official-capabilities.md",
+        "references/animation-engine-extension.md",
+        "references/creative-component-libraries.md"
+      ],
+      "aliases": [
+        "signature motion",
+        "expressive motion",
+        "animejs",
+        "创意动效",
+        "表现性动效",
+        "流光",
+        "文字揭示"
+      ],
+      "permission": "expressive-motion"
+    },
+    {
+      "id": "scroll",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "references/scroll-scene-design.md",
+      "related": [
+        "references/creative-scene-selection.md",
+        "references/scroll-performance-evidence.md",
+        "references/measured-design-heuristics.md",
+        "references/scroll-patterns/engine.md",
+        "references/scroll-patterns/drawn.md",
+        "references/scroll-patterns/film.md",
+        "references/scroll-patterns/layers.md",
+        "references/scroll-patterns/reel.md",
+        "references/scroll-patterns/reveals.md",
+        "references/scroll-patterns/type.md",
+        "references/scroll-patterns/video-hero.md"
+      ],
+      "aliases": [
+        "scroll story",
+        "scroll scene",
+        "parallax",
+        "frame sequence",
+        "滚动叙事",
+        "滚动场景",
+        "视差",
+        "逐帧序列"
+      ],
+      "permission": "expressive-motion"
+    },
+    {
+      "id": "optics",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "references/liquid-glass-optics.md",
+      "related": [
+        "references/visual-tech-selection-12.md"
+      ],
+      "aliases": [
+        "optical refraction",
+        "liquid glass",
+        "光学折射",
+        "液态玻璃"
+      ],
+      "permission": "optics"
+    },
+    {
+      "id": "creative",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "references/creative-scene-selection.md",
+      "related": [
+        "references/visual-tech-selection-12.md",
+        "references/measured-design-heuristics.md",
+        "references/full-source-handoff.md",
+        "references/scroll-performance-evidence.md"
+      ],
+      "aliases": [
+        "webgl",
+        "shader",
+        "cinematic",
+        "沉浸",
+        "着色器",
+        "电影式"
+      ],
+      "permission": "creative-scene"
+    },
+    {
+      "id": "reference",
+      "stages": [
+        "discover",
+        "design"
+      ],
+      "primary": "references/design-reference-learning-gate.md",
+      "related": [
+        "references/design-dna-protocol.md",
+        "references/external-design-case-library.md"
+      ],
+      "aliases": [
+        "reference site",
+        "design dna",
+        "reference learning",
+        "参考网站",
+        "设计参考",
+        "借鉴"
+      ]
+    },
+    {
+      "id": "fidelity",
+      "stages": [
+        "discover",
+        "design",
+        "implement"
+      ],
+      "primary": "references/figma-fidelity-workflow.md",
+      "related": [
+        "references/component-library-first-gate.md"
+      ],
+      "aliases": [
+        "figma",
+        "pixel fidelity",
+        "还原设计稿",
+        "像素级还原"
+      ]
+    },
+    {
+      "id": "framework",
+      "stages": [
+        "implement"
+      ],
+      "primary": "references/framework-support-matrix.md",
+      "related": [
+        "references/frontend-architecture-and-gates.md",
+        "references/stack-guide-11-items.md",
+        "references/react-component-engineering.md",
+        "references/vue-component-engineering.md",
+        "references/framework-vue-nuxt.md",
+        "references/framework-react-next.md",
+        "references/framework-other-web.md"
+      ],
+      "aliases": [
+        "framework",
+        "architecture",
+        "技术栈",
+        "架构"
+      ]
+    },
+    {
+      "id": "audit",
+      "stages": [
+        "verify"
+      ],
+      "primary": "references/proactive-visual-defect-discovery-gate.md",
+      "related": [
+        "references/visual-critique-loop.md",
+        "references/page-design-review-gate.md",
+        "references/visual-qa.md",
+        "references/browser-qa-protocol.md",
+        "references/ui-review-rubric.md",
+        "references/quality-antipatterns-by-page-type.md",
+        "references/good-vs-bad.md"
+      ],
+      "aliases": [
+        "audit",
+        "review",
+        "visual defect",
+        "验收",
+        "审查",
+        "检查",
+        "缺陷",
+        "不好看"
+      ],
+      "checks": [
+        "references/page-design-review-gate.md",
+        "scripts/audit_page_design.mjs",
+        "scripts/validate_page_design_review.mjs"
+      ]
+    },
+    {
+      "id": "benchmark",
+      "stages": [
+        "verify"
+      ],
+      "primary": "references/real-project-benchmark.md",
+      "related": [],
+      "aliases": [
+        "benchmark",
+        "independent comparison",
+        "对照实验",
+        "独立评测"
+      ]
+    },
+    {
+      "id": "handoff",
+      "stages": [
+        "verify"
+      ],
+      "primary": "references/full-source-handoff.md",
+      "related": [
+        "references/agent-team-handoff.md",
+        "references/skill-gap-workflows.md"
+      ],
+      "aliases": [
+        "handoff",
+        "source delivery",
+        "源码交付",
+        "交付源码",
+        "交接"
+      ]
+    },
+    {
+      "id": "maintenance",
+      "stages": [
+        "implement",
+        "verify"
+      ],
+      "primary": "references/skill-gap-workflows.md",
+      "related": [
+        "references/ai-frontend-prompt-policy.md"
+      ],
+      "aliases": [
+        "design drift",
+        "resumable",
+        "设计漂移",
+        "增量修改"
+      ]
+    }
+  ],
+  "lookup_only": [
+    "references/execution-handbook.en.md",
+    "references/semantic-boundaries.en.md",
+    "references/semantic-boundaries.zh-CN.md",
+    "references/web-scope-and-app-types.md",
+    "references/reference-routing.md"
+  ],
+  "frameworks": {
+    "vue": "framework-vue-nuxt",
+    "nuxt": "framework-vue-nuxt",
+    "react": "framework-react-next",
+    "next": "framework-react-next",
+    "svelte": "framework-other-web",
+    "sveltekit": "framework-other-web",
+    "angular": "framework-other-web",
+    "solid": "framework-other-web",
+    "astro": "framework-other-web",
+    "vanilla": "framework-other-web"
+  },
+  "stage_defaults": {
+    "discover": "overview",
+    "design": "design",
+    "implement": "components",
+    "verify": "audit"
+  }
+}

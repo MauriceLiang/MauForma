@@ -53,7 +53,7 @@ Run the real app and compare matched before/after whole-page screenshots, not ju
 
 ## 4. Efficient on-demand reference routing
 
-This is the single active Agent entrypoint. Start with one primary guide plus at most two necessary supporting guides; this is a loading budget, not a cap on correctness. Read more only when justified by scope or discovered defects. Do not load the whole reference catalog, animations or scripts. Detailed cross-cutting instructions: `references/execution-handbook.en.md`.
+Single active Agent entrypoint. Route each material stage with `scripts/route_references.py` (confirmed facets, active stack, permissions, loaded paths); see `references/reference-routing.md`. Read at most three new guides per batch; reroute for new evidence or material pending work. Hints never authorize scope; mandatory gates override budget. Use the table below if Python is unavailable. Detailed guide: `references/execution-handbook.en.md`.
 
 | Trigger / task | Load only when relevant |
 | --- | --- |
@@ -90,7 +90,7 @@ This is the single active Agent entrypoint. Start with one primary guide plus at
 
 ### Optional specialist references (index only; never load as a batch)
 
-The following are **discovery paths**, not additional required reads. Open a specific tool or guide only for its directly matching issue:
+Discovery only; load specific tools/guides for matching issues.
 
 - **Visual direction evidence**: `references/art-direction-critique.md`, `references/project-design-hierarchy.md`, `references/external-design-case-library.md`, `scripts/search_design_cases.py`, `scripts/validate_visual_priority.py`.
 - **Container, sidebar and palette**: `references/workspace-component-refinement.md`, `references/sidebar-color-reference-cases.md`, `scripts/validate_sidebar_color_decision.py`, `assets/navigation-pattern-catalog.json`, `scripts/validate_navigation_architecture.py`.
@@ -108,4 +108,4 @@ The following are **discovery paths**, not additional required reads. Open a spe
 
 ### Opt-in tools
 
-Additional focused validators: `scripts/validate_spacing_rhythm.py`, `scripts/validate_page_header_copy.py`, `scripts/validate_surface_edge_accent.py`, `scripts/search_design_knowledge.py`, `scripts/search_visual_tech.py`. Use `scripts/audit_existing_visual_defects.mjs` to inspect inherited defects and `scripts/audit_frontend.py` / `scripts/mauforma_check.py` for static risks and `scripts/browser_qa.mjs` for runtime checks. Tool choice is task-scoped; no automatic global installations, crawling, or hooks. Source acknowledgements are in README.md; Chinese reader documentation is in README.zh-CN.md. Keep project design decisions in design-system/MASTER.md where appropriate. 
+`scripts/validate_spacing_rhythm.py`, `scripts/validate_page_header_copy.py`, `scripts/validate_surface_edge_accent.py`, `scripts/search_design_knowledge.py`, `scripts/search_visual_tech.py`. Use `scripts/audit_existing_visual_defects.mjs` to inspect inherited defects and `scripts/audit_frontend.py` / `scripts/mauforma_check.py` for static risks and `scripts/browser_qa.mjs` for runtime checks. Task-scoped tools only; no global installations, crawling or hooks. Credits: README.md; Chinese: README.zh-CN.md. Keep design decisions in design-system/MASTER.md. 
