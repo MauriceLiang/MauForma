@@ -40,13 +40,13 @@ Use the pinned Glisse implementation as the reference: read the appropriate sect
 
 ### B. Live backdrop — only with verified support
 
-Glisse uses shape-aware SVG displacement for supported live backdrops. Inspect the pinned lens/refraction implementation rather than generating a fixed rectangular map. Canvas/SVG Filter feDisplacementMap reads xChannelSelector=R, yChannelSelector=G from in2; scale controls displacement strength. CSS.supports("backdrop-filter","url(#...)") is not pixel evidence. In Safari/WebKit or Firefox the actual path may require explicit readable media or ordinary material. A CSS filter applied to the foreground element is not background sampling. Use on/off pixel comparisons on the actual target browser. Check resize, shape changes, unique filter identity, focus and cleanup.
+Glisse uses shape-aware SVG displacement for supported live backdrops. Inspect the pinned lens/refraction implementation rather than generating a fixed rectangular map. Canvas/SVG Filter feDisplacementMap reads xChannelSelector=R, yChannelSelector=G from in2; scale controls displacement strength. CSS.supports("backdrop-filter","url(#...)") alone **does not prove** working optical refraction. Enable this path only after observing actual refracted background pixels. In Safari/WebKit or Firefox the actual path may require explicit readable media or ordinary material. A CSS filter applied to the foreground element is not background sampling. Use on/off pixel comparisons on the actual target browser. Check resize, shape changes, unique filter identity, focus and cleanup.
 
 ### C. Compatibility — ordinary material, not fake optical glass
 
 If no verified optical path is available or the performance budget does not permit it, choose a legible ordinary solid or restrained translucent/frosted surface. Retain content, contrast and controls. Do not reconstruct the rejected thick bevel, broad highlight, white outline or fake refraction aesthetic. Do not label a simple blur as liquid-glass optical fidelity.
 
-Shaders cannot automatically read arbitrary DOM pixels behind a component. Budget texture size, DPR and surface area. Share source textures where possible; pause hidden rendering and release resources on unmount. Respect reduced transparency/contrast and prefers-reduced-motion. Inspect target device behavior; mark untested combinations NOT TESTED.
+Shaders cannot automatically read arbitrary pixels behind arbitrary DOM components. Budget texture size, DPR and surface area. Share source textures where possible; pause hidden rendering and release resources on unmount. Respect reduced transparency/contrast and prefers-reduced-motion. Inspect target device behavior; mark untested combinations NOT TESTED.
 
 ## 3. Component contexts and roles
 
@@ -94,7 +94,7 @@ Official support and issues:
 2. Does the component's role, size and backdrop texture support useful refraction? Skip heavy processing for flat backgrounds and dense data screens.
 3. Does the established library expose surface/theme slots? Use them without recreating interaction behavior.
 4. Is there a **readable ordinary-material fallback**, target browser evidence and a performance budget? If not, implement **only A**.
-5. Can actual refraction be compared on/off on an identical backdrop, with readable content and measured costs? Inspect tint, softness, geometry and rim separately in the actual engine.
+5. Can actual refraction be compared on/off on an identical backdrop, with readable content and measured costs? Inspect transmission, refraction, specular highlights and elevation independently in the actual engine; compare actual controls, captured pixels or isolated render passes without recreating a separate imitation. Inspect tint, softness, geometry and rim separately.
 
 The only optical implementation reference is the pinned Glisse source and its runnable local showcase at examples/glisse-showcase/README.md. Verify actual pixel displacement, rim shape and foreground readability in the target browser.
 
