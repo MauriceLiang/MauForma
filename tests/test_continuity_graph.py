@@ -4,13 +4,13 @@ import sys
 import unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"scripts"))
+sys.path.insert(0,str(ROOT/"verification/tools"))
 from validate_continuity_graph import validate
 from route_references import plan
 
 class ContinuityGraphTests(unittest.TestCase):
     def setUp(self):
-        self.graph=json.loads((ROOT/"assets/continuity-graph.example.json").read_text("utf-8"))
+        self.graph=json.loads((ROOT/"resources/data/continuity-graph.example.json").read_text("utf-8"))
     def test_example(self):
         self.assertEqual(validate(self.graph),[])
     def test_different_scope_is_not_shared(self):
@@ -44,8 +44,8 @@ class ContinuityGraphTests(unittest.TestCase):
     def test_confirmed_router(self):
         for stage in ("design","implement","verify"):
             r=plan(stage=stage,intent="polish",signals=["continuity"])
-            self.assertEqual(r["read_now"][0]["path"],"references/spatial-motion-continuity.md")
-            self.assertIn("scripts/validate_continuity_graph.py",r["mandatory_acceptance_candidates"])
+            self.assertEqual(r["read_now"][0]["path"],"knowledge/guides/spatial-motion-continuity.md")
+            self.assertIn("verification/tools/validate_continuity_graph.py",r["mandatory_acceptance_candidates"])
         r=plan(stage="design",intent="fix",query="跨页面共享元素转场")
         self.assertFalse(r["read_now"])
         self.assertIn("continuity",[x["id"] for x in r["unconfirmed_hints"]])

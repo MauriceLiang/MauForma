@@ -1,0 +1,811 @@
+{
+  "version": 1,
+  "stages": [
+    "discover",
+    "design",
+    "implement",
+    "verify"
+  ],
+  "routes": [
+    {
+      "id": "overview",
+      "stages": [
+        "discover"
+      ],
+      "primary": "knowledge/guides/design-discovery-interview.md",
+      "related": [
+        "knowledge/guides/product-experience-routing-gate.md",
+        "knowledge/guides/design-style-catalog.md"
+      ],
+      "aliases": [
+        "brief",
+        "audience",
+        "unknown direction",
+        "需求不明确",
+        "受众",
+        "设计方向",
+        "产品定位"
+      ]
+    },
+    {
+      "id": "design",
+      "stages": [
+        "design"
+      ],
+      "primary": "knowledge/guides/design-first-production-workflow.md",
+      "related": [
+        "knowledge/guides/design-craft-loop.md",
+        "knowledge/guides/visual-critique-loop.md",
+        "knowledge/guides/aesthetic-authorship.md",
+        "knowledge/guides/composition-first-design.md",
+        "knowledge/guides/perceptual-hierarchy-gate.md",
+        "knowledge/guides/progressive-visual-refinement-gate.md",
+        "knowledge/guides/project-design-hierarchy.md",
+        "knowledge/guides/art-direction-critique.md"
+      ],
+      "aliases": [
+        "redesign",
+        "overhaul",
+        "new site",
+        "整体改版",
+        "整页设计",
+        "新建页面",
+        "设计方案"
+      ]
+    },
+    {
+      "id": "layout",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "knowledge/guides/layout-archetype-selection.md",
+      "related": [
+        "knowledge/guides/recursive-composition.md",
+        "knowledge/guides/whitespace-and-surface-composition.md",
+        "knowledge/guides/surface-architecture-gate.md",
+        "knowledge/guides/page-density-and-content-priority.md",
+        "knowledge/guides/overview-density-case.md"
+      ],
+      "aliases": [
+        "card",
+        "cards",
+        "divider",
+        "composition",
+        "layout",
+        "卡片",
+        "分割线",
+        "布局",
+        "容器",
+        "嵌套",
+        "留白",
+        "content-driven",
+        "content driven design",
+        "container dominated",
+        "painted shells",
+        "over-carded",
+        "内容驱动",
+        "大面积卡片",
+        "容器化",
+        "去容器化",
+        "卡片滥用",
+        "内容构图"
+      ],
+      "checks": [
+        "verification/tools/audit_regional_composition.mjs",
+        "verification/tools/audit_page_design.mjs",
+        "verification/tools/validate_page_design_review.mjs"
+      ]
+    },
+    {
+      "id": "copy",
+      "stages": [
+        "design",
+        "verify"
+      ],
+      "primary": "knowledge/guides/semantic-copy-hygiene.md",
+      "related": [
+        "knowledge/guides/title-prefix-role-gate.md",
+        "knowledge/guides/page-header-antipatterns.md",
+        "knowledge/guides/typography-hierarchy.md"
+      ],
+      "aliases": [
+        "redundant copy",
+        "eyebrow",
+        "pretitle",
+        "title",
+        "文案",
+        "标题",
+        "眉题",
+        "副标题"
+      ],
+      "checks": [
+        "knowledge/guides/title-prefix-role-gate.md",
+        "knowledge/guides/page-header-antipatterns.md",
+        "verification/tools/audit_title_prefixes.mjs",
+        "verification/tools/validate_title_prefix_review.mjs"
+      ]
+    },
+    {
+      "id": "visual",
+      "stages": [
+        "design",
+        "verify"
+      ],
+      "primary": "knowledge/guides/contextual-visual-language.md",
+      "related": [
+        "knowledge/guides/palette-art-direction.md",
+        "knowledge/guides/theme-design.md",
+        "knowledge/guides/design-system.md",
+        "knowledge/guides/clean-enterprise-design.md",
+        "knowledge/guides/typography-hierarchy.md",
+        "knowledge/guides/icon-art-direction-gate.md"
+      ],
+      "aliases": [
+        "gradient",
+        "radius",
+        "glass",
+        "palette",
+        "visual style",
+        "渐变",
+        "圆角",
+        "玻璃",
+        "配色",
+        "视觉风格",
+        "字体"
+      ]
+    },
+    {
+      "id": "interaction",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "knowledge/guides/interaction-archetype-selection.md",
+      "related": [
+        "knowledge/guides/product-experience-integration.md",
+        "knowledge/guides/workspace-component-refinement.md"
+      ],
+      "aliases": [
+        "interaction",
+        "drawer",
+        "dialog",
+        "modal",
+        "交互",
+        "抽屉",
+        "弹窗",
+        "操作流程"
+      ]
+    },
+    {
+      "id": "workspace",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "knowledge/guides/product-experience-integration.md",
+      "related": [
+        "knowledge/guides/workspace-component-refinement.md",
+        "knowledge/guides/product-experience-routing-gate.md"
+      ],
+      "aliases": [
+        "chat",
+        "conversation",
+        "composer",
+        "knowledge graph",
+        "editor",
+        "workspace",
+        "rag",
+        "对话",
+        "聊天",
+        "问答",
+        "知识图谱",
+        "编辑器",
+        "工作台"
+      ]
+    },
+    {
+      "id": "navigation",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "knowledge/guides/navigation-architecture.md",
+      "related": [
+        "knowledge/guides/sidebar-navigation-design.md",
+        "knowledge/guides/sidebar-selection-indicator-gate.md",
+        "knowledge/guides/sidebar-color-discovery.md",
+        "knowledge/guides/sidebar-color-reference-cases.md"
+      ],
+      "aliases": [
+        "navigation",
+        "sidebar",
+        "breadcrumb",
+        "tabs",
+        "导航",
+        "侧栏",
+        "侧边栏",
+        "面包屑",
+        "标签页"
+      ]
+    },
+    {
+      "id": "forms",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "knowledge/guides/settings-form-layout-gate.md",
+      "related": [
+        "knowledge/guides/component-library-first-gate.md",
+        "knowledge/guides/control-geometry-gate.md",
+        "knowledge/guides/component-craft-gate.md",
+        "knowledge/guides/component-consistency-and-selection-gate.md"
+      ],
+      "aliases": [
+        "form",
+        "select",
+        "dropdown",
+        "settings",
+        "checkout",
+        "表单",
+        "下拉",
+        "选择器",
+        "设置页",
+        "输入框"
+      ],
+      "checks": [
+        "knowledge/guides/settings-form-layout-gate.md",
+        "verification/tools/audit_form_controls.mjs",
+        "verification/tools/validate_form_control_review.mjs"
+      ]
+    },
+    {
+      "id": "components",
+      "stages": [
+        "implement",
+        "verify"
+      ],
+      "primary": "knowledge/guides/component-library-first-gate.md",
+      "related": [
+        "knowledge/guides/component-consistency-and-selection-gate.md",
+        "knowledge/guides/enterprise-ui-library-guide.md",
+        "knowledge/guides/component-first.md",
+        "knowledge/guides/component-craft-gate.md",
+        "knowledge/guides/control-geometry-gate.md"
+      ],
+      "aliases": [
+        "component library",
+        "native select",
+        "component",
+        "组件库",
+        "原生选择器",
+        "组件",
+        "控件"
+      ],
+      "checks": [
+        "knowledge/guides/component-consistency-and-selection-gate.md",
+        "knowledge/guides/component-library-first-gate.md"
+      ]
+    },
+    {
+      "id": "spacing",
+      "stages": [
+        "design",
+        "verify"
+      ],
+      "primary": "knowledge/guides/semantic-spacing-rhythm-gate.md",
+      "related": [
+        "knowledge/guides/grid-alignment-and-viewport-safety.md",
+        "knowledge/guides/spacing-regression-protection-gate.md",
+        "knowledge/guides/grid-alignment-case.md"
+      ],
+      "aliases": [
+        "spacing",
+        "alignment",
+        "grid",
+        "overflow",
+        "间距",
+        "对齐",
+        "栅格",
+        "溢出"
+      ]
+    },
+    {
+      "id": "overlap",
+      "stages": [
+        "design",
+        "verify"
+      ],
+      "primary": "knowledge/guides/visual-overlap-and-legibility-gate.md",
+      "related": [
+        "knowledge/guides/grid-alignment-and-viewport-safety.md",
+        "knowledge/guides/typography-hierarchy.md"
+      ],
+      "aliases": [
+        "overlap",
+        "clipping",
+        "collision",
+        "重叠",
+        "遮挡",
+        "裁切",
+        "碰撞"
+      ],
+      "checks": [
+        "knowledge/guides/visual-overlap-and-legibility-gate.md",
+        "verification/tools/audit_label_collisions.mjs",
+        "verification/tools/audit_rendered_layout.mjs"
+      ]
+    },
+    {
+      "id": "edge",
+      "stages": [
+        "design",
+        "verify"
+      ],
+      "primary": "knowledge/guides/surface-edge-accent-gate.md",
+      "related": [
+        "knowledge/guides/sidebar-selection-indicator-gate.md"
+      ],
+      "aliases": [
+        "colored rail",
+        "side rail",
+        "color bar",
+        "彩边",
+        "彩色边条",
+        "左侧竖条",
+        "彩色竖条"
+      ],
+      "checks": [
+        "knowledge/guides/surface-edge-accent-gate.md",
+        "verification/tools/audit_surface_edges.mjs"
+      ]
+    },
+    {
+      "id": "icons",
+      "stages": [
+        "design",
+        "verify"
+      ],
+      "primary": "knowledge/guides/icon-art-direction-gate.md",
+      "related": [
+        "knowledge/guides/component-craft-gate.md"
+      ],
+      "aliases": [
+        "icon",
+        "icons",
+        "badge",
+        "图标",
+        "徽章"
+      ]
+    },
+    {
+      "id": "charts",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "knowledge/guides/chart-interior-alignment.md",
+      "related": [
+        "knowledge/guides/comparison-page-design.md",
+        "knowledge/guides/comparison-ux-case.md"
+      ],
+      "aliases": [
+        "chart",
+        "charts",
+        "graph chart",
+        "comparison",
+        "图表",
+        "数据可视化",
+        "雷达图",
+        "对比页"
+      ]
+    },
+    {
+      "id": "monitor",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "knowledge/guides/task-center-run-monitor-design.md",
+      "related": [
+        "knowledge/guides/run-monitor-case.md"
+      ],
+      "aliases": [
+        "run monitor",
+        "task center",
+        "monitoring",
+        "任务中心",
+        "监控",
+        "运行状态"
+      ]
+    },
+    {
+      "id": "motion",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "knowledge/guides/motion-craft-and-continuity.md",
+      "related": [
+        "knowledge/guides/motion-consent-experience-gate.md",
+        "knowledge/guides/component-motion-choreography-gate.md",
+        "knowledge/guides/motion-rehearsal-and-evidence.md",
+        "knowledge/guides/motion-and-interaction.md",
+        "knowledge/guides/motion-governance.md",
+        "knowledge/guides/animation-integration-lifecycle.md"
+      ],
+      "aliases": [
+        "motion",
+        "animation",
+        "transition",
+        "spring",
+        "drag",
+        "reversal",
+        "动效",
+        "动画",
+        "过渡",
+        "回弹",
+        "拖动",
+        "连贯"
+      ],
+      "checks": [
+        "knowledge/guides/motion-consent-experience-gate.md",
+        "verification/tools/motion_rehearsal.mjs"
+      ]
+    },
+    {
+      "id": "effects",
+      "stages": [
+        "design",
+        "implement"
+      ],
+      "primary": "knowledge/guides/expressive-motion-vocabulary.md",
+      "related": [
+        "knowledge/guides/animation-engine-selection.md",
+        "knowledge/guides/animejs-motion-recipes.md",
+        "knowledge/guides/animejs-easing-complete.md",
+        "knowledge/guides/animejs-official-capabilities.md",
+        "knowledge/guides/animation-engine-extension.md",
+        "knowledge/guides/creative-component-libraries.md"
+      ],
+      "aliases": [
+        "signature motion",
+        "expressive motion",
+        "animejs",
+        "创意动效",
+        "表现性动效",
+        "流光",
+        "文字揭示"
+      ],
+      "permission": "expressive-motion"
+    },
+    {
+      "id": "scroll",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "knowledge/guides/scroll-scene-design.md",
+      "related": [
+        "knowledge/guides/creative-scene-selection.md",
+        "knowledge/guides/scroll-performance-evidence.md",
+        "knowledge/guides/measured-design-heuristics.md",
+        "knowledge/guides/scroll-patterns/engine.md",
+        "knowledge/guides/scroll-patterns/drawn.md",
+        "knowledge/guides/scroll-patterns/film.md",
+        "knowledge/guides/scroll-patterns/layers.md",
+        "knowledge/guides/scroll-patterns/reel.md",
+        "knowledge/guides/scroll-patterns/reveals.md",
+        "knowledge/guides/scroll-patterns/type.md",
+        "knowledge/guides/scroll-patterns/video-hero.md"
+      ],
+      "aliases": [
+        "scroll story",
+        "scroll scene",
+        "parallax",
+        "frame sequence",
+        "滚动叙事",
+        "滚动场景",
+        "视差",
+        "逐帧序列"
+      ],
+      "permission": "expressive-motion"
+    },
+    {
+      "id": "optics",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "knowledge/guides/liquid-glass-optics.md",
+      "related": [
+        "knowledge/guides/glisse-component-reference.md",
+        "knowledge/guides/visual-tech-selection-12.md"
+      ],
+      "aliases": [
+        "optical refraction",
+        "liquid glass",
+        "光学折射",
+        "液态玻璃",
+        "glisse",
+        "glass components",
+        "apple liquid glass",
+        "苹果液态玻璃",
+        "玻璃组件库",
+        "玻璃材质"
+      ],
+      "permission": "optics",
+      "checks": [
+        "verification/tools/validate_glisse_vendor.py",
+        "tests/glisse_showcase_browser_smoke.mjs"
+      ]
+    },
+    {
+      "id": "creative",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "knowledge/guides/creative-scene-selection.md",
+      "related": [
+        "knowledge/guides/visual-tech-selection-12.md",
+        "knowledge/guides/measured-design-heuristics.md",
+        "knowledge/guides/full-source-handoff.md",
+        "knowledge/guides/scroll-performance-evidence.md"
+      ],
+      "aliases": [
+        "webgl",
+        "shader",
+        "cinematic",
+        "沉浸",
+        "着色器",
+        "电影式"
+      ],
+      "permission": "creative-scene"
+    },
+    {
+      "id": "reference",
+      "stages": [
+        "discover",
+        "design"
+      ],
+      "primary": "knowledge/guides/design-reference-learning-gate.md",
+      "related": [
+        "knowledge/guides/design-dna-protocol.md",
+        "knowledge/guides/external-design-case-library.md"
+      ],
+      "aliases": [
+        "reference site",
+        "design dna",
+        "reference learning",
+        "参考网站",
+        "设计参考",
+        "借鉴"
+      ]
+    },
+    {
+      "id": "fidelity",
+      "stages": [
+        "discover",
+        "design",
+        "implement"
+      ],
+      "primary": "knowledge/guides/figma-fidelity-workflow.md",
+      "related": [
+        "knowledge/guides/component-library-first-gate.md"
+      ],
+      "aliases": [
+        "figma",
+        "pixel fidelity",
+        "还原设计稿",
+        "像素级还原"
+      ]
+    },
+    {
+      "id": "framework",
+      "stages": [
+        "implement"
+      ],
+      "primary": "knowledge/guides/framework-support-matrix.md",
+      "related": [
+        "knowledge/guides/frontend-architecture-and-gates.md",
+        "knowledge/guides/stack-guide-11-items.md",
+        "knowledge/guides/react-component-engineering.md",
+        "knowledge/guides/vue-component-engineering.md",
+        "knowledge/guides/framework-vue-nuxt.md",
+        "knowledge/guides/framework-react-next.md",
+        "knowledge/guides/framework-other-web.md"
+      ],
+      "aliases": [
+        "framework",
+        "architecture",
+        "技术栈",
+        "架构"
+      ]
+    },
+    {
+      "id": "audit",
+      "stages": [
+        "verify"
+      ],
+      "primary": "knowledge/guides/proactive-visual-defect-discovery-gate.md",
+      "related": [
+        "knowledge/guides/visual-critique-loop.md",
+        "knowledge/guides/page-design-review-gate.md",
+        "knowledge/guides/visual-qa.md",
+        "knowledge/guides/browser-qa-protocol.md",
+        "knowledge/guides/ui-review-rubric.md",
+        "knowledge/guides/quality-antipatterns-by-page-type.md",
+        "knowledge/guides/good-vs-bad.md"
+      ],
+      "aliases": [
+        "audit",
+        "review",
+        "visual defect",
+        "验收",
+        "审查",
+        "检查",
+        "缺陷",
+        "不好看"
+      ],
+      "checks": [
+        "knowledge/guides/page-design-review-gate.md",
+        "verification/tools/audit_page_design.mjs",
+        "verification/tools/validate_page_design_review.mjs"
+      ]
+    },
+    {
+      "id": "benchmark",
+      "stages": [
+        "verify"
+      ],
+      "primary": "knowledge/guides/real-project-benchmark.md",
+      "related": [],
+      "aliases": [
+        "benchmark",
+        "independent comparison",
+        "对照实验",
+        "独立评测"
+      ]
+    },
+    {
+      "id": "handoff",
+      "stages": [
+        "verify"
+      ],
+      "primary": "knowledge/guides/full-source-handoff.md",
+      "related": [
+        "knowledge/guides/agent-team-handoff.md",
+        "knowledge/guides/skill-gap-workflows.md"
+      ],
+      "aliases": [
+        "handoff",
+        "source delivery",
+        "源码交付",
+        "交付源码",
+        "交接"
+      ]
+    },
+    {
+      "id": "maintenance",
+      "stages": [
+        "implement",
+        "verify"
+      ],
+      "primary": "knowledge/guides/skill-gap-workflows.md",
+      "related": [
+        "knowledge/guides/ai-frontend-prompt-policy.md"
+      ],
+      "aliases": [
+        "design drift",
+        "resumable",
+        "设计漂移",
+        "增量修改"
+      ]
+    },
+    {
+      "id": "craft",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "knowledge/guides/advanced-design-craft.md",
+      "related": [
+        "knowledge/guides/art-direction-critique.md",
+        "knowledge/guides/composition-first-design.md"
+      ],
+      "aliases": [
+        "art direction",
+        "visual focal point",
+        "design craft",
+        "editorial composition",
+        "signature moment",
+        "高级设计",
+        "艺术指导",
+        "视觉主体",
+        "视觉记忆点",
+        "构图设计",
+        "图文融合",
+        "空间层次",
+        "动效编排",
+        "交互表现力"
+      ]
+    },
+    {
+      "id": "continuity",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "knowledge/guides/spatial-motion-continuity.md",
+      "related": [
+        "knowledge/guides/motion-craft-and-continuity.md",
+        "knowledge/guides/motion-consent-experience-gate.md",
+        "knowledge/guides/motion-rehearsal-and-evidence.md",
+        "knowledge/guides/animation-engine-selection.md"
+      ],
+      "aliases": [
+        "shared element",
+        "shared element transition",
+        "route transition",
+        "page transition",
+        "container transform",
+        "visual continuity graph",
+        "layout morph",
+        "theme transition",
+        "subject handoff",
+        "跨页面转场",
+        "跨路由",
+        "页面切换",
+        "主体接续",
+        "共享元素",
+        "主题切换",
+        "转场",
+        "丝滑"
+      ],
+      "checks": [
+        "verification/tools/validate_continuity_graph.py",
+        "verification/tools/motion_rehearsal.mjs"
+      ]
+    }
+  ],
+  "lookup_only": [
+    "knowledge/guides/execution-handbook.en.md",
+    "knowledge/guides/semantic-boundaries.en.md",
+    "knowledge/guides/semantic-boundaries.zh-CN.md",
+    "knowledge/guides/web-scope-and-app-types.md",
+    "knowledge/guides/reference-routing.md"
+  ],
+  "frameworks": {
+    "vue": "framework-vue-nuxt",
+    "nuxt": "framework-vue-nuxt",
+    "react": "framework-react-next",
+    "next": "framework-react-next",
+    "svelte": "framework-other-web",
+    "sveltekit": "framework-other-web",
+    "angular": "framework-other-web",
+    "solid": "framework-other-web",
+    "astro": "framework-other-web",
+    "vanilla": "framework-other-web"
+  },
+  "stage_defaults": {
+    "discover": "overview",
+    "design": "design",
+    "implement": "components",
+    "verify": "audit"
+  }
+}

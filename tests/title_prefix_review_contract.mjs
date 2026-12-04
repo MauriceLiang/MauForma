@@ -1,6 +1,6 @@
 /** Synthetic regression for the evidence-gated before/after title-prefix closure contract. */
 import assert from 'node:assert/strict';
-import {validateTitlePrefixReview} from '../scripts/validate_title_prefix_review.mjs';
+import {validateTitlePrefixReview} from '../verification/tools/validate_title_prefix_review.mjs';
 
 function candidate(title, prefix, suffix = '1', level = 2) {
   return {

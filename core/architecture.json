@@ -38,7 +38,7 @@
     "supersedes",
     "derived_from"
   ],
-  "legacyCatalog": "assets/reference-routing.json",
+  "legacyCatalog": "resources/data/reference-routing.json",
   "compatibility": {
     "version": 1,
     "stages": [
@@ -80,11 +80,11 @@
       "continuity"
     ],
     "lookup_only": [
-      "references/execution-handbook.en.md",
-      "references/semantic-boundaries.en.md",
-      "references/semantic-boundaries.zh-CN.md",
-      "references/web-scope-and-app-types.md",
-      "references/reference-routing.md"
+      "knowledge/guides/execution-handbook.en.md",
+      "knowledge/guides/semantic-boundaries.en.md",
+      "knowledge/guides/semantic-boundaries.zh-CN.md",
+      "knowledge/guides/web-scope-and-app-types.md",
+      "knowledge/guides/reference-routing.md"
     ],
     "frameworks": {
       "vue": "framework-vue-nuxt",

@@ -9,14 +9,14 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "verification/tools"))
 from audit_readability import analyze, scan, validate_catalog
 
 
 class ReadabilityRulesTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalog = json.loads((ROOT / "assets/typography-role-guidelines.json").read_text("utf-8"))
+        cls.catalog = json.loads((ROOT / "resources/data/typography-role-guidelines.json").read_text("utf-8"))
 
     def rules(self, text: str) -> set[str]:
         return {item["rule"] for item in analyze(text)}
@@ -87,8 +87,8 @@ class ReadabilityRulesTests(unittest.TestCase):
 
     def test_header_gate_is_explicitly_mandatory(self):
         skill = (ROOT / "SKILL.md").read_text("utf-8")
-        guide = (ROOT / "references/page-header-antipatterns.md").read_text("utf-8")
-        checklist = (ROOT / "references/visual-qa.md").read_text("utf-8")
+        guide = (ROOT / "knowledge/guides/page-header-antipatterns.md").read_text("utf-8")
+        checklist = (ROOT / "knowledge/guides/visual-qa.md").read_text("utf-8")
         for word in ("pre-H1", "do not retain", "PageHeader"):
             self.assertIn(word, skill)
         for word in ("Gate H0", "first-pass", "overline", "kicker"):
@@ -124,7 +124,7 @@ class ReadabilityRulesTests(unittest.TestCase):
         self.assertTrue(validate_catalog(data))
 
     def test_source_guide_preserves_legitimate_small_headings(self):
-        text = (ROOT / "references/semantic-copy-hygiene.md").read_text("utf-8")
+        text = (ROOT / "knowledge/guides/semantic-copy-hygiene.md").read_text("utf-8")
         for term in ("breadcrumb", "brand", "data sources", "functional guidance"):
             self.assertIn(term, text)
 

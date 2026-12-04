@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 import { chromium } from 'playwright';
 
-const file = 'file://' + join(dirname(fileURLToPath(import.meta.url)), '..', 'examples', 'settings-form-layout-demo.html');
+const file = 'file://' + join(dirname(fileURLToPath(import.meta.url)), '..', 'laboratory/examples', 'settings-form-layout-demo.html');
 const browser = await chromium.launch({ headless: true });
 let checks = 0;
 try {

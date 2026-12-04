@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
-const url=pathToFileURL(path.join(root,"assets/task-center-layout-lab.html")).href;
+const url=pathToFileURL(path.join(root,"resources/data/task-center-layout-lab.html")).href;
 const output=path.resolve(process.env.CI_TASK_SCREENSHOTS||"task-center-browser-artifacts");
 await mkdir(output,{recursive:true});
 const browser=await chromium.launch({headless:true});let checks=0;

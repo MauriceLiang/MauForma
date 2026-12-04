@@ -3,12 +3,12 @@ from __future__ import annotations
 import copy,json,sys,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"scripts"))
+sys.path.insert(0,str(ROOT/"verification/tools"))
 from validate_component_motion import validate_plan,validate_repository
 
 class ComponentMotionTests(unittest.TestCase):
  @classmethod
- def setUpClass(cls):cls.sample=json.loads((ROOT/"assets/component-motion-patterns.json").read_text("utf-8"))
+ def setUpClass(cls):cls.sample=json.loads((ROOT/"resources/data/component-motion-patterns.json").read_text("utf-8"))
  def clone(self):return copy.deepcopy(self.sample)
  def test_repository(self):self.assertEqual(validate_repository(),[])
  def test_four_modes_and_selected_none(self):

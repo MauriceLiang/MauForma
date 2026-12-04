@@ -1,0 +1,507 @@
+{
+  "schema": 1,
+  "productScope": "Synthetic local instrument route study; not a live product",
+  "motionPolicy": {
+    "authority": "confirmed",
+    "intensity": "restrained",
+    "evidence": "Local study intentionally demonstrates spatial navigation"
+  },
+  "states": [
+    {
+      "id": "overview",
+      "route": "#overview",
+      "source": "laboratory/examples/design-studies/continuity/index.html",
+      "nodes": [
+        {
+          "id": "shell",
+          "selector": "#shell",
+          "identity": "navigation-shell",
+          "scope": "local-sample",
+          "role": "navigation",
+          "coordinateSpace": "viewport"
+        },
+        {
+          "id": "subject",
+          "selector": "#subject",
+          "identity": "instrument-07",
+          "scope": "local-sample",
+          "role": "media",
+          "coordinateSpace": "viewport"
+        },
+        {
+          "id": "title",
+          "selector": "#subject-title",
+          "identity": "instrument-07",
+          "scope": "local-sample",
+          "role": "title",
+          "coordinateSpace": "viewport"
+        },
+        {
+          "id": "overview-context",
+          "selector": "#context",
+          "identity": "overview-context",
+          "scope": "local-sample",
+          "role": "context",
+          "coordinateSpace": "viewport"
+        }
+      ],
+      "appearance": "light"
+    },
+    {
+      "id": "detail",
+      "route": "#detail",
+      "source": "laboratory/examples/design-studies/continuity/index.html",
+      "nodes": [
+        {
+          "id": "shell",
+          "selector": "#shell",
+          "identity": "navigation-shell",
+          "scope": "local-sample",
+          "role": "navigation",
+          "coordinateSpace": "viewport"
+        },
+        {
+          "id": "subject",
+          "selector": "#subject",
+          "identity": "instrument-07",
+          "scope": "local-sample",
+          "role": "media",
+          "coordinateSpace": "viewport"
+        },
+        {
+          "id": "title",
+          "selector": "#subject-title",
+          "identity": "instrument-07",
+          "scope": "local-sample",
+          "role": "title",
+          "coordinateSpace": "viewport"
+        },
+        {
+          "id": "detail-context",
+          "selector": "#context",
+          "identity": "detail-context",
+          "scope": "local-sample",
+          "role": "context",
+          "coordinateSpace": "viewport"
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "route": "#settings",
+      "source": "laboratory/examples/design-studies/continuity/index.html",
+      "nodes": [
+        {
+          "id": "shell",
+          "selector": "#shell",
+          "identity": "navigation-shell",
+          "scope": "local-sample",
+          "role": "navigation",
+          "coordinateSpace": "viewport"
+        },
+        {
+          "id": "settings-context",
+          "selector": "#context",
+          "identity": "settings-context",
+          "scope": "local-sample",
+          "role": "context",
+          "coordinateSpace": "viewport"
+        }
+      ]
+    },
+    {
+      "id": "overview-dark",
+      "route": "#overview",
+      "source": "laboratory/examples/design-studies/continuity/index.html",
+      "nodes": [
+        {
+          "id": "shell",
+          "selector": "#shell",
+          "identity": "navigation-shell",
+          "scope": "local-sample",
+          "role": "navigation",
+          "coordinateSpace": "viewport"
+        },
+        {
+          "id": "subject",
+          "selector": "#subject",
+          "identity": "instrument-07",
+          "scope": "local-sample",
+          "role": "media",
+          "coordinateSpace": "viewport"
+        },
+        {
+          "id": "title",
+          "selector": "#subject-title",
+          "identity": "instrument-07",
+          "scope": "local-sample",
+          "role": "title",
+          "coordinateSpace": "viewport"
+        },
+        {
+          "id": "overview-context",
+          "selector": "#context",
+          "identity": "overview-context",
+          "scope": "local-sample",
+          "role": "context",
+          "coordinateSpace": "viewport"
+        }
+      ],
+      "appearance": "dark"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "overview",
+      "to": "detail",
+      "trigger": "Actual hash route navigation or browser history",
+      "stateCommit": "Hash route and view state committed immediately",
+      "interrupt": "Read current visible rectangle before cancelling and retargeting; settle on resize",
+      "fallback": "Instant state commit without unavailable motion; no invented subject",
+      "reducedMotion": "Cancel in-flight motion and settle immediately",
+      "historyFocusScroll": "Restore list scroll and origin focus for return; native history remains usable",
+      "evidence": "Local reference study; capture required on target",
+      "latestIntentWins": true,
+      "blocksNavigation": false,
+      "expressive": false,
+      "links": [
+        {
+          "source": "shell",
+          "target": "shell",
+          "relation": "persistent",
+          "treatment": "preserve",
+          "reason": "Same mounted navigation shell across route states"
+        },
+        {
+          "source": "subject",
+          "target": "subject",
+          "relation": "same-object",
+          "treatment": "shared-element",
+          "reason": "Same local instrument and media role in both views"
+        },
+        {
+          "source": "title",
+          "target": "title",
+          "relation": "same-object",
+          "treatment": "position-only",
+          "reason": "Same title moves without glyph scaling"
+        },
+        {
+          "source": "overview-context",
+          "target": "detail-context",
+          "relation": "related-context",
+          "treatment": "handoff",
+          "reason": "Different detail scope and controls update locally"
+        }
+      ]
+    },
+    {
+      "from": "detail",
+      "to": "overview",
+      "trigger": "Actual hash route navigation or browser history",
+      "stateCommit": "Hash route and view state committed immediately",
+      "interrupt": "Read current visible rectangle before cancelling and retargeting; settle on resize",
+      "fallback": "Instant state commit without unavailable motion; no invented subject",
+      "reducedMotion": "Cancel in-flight motion and settle immediately",
+      "historyFocusScroll": "Restore list scroll and origin focus for return; native history remains usable",
+      "evidence": "Local reference study; capture required on target",
+      "latestIntentWins": true,
+      "blocksNavigation": false,
+      "expressive": false,
+      "links": [
+        {
+          "source": "shell",
+          "target": "shell",
+          "relation": "persistent",
+          "treatment": "preserve",
+          "reason": "Same mounted navigation shell across route states"
+        },
+        {
+          "source": "subject",
+          "target": "subject",
+          "relation": "same-object",
+          "treatment": "shared-element",
+          "reason": "Same local instrument and media role in both views"
+        },
+        {
+          "source": "title",
+          "target": "title",
+          "relation": "same-object",
+          "treatment": "position-only",
+          "reason": "Same title moves without glyph scaling"
+        },
+        {
+          "source": "detail-context",
+          "target": "overview-context",
+          "relation": "related-context",
+          "treatment": "handoff",
+          "reason": "Different detail scope and controls update locally"
+        }
+      ]
+    },
+    {
+      "from": "overview",
+      "to": "settings",
+      "trigger": "Actual hash route navigation or browser history",
+      "stateCommit": "Hash route and view state committed immediately",
+      "interrupt": "Read current visible rectangle before cancelling and retargeting; settle on resize",
+      "fallback": "Instant state commit without unavailable motion; no invented subject",
+      "reducedMotion": "Cancel in-flight motion and settle immediately",
+      "historyFocusScroll": "Restore list scroll and origin focus for return; native history remains usable",
+      "evidence": "Local reference study; capture required on target",
+      "latestIntentWins": true,
+      "blocksNavigation": false,
+      "expressive": false,
+      "links": [
+        {
+          "source": "shell",
+          "target": "shell",
+          "relation": "persistent",
+          "treatment": "preserve",
+          "reason": "Keep navigation mounted and usable"
+        },
+        {
+          "source": "subject",
+          "target": null,
+          "relation": "departing",
+          "treatment": "instant",
+          "reason": "Settings has no instrument subject"
+        },
+        {
+          "source": "title",
+          "target": null,
+          "relation": "departing",
+          "treatment": "instant",
+          "reason": "No shared instrument title in settings"
+        },
+        {
+          "source": "overview-context",
+          "target": "settings-context",
+          "relation": "unrelated",
+          "treatment": "instant",
+          "reason": "Settings preferences are not instrument facts"
+        }
+      ]
+    },
+    {
+      "from": "settings",
+      "to": "overview",
+      "trigger": "Actual hash route navigation or browser history",
+      "stateCommit": "Hash route and view state committed immediately",
+      "interrupt": "Read current visible rectangle before cancelling and retargeting; settle on resize",
+      "fallback": "Instant state commit without unavailable motion; no invented subject",
+      "reducedMotion": "Cancel in-flight motion and settle immediately",
+      "historyFocusScroll": "Restore list scroll and origin focus for return; native history remains usable",
+      "evidence": "Local reference study; capture required on target",
+      "latestIntentWins": true,
+      "blocksNavigation": false,
+      "expressive": false,
+      "links": [
+        {
+          "source": "shell",
+          "target": "shell",
+          "relation": "persistent",
+          "treatment": "preserve",
+          "reason": "Keep navigation mounted and usable"
+        },
+        {
+          "source": null,
+          "target": "subject",
+          "relation": "arriving",
+          "treatment": "instant",
+          "reason": "Settings has no instrument subject"
+        },
+        {
+          "source": null,
+          "target": "title",
+          "relation": "arriving",
+          "treatment": "instant",
+          "reason": "No shared instrument title in settings"
+        },
+        {
+          "source": "settings-context",
+          "target": "overview-context",
+          "relation": "unrelated",
+          "treatment": "instant",
+          "reason": "Settings preferences are not instrument facts"
+        }
+      ]
+    },
+    {
+      "from": "detail",
+      "to": "settings",
+      "trigger": "Actual hash route navigation or browser history",
+      "stateCommit": "Hash route and view state committed immediately",
+      "interrupt": "Read current visible rectangle before cancelling and retargeting; settle on resize",
+      "fallback": "Instant state commit without unavailable motion; no invented subject",
+      "reducedMotion": "Cancel in-flight motion and settle immediately",
+      "historyFocusScroll": "Restore list scroll and origin focus for return; native history remains usable",
+      "evidence": "Local reference study; capture required on target",
+      "latestIntentWins": true,
+      "blocksNavigation": false,
+      "expressive": false,
+      "links": [
+        {
+          "source": "shell",
+          "target": "shell",
+          "relation": "persistent",
+          "treatment": "preserve",
+          "reason": "Keep navigation mounted and usable"
+        },
+        {
+          "source": "subject",
+          "target": null,
+          "relation": "departing",
+          "treatment": "instant",
+          "reason": "Settings has no instrument subject"
+        },
+        {
+          "source": "title",
+          "target": null,
+          "relation": "departing",
+          "treatment": "instant",
+          "reason": "No shared instrument title in settings"
+        },
+        {
+          "source": "detail-context",
+          "target": "settings-context",
+          "relation": "unrelated",
+          "treatment": "instant",
+          "reason": "Settings preferences are not instrument facts"
+        }
+      ]
+    },
+    {
+      "from": "settings",
+      "to": "detail",
+      "trigger": "Actual hash route navigation or browser history",
+      "stateCommit": "Hash route and view state committed immediately",
+      "interrupt": "Read current visible rectangle before cancelling and retargeting; settle on resize",
+      "fallback": "Instant state commit without unavailable motion; no invented subject",
+      "reducedMotion": "Cancel in-flight motion and settle immediately",
+      "historyFocusScroll": "Restore list scroll and origin focus for return; native history remains usable",
+      "evidence": "Local reference study; capture required on target",
+      "latestIntentWins": true,
+      "blocksNavigation": false,
+      "expressive": false,
+      "links": [
+        {
+          "source": "shell",
+          "target": "shell",
+          "relation": "persistent",
+          "treatment": "preserve",
+          "reason": "Keep navigation mounted and usable"
+        },
+        {
+          "source": null,
+          "target": "subject",
+          "relation": "arriving",
+          "treatment": "instant",
+          "reason": "Settings has no instrument subject"
+        },
+        {
+          "source": null,
+          "target": "title",
+          "relation": "arriving",
+          "treatment": "instant",
+          "reason": "No shared instrument title in settings"
+        },
+        {
+          "source": "settings-context",
+          "target": "detail-context",
+          "relation": "unrelated",
+          "treatment": "instant",
+          "reason": "Settings preferences are not instrument facts"
+        }
+      ]
+    },
+    {
+      "from": "overview",
+      "to": "overview-dark",
+      "trigger": "Theme toggle in persistent shell",
+      "stateCommit": "Persist appearance and update semantic tokens immediately; no route change",
+      "interrupt": "Read current visible rectangle before cancelling and retargeting; settle on resize",
+      "fallback": "Instant state commit without unavailable motion; no invented subject",
+      "reducedMotion": "Cancel in-flight motion and settle immediately",
+      "historyFocusScroll": "Retain URL, focus, scroll, data and geometry",
+      "evidence": "Local reference study; capture required on target",
+      "latestIntentWins": true,
+      "blocksNavigation": false,
+      "expressive": false,
+      "links": [
+        {
+          "source": "shell",
+          "target": "shell",
+          "relation": "persistent",
+          "treatment": "instant",
+          "reason": "Update semantic colors atomically while retaining DOM and content"
+        },
+        {
+          "source": "subject",
+          "target": "subject",
+          "relation": "persistent",
+          "treatment": "theme-paint",
+          "reason": "Decorative outline interpolates; subject and geometry stay unchanged"
+        },
+        {
+          "source": "title",
+          "target": "title",
+          "relation": "persistent",
+          "treatment": "instant",
+          "reason": "Update semantic colors atomically while retaining DOM and content"
+        },
+        {
+          "source": "overview-context",
+          "target": "overview-context",
+          "relation": "persistent",
+          "treatment": "instant",
+          "reason": "Update semantic colors atomically while retaining DOM and content"
+        }
+      ]
+    },
+    {
+      "from": "overview-dark",
+      "to": "overview",
+      "trigger": "Theme toggle in persistent shell",
+      "stateCommit": "Persist appearance and update semantic tokens immediately; no route change",
+      "interrupt": "Read current visible rectangle before cancelling and retargeting; settle on resize",
+      "fallback": "Instant state commit without unavailable motion; no invented subject",
+      "reducedMotion": "Cancel in-flight motion and settle immediately",
+      "historyFocusScroll": "Retain URL, focus, scroll, data and geometry",
+      "evidence": "Local reference study; capture required on target",
+      "latestIntentWins": true,
+      "blocksNavigation": false,
+      "expressive": false,
+      "links": [
+        {
+          "source": "shell",
+          "target": "shell",
+          "relation": "persistent",
+          "treatment": "instant",
+          "reason": "Update semantic colors atomically while retaining DOM and content"
+        },
+        {
+          "source": "subject",
+          "target": "subject",
+          "relation": "persistent",
+          "treatment": "theme-paint",
+          "reason": "Decorative outline interpolates; subject and geometry stay unchanged"
+        },
+        {
+          "source": "title",
+          "target": "title",
+          "relation": "persistent",
+          "treatment": "instant",
+          "reason": "Update semantic colors atomically while retaining DOM and content"
+        },
+        {
+          "source": "overview-context",
+          "target": "overview-context",
+          "relation": "persistent",
+          "treatment": "instant",
+          "reason": "Update semantic colors atomically while retaining DOM and content"
+        }
+      ]
+    }
+  ]
+}

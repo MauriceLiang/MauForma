@@ -8,13 +8,13 @@ import unittest
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"scripts"))
+sys.path.insert(0,str(ROOT/"verification/tools"))
 from validate_design_reference import validate_catalog,validate_repository,validate_public_example_files
 
 class DesignReferenceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalog=json.loads((ROOT/"examples/design-reference-learning/reference-principles.json").read_text("utf8"))
+        cls.catalog=json.loads((ROOT/"laboratory/examples/design-reference-learning/reference-principles.json").read_text("utf8"))
     def cloned(self):return copy.deepcopy(self.catalog)
     def test_valid_repo_and_four_modes(self):
         self.assertEqual(validate_repository(),[])
@@ -38,7 +38,7 @@ class DesignReferenceTests(unittest.TestCase):
         self.assertGreaterEqual(len(self.catalog["demo"]["intentionally_different"]),3)
         self.assertEqual(validate_public_example_files(),[])
     def test_public_example_only_text_and_code(self):
-        folders=[ROOT/"examples/design-reference-learning",ROOT/"examples/clean-enterprise-demo"]
+        folders=[ROOT/"laboratory/examples/design-reference-learning",ROOT/"laboratory/examples/clean-enterprise-demo"]
         files=[p for folder in folders for p in folder.rglob("*") if p.is_file()]
         self.assertGreater(len(files),1)
         self.assertTrue(all(p.suffix in {".json",".html",".txt"} for p in files))

@@ -6,14 +6,14 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "verification/tools"))
 from validate_visual_priority import validate_plan, validate_repository
 
 
 class UniversalVisualPriorityTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.sample = json.loads((ROOT / "assets/visual-priority-patterns.json").read_text("utf-8"))
+        cls.sample = json.loads((ROOT / "resources/data/visual-priority-patterns.json").read_text("utf-8"))
 
     def test_repository_links_and_four_distinct_modes(self):
         self.assertEqual(validate_repository(), [])

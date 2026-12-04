@@ -6,7 +6,7 @@ import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "verification/tools"))
 from validate_design_craft import validate_plan, validate_repository
 
 
@@ -14,7 +14,7 @@ class DesignCraftTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.plan = json.loads(
-            (ROOT / "examples/design-craft-decision.demo.json").read_text("utf-8")
+            (ROOT / "laboratory/examples/design-craft-decision.demo.json").read_text("utf-8")
         )
 
     def test_repository_is_routed(self):

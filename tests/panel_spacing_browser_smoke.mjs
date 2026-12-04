@@ -4,9 +4,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-import {auditPanelSpacing} from '../scripts/audit_panel_spacing.mjs';
+import {auditPanelSpacing} from '../verification/tools/audit_panel_spacing.mjs';
 const here=path.dirname(fileURLToPath(import.meta.url));
-const url=pathToFileURL(path.join(here,'../assets/spacing-rhythm-lab.html')).href;
+const url=pathToFileURL(path.join(here,'../resources/data/spacing-rhythm-lab.html')).href;
 
 async function run(){
  const browser=await chromium.launch({headless:true});

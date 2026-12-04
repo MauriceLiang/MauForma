@@ -7,13 +7,13 @@ import unittest
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"scripts"))
+sys.path.insert(0,str(ROOT/"verification/tools"))
 from validate_surface_control import validate_plan, validate_repository
 
 class SurfaceControlTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.plan=json.loads((ROOT/"assets/surface-control-patterns.json").read_text("utf-8"))
+        cls.plan=json.loads((ROOT/"resources/data/surface-control-patterns.json").read_text("utf-8"))
 
     def test_repository_artifacts(self):
         self.assertEqual(validate_repository(), [])

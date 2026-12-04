@@ -6,14 +6,14 @@ import unittest
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"scripts"))
+sys.path.insert(0,str(ROOT/"verification/tools"))
 from validate_task_center import summary_counts,validate_task_model,validate_catalog,validate_repository
 
 class TaskCenterTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.sample=json.loads((ROOT/"examples/task-center-demo.json").read_text("utf-8"))
-        cls.catalog=json.loads((ROOT/"assets/task-center-reference-cases.json").read_text("utf-8"))
+        cls.sample=json.loads((ROOT/"laboratory/examples/task-center-demo.json").read_text("utf-8"))
+        cls.catalog=json.loads((ROOT/"resources/data/task-center-reference-cases.json").read_text("utf-8"))
 
     def rejects(self,doc,substring):
         errors=validate_task_model(doc)
@@ -119,7 +119,7 @@ class TaskCenterTests(unittest.TestCase):
         self.assertTrue({"github-actions","gitlab-pipelines","trigger-runs","inngest","linear"}.issubset(names))
 
     def test_html_and_browser_script_hooks_exist(self):
-        h=(ROOT/"assets/task-center-layout-lab.html").read_text("utf-8")
+        h=(ROOT/"resources/data/task-center-layout-lab.html").read_text("utf-8")
         b=(ROOT/"tests/task_center_browser_smoke.mjs").read_text("utf-8")
         # The sample rows are built dynamically: dataset setters produce data-mf-* DOM attributes.
         for key in ("dataset.mfTaskId", "dataset.mfTaskState", "dataset.mfTaskAction",

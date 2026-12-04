@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {validateBenchmark} from '../scripts/validate_real_project_benchmark.mjs';
+import {validateBenchmark} from '../verification/tools/validate_real_project_benchmark.mjs';
 const incomplete={schema:1,status:'INCOMPLETE',limitations:['No independent execution']};
 assert.deepEqual(validateBenchmark(incomplete),[]);
 const env={viewport:'1280x900',theme:'dark',locale:'zh-CN',dataMode:'fixture',model:'same',budget:'same'};

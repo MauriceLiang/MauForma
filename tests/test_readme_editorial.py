@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "verification/tools"))
 from validate_skill_hygiene import validate_entrypoint
 
 
@@ -13,7 +13,7 @@ class ReadmeEditorialTests(unittest.TestCase):
         for name in ("README.md", "README.zh-CN.md"):
             body = (ROOT / name).read_text("utf-8")
             self.assertEqual(validate_entrypoint(name, body), [])
-            for path in ("SKILL.md", "ACKNOWLEDGMENTS.md", "references/reference-routing.md", "examples/design-studies/README.md"):
+            for path in ("SKILL.md", "ACKNOWLEDGMENTS.md", "knowledge/guides/reference-routing.md", "laboratory/examples/design-studies/README.md"):
                 self.assertIn(path, body)
                 self.assertTrue((ROOT / path).is_file())
 

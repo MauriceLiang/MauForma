@@ -1,3 +1,3 @@
 # Local install artifacts for the optional Glisse showcase.
-/examples/glisse-showcase/node_modules/
-/examples/glisse-showcase/package-lock.json
+/laboratory/examples/glisse-showcase/node_modules/
+/laboratory/examples/glisse-showcase/package-lock.json

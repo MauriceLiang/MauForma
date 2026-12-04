@@ -3,11 +3,11 @@ from __future__ import annotations
 import copy,json,sys,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"scripts"))
+sys.path.insert(0,str(ROOT/"verification/tools"))
 from validate_spacing_rhythm import validate_plan,validate_repository
 class SemanticSpacingTests(unittest.TestCase):
  @classmethod
- def setUpClass(cls):cls.plan=json.loads((ROOT/"assets/spacing-rhythm-patterns.json").read_text("utf-8"))
+ def setUpClass(cls):cls.plan=json.loads((ROOT/"resources/data/spacing-rhythm-patterns.json").read_text("utf-8"))
  def clone(self):return copy.deepcopy(self.plan)
  def test_all_four_modes_and_repository(self):
   self.assertEqual(validate_repository(),[])

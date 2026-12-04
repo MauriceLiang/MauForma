@@ -1,7 +1,7 @@
 /**
  * Scalar analytic damped spring with explicit position/velocity state.
  * The closed-form regimes follow Glisse's MIT-licensed spring reference:
- * vendor/glisse/src/internal/spring.ts (Kelvin Zhang, see vendor/glisse/LICENSE).
+ * resources/vendor/glisse/src/internal/spring.ts (Kelvin Zhang, see resources/vendor/glisse/LICENSE).
  * This independent adapter adds deterministic stepping and cancellable lifecycle.
  */
 export function springState(value=0){return {value,target:value,velocity:0}}

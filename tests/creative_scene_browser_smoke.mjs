@@ -5,13 +5,13 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'no
 import { resolve, extname, sep, join } from 'node:path';
 import { spawnSync, execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-const root=resolve('examples/creative-scenes');
-const gen=spawnSync(process.execPath,['scripts/generate_creative_media.mjs'],{encoding:'utf8',timeout:60000});
+const root=resolve('laboratory/examples/creative-scenes');
+const gen=spawnSync(process.execPath,['verification/tools/generate_creative_media.mjs'],{encoding:'utf8',timeout:60000});
 assert.equal(gen.status,0,gen.stdout+'\n'+gen.stderr);
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webm':'video/webm'};
 const server=createServer((req,res)=>{let path=resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(!path.startsWith(root+sep))return res.writeHead(403).end();if(existsSync(path)&&statSync(path).isDirectory())path=join(path,'index.html');if(!existsSync(path))return res.writeHead(404).end();res.writeHead(200,{'Content-Type':mime[extname(path)]||'application/octet-stream'});res.end(readFileSync(path))});
 await new Promise(ok=>server.listen(0,'127.0.0.1',ok));const origin='http://127.0.0.1:'+server.address().port;
-const catalog=JSON.parse(readFileSync('assets/creative-scene-catalog.json','utf8')).cases;
+const catalog=JSON.parse(readFileSync('resources/data/creative-scene-catalog.json','utf8')).cases;
 const out=resolve('creative-scene-browser-artifacts');mkdirSync(out,{recursive:true});
 const outcomes=[];
 const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
@@ -54,7 +54,7 @@ try{
  outcomes.push({scene:'webgl-fallback',status:'PASS'});
  } catch(e) {outcomes.push({scene:'webgl-fallback',status:'FAIL',error:String(e.stack||e)});console.error(e)}
  try {
- await promisify(execFile)(process.execPath,['scripts/audit_scroll_performance.mjs',origin+'/cinematic-product/',join(out,'performance.json')],{timeout:60000});
+ await promisify(execFile)(process.execPath,['verification/tools/audit_scroll_performance.mjs',origin+'/cinematic-product/',join(out,'performance.json')],{timeout:60000});
  const perf=JSON.parse(readFileSync(join(out,'performance.json'),'utf8'));assert.ok(perf.samples>0);assert.equal(perf.status,'CAPTURED_FOR_REVIEW');assert.equal(perf.overflow,false);
  outcomes.push({scene:'performance',status:'PASS'});
  } catch(e) {outcomes.push({scene:'performance',status:'FAIL',error:String(e.stack||e)});console.error(e)}

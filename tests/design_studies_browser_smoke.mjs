@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import {chromium} from 'playwright';
-const root=path.resolve('examples/design-studies'),out=path.resolve('design-study-browser-artifacts');fs.mkdirSync(out,{recursive:true});
+const root=path.resolve('laboratory/examples/design-studies'),out=path.resolve('design-study-browser-artifacts');fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{const url=new URL(req.url,'http://localhost');let target=path.resolve(root,'.'+url.pathname);if(!target.startsWith(root+path.sep)&&target!==root){res.writeHead(403).end();return}if(fs.existsSync(target)&&fs.statSync(target).isDirectory())target=path.join(target,'index.html');try{const type=target.endsWith('.js')?'text/javascript':target.endsWith('.css')?'text/css':'text/html';res.writeHead(200,{'Content-Type':type});res.end(fs.readFileSync(target))}catch{res.writeHead(404).end()}});
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const browser=await chromium.launch({headless:true});

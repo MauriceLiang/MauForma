@@ -1,7 +1,7 @@
 /** Generic rendered collision regression. Synthetic layouts only; no project screenshots. */
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
-import {auditLabelCollisions} from '../scripts/audit_label_collisions.mjs';
+import {auditLabelCollisions} from '../verification/tools/audit_label_collisions.mjs';
 
 const browser=await chromium.launch({headless:true});
 try {

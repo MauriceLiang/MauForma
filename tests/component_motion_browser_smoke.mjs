@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 const dir=path.dirname(fileURLToPath(import.meta.url));
-const url=pathToFileURL(path.join(dir,'../assets/component-motion-lab.html')).href;
+const url=pathToFileURL(path.join(dir,'../resources/data/component-motion-lab.html')).href;
 async function run(){
  const browser=await chromium.launch({headless:true});
  const out=path.resolve('component-motion-browser-artifacts');fs.mkdirSync(out,{recursive:true});

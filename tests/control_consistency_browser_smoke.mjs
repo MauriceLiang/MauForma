@@ -1,7 +1,7 @@
 /** Synthetic DOM candidates across unrelated styles; never tests actual vendor or OS popup. */
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
-import {auditControlConsistency} from '../scripts/audit_control_consistency.mjs';
+import {auditControlConsistency} from '../verification/tools/audit_control_consistency.mjs';
 
 const browser=await chromium.launch({headless:true});
 try {

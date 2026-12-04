@@ -6,15 +6,15 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "verification/tools"))
 from validate_sidebar_color_decision import check_colors, contrast, validate_catalog, validate_decision, validate_repository
 
 
 class SidebarChoiceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalog = json.loads((ROOT / "assets/sidebar-color-directions.json").read_text("utf-8"))
-        cls.pending = json.loads((ROOT / "examples/sidebar-color-decision.pending.json").read_text("utf-8"))
+        cls.catalog = json.loads((ROOT / "resources/data/sidebar-color-directions.json").read_text("utf-8"))
+        cls.pending = json.loads((ROOT / "laboratory/examples/sidebar-color-decision.pending.json").read_text("utf-8"))
 
     def approved(self, palette_id="light-unified"):
         doc = copy.deepcopy(self.pending)
@@ -113,7 +113,7 @@ class SidebarChoiceTests(unittest.TestCase):
         self.assertTrue({"linear", "carbon", "primer", "shadcn", "atlassian"}.issubset(ids))
 
     def test_preview_shows_whole_workbench(self):
-        html = (ROOT / "assets/sidebar-color-preview.html").read_text("utf-8")
+        html = (ROOT / "resources/data/sidebar-color-preview.html").read_text("utf-8")
         for key in ("class=\"sidebar\"", "class=\"app\"", "class=\"top\"", "class=\"metric\"",
                     "class=\"panel\"", "id=\"custom-color\"", "id=\"hex\"", "data", "contrast"):
             self.assertIn(key, html)
@@ -121,7 +121,7 @@ class SidebarChoiceTests(unittest.TestCase):
 
     def test_gallery_embedded_colors_match_catalog(self):
         import re
-        html = (ROOT / "assets/sidebar-color-preview.html").read_text("utf-8")
+        html = (ROOT / "resources/data/sidebar-color-preview.html").read_text("utf-8")
         match = re.search(r'<script type="application/json" id="palette-data">(.*?)</script>', html, re.DOTALL)
         self.assertIsNotNone(match, "Preview needs embedded structured palette data")
         palettes = json.loads(match.group(1))
@@ -129,7 +129,7 @@ class SidebarChoiceTests(unittest.TestCase):
         self.assertIn("--on-accent", html)
 
     def test_legacy_blue_fixture_not_a_default_recommendation(self):
-        old = json.loads((ROOT / "assets/sidebar-palette-examples.json").read_text("utf-8"))
+        old = json.loads((ROOT / "resources/data/sidebar-palette-examples.json").read_text("utf-8"))
         self.assertIn("CONTRAST FIXTURE ONLY", old["role"])
 
 

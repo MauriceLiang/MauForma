@@ -6,15 +6,15 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "verification/tools"))
 from validate_page_content_plan import validate_catalog, validate_plan, validate_repository
 
 
 class PageContentPlanTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalog = json.loads((ROOT / "assets/page-density-profiles.json").read_text("utf-8"))
-        cls.example = json.loads((ROOT / "examples/page-content-plan-demo.json").read_text("utf-8"))
+        cls.catalog = json.loads((ROOT / "resources/data/page-density-profiles.json").read_text("utf-8"))
+        cls.example = json.loads((ROOT / "laboratory/examples/page-content-plan-demo.json").read_text("utf-8"))
 
     def errors_include(self, doc, fragment):
         errors = validate_plan(doc, self.catalog)
@@ -114,7 +114,7 @@ class PageContentPlanTests(unittest.TestCase):
         self.assertTrue(any("carbondesignsystem.com" in x for x in links))
 
     def test_gallery_contains_overview_and_detail_modes(self):
-        html = (ROOT / "assets/page-density-lab.html").read_text("utf-8")
+        html = (ROOT / "resources/data/page-density-lab.html").read_text("utf-8")
         for text in ('data-variant="overloaded"', 'data-variant="curated"',
                      'data-variant="analysis"', 'id="first-visit"',
                      'id="workbench"', 'id="main-region"'):

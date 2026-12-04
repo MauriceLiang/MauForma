@@ -3,11 +3,11 @@ from __future__ import annotations
 import copy,json,sys,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"scripts"))
+sys.path.insert(0,str(ROOT/"verification/tools"))
 from validate_icon_curation import validate_plan,validate_repository
 class IconCurationTests(unittest.TestCase):
  @classmethod
- def setUpClass(cls):cls.plan=json.loads((ROOT/"assets/icon-curation-patterns.json").read_text("utf8"))
+ def setUpClass(cls):cls.plan=json.loads((ROOT/"resources/data/icon-curation-patterns.json").read_text("utf8"))
  def clone(self):return copy.deepcopy(self.plan)
  def test_repository_and_modes(self):
   self.assertEqual(validate_repository(),[])

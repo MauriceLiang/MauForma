@@ -60,19 +60,19 @@ The workflow applies to both new designs and existing products; a review does no
 
 | Resource | |
 | :--- | :--- |
-| [Design craft](references/design-craft-loop.md) · [Advanced design](references/advanced-design-craft.md) | Design direction and composition |
-| [Component systems](references/component-library-first-gate.md) · [Figma fidelity](references/figma-fidelity-workflow.md) | Implementation guidance |
-| [Motion craft](references/motion-craft-and-continuity.md) · [Spatial continuity](references/spatial-motion-continuity.md) · [Motion vocabulary](references/expressive-motion-vocabulary.md) | Interaction and choreography |
-| [Design studies](examples/design-studies/README.md) · [Creative scenes](examples/creative-scenes/README.md) | Original runnable references |
-| [Motion Continuity Lab](assets/motion-continuity-lab.html) · [Liquid Glass](references/liquid-glass-optics.md) | Optional specialist exploration |
+| [Design craft](knowledge/guides/design-craft-loop.md) · [Advanced design](knowledge/guides/advanced-design-craft.md) | Design direction and composition |
+| [Component systems](knowledge/guides/component-library-first-gate.md) · [Figma fidelity](knowledge/guides/figma-fidelity-workflow.md) | Implementation guidance |
+| [Motion craft](knowledge/guides/motion-craft-and-continuity.md) · [Spatial continuity](knowledge/guides/spatial-motion-continuity.md) · [Motion vocabulary](knowledge/guides/expressive-motion-vocabulary.md) | Interaction and choreography |
+| [Design studies](laboratory/examples/design-studies/README.md) · [Creative scenes](laboratory/examples/creative-scenes/README.md) | Original runnable references |
+| [Motion Continuity Lab](resources/data/motion-continuity-lab.html) · [Liquid Glass](knowledge/guides/liquid-glass-optics.md) | Optional specialist exploration |
 | [Knowledge maps](maps/README.md) · [Workflow](core/WORKFLOW.md) · [Laboratory](laboratory/README.md) | Knowledge, task planning and runnable experiments |
-| [Reference routing](references/reference-routing.md) · [Execution handbook](references/execution-handbook.en.md) · [Tools](references/skill-gap-workflows.md) | Task-specific resources |
+| [Reference routing](knowledge/guides/reference-routing.md) · [Execution handbook](knowledge/guides/execution-handbook.en.md) · [Tools](knowledge/guides/skill-gap-workflows.md) | Task-specific resources |
 
 ## Quality assurance
 
-[Browser QA](references/browser-qa-protocol.md) and [motion rehearsal](references/motion-rehearsal-and-evidence.md) support evidence-based refinement. [Repository checks](.github/workflows/skill-quality.yml) verify the Skill's contracts and example behavior; actual product quality still requires real product review.
+[Browser QA](knowledge/guides/browser-qa-protocol.md) and [motion rehearsal](knowledge/guides/motion-rehearsal-and-evidence.md) support evidence-based refinement. [Repository checks](.github/workflows/skill-quality.yml) verify the Skill's contracts and example behavior; actual product quality still requires real product review.
 
-[Execution boundaries](references/semantic-boundaries.en.md) · [中文规范](references/semantic-boundaries.zh-CN.md) · [Structured contract](assets/semantic-boundary-contract.json)
+[Execution boundaries](knowledge/guides/semantic-boundaries.en.md) · [中文规范](knowledge/guides/semantic-boundaries.zh-CN.md) · [Structured contract](resources/data/semantic-boundary-contract.json)
 
 ## Acknowledgments
 

@@ -8,14 +8,14 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "verification/tools"))
 from validate_settings_form_layout import validate, validate_repo
 
 
 class SettingsFormTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.cases = json.loads((ROOT / "assets/settings-form-layout-cases.json").read_text("utf-8"))
+        cls.cases = json.loads((ROOT / "resources/data/settings-form-layout-cases.json").read_text("utf-8"))
 
     def changed(self, cid, key, value):
         data = copy.deepcopy(self.cases)

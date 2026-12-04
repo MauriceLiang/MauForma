@@ -5,14 +5,14 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "verification/tools"))
 from search_visual_tech import rank
 
 
 class VisualTechTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalog = json.loads((ROOT / "assets/visual-tech-catalog.json").read_text("utf-8"))
+        cls.catalog = json.loads((ROOT / "resources/data/visual-tech-catalog.json").read_text("utf-8"))
 
     def test_12_distinct_entries(self):
         self.assertEqual(len(self.catalog["tools"]), 12)

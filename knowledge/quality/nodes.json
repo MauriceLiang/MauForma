@@ -6,7 +6,7 @@
       "type": "guide",
       "domain": "quality",
       "title": "browser qa protocol",
-      "path": "references/browser-qa-protocol.md",
+      "path": "knowledge/guides/browser-qa-protocol.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
       "relations": {},
@@ -18,7 +18,7 @@
       "type": "guide",
       "domain": "quality",
       "title": "good vs bad",
-      "path": "references/good-vs-bad.md",
+      "path": "knowledge/guides/good-vs-bad.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
       "relations": {},
@@ -30,7 +30,7 @@
       "type": "guide",
       "domain": "quality",
       "title": "page design review gate",
-      "path": "references/page-design-review-gate.md",
+      "path": "knowledge/guides/page-design-review-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
       "relations": {},
@@ -42,7 +42,7 @@
       "type": "guide",
       "domain": "quality",
       "title": "proactive visual defect discovery gate",
-      "path": "references/proactive-visual-defect-discovery-gate.md",
+      "path": "knowledge/guides/proactive-visual-defect-discovery-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
       "relations": {},
@@ -54,7 +54,7 @@
       "type": "guide",
       "domain": "quality",
       "title": "quality antipatterns by page type",
-      "path": "references/quality-antipatterns-by-page-type.md",
+      "path": "knowledge/guides/quality-antipatterns-by-page-type.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
       "relations": {},
@@ -66,7 +66,7 @@
       "type": "guide",
       "domain": "quality",
       "title": "real project benchmark",
-      "path": "references/real-project-benchmark.md",
+      "path": "knowledge/guides/real-project-benchmark.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
       "relations": {},
@@ -78,7 +78,7 @@
       "type": "guide",
       "domain": "quality",
       "title": "surface edge accent gate",
-      "path": "references/surface-edge-accent-gate.md",
+      "path": "knowledge/guides/surface-edge-accent-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
       "relations": {},
@@ -90,7 +90,7 @@
       "type": "guide",
       "domain": "quality",
       "title": "ui review rubric",
-      "path": "references/ui-review-rubric.md",
+      "path": "knowledge/guides/ui-review-rubric.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
       "relations": {},
@@ -102,7 +102,7 @@
       "type": "guide",
       "domain": "quality",
       "title": "visual overlap and legibility gate",
-      "path": "references/visual-overlap-and-legibility-gate.md",
+      "path": "knowledge/guides/visual-overlap-and-legibility-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
       "relations": {},
@@ -114,7 +114,7 @@
       "type": "guide",
       "domain": "quality",
       "title": "visual qa",
-      "path": "references/visual-qa.md",
+      "path": "knowledge/guides/visual-qa.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
       "relations": {},
@@ -126,7 +126,7 @@
       "type": "verification",
       "domain": "quality",
       "title": "audit_form_controls.mjs",
-      "path": "scripts/audit_form_controls.mjs",
+      "path": "verification/tools/audit_form_controls.mjs",
       "maturity": "engineering-reference",
       "relations": {}
     },
@@ -135,7 +135,7 @@
       "type": "verification",
       "domain": "quality",
       "title": "audit_label_collisions.mjs",
-      "path": "scripts/audit_label_collisions.mjs",
+      "path": "verification/tools/audit_label_collisions.mjs",
       "maturity": "engineering-reference",
       "relations": {}
     },
@@ -144,7 +144,7 @@
       "type": "verification",
       "domain": "quality",
       "title": "audit_page_design.mjs",
-      "path": "scripts/audit_page_design.mjs",
+      "path": "verification/tools/audit_page_design.mjs",
       "maturity": "engineering-reference",
       "relations": {}
     },
@@ -153,7 +153,7 @@
       "type": "verification",
       "domain": "quality",
       "title": "audit_regional_composition.mjs",
-      "path": "scripts/audit_regional_composition.mjs",
+      "path": "verification/tools/audit_regional_composition.mjs",
       "maturity": "engineering-reference",
       "relations": {}
     },
@@ -162,7 +162,7 @@
       "type": "verification",
       "domain": "quality",
       "title": "audit_rendered_layout.mjs",
-      "path": "scripts/audit_rendered_layout.mjs",
+      "path": "verification/tools/audit_rendered_layout.mjs",
       "maturity": "engineering-reference",
       "relations": {}
     },
@@ -171,7 +171,7 @@
       "type": "verification",
       "domain": "quality",
       "title": "audit_surface_edges.mjs",
-      "path": "scripts/audit_surface_edges.mjs",
+      "path": "verification/tools/audit_surface_edges.mjs",
       "maturity": "engineering-reference",
       "relations": {}
     },
@@ -180,7 +180,7 @@
       "type": "verification",
       "domain": "quality",
       "title": "audit_title_prefixes.mjs",
-      "path": "scripts/audit_title_prefixes.mjs",
+      "path": "verification/tools/audit_title_prefixes.mjs",
       "maturity": "engineering-reference",
       "relations": {}
     },
@@ -189,7 +189,7 @@
       "type": "verification",
       "domain": "quality",
       "title": "motion_rehearsal.mjs",
-      "path": "scripts/motion_rehearsal.mjs",
+      "path": "verification/tools/motion_rehearsal.mjs",
       "maturity": "engineering-reference",
       "relations": {}
     },
@@ -198,7 +198,7 @@
       "type": "verification",
       "domain": "quality",
       "title": "validate_continuity_graph.py",
-      "path": "scripts/validate_continuity_graph.py",
+      "path": "verification/tools/validate_continuity_graph.py",
       "maturity": "engineering-reference",
       "relations": {}
     },
@@ -207,7 +207,7 @@
       "type": "verification",
       "domain": "quality",
       "title": "validate_form_control_review.mjs",
-      "path": "scripts/validate_form_control_review.mjs",
+      "path": "verification/tools/validate_form_control_review.mjs",
       "maturity": "engineering-reference",
       "relations": {}
     },
@@ -216,7 +216,7 @@
       "type": "repository-check",
       "domain": "quality",
       "title": "validate_glisse_vendor.py",
-      "path": "scripts/validate_glisse_vendor.py",
+      "path": "verification/tools/validate_glisse_vendor.py",
       "maturity": "engineering-reference",
       "relations": {}
     },
@@ -225,7 +225,7 @@
       "type": "verification",
       "domain": "quality",
       "title": "validate_page_design_review.mjs",
-      "path": "scripts/validate_page_design_review.mjs",
+      "path": "verification/tools/validate_page_design_review.mjs",
       "maturity": "engineering-reference",
       "relations": {}
     },
@@ -234,7 +234,7 @@
       "type": "verification",
       "domain": "quality",
       "title": "validate_title_prefix_review.mjs",
-      "path": "scripts/validate_title_prefix_review.mjs",
+      "path": "verification/tools/validate_title_prefix_review.mjs",
       "maturity": "engineering-reference",
       "relations": {}
     },
@@ -640,7 +640,7 @@
       "type": "verification",
       "domain": "quality",
       "title": "Actual product optical review",
-      "path": "references/liquid-glass-optics.md",
+      "path": "knowledge/guides/liquid-glass-optics.md",
       "maturity": "active-contract",
       "relations": {
         "related_to": [
@@ -654,7 +654,7 @@
       "type": "verification",
       "domain": "quality",
       "title": "Actual affected product behavior, keyboard, contrast and target environment",
-      "path": "references/browser-qa-protocol.md",
+      "path": "knowledge/guides/browser-qa-protocol.md",
       "maturity": "active-contract",
       "relations": {}
     },
@@ -662,7 +662,7 @@
       "id": "verification.spacing",
       "type": "verification",
       "title": "Inspect actual spatial rhythm and browser geometry",
-      "path": "references/semantic-spacing-rhythm-gate.md",
+      "path": "knowledge/guides/semantic-spacing-rhythm-gate.md",
       "maturity": "active-contract",
       "usage": "actual-product-review",
       "relations": {
@@ -703,7 +703,7 @@
       "id": "verification.navigation",
       "type": "verification",
       "title": "Verify real navigation, selection and responsive access",
-      "path": "references/navigation-architecture.md",
+      "path": "knowledge/guides/navigation-architecture.md",
       "maturity": "active-contract",
       "usage": "actual-product-review",
       "relations": {
@@ -743,7 +743,7 @@
       "id": "verification.charts",
       "type": "verification",
       "title": "Inspect actual chart interiors and data legibility",
-      "path": "references/chart-interior-alignment.md",
+      "path": "knowledge/guides/chart-interior-alignment.md",
       "maturity": "active-contract",
       "usage": "actual-product-review",
       "relations": {
@@ -783,7 +783,7 @@
       "id": "verification.monitor",
       "type": "verification",
       "title": "Verify actual run status/action semantics",
-      "path": "references/task-center-run-monitor-design.md",
+      "path": "knowledge/guides/task-center-run-monitor-design.md",
       "maturity": "active-contract",
       "usage": "actual-product-review",
       "relations": {
@@ -823,7 +823,7 @@
       "id": "verification.icons",
       "type": "verification",
       "title": "Review actual icon family, roles and rendered labels",
-      "path": "references/icon-art-direction-gate.md",
+      "path": "knowledge/guides/icon-art-direction-gate.md",
       "maturity": "active-contract",
       "usage": "actual-product-review",
       "relations": {
@@ -863,7 +863,7 @@
       "id": "verification.reference",
       "type": "verification",
       "title": "Verify source authorization, transfer and real design result",
-      "path": "references/design-reference-learning-gate.md",
+      "path": "knowledge/guides/design-reference-learning-gate.md",
       "maturity": "active-contract",
       "usage": "actual-product-review",
       "relations": {
@@ -903,7 +903,7 @@
       "id": "verification.fidelity",
       "type": "verification",
       "title": "Verify matched source and target states",
-      "path": "references/figma-fidelity-workflow.md",
+      "path": "knowledge/guides/figma-fidelity-workflow.md",
       "maturity": "active-contract",
       "usage": "actual-product-review",
       "relations": {
@@ -943,7 +943,7 @@
       "id": "verification.workspace",
       "type": "verification",
       "title": "Review real cross-region behavior and task completion",
-      "path": "references/product-experience-integration.md",
+      "path": "knowledge/guides/product-experience-integration.md",
       "maturity": "active-contract",
       "usage": "actual-product-review",
       "relations": {
@@ -983,7 +983,7 @@
       "id": "verification.scroll",
       "type": "verification",
       "title": "Verify actual scroll checkpoints, performance and fallback",
-      "path": "references/scroll-performance-evidence.md",
+      "path": "knowledge/guides/scroll-performance-evidence.md",
       "maturity": "active-contract",
       "usage": "actual-product-review",
       "relations": {
@@ -1026,7 +1026,7 @@
       "id": "verification.expressive",
       "type": "verification",
       "title": "Review actual motion causality, reversal and visual craft",
-      "path": "references/motion-craft-and-continuity.md",
+      "path": "knowledge/guides/motion-craft-and-continuity.md",
       "maturity": "active-contract",
       "usage": "actual-product-review",
       "relations": {
@@ -1069,7 +1069,7 @@
       "id": "verification.creative",
       "type": "verification",
       "title": "Verify actual creative scene, compatibility and fallback",
-      "path": "references/creative-scene-selection.md",
+      "path": "knowledge/guides/creative-scene-selection.md",
       "maturity": "active-contract",
       "usage": "actual-product-review",
       "relations": {
@@ -1109,7 +1109,7 @@
       "id": "verification.component-motion",
       "type": "verification",
       "title": "Verify actual component state transitions",
-      "path": "references/component-motion-choreography-gate.md",
+      "path": "knowledge/guides/component-motion-choreography-gate.md",
       "maturity": "active-contract",
       "usage": "actual-product-review",
       "relations": {
@@ -1177,7 +1177,7 @@
       "id": "verification.components",
       "type": "verification",
       "title": "Verify actual component ownership, accessible behavior and open states",
-      "path": "references/component-consistency-and-selection-gate.md",
+      "path": "knowledge/guides/component-consistency-and-selection-gate.md",
       "maturity": "active-contract",
       "usage": "actual-product-review",
       "relations": {
@@ -1192,7 +1192,7 @@
       "type": "tool",
       "domain": "quality",
       "title": "validate_surface_edge_accent.py",
-      "path": "scripts/validate_surface_edge_accent.py",
+      "path": "verification/tools/validate_surface_edge_accent.py",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
@@ -1202,7 +1202,7 @@
       "type": "catalog",
       "domain": "quality",
       "title": "surface-edge-accent-cases.json",
-      "path": "assets/surface-edge-accent-cases.json",
+      "path": "resources/data/surface-edge-accent-cases.json",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
@@ -1212,7 +1212,7 @@
       "type": "tool",
       "domain": "quality",
       "title": "audit_existing_visual_defects.mjs",
-      "path": "scripts/audit_existing_visual_defects.mjs",
+      "path": "verification/tools/audit_existing_visual_defects.mjs",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
@@ -1222,7 +1222,7 @@
       "type": "tool",
       "domain": "quality",
       "title": "audit_frontend.py",
-      "path": "scripts/audit_frontend.py",
+      "path": "verification/tools/audit_frontend.py",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
@@ -1232,7 +1232,7 @@
       "type": "tool",
       "domain": "quality",
       "title": "mauforma_check.py",
-      "path": "scripts/mauforma_check.py",
+      "path": "verification/tools/mauforma_check.py",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
@@ -1242,7 +1242,7 @@
       "type": "tool",
       "domain": "quality",
       "title": "browser_qa.mjs",
-      "path": "scripts/browser_qa.mjs",
+      "path": "verification/tools/browser_qa.mjs",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
@@ -1252,7 +1252,7 @@
       "type": "tool",
       "domain": "quality",
       "title": "validate_proactive_audit.py",
-      "path": "scripts/validate_proactive_audit.py",
+      "path": "verification/tools/validate_proactive_audit.py",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
@@ -1262,7 +1262,7 @@
       "type": "catalog",
       "domain": "quality",
       "title": "proactive-audit-trigger-cases.json",
-      "path": "assets/proactive-audit-trigger-cases.json",
+      "path": "resources/data/proactive-audit-trigger-cases.json",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
@@ -1272,7 +1272,7 @@
       "type": "tool",
       "domain": "quality",
       "title": "validate_real_project_benchmark.mjs",
-      "path": "scripts/validate_real_project_benchmark.mjs",
+      "path": "verification/tools/validate_real_project_benchmark.mjs",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
@@ -1282,7 +1282,7 @@
       "type": "catalog",
       "domain": "quality",
       "title": "real-project-benchmark.template.json",
-      "path": "examples/real-project-benchmark.template.json",
+      "path": "laboratory/examples/real-project-benchmark.template.json",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}

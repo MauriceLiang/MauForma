@@ -6,15 +6,15 @@ import sys
 import unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "verification/tools"))
 from validate_navigation_architecture import validate_catalog, validate_decision, validate_repository
 
 
 class NavigationArchitectureTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalog = json.loads((ROOT / "assets/navigation-pattern-catalog.json").read_text("utf-8"))
-        cls.base = json.loads((ROOT / "examples/navigation-decision.pending.json").read_text("utf-8"))
+        cls.catalog = json.loads((ROOT / "resources/data/navigation-pattern-catalog.json").read_text("utf-8"))
+        cls.base = json.loads((ROOT / "laboratory/examples/navigation-decision.pending.json").read_text("utf-8"))
 
     def check(self, data, needle):
         issues = validate_decision(data, self.catalog)
@@ -106,12 +106,12 @@ class NavigationArchitectureTests(unittest.TestCase):
         self.assertTrue(any("Atlassian" in x["title"] for x in self.catalog["references"]))
 
     def test_preview_preserves_responsive_labels(self):
-        html = (ROOT / "assets/navigation-layout-lab.html").read_text("utf-8")
+        html = (ROOT / "resources/data/navigation-layout-lab.html").read_text("utf-8")
         for token in ("data-pattern","data-viewport","aria-current","bottom-actions","bottom-nav","top-nav","side-nav"):
             self.assertIn(token, html)
 
     def test_schema_contains_explicit_provenance(self):
-        schema = json.loads((ROOT / "assets/navigation-decision.schema.json").read_text("utf-8"))
+        schema = json.loads((ROOT / "resources/data/navigation-decision.schema.json").read_text("utf-8"))
         self.assertIn("selection", schema["properties"])
         self.assertIn("user_statement", schema["properties"]["selection"]["properties"])
 

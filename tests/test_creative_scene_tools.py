@@ -6,11 +6,11 @@ import tempfile
 import unittest
 ROOT=Path(__file__).resolve().parents[1]
 def load(name):
-    spec=importlib.util.spec_from_file_location(name,ROOT/"scripts"/(name+".py"))
+    spec=importlib.util.spec_from_file_location(name,ROOT/"verification/tools"/(name+".py"))
     m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
 class CreativeToolsTests(unittest.TestCase):
     def test_catalog_and_matching(self):
-        rows=json.loads((ROOT/"assets/creative-scene-catalog.json").read_text())["cases"]
+        rows=json.loads((ROOT/"resources/data/creative-scene-catalog.json").read_text())["cases"]
         self.assertEqual(len(rows),9)
         self.assertEqual(len({x["id"] for x in rows}),9)
         for x in rows:self.assertTrue((ROOT/x["path"]).is_file())
@@ -35,6 +35,6 @@ class CreativeToolsTests(unittest.TestCase):
             (root/"link.js").symlink_to(root/"a.js")
             with self.assertRaises(ValueError):export(root,["link.js"])
     def test_measured_provenance(self):
-        data=json.loads((ROOT/"assets/measured-design-heuristics.json").read_text())
+        data=json.loads((ROOT/"resources/data/measured-design-heuristics.json").read_text())
         self.assertEqual(data["sample"]["total"],317)
         self.assertIn("not-independently",data["status"])

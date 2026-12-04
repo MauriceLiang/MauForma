@@ -4,9 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
-import {auditIcons} from '../scripts/audit_icon_consistency.mjs';
+import {auditIcons} from '../verification/tools/audit_icon_consistency.mjs';
 const dir=path.dirname(fileURLToPath(import.meta.url));
-const url=pathToFileURL(path.join(dir,'../assets/icon-art-direction-lab.html')).href;
+const url=pathToFileURL(path.join(dir,'../resources/data/icon-art-direction-lab.html')).href;
 async function run(){
  const browser=await chromium.launch({headless:true});
  const out=path.resolve('icon-art-direction-browser-artifacts');fs.mkdirSync(out,{recursive:true});

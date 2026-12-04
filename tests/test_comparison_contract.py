@@ -5,14 +5,14 @@ import sys
 import unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"scripts"))
+sys.path.insert(0,str(ROOT/"verification/tools"))
 from validate_comparison_contract import validate_catalog,validate_contract,validate_repository
 
 class ComparisonTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.example=json.loads((ROOT/"examples/comparison-contract-demo.json").read_text("utf-8"))
-        cls.catalog=json.loads((ROOT/"assets/comparison-reference-cases.json").read_text("utf-8"))
+        cls.example=json.loads((ROOT/"laboratory/examples/comparison-contract-demo.json").read_text("utf-8"))
+        cls.catalog=json.loads((ROOT/"resources/data/comparison-reference-cases.json").read_text("utf-8"))
     def expect(self,data,msg):
         errs=validate_contract(data)
         self.assertTrue(any(msg in e for e in errs),errs)
@@ -86,8 +86,8 @@ class ComparisonTests(unittest.TestCase):
         d["review"]["viewports"]=["1440x900","390x844"];d["review"]["evidence"]=["one.png"]
         self.expect(d,"plot-label and series-selector")
     def test_gallery_and_browser_script_have_chart_hooks(self):
-        html=(ROOT/"assets/comparison-layout-lab.html").read_text("utf-8")
-        script=(ROOT/"scripts/audit_comparison_ui.mjs").read_text("utf-8")
+        html=(ROOT/"resources/data/comparison-layout-lab.html").read_text("utf-8")
+        script=(ROOT/"verification/tools/audit_comparison_ui.mjs").read_text("utf-8")
         for token in ("data-mf-chart-plot","data-mf-chart-label","data-mf-series-id","data-mf-selected-id","data-mf-legend-id"):
             self.assertIn(token,html)
             self.assertIn(token,script)
