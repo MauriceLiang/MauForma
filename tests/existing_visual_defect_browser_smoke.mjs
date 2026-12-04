@@ -4,7 +4,7 @@
  */
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
-import {auditExistingVisualDefects} from '../scripts/audit_existing_visual_defects.mjs';
+import {auditExistingVisualDefects} from '../verification/tools/audit_existing_visual_defects.mjs';
 
 async function run(){
  const browser=await chromium.launch({headless:true});

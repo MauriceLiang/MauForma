@@ -6,11 +6,11 @@
 
 MauForma is informed by generous public design and frontend engineering work. Special thanks to **Benji Taylor's Stageshow** for its thoughtful treatment of motion narratives, causality, continuity, choreography, frame evidence and independent review. The general principles are adapted into original framework-agnostic guidance for real applications, not copied as a React animation kit or demo code.
 
-- [Glisse — Kelvin Zhang](https://github.com/0kzh/glisse) — complete MIT-licensed React component and optical source pinned at 91ea5e9; [license](vendor/glisse/LICENSE) and [source inventory](vendor/glisse/UPSTREAM.json). Not Apple official source. Original local showcase assets are separate.
+- [Glisse — Kelvin Zhang](https://github.com/0kzh/glisse) — complete MIT-licensed React component and optical source pinned at 91ea5e9; [license](resources/vendor/glisse/LICENSE) and [source inventory](resources/vendor/glisse/UPSTREAM.json). Not Apple official source. Original local showcase assets are separate.
 
 ### Design Skills and methodology
 
-- [Scrolltide AI Studio](https://github.com/scrolltide/ai-studio-skill) — MIT-licensed scroll patterns and checkpoint capture, adapted for contextual design; [MIT notice](assets/scroll-patterns-mit-license.txt). Commercial builds and media are excluded.
+- [Scrolltide AI Studio](https://github.com/scrolltide/ai-studio-skill) — MIT-licensed scroll patterns and checkpoint capture, adapted for contextual design; [MIT notice](resources/data/scroll-patterns-mit-license.txt). Commercial builds and media are excluded.
 
 
 | Project | Lessons and inspiration |
@@ -38,7 +38,7 @@ Thanks to [IBM Carbon](https://carbondesignsystem.com/), [Material Design](https
 
 Technology ecosystem references include [Motion](https://motion.dev/), [GSAP](https://gsap.com/), [Anime.js](https://animejs.com/), [AutoAnimate](https://auto-animate.formkit.com/), [Rive](https://rive.app/), [LottieFiles](https://lottiefiles.com/), [React Bits](https://reactbits.dev/), [Vue Bits](https://vue-bits.dev/), [Reka UI](https://reka-ui.com/), [Radix](https://www.radix-ui.com/primitives), [shadcn/ui](https://ui.shadcn.com/), [shadcn-vue](https://www.shadcn-vue.com/), [Ant Design](https://ant.design/), [Element Plus](https://element-plus.org/), [Three.js](https://threejs.org/), [PixiJS](https://pixijs.com/) and [ECharts](https://echarts.apache.org/). They are potential references, **not automatic dependencies**.
 
-MauForma does not claim any upstream author's endorsement. This acknowledgment does not replace third-party licenses when actual code, icons, fonts or assets are reused. The retained [Lucide license notice](assets/icon-art-direction-lucide-license.txt) governs the bundled Lucide sample artwork. Consult the original project's license and API documentation before redistributing anything.
+MauForma does not claim any upstream author's endorsement. This acknowledgment does not replace third-party licenses when actual code, icons, fonts or assets are reused. The retained [Lucide license notice](resources/data/icon-art-direction-lucide-license.txt) governs the bundled Lucide sample artwork. Consult the original project's license and API documentation before redistributing anything.
 
 ## 开源参考与致谢
 
@@ -48,7 +48,7 @@ MauForma 的设计方法离不开开放的设计知识、工具与社区实践�
 
 ### 设计 Skill 与方法论启发
 
-- [Scrolltide AI Studio](https://github.com/scrolltide/ai-studio-skill)：借鉴 MIT 授权的滚动实现和检查脚本，[许可声明](assets/scroll-patterns-mit-license.txt)。不分发其商业模板及素材。
+- [Scrolltide AI Studio](https://github.com/scrolltide/ai-studio-skill)：借鉴 MIT 授权的滚动实现和检查脚本，[许可声明](resources/data/scroll-patterns-mit-license.txt)。不分发其商业模板及素材。
 
 
 | 项目及作者 | 主要学习方向 |
@@ -92,7 +92,7 @@ Stageshow 的具体参考包括 [Motion](https://github.com/benjitaylor/skills/b
 
 - **学习设计思想不等于复制作品。** 除特别注明的资源外，MauForma 的规则、示例和验证脚本为本项目独立组织的实现；上述项目和作者不因列入参考而对 MauForma 提供背书。
 - 如实际使用、修改或再分发第三方代码、图标、字体、图片或其他素材，必须按对应版本的许可证保留必要的版权与许可声明；致谢**不能替代**许可证义务。
-- 仓库使用的 Lucide 示例 SVG 对应许可文本保留于 [Lucide 许可说明](assets/icon-art-direction-lucide-license.txt)。其他框架或组件的许可证须在实际引入时逐项核对。
+- 仓库使用的 Lucide 示例 SVG 对应许可文本保留于 [Lucide 许可说明](resources/data/icon-art-direction-lucide-license.txt)。其他框架或组件的许可证须在实际引入时逐项核对。
 - 项目和文档可能更新，涉及 API、兼容性、收费条款或许可证的内容应以各项目当前官方资料为准。
 
 再次感谢开源社区持续分享高质量的设计方法与工程实践。

@@ -5,14 +5,14 @@ import sys
 import unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"scripts"))
+sys.path.insert(0,str(ROOT/"verification/tools"))
 from validate_layout_integrity import validate_catalog,validate_plan,validate_repository
 
 class LayoutIntegrityTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalog=json.loads((ROOT/"assets/layout-integrity-patterns.json").read_text("utf-8"))
-        cls.sample=json.loads((ROOT/"examples/layout-integrity-demo.json").read_text("utf-8"))
+        cls.catalog=json.loads((ROOT/"resources/data/layout-integrity-patterns.json").read_text("utf-8"))
+        cls.sample=json.loads((ROOT/"laboratory/examples/layout-integrity-demo.json").read_text("utf-8"))
 
     def expect(self,plan,fragment):
         errors=validate_plan(plan,self.catalog)
@@ -104,16 +104,16 @@ class LayoutIntegrityTests(unittest.TestCase):
         self.assertEqual(validate_plan(d,self.catalog),[])
 
     def test_lab_has_end_scroller_and_grid_variants(self):
-        s=(ROOT/"assets/grid-and-viewport-lab.html").read_text("utf-8")
+        s=(ROOT/"resources/data/grid-and-viewport-lab.html").read_text("utf-8")
         for token in ('data-variant="masonry"','data-variant="shared-grid"','data-variant="hero-span"','id="scroll-shell"','id="last-release"'):
             self.assertIn(token,s)
 
     def test_compact_label_overlap_gate_is_integrated(self):
-        gate=(ROOT/"references/visual-overlap-and-legibility-gate.md").read_text("utf-8")
+        gate=(ROOT/"knowledge/guides/visual-overlap-and-legibility-gate.md").read_text("utf-8")
         skill=(ROOT/"SKILL.md").read_text("utf-8")
-        existing=(ROOT/"scripts/audit_existing_visual_defects.mjs").read_text("utf-8")
-        rendered=(ROOT/"scripts/audit_rendered_layout.mjs").read_text("utf-8")
-        audit=(ROOT/"scripts/audit_label_collisions.mjs").read_text("utf-8")
+        existing=(ROOT/"verification/tools/audit_existing_visual_defects.mjs").read_text("utf-8")
+        rendered=(ROOT/"verification/tools/audit_rendered_layout.mjs").read_text("utf-8")
+        audit=(ROOT/"verification/tools/audit_label_collisions.mjs").read_text("utf-8")
         workflow=(ROOT/".github/workflows/skill-quality.yml").read_text("utf-8")
         for term in ("LO0", "LO1", "LO2", "LO3", "surface–surface", "text–text", "text–foreign-surface"):
             self.assertIn(term,gate)
@@ -125,7 +125,7 @@ class LayoutIntegrityTests(unittest.TestCase):
         self.assertIn("node tests/label_collision_browser_smoke.mjs",workflow)
 
     def test_browser_script_contains_actual_end_screenshot(self):
-        s=(ROOT/"scripts/audit_rendered_layout.mjs").read_text("utf-8")
+        s=(ROOT/"verification/tools/audit_rendered_layout.mjs").read_text("utf-8")
         for token in ("scrollHeight","scrollTop","-end.png","data-mf-grid-row","data-mf-fixed-bar"):
             self.assertIn(token,s)
 

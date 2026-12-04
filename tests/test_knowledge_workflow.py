@@ -64,12 +64,12 @@ class KnowledgeWorkflowTests(unittest.TestCase):
     def test_generated_sections_and_compatibility(self):
         self.assertGreater(len(self.graph["sections"]["guide.visual-qa"]),20)
         self.assertTrue(self.graph["document_links"])
-        self.assertEqual(self.graph["legacy_projection"],__import__("json").loads((ROOT/"assets/reference-routing.json").read_text("utf-8")))
+        self.assertEqual(self.graph["legacy_projection"],__import__("json").loads((ROOT/"resources/data/reference-routing.json").read_text("utf-8")))
         from graph import find_resources
         results=find_resources(self.graph,"分段选择器",{"framework":"react","permissions":["optics"],"mode":"Operate"})
         self.assertEqual(results[0]["id"],"implementation.glisse.segmented-control")
         self.assertTrue(results[0]["compatible"])
-        self.assertIn("vendor/glisse/src/internal/segments.tsx",results[0]["source_files"])
+        self.assertIn("resources/vendor/glisse/src/internal/segments.tsx",results[0]["source_files"])
         denied=find_resources(self.graph,"分段选择器",{"framework":"vue","permissions":["optics"],"mode":"Operate"})
         self.assertFalse(denied[0]["compatible"])
 
@@ -115,7 +115,7 @@ class KnowledgeWorkflowTests(unittest.TestCase):
     def test_complete_migration_and_backlinks(self):
         self.assertTrue(validate_catalogs(self.graph))
         nodes=self.graph["nodes"]
-        self.assertEqual(sum(n["type"]=="guide" for n in nodes.values()),len(list((ROOT/"references").rglob("*.md"))))
+        self.assertEqual(sum(n["type"]=="guide" for n in nodes.values()),len(list((ROOT/"knowledge/guides").rglob("*.md"))))
         self.assertEqual(sum(n["type"]=="topic" for n in nodes.values()),30)
         self.assertIn("implementation.glisse",nodes)
         self.assertTrue(any(e["source"]=="capability.optics" for e in self.graph["backlinks"]["implementation.glisse"]))

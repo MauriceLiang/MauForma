@@ -5,14 +5,14 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "verification/tools"))
 from search_design_cases import find_cases
 
 
 class ExternalCaseTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data = json.loads((ROOT / "assets/external-design-cases.json").read_text("utf-8"))
+        cls.data = json.loads((ROOT / "resources/data/external-design-cases.json").read_text("utf-8"))
 
     def test_count_and_unique_sources(self):
         cases = self.data["cases"]

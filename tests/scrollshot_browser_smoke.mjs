@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const root = mkdtempSync(join(tmpdir(), 'mauforma-scroll-'));
-const script = fileURLToPath(new URL('../scripts/scrollshot.mjs', import.meta.url));
+const script = fileURLToPath(new URL('../verification/tools/scrollshot.mjs', import.meta.url));
 try {
   const page = join(root, 'index.html');
   writeFileSync(page, '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><title>Original test scene</title><style>html,body{margin:0;background:#eee;color:#222;font-family:system-ui}section{height:150vh}h1{margin:0} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}</style><section><h1>Start</h1></section><section style="background:#ccc">Middle</section><section style="background:#aaa">End</section>');

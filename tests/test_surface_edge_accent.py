@@ -8,7 +8,7 @@ import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "verification/tools"))
 from validate_surface_edge_accent import validate_cases, validate_repo
 
 
@@ -16,7 +16,7 @@ class SurfaceEdgeAccentTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.fixture = json.loads(
-            (ROOT / "assets/surface-edge-accent-cases.json").read_text(encoding="utf-8")
+            (ROOT / "resources/data/surface-edge-accent-cases.json").read_text(encoding="utf-8")
         )
 
     def test_repo_contract(self) -> None:

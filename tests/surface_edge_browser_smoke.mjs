@@ -1,6 +1,6 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
-import {auditSurfaceEdges} from '../scripts/audit_surface_edges.mjs';
+import {auditSurfaceEdges} from '../verification/tools/audit_surface_edges.mjs';
 const browser=await chromium.launch({headless:true});
 try{
  for(const width of [1280,390])for(const font of [100,200]){

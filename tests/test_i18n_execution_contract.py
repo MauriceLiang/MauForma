@@ -13,7 +13,7 @@ class InternationalExecutionContractTests(unittest.TestCase):
         cls.en = (ROOT / "SKILL.md").read_text("utf-8")
         cls.en_readme = (ROOT / "README.md").read_text("utf-8")
         cls.zh_readme = (ROOT / "README.zh-CN.md").read_text("utf-8")
-        cls.handbook = (ROOT / "references/execution-handbook.en.md").read_text("utf-8")
+        cls.handbook = (ROOT / "knowledge/guides/execution-handbook.en.md").read_text("utf-8")
 
     def test_frontmatter_and_english_first_execution_sections(self):
         self.assertTrue(self.en.startswith("---\nname: mauforma\n"))
@@ -87,7 +87,7 @@ class InternationalExecutionContractTests(unittest.TestCase):
             self.assertNotIn("i18n-runtime-validation.en.md", text)
             self.assertNotIn("SKILL.zh-CN.md", text)
             self.assertNotIn("CHANGELOG.md", text)
-        self.assertIn("references/semantic-boundaries.en.md", self.en)
+        self.assertIn("knowledge/guides/semantic-boundaries.en.md", self.en)
         self.assertIn("README.zh-CN.md", self.en)
 
 

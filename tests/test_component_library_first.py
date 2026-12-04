@@ -7,7 +7,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
-    "validate_component_library_first", ROOT / "scripts/validate_component_library_first.py"
+    "validate_component_library_first", ROOT / "verification/tools/validate_component_library_first.py"
 )
 module = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
@@ -18,7 +18,7 @@ class ComponentLibraryFirstTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.example = json.loads(
-            (ROOT / "examples/component-library-decision.demo.json").read_text("utf-8")
+            (ROOT / "laboratory/examples/component-library-decision.demo.json").read_text("utf-8")
         )
 
     def check_issue(self, plan, keyword):

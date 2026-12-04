@@ -4,10 +4,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { auditSidebarIndicators } from '../scripts/audit_sidebar_indicator.mjs';
+import { auditSidebarIndicators } from '../verification/tools/audit_sidebar_indicator.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const url = pathToFileURL(path.resolve(here, '../assets/sidebar-refinement-gallery.html')).href;
+const url = pathToFileURL(path.resolve(here, '../resources/data/sidebar-refinement-gallery.html')).href;
 
 async function run() {
   const browser = await chromium.launch({headless:true});

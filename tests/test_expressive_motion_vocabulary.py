@@ -23,10 +23,10 @@ CURATED = (
 class ExpressiveMotionVocabularyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.doc = (ROOT / "references/expressive-motion-vocabulary.md").read_text("utf-8")
-        cls.data = json.loads((ROOT / "assets/motion-effects.json").read_text("utf-8"))
-        cls.gallery = (ROOT / "assets/motion-gallery.html").read_text("utf-8")
-        cls.legacy = (ROOT / "references/animejs-motion-recipes.md").read_text("utf-8")
+        cls.doc = (ROOT / "knowledge/guides/expressive-motion-vocabulary.md").read_text("utf-8")
+        cls.data = json.loads((ROOT / "resources/data/motion-effects.json").read_text("utf-8"))
+        cls.gallery = (ROOT / "resources/data/motion-gallery.html").read_text("utf-8")
+        cls.legacy = (ROOT / "knowledge/guides/animejs-motion-recipes.md").read_text("utf-8")
 
     def test_twenty_two_curated_terms_are_documented_independently(self):
         rows = [line for line in self.doc.splitlines() if line.startswith("| **")]
@@ -60,7 +60,7 @@ class ExpressiveMotionVocabularyTests(unittest.TestCase):
 
     def test_skill_proactively_routes_creative_motion_when_authorized(self):
         skill = (ROOT / "SKILL.md").read_text("utf-8")
-        craft = (ROOT / "references/motion-craft-and-continuity.md").read_text("utf-8")
+        craft = (ROOT / "knowledge/guides/motion-craft-and-continuity.md").read_text("utf-8")
         self.assertIn("expressive-motion-vocabulary.md", skill)
         self.assertIn("proactively propose", skill)
         self.assertIn("signature motion specific to the product", craft)

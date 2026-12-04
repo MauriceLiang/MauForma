@@ -4,10 +4,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-import {auditSpacing} from '../scripts/audit_spacing_rhythm.mjs';
+import {auditSpacing} from '../verification/tools/audit_spacing_rhythm.mjs';
 const dir=path.dirname(fileURLToPath(import.meta.url));
-const url=pathToFileURL(path.join(dir,'../assets/spacing-rhythm-lab.html')).href;
-const contract=JSON.parse(fs.readFileSync(path.join(dir,'../assets/spacing-rhythm-lab-contract.json'),'utf8'));
+const url=pathToFileURL(path.join(dir,'../resources/data/spacing-rhythm-lab.html')).href;
+const contract=JSON.parse(fs.readFileSync(path.join(dir,'../resources/data/spacing-rhythm-lab-contract.json'),'utf8'));
 async function run(){
  const browser=await chromium.launch({headless:true});
  const output=path.resolve('spacing-rhythm-browser-artifacts');

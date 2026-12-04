@@ -5,14 +5,14 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "verification/tools"))
 from validate_ui_patterns import contrast, validate
 
 
 class SidebarPaletteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data = json.loads((ROOT / "assets/sidebar-palette-examples.json").read_text("utf-8"))
+        cls.data = json.loads((ROOT / "resources/data/sidebar-palette-examples.json").read_text("utf-8"))
 
     def test_complete_contract(self):
         self.assertEqual(validate(), [])
@@ -38,31 +38,31 @@ class SidebarPaletteTests(unittest.TestCase):
         self.assertTrue(any("contrast" in e for e in validate(sample)))
 
     def test_rail_is_not_prohibited_universally(self):
-        doc = (ROOT / "references/sidebar-navigation-design.md").read_text("utf-8")
+        doc = (ROOT / "knowledge/guides/sidebar-navigation-design.md").read_text("utf-8")
         self.assertIn("timeline", doc.lower())
         self.assertIn("exception", doc.lower())
         self.assertIn("tree", doc.lower())
 
     def test_seven_component_patterns_covered(self):
-        s = (ROOT / "references/workspace-component-refinement.md").read_text("utf-8")
+        s = (ROOT / "knowledge/guides/workspace-component-refinement.md").read_text("utf-8")
         for component in ("Sidebar", "Topbar", "Card", "Data table",
                           "Tabs", "Search", "Split pane"):
             self.assertIn(component.casefold(), s.casefold())
 
     def test_gallery_switches_states_and_has_reduced_motion(self):
-        s = (ROOT / "assets/sidebar-refinement-gallery.html").read_text("utf-8")
+        s = (ROOT / "resources/data/sidebar-refinement-gallery.html").read_text("utf-8")
         for token in ("data-select-group", "aria-pressed", "aria-selected",
                       "ArrowRight", "prefers-reduced-motion"):
             self.assertIn(token, s)
 
     def test_independent_external_rail_documented(self):
-        guide = (ROOT / "references/sidebar-selection-indicator-gate.md").read_text("utf-8")
+        guide = (ROOT / "knowledge/guides/sidebar-selection-indicator-gate.md").read_text("utf-8")
         for token in ("border-left", "border-inline-start", "box-shadow: inset",
                       "aria-current", "aria-hidden", "outside", "short"):
             self.assertIn(token, guide)
 
     def test_gallery_has_good_and_bad_visual_examples(self):
-        gallery = (ROOT / "assets/sidebar-refinement-gallery.html").read_text("utf-8")
+        gallery = (ROOT / "resources/data/sidebar-refinement-gallery.html").read_text("utf-8")
         for token in ('data-mf-indicator-case="wrong"',
                       'data-mf-indicator-case="external"',
                       'data-mf-selection-indicator="external"',
@@ -74,7 +74,7 @@ class SidebarPaletteTests(unittest.TestCase):
         self.assertIn("column-gap:9px", gallery)
 
     def test_primary_selection_does_not_need_extra_rail(self):
-        s = (ROOT / "assets/sidebar-refinement-gallery.html").read_text("utf-8")
+        s = (ROOT / "resources/data/sidebar-refinement-gallery.html").read_text("utf-8")
         self.assertIn(".noisy .item[aria-pressed=true]", s)
         self.assertIn(".item[aria-pressed=true]", s)
         # Highlight rail is intentionally contained in the "before" counterexample.

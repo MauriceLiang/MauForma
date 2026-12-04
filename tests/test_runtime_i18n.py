@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location("validate_runtime_i18n", ROOT / "scripts/validate_runtime_i18n.py")
+SPEC = importlib.util.spec_from_file_location("validate_runtime_i18n", ROOT / "verification/tools/validate_runtime_i18n.py")
 module = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
 SPEC.loader.exec_module(module)
@@ -18,14 +18,14 @@ SPEC.loader.exec_module(module)
 class RuntimeEnglishContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.manifest = json.loads((ROOT / "assets/i18n-phase2-translation-contract.json").read_text("utf-8"))
+        cls.manifest = json.loads((ROOT / "resources/data/i18n-phase2-translation-contract.json").read_text("utf-8"))
 
     def test_translated_subset_has_clean_english_runtime_prose(self):
         self.assertEqual(module.inspect(self.manifest), [])
 
     def test_second_pass_review_has_explicit_bounded_evidence(self):
         self.assertEqual(self.manifest["status"], "reviewed_and_approved")
-        self.assertEqual(self.manifest["review_record"], "assets/i18n-phase2-semantic-review.md")
+        self.assertEqual(self.manifest["review_record"], "resources/data/i18n-phase2-semantic-review.md")
         self.assertTrue((ROOT / self.manifest["review_record"]).is_file())
         self.assertEqual(len(self.manifest["entries"]), 83)
         self.assertTrue(all(x["translated_status"] == "reviewed_second_pass"
@@ -33,7 +33,7 @@ class RuntimeEnglishContractTests(unittest.TestCase):
 
     def test_reviewed_migration_and_bilingual_boundary_discovery(self):
         inventory = json.loads(
-            (ROOT / "assets/i18n-phase2-migration-inventory.json").read_text("utf-8")
+            (ROOT / "resources/data/i18n-phase2-migration-inventory.json").read_text("utf-8")
         )
         statuses = [entry["status"] for entry in inventory["files"]]
         self.assertEqual(inventory["migration_status"], "complete_reviewed")
@@ -43,8 +43,8 @@ class RuntimeEnglishContractTests(unittest.TestCase):
 
         for name in ("README.md", "README.zh-CN.md"):
             readme = (ROOT / name).read_text("utf-8")
-            for anchor in ("references/semantic-boundaries.zh-CN.md",
-                           "references/semantic-boundaries.en.md", "assets/semantic-boundary-contract.json"):
+            for anchor in ("knowledge/guides/semantic-boundaries.zh-CN.md",
+                           "knowledge/guides/semantic-boundaries.en.md", "resources/data/semantic-boundary-contract.json"):
                 self.assertIn(anchor, readme, f"{name}: missing {anchor}")
 
         english_readme = (ROOT / "README.md").read_text("utf-8")
@@ -52,20 +52,20 @@ class RuntimeEnglishContractTests(unittest.TestCase):
         self.assertNotIn("references are primarily Chinese today", english_readme)
         self.assertNotIn("其中部分仍为中文", chinese_readme)
 
-        chinese_boundaries = (ROOT / "references/semantic-boundaries.zh-CN.md").read_text("utf-8")
+        chinese_boundaries = (ROOT / "knowledge/guides/semantic-boundaries.zh-CN.md").read_text("utf-8")
         self.assertIn("B01", chinese_boundaries)
         self.assertIn("B15", chinese_boundaries)
         self.assertTrue(all(entry.get("semantic_pair_examples")
                             for entry in self.manifest["entries"]))
 
     def test_chinese_origin_semantic_regression_matrix_is_traceable(self):
-        matrix_path = ROOT / "assets/i18n-semantic-regression-matrix.zh-CN.md"
+        matrix_path = ROOT / "resources/data/i18n-semantic-regression-matrix.zh-CN.md"
         matrix = matrix_path.read_text("utf-8")
         boundaries = json.loads(
-            (ROOT / "assets/semantic-boundary-contract.json").read_text("utf-8")
+            (ROOT / "resources/data/semantic-boundary-contract.json").read_text("utf-8")
         )["rules"]
         inventory = json.loads(
-            (ROOT / "assets/i18n-phase2-migration-inventory.json").read_text("utf-8")
+            (ROOT / "resources/data/i18n-phase2-migration-inventory.json").read_text("utf-8")
         )["files"]
         converted = [item for item in inventory
                      if item["status"] == "reviewed_second_pass"]
@@ -97,7 +97,7 @@ class RuntimeEnglishContractTests(unittest.TestCase):
 
     def test_semantic_regression_preserves_high_risk_original_conditions(self):
         contract = json.loads(
-            (ROOT / "assets/semantic-boundary-contract.json").read_text("utf-8")
+            (ROOT / "resources/data/semantic-boundary-contract.json").read_text("utf-8")
         )
         rules = {rule["id"]: rule for rule in contract["rules"]}
         self.assertIn("review request", rules["B01"]["trigger_en"])
@@ -107,9 +107,9 @@ class RuntimeEnglishContractTests(unittest.TestCase):
         self.assertIn("With explicit approval", rules["B12"]["exception_en"])
 
     def test_heading_self_sufficiency_has_chinese_semantic_regression_guard(self):
-        matrix = (ROOT / "assets/i18n-semantic-regression-matrix.zh-CN.md").read_text("utf-8")
+        matrix = (ROOT / "resources/data/i18n-semantic-regression-matrix.zh-CN.md").read_text("utf-8")
         skill = (ROOT / "SKILL.md").read_text("utf-8")
-        guide = (ROOT / "references/title-prefix-role-gate.md").read_text("utf-8")
+        guide = (ROOT / "knowledge/guides/title-prefix-role-gate.md").read_text("utf-8")
         for phrase in ("主标题自足", "独立的、必要的", "不自动取得", "既有内容不豁免"):
             self.assertIn(phrase, matrix)
         self.assertIn("Gate H-S", skill)

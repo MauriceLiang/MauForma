@@ -6,7 +6,7 @@ import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
-const url=pathToFileURL(path.join(here,'../examples/clean-enterprise-demo/index.html')).href;
+const url=pathToFileURL(path.join(here,'../laboratory/examples/clean-enterprise-demo/index.html')).href;
 
 async function run(){
  const browser=await chromium.launch({headless:true});

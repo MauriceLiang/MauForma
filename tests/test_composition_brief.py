@@ -7,14 +7,14 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "verification/tools"))
 from validate_composition_brief import validate_brief, validate_repository
 
 
 class CompositionBriefTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.base = json.loads((ROOT / "examples/composition/repo-analysis.json").read_text("utf-8"))
+        cls.base = json.loads((ROOT / "laboratory/examples/composition/repo-analysis.json").read_text("utf-8"))
 
     def check_error(self, bad, contains):
         errors = validate_brief(bad)

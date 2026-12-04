@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MauForma Laboratory</title><link rel="stylesheet" href="style.css"></head>
 <body><main><header><div><h1>设计实验室</h1><p>统一浏览真实实现、研究案例与机制诊断。通过 CI 不代表经过独立视觉验收。</p></div><a href="../maps/README.md">知识地图</a></header>
-<section class="featured"><div><h2>Glisse 光学材质与组件</h2><p>保留你的完整组件目录与真实光学校准。独立 Vite 服务运行，原版光学机制不变。</p><pre>cd examples/glisse-showcase
+<section class="featured"><div><h2>Glisse 光学材质与组件</h2><p>保留你的完整组件目录与真实光学校准。独立 Vite 服务运行，原版光学机制不变。</p><pre>cd laboratory/examples/glisse-showcase
 npm install
-npm run dev</pre><div class="actions"><a href="http://127.0.0.1:5199/" target="_blank" rel="noopener">打开 Glisse</a><a href="../examples/glisse-showcase/README.md">启动说明</a></div></div><div class="material-sample"><span>真实光学以独立实验为准</span></div></section>
+npm run dev</pre><div class="actions"><a href="http://127.0.0.1:5199/" target="_blank" rel="noopener">打开 Glisse</a><a href="examples/glisse-showcase/README.md">启动说明</a></div></div><div class="material-sample"><span>真实光学以独立实验为准</span></div></section>
 <section aria-labelledby="collection-title"><div class="collection-head"><h2 id="collection-title">研究与诊断</h2><div class="filters"><label for="kind">分类</label><select id="kind"><option value="">全部</option><option value="design-study">产品研究</option><option value="technique-study">创意技术</option><option value="diagnostic">机制诊断</option></select><input id="query" type="search" placeholder="搜索名称或路径" aria-label="搜索实验"></div></div><p id="count" role="status"></p><div id="items"></div></section><footer>本地研究资源，未通过视觉评审的实验不可直接标记为精品实现。</footer></main><script type="module" src="app.js"></script></body></html>

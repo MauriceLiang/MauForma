@@ -1,7 +1,7 @@
 /** Synthetic, style-invariant title-prefix candidate discovery, not semantic auto-deletion. */
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
-import {auditTitlePrefixes} from '../scripts/audit_title_prefixes.mjs';
+import {auditTitlePrefixes} from '../verification/tools/audit_title_prefixes.mjs';
 
 const browser = await chromium.launch({headless: true});
 try {

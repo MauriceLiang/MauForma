@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "previous": {
+    "references": "knowledge/guides",
+    "assets": "resources/data",
+    "examples": "laboratory/examples",
+    "scripts": "verification/tools",
+    "vendor": "resources/vendor"
+  },
+  "canonical": {
+    "knowledge": "knowledge/guides",
+    "resources": "resources/data",
+    "examples": "laboratory/examples",
+    "vendor": "resources/vendor",
+    "tools": "verification/tools"
+  },
+  "note": "Stable knowledge IDs remain unchanged; former root paths are not runtime dependencies."
+}

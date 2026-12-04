@@ -27,7 +27,7 @@ await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
 const address=server.address(),url="http://127.0.0.1:"+address.port+"/";
 try{
   const dnaDir=path.join(tmp,"dna");
-  await exec(process.execPath,["scripts/extract_design_dna.mjs","--url",url,"--allow-local","--out",dnaDir],{cwd:root,timeout:60000});
+  await exec(process.execPath,["verification/tools/extract_design_dna.mjs","--url",url,"--allow-local","--out",dnaDir],{cwd:root,timeout:60000});
   const dna=JSON.parse(await fs.readFile(path.join(dnaDir,"report.json"),"utf8"));
   assert.equal(dna.results[0].status,"OBSERVED");
   assert.ok(dna.results[0].design_map.visible_sample_count>0);
@@ -37,7 +37,7 @@ try{
   const scenarioPath=path.join(tmp,"scenario.json");
   await fs.writeFile(scenarioPath,JSON.stringify(scenario));
   const motionDir=path.join(tmp,"motion");
-  try{await exec(process.execPath,["scripts/motion_rehearsal.mjs","--url",url,"--scenario",scenarioPath,"--out",motionDir],{cwd:root,timeout:60000});}
+  try{await exec(process.execPath,["verification/tools/motion_rehearsal.mjs","--url",url,"--scenario",scenarioPath,"--out",motionDir],{cwd:root,timeout:60000});}
   catch(e){if(e.code!==2)throw e;}
   const motion=JSON.parse(await fs.readFile(path.join(motionDir,"report.json"),"utf8"));
   assert.notEqual(motion.status,"BLOCKED");

@@ -18,7 +18,7 @@ try{
   assert.equal(await page.locator(".entry").count(),7);
   await page.locator("#query").fill("continuity");
   assert.equal(await page.locator(".entry").count(),1);
-  assert.equal(await page.locator(".entry a").getAttribute("href"),"../examples/design-studies/continuity/index.html");
+  assert.equal(await page.locator(".entry a").getAttribute("href"),"../laboratory/examples/design-studies/continuity/index.html");
   await page.locator("#query").fill("no-such-lab-xyz");
   assert.equal(await page.locator(".entry").count(),0);
   await page.locator("#query").clear();await page.locator("#kind").selectOption("");

@@ -8,7 +8,7 @@ import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "verification/tools"))
 from validate_page_header_copy import validate_cases, validate_repo
 
 
@@ -16,7 +16,7 @@ class PageHeaderCopyContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.examples = json.loads(
-            (ROOT / "assets/page-header-copy-cases.json").read_text(encoding="utf-8")
+            (ROOT / "resources/data/page-header-copy-cases.json").read_text(encoding="utf-8")
         )
 
     def test_repo_documentation_contract(self) -> None:

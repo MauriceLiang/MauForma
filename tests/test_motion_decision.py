@@ -3,13 +3,13 @@ from __future__ import annotations
 import copy,json,sys,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"scripts"))
+sys.path.insert(0,str(ROOT/"verification/tools"))
 from validate_motion_decision import validate_plan,validate_repository
 
 class MotionChoiceTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
-  cls.sample=json.loads((ROOT/"assets/motion-decision-patterns.json").read_text("utf-8"))
+  cls.sample=json.loads((ROOT/"resources/data/motion-decision-patterns.json").read_text("utf-8"))
 
  def test_repository_contract(self):self.assertEqual(validate_repository(),[])
  def test_four_modes_and_provenance(self):

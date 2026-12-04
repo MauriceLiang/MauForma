@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
-import {auditFormControls} from '../scripts/audit_form_controls.mjs';
+import {auditFormControls} from '../verification/tools/audit_form_controls.mjs';
 const browser=await chromium.launch({headless:true});
 try{
  for(const width of [1280,760,390])for(const font of [100,200]){

@@ -8,15 +8,15 @@ import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "verification/tools"))
 from validate_product_experience import validate, validate_repo
 
 
 class ProductExperienceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.routes = json.loads((ROOT / "assets/product-experience-routes.json").read_text("utf-8"))
-        cls.stages = json.loads((ROOT / "assets/refinement-stage-cases.json").read_text("utf-8"))
+        cls.routes = json.loads((ROOT / "resources/data/product-experience-routes.json").read_text("utf-8"))
+        cls.stages = json.loads((ROOT / "resources/data/refinement-stage-cases.json").read_text("utf-8"))
 
     def test_repo_contract(self) -> None:
         self.assertEqual(validate_repo(), [])

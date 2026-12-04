@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import {chromium} from 'playwright';
-const root=path.resolve('examples/design-studies/continuity'),out=path.resolve('continuity-browser-artifacts');
+const root=path.resolve('laboratory/examples/design-studies/continuity'),out=path.resolve('continuity-browser-artifacts');
 fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://localhost'),target=path.resolve(root,'.'+u.pathname);if(target!==root&&!target.startsWith(root+path.sep)){res.writeHead(403).end();return}const file=target===root?path.join(root,'index.html'):target;try{res.writeHead(200,{'Content-Type':file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'text/html'});res.end(fs.readFileSync(file))}catch{res.writeHead(404).end()}});
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));

@@ -10,7 +10,7 @@ async function test() {
  const browser=await chromium.launch({headless:true});
  const out=path.resolve('surface-control-browser-artifacts');
  fs.mkdirSync(out,{recursive:true});
- const url=pathToFileURL(path.resolve(__dirname,'../assets/surface-control-layout-lab.html')).href;
+ const url=pathToFileURL(path.resolve(__dirname,'../resources/data/surface-control-layout-lab.html')).href;
  try {
   for (const width of [1280,390,320]) {
    for (const zoom of [100,200]) {

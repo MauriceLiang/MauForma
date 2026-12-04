@@ -31,25 +31,25 @@ class CreditsAndMotionReviewTests(unittest.TestCase):
             "Lucide license notice",
         ):
             self.assertIn(term, credits, term)
-        self.assertTrue((ROOT / "assets/icon-art-direction-lucide-license.txt").is_file())
+        self.assertTrue((ROOT / "resources/data/icon-art-direction-lucide-license.txt").is_file())
 
     def test_motion_rules_are_not_a_source_bibliography(self):
         for file in (
-            "references/motion-craft-and-continuity.md",
-            "references/motion-rehearsal-and-evidence.md",
-            "references/design-craft-loop.md",
+            "knowledge/guides/motion-craft-and-continuity.md",
+            "knowledge/guides/motion-rehearsal-and-evidence.md",
+            "knowledge/guides/design-craft-loop.md",
         ):
             body = (ROOT / file).read_text(encoding="utf-8")
             self.assertNotIn("github.com/benjitaylor", body, file)
             self.assertNotIn("https://github.com/anthropics", body, file)
         self.assertNotIn(
             "Stageshow",
-            (ROOT / "references/motion-craft-and-continuity.md").read_text(encoding="utf-8"),
+            (ROOT / "knowledge/guides/motion-craft-and-continuity.md").read_text(encoding="utf-8"),
         )
 
     def test_fresh_eye_and_local_track_rules_present(self):
-        craft = (ROOT / "references/motion-craft-and-continuity.md").read_text(encoding="utf-8")
-        rehearsal = (ROOT / "references/motion-rehearsal-and-evidence.md").read_text(encoding="utf-8")
+        craft = (ROOT / "knowledge/guides/motion-craft-and-continuity.md").read_text(encoding="utf-8")
+        rehearsal = (ROOT / "knowledge/guides/motion-rehearsal-and-evidence.md").read_text(encoding="utf-8")
         self.assertIn("Independent fresh-eye visual review", craft)
         self.assertIn("Stable chrome / local tracks", craft)
         self.assertIn("Independent review:", rehearsal)

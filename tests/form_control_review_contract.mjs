@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {validateFormControlReview as validate} from '../scripts/validate_form_control_review.mjs';
+import {validateFormControlReview as validate} from '../verification/tools/validate_form_control_review.mjs';
 const c={code:'NATIVE_POPUP_EVIDENCE_REQUIRED',paths:['#kind']};
 const report=(candidates)=>({verification:'NOT_VERIFIED',coverage:{rootFound:true},candidates});
 const before=report([c]),after=report([]),review={scope:'catalog desktop dark closed and expanded',interactionEvidence:'Opened menu and exercised keyboard selection and submit',decisions:[{...c,decision:'fixed',reason:'Reused the project accessible component',evidence:'Captured native before and themed expanded popup after'}]};

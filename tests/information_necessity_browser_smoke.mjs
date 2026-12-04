@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
-import {auditInformationNecessity} from '../scripts/audit_information_necessity.mjs';
-import {auditPageComposition} from '../scripts/audit_page_composition.mjs';
+import {auditInformationNecessity} from '../verification/tools/audit_information_necessity.mjs';
+import {auditPageComposition} from '../verification/tools/audit_page_composition.mjs';
 const browser=await chromium.launch({headless:true});
 try{
  const page=await browser.newPage({viewport:{width:1280,height:900}});

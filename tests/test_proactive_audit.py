@@ -3,11 +3,11 @@ from __future__ import annotations
 import copy,json,sys,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"scripts"))
+sys.path.insert(0,str(ROOT/"verification/tools"))
 from validate_proactive_audit import validate,validate_repo
 class IntentTests(unittest.TestCase):
  @classmethod
- def setUpClass(cls):cls.raw=json.loads((ROOT/"assets/proactive-audit-trigger-cases.json").read_text("utf-8"))
+ def setUpClass(cls):cls.raw=json.loads((ROOT/"resources/data/proactive-audit-trigger-cases.json").read_text("utf-8"))
  def cloned(self):return copy.deepcopy(self.raw)
  def test_repository(self):self.assertEqual(validate_repo(),[])
  def test_four_modes(self):

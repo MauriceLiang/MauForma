@@ -89,7 +89,7 @@ def compile_graph(root=ROOT,check_compatibility=True):
             for target in nodes[key].get("relations",{}).get(rel,[]):visit(target)
         visiting.remove(key);done.add(key)
     for key in nodes:visit(key)
-    actual={p.relative_to(root).as_posix() for p in (root/"references").rglob("*.md")}
+    actual={p.relative_to(root).as_posix() for p in (root/"knowledge/guides").rglob("*.md")}
     linked={n["path"] for n in nodes.values() if n["type"]=="guide"}
     if actual!=linked:
         raise ValueError("Guide coverage differs: "+str(sorted(actual^linked)))

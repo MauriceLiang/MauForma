@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
-import {auditRegionalComposition} from '../scripts/audit_regional_composition.mjs';
-import {auditPageComposition} from '../scripts/audit_page_composition.mjs';
+import {auditRegionalComposition} from '../verification/tools/audit_regional_composition.mjs';
+import {auditPageComposition} from '../verification/tools/audit_page_composition.mjs';
 const browser=await chromium.launch({headless:true});
 try{
  for(const width of [1280,390])for(const font of [100,200]){
