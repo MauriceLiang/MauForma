@@ -67,13 +67,11 @@ class InternationalExecutionContractTests(unittest.TestCase):
         self.assertIn("[简体中文](README.zh-CN.md)", self.zh_readme)
         for marker in (
             "Overview", "Quick start", "Capabilities", "Quality assurance",
-            "Open source influences and acknowledgments", "Stageshow",
-            "nextlevelbuilder/ui-ux-pro-max-skill",
-            "vuejs-ai/skills", "openai/skills",
-            "Lucide", "Motion Continuity Lab", "liquid-glass-optics.md",
+            "Acknowledgments", "Stageshow", "ACKNOWLEDGMENTS.md",
+            "Motion Continuity Lab", "liquid-glass-optics.md",
         ):
             self.assertIn(marker, self.en_readme)
-        for marker in ("这是什么", "工作方式", "快速开始", "开源参考与致谢"):
+        for marker in ("项目介绍", "工作方式", "快速开始", "开源参考与致谢", "ACKNOWLEDGMENTS.md"):
             self.assertIn(marker, self.zh_readme)
 
     def test_only_one_active_agent_entrypoint_and_full_chinese_readme(self):

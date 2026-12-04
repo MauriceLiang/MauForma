@@ -7,7 +7,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class CreditsAndMotionReviewTests(unittest.TestCase):
     def test_acknowledgements_are_centralized(self):
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        credits = (ROOT / "ACKNOWLEDGMENTS.md").read_text(encoding="utf-8")
+        for name in ("README.md", "README.zh-CN.md"):
+            self.assertIn("(ACKNOWLEDGMENTS.md)", (ROOT / name).read_text("utf-8"))
         for term in (
             "## Open source influences and acknowledgments",
             "benjitaylor/skills/tree/main/stageshow",
@@ -28,7 +30,7 @@ class CreditsAndMotionReviewTests(unittest.TestCase):
             "Vue Bits",
             "Lucide license notice",
         ):
-            self.assertIn(term, readme, term)
+            self.assertIn(term, credits, term)
         self.assertTrue((ROOT / "assets/icon-art-direction-lucide-license.txt").is_file())
 
     def test_motion_rules_are_not_a_source_bibliography(self):
@@ -53,9 +55,9 @@ class CreditsAndMotionReviewTests(unittest.TestCase):
         self.assertIn("Independent review:", rehearsal)
         self.assertIn("NOT REVIEWED", rehearsal)
 
-    def test_entrypoint_points_to_readme_without_overloading(self):
+    def test_entrypoint_points_to_credits_without_overloading(self):
         entry = (ROOT / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("Source acknowledgements are in", entry)
+        self.assertIn("Source acknowledgements are in ACKNOWLEDGMENTS.md", entry)
         self.assertNotIn("github.com/benjitaylor", entry)
 
 
