@@ -44,7 +44,8 @@
           "role": "context",
           "coordinateSpace": "viewport"
         }
-      ]
+      ],
+      "appearance": "light"
     },
     {
       "id": "detail",
@@ -107,6 +108,46 @@
           "coordinateSpace": "viewport"
         }
       ]
+    },
+    {
+      "id": "overview-dark",
+      "route": "#overview",
+      "source": "examples/design-studies/continuity/index.html",
+      "nodes": [
+        {
+          "id": "shell",
+          "selector": "#shell",
+          "identity": "navigation-shell",
+          "scope": "local-sample",
+          "role": "navigation",
+          "coordinateSpace": "viewport"
+        },
+        {
+          "id": "subject",
+          "selector": "#subject",
+          "identity": "instrument-07",
+          "scope": "local-sample",
+          "role": "media",
+          "coordinateSpace": "viewport"
+        },
+        {
+          "id": "title",
+          "selector": "#subject-title",
+          "identity": "instrument-07",
+          "scope": "local-sample",
+          "role": "title",
+          "coordinateSpace": "viewport"
+        },
+        {
+          "id": "overview-context",
+          "selector": "#context",
+          "identity": "overview-context",
+          "scope": "local-sample",
+          "role": "context",
+          "coordinateSpace": "viewport"
+        }
+      ],
+      "appearance": "dark"
     }
   ],
   "transitions": [
@@ -371,6 +412,94 @@
           "relation": "unrelated",
           "treatment": "instant",
           "reason": "Settings preferences are not instrument facts"
+        }
+      ]
+    },
+    {
+      "from": "overview",
+      "to": "overview-dark",
+      "trigger": "Theme toggle in persistent shell",
+      "stateCommit": "Persist appearance and update semantic tokens immediately; no route change",
+      "interrupt": "Read current visible rectangle before cancelling and retargeting; settle on resize",
+      "fallback": "Instant state commit without unavailable motion; no invented subject",
+      "reducedMotion": "Cancel in-flight motion and settle immediately",
+      "historyFocusScroll": "Retain URL, focus, scroll, data and geometry",
+      "evidence": "Local reference study; capture required on target",
+      "latestIntentWins": true,
+      "blocksNavigation": false,
+      "expressive": false,
+      "links": [
+        {
+          "source": "shell",
+          "target": "shell",
+          "relation": "persistent",
+          "treatment": "instant",
+          "reason": "Update semantic colors atomically while retaining DOM and content"
+        },
+        {
+          "source": "subject",
+          "target": "subject",
+          "relation": "persistent",
+          "treatment": "theme-paint",
+          "reason": "Decorative outline interpolates; subject and geometry stay unchanged"
+        },
+        {
+          "source": "title",
+          "target": "title",
+          "relation": "persistent",
+          "treatment": "instant",
+          "reason": "Update semantic colors atomically while retaining DOM and content"
+        },
+        {
+          "source": "overview-context",
+          "target": "overview-context",
+          "relation": "persistent",
+          "treatment": "instant",
+          "reason": "Update semantic colors atomically while retaining DOM and content"
+        }
+      ]
+    },
+    {
+      "from": "overview-dark",
+      "to": "overview",
+      "trigger": "Theme toggle in persistent shell",
+      "stateCommit": "Persist appearance and update semantic tokens immediately; no route change",
+      "interrupt": "Read current visible rectangle before cancelling and retargeting; settle on resize",
+      "fallback": "Instant state commit without unavailable motion; no invented subject",
+      "reducedMotion": "Cancel in-flight motion and settle immediately",
+      "historyFocusScroll": "Retain URL, focus, scroll, data and geometry",
+      "evidence": "Local reference study; capture required on target",
+      "latestIntentWins": true,
+      "blocksNavigation": false,
+      "expressive": false,
+      "links": [
+        {
+          "source": "shell",
+          "target": "shell",
+          "relation": "persistent",
+          "treatment": "instant",
+          "reason": "Update semantic colors atomically while retaining DOM and content"
+        },
+        {
+          "source": "subject",
+          "target": "subject",
+          "relation": "persistent",
+          "treatment": "theme-paint",
+          "reason": "Decorative outline interpolates; subject and geometry stay unchanged"
+        },
+        {
+          "source": "title",
+          "target": "title",
+          "relation": "persistent",
+          "treatment": "instant",
+          "reason": "Update semantic colors atomically while retaining DOM and content"
+        },
+        {
+          "source": "overview-context",
+          "target": "overview-context",
+          "relation": "persistent",
+          "treatment": "instant",
+          "reason": "Update semantic colors atomically while retaining DOM and content"
         }
       ]
     }

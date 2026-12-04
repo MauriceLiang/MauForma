@@ -56,6 +56,7 @@ def validate(graph):
     if not isinstance(edges, list) or not edges:
         return errors + ["missing actual transitions"]
     pairs = set()
+    one_way = set()
     for e in edges:
         if not isinstance(e, dict):
             errors.append("invalid transition"); continue
@@ -65,6 +66,8 @@ def validate(graph):
         label = a + " -> " + b
         if (a,b) in pairs: errors.append(label + ": duplicate transition")
         pairs.add((a,b))
+        if useful(e.get('reverseNotApplicableReason')):
+            one_way.add((a,b))
         for k in ("trigger","stateCommit","interrupt","fallback","reducedMotion","historyFocusScroll","evidence"):
             if not useful(e.get(k)): errors.append(label + ": missing " + k)
         if e.get("latestIntentWins") is not True: errors.append(label + ": latest intent must win")
@@ -105,7 +108,7 @@ def validate(graph):
         if seen_a != set(state_map[a]) or seen_b != set(state_map[b]):
             errors.append(label + ": unmapped declared endpoints")
     for a,b in pairs:
-        if (b,a) not in pairs:
+        if (b,a) not in pairs and (a,b) not in one_way:
             errors.append(a+" -> "+b+": reverse transition missing")
     return errors
 

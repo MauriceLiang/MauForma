@@ -26,6 +26,9 @@ jobs:
           python3 scripts/validate_intelligence.py
           python3 scripts/route_references.py --validate
           python3 scripts/search_design_studies.py --validate
+          python3 scripts/validate_continuity_graph.py assets/continuity-graph.example.json
+          node --check tests/continuity_browser_smoke.mjs
+          node --input-type=module --check < examples/design-studies/continuity/app.js
           node --check tests/design_studies_browser_smoke.mjs
           python3 scripts/validate_liquid_glass.py --repository
           python3 scripts/validate_ui_patterns.py
@@ -128,6 +131,8 @@ jobs:
         run: node tests/scrollshot_browser_smoke.mjs
       - name: Validate independent authored design studies and interaction
         run: node tests/design_studies_browser_smoke.mjs
+      - name: Validate shared-subject route continuity and interruption
+        run: node tests/continuity_browser_smoke.mjs
       - name: Validate original creative scenes, media and WebGL
         run: node tests/creative_scene_browser_smoke.mjs
       - name: Validate Design DNA capture and click-time rAF motion evidence
@@ -178,6 +183,7 @@ jobs:
         with:
           name: product-design-browser-screenshots
           path: |
+            continuity-browser-artifacts/
             design-study-browser-artifacts/
             creative-scene-browser-artifacts/
             comparison-browser-artifacts/
