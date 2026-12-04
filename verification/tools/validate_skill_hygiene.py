@@ -15,7 +15,7 @@ PROJECT_NAMES = (
     "MauLink", "MauLeaf", "MauQuota", "MauPulse", "Voacfect", "Vocafect",
 )
 FORBIDDEN_PATH = re.compile(
-    r"(?:references|examples|assets)/[^\s\x60)\]]*repovantage", re.IGNORECASE
+    r"(?:knowledge/guides|laboratory/examples|resources/data)/[^\s\x60)\]]*repovantage", re.IGNORECASE
 )
 VERSION_HEADING = re.compile(r"^#{1,6}\s+(?:v\d+(?:\.\d+)+)\b", re.MULTILINE)
 INCIDENT_LOG = re.compile(

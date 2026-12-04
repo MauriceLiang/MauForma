@@ -3,7 +3,7 @@
 import { chromium } from 'playwright';
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-const dest=process.argv[2]||fileURLToPath(new URL('../examples/creative-scenes/shared/ambient.webm',import.meta.url));
+const dest=process.argv[2]||fileURLToPath(new URL('../../laboratory/examples/creative-scenes/shared/ambient.webm',import.meta.url));
 const browser=await chromium.launch({headless:true});
 try {
  const page=await browser.newPage();
