@@ -63,6 +63,15 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.plan(**task,work_links=[{"before":"verify","after":"form-design"}])
 
+    def test_mandatory_checks_cannot_be_waived(self):
+        from workflow import check_evidence
+        p=self.plan()
+        step=next(s for s in p["steps"] if s["id"]=="verify")
+        self.assertTrue(p["mandatory_obligations"])
+        e=self.evidence(step)
+        e["checks"][p["mandatory_obligations"][0]]["status"]="NOT_APPLICABLE"
+        with self.assertRaises(ValueError):check_evidence(step,e,p)
+
     def test_section_search(self):
         from section_search import search_sections
         results=search_sections(self.graph,"reduced motion",{"permissions":[],"framework":"react","mode":"Operate"})

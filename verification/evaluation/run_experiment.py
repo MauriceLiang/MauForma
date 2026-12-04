@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Prepare and execute isolated local Agent trials. No secrets are copied.
+The adapter must actually isolate Agent context and record its own provenance.
+This runner never labels a process, screenshot, or result independently verified.
+"""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+import os
+import random
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ARMS=("no-skill","previous-skill","current-skill")
+
+def git(repo,*args):
+    return subprocess.check_output(["git","-C",str(repo),*args],stderr=subprocess.STDOUT)
+
+def revision(repo,ref):
+    return git(repo,"rev-parse","--verify",ref+"^{commit}").decode().strip()
+
+def sha(path):
+    with path.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+
+def write_json(path,data):
+    path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+def prepare(config_path,out):
+    cfg=read_json(config_path)
+    target=Path(cfg["target_repo"]).resolve()
+    skill=Path(cfg["skill_repo"]).resolve()
+    out=out.resolve()
+    if any(out.is_relative_to(p) for p in (target,skill)):
+        raise ValueError("Experiment evidence must be outside both repositories")
+    if out.exists():raise ValueError("Use a new output directory")
+    for k in ("task","model_config","budget","data_mode","isolation_method"):
+        if not isinstance(cfg.get(k),str) or not cfg[k].strip():raise ValueError("Missing "+k)
+    repeats=cfg.get("repeats",2)
+    if type(repeats)!=int or not 2<=repeats<=20:raise ValueError("Require 2–20 runs per arm")
+    timeout=cfg.get("timeout_seconds")
+    if type(timeout)!=int or timeout<1:raise ValueError("Set a positive timeout_seconds")
+    commands=cfg.get("commands",{})
+    if set(commands)!=set(ARMS) or any(not isinstance(a,list) or not a or not all(isinstance(x,str) and x for x in a) for a in commands.values()):
+        raise ValueError("Explicit executable argv required for each arm")
+    if not isinstance(cfg.get("seed",0),int):raise ValueError("Seed must be integer")
+    baseline=revision(target,cfg["baseline_commit"])
+    previous=revision(skill,cfg["previous_skill_revision"])
+    current=revision(skill,cfg["current_skill_revision"])
+    if previous==current:raise ValueError("Use distinct old and current Skill commits")
+    prompt=Path(cfg["prompt_file"]).resolve()
+    prompt.read_text(encoding="utf-8")
+    out.mkdir(parents=True)
+    (out/"prompt.txt").write_bytes(prompt.read_bytes())
+    common={"baseline_commit":baseline,"prompt_hash":sha(out/"prompt.txt"),"model_config":cfg["model_config"],"budget":cfg["budget"],"data_mode":cfg["data_mode"]}
+    schedule=[(arm,i+1) for arm in ARMS for i in range(repeats)]
+    random.Random(cfg.get("seed",0)).shuffle(schedule)
+    manifest={"schema":1,"status":"INCOMPLETE",**common,"current_skill_revision":current,"previous_skill_revision":previous,
+              "task":cfg["task"],"target_repo":str(target),"skill_repo":str(skill),"isolation_method":cfg["isolation_method"],
+              "timeout_seconds":timeout,"commands":commands,"runs":[],"review":None,
+              "blockers":["Independent execution and physical-device review pending"]}
+    # Store plan before worktree creation so failures are visible, never a false complete state.
+    write_json(out/"manifest.json",manifest)
+    for arm,i in schedule:
+        run_id=arm+"-"+str(i);folder=out/run_id;folder.mkdir()
+        worktree=folder/"project";skilltree=folder/"skill"
+        git(target,"worktree","add","--detach",str(worktree),baseline)
+        skill_revision={"no-skill":"none","previous-skill":previous,"current-skill":current}[arm]
+        if arm!="no-skill":git(skill,"worktree","add","--detach",str(skilltree),skill_revision)
+        row={"id":run_id,"arm":arm,"session":run_id,"worktree":str(worktree),"skill_revision":skill_revision,
+             "skill_path":str(skilltree) if arm!="no-skill" else "",**common,"state":"PREPARED"}
+        manifest["runs"].append(row);write_json(out/"manifest.json",manifest)
+    return manifest
+
+def codex_metrics(path):
+    # Explicit observed JSONL events only; adapters may provide richer metrics.
+    tokens=[];tool_calls=0;observed=False;session=None
+    for line in path.read_text(encoding="utf-8",errors="replace").splitlines():
+        try:e=json.loads(line)
+        except ValueError:continue
+        if not isinstance(e,dict):continue
+        if e.get("type")=="thread.started" and isinstance(e.get("thread_id"),str):session=e["thread_id"];observed=True
+        if e.get("type")=="turn.completed":
+            observed=True
+            u=e.get("usage",{})
+            if isinstance(u,dict) and all(type(u.get(k))==int and u[k]>=0 for k in ("input_tokens","output_tokens")):
+                tokens.append(u["input_tokens"]+u["output_tokens"])
+        if e.get("type")=="item.completed" and isinstance(e.get("item"),dict):
+            if e["item"].get("type") in {"command_execution","mcp_tool_call","web_search","file_change","tool_call"}:tool_calls+=1
+    return {"tokens":sum(tokens) if tokens else "UNAVAILABLE","tool_calls":tool_calls if observed else "UNAVAILABLE","observed_session":session}
+
+def run_trial(out,run_id):
+    out=out.resolve();path=out/"manifest.json";manifest=read_json(path)
+    row=next((r for r in manifest["runs"] if r["id"]==run_id),None)
+    if not row or row.get("state")!="PREPARED":raise ValueError("Only an unused prepared run can be executed")
+    folder=out/run_id;worktree=Path(row["worktree"]);prompt=out/"prompt.txt"
+    if sha(prompt)!=manifest["prompt_hash"] or revision(worktree,"HEAD")!=manifest["baseline_commit"] or git(worktree,"status","--porcelain").strip():
+        raise ValueError("Prompt or target baseline changed")
+    if row["skill_revision"]!="none" and (revision(Path(row["skill_path"]),"HEAD")!=row["skill_revision"] or git(Path(row["skill_path"]),"status","--porcelain").strip()):
+        raise ValueError("Skill baseline changed")
+    values={"worktree":str(worktree),"skill":row["skill_path"],"run_dir":str(folder),"prompt":str(prompt),"arm":row["arm"]}
+    # Replace only the documented literal placeholders, never eval or shell.
+    argv=[]
+    for arg in manifest["commands"][row["arm"]]:
+        for k,v in values.items():arg=arg.replace("{"+k+"}",v)
+        argv.append(arg)
+    if not argv[0]:raise ValueError("Missing adapter executable")
+    # Each adapter gets a distinct context directory. It must use it to disable
+    # global Skill injection and avoid resuming sessions; the runner cannot prove that.
+    ctx=folder/"agent-context";ctx.mkdir()
+    env={**os.environ,"MAUFORMA_EXPERIMENT_CONTEXT":str(ctx),"MAUFORMA_EXPERIMENT_SKILL":row["skill_path"],"MAUFORMA_EXPERIMENT_ARM":row["arm"]}
+    row["state"]="RUNNING";write_json(path,manifest)
+    started=time.monotonic();code=None;failure=None
+    transcript=folder/"stdout.jsonl";stderr=folder/"stderr.log"
+    try:
+        with prompt.open("rb") as stdin,transcript.open("wb") as stdout,stderr.open("wb") as err:
+            result=subprocess.run(argv,cwd=worktree,stdin=stdin,stdout=stdout,stderr=err,env=env,timeout=manifest["timeout_seconds"],check=False)
+        code=result.returncode
+    except (OSError,subprocess.TimeoutExpired) as e:failure=type(e).__name__
+    row["elapsed_seconds"]=round(time.monotonic()-started,3)
+    row["exit_code"]=code;row["execution_failure"]=failure
+    row["transcript"]=str(transcript);row["transcript_sha256"]=sha(transcript) if transcript.is_file() else None
+    if transcript.is_file():row.update(codex_metrics(transcript))
+    # Include added files in the diff on this disposable worktree without committing.
+    untracked=git(worktree,"ls-files","--others","--exclude-standard","-z").split(b"\0")
+    for raw in untracked:
+        if raw:git(worktree,"add","-N","--",os.fsdecode(raw))
+    diff=folder/"source.diff";diff.write_bytes(git(worktree,"diff","--binary","HEAD","--"))
+    row["source_diff"]=str(diff);row["source_diff_sha256"]=sha(diff)
+    row["state"]="EXECUTED_UNREVIEWED" if code==0 and not failure else "EXECUTION_FAILED"
+    write_json(path,manifest)
+    return row
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest="command",required=True)
+    a=sub.add_parser("prepare");a.add_argument("config",type=Path);a.add_argument("out",type=Path)
+    a=sub.add_parser("run");a.add_argument("out",type=Path);a.add_argument("run_id")
+    args=p.parse_args()
+    try:
+        result=prepare(args.config,args.out) if args.command=="prepare" else run_trial(args.out,args.run_id)
+        print(json.dumps(result,ensure_ascii=False,indent=2));return 0
+    except (ValueError,KeyError,OSError,subprocess.CalledProcessError) as e:
+        print(str(e),file=sys.stderr);return 1
+if __name__=="__main__":raise SystemExit(main())

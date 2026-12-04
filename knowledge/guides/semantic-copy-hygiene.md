@@ -25,7 +25,7 @@ Apply H-Base/H0 through [Page Header Anti-Patterns](page-header-antipatterns.md)
 
 ## Title prefix versus real section heading: classify the relationship first
 
-Use the canonical three-pass classification in `knowledge/guides/title-prefix-role-gate.md` for H1–H6 and Card/Section/Dialog title groups. The distinctive case here is an independently necessary section heading or paragraph: it introduces its own content and should not be deleted merely because it is near another title. Static and DOM scans supply candidates only; verify actual semantic ownership.
+Use the canonical three-pass classification in `knowledge/guides/title-prefix-role-gate.md` for H1–H6 and Card/Section/Dialog title groups. The distinctive case here is an independently necessary section heading or paragraph: it introduces its own content and should not be deleted merely because it is near another title. Meaningful copy does not automatically justify a decorative pretitle style: justify the above-heading placement separately under the canonical H-S gate. Static and DOM scans supply candidates only; verify actual semantic ownership.
 
 ## Four tests of necessity
 

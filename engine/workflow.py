@@ -205,7 +205,12 @@ def make_plan(raw,graph,root=ROOT):
     for s in plan:
         if s["id"] in available or set(s["depends_on"])-available:raise ValueError("Invalid generated workflow dependency: "+s["id"])
         available.add(s["id"])
-    result={"schema":1,"graph_revision":graph["revision"],"task":task,"retrieval":retrieval,"steps":plan,"edit_authorized":t["edit"]}
+    mandatory=set()
+    for key in retrieval["active_rules"]:
+        node=graph["nodes"][key]
+        if node.get("scope") in {"global","ui"}:
+            mandatory.update(node.get("relations",{}).get("verified_by",[]))
+    result={"schema":1,"graph_revision":graph["revision"],"task":task,"retrieval":retrieval,"steps":plan,"edit_authorized":t["edit"],"mandatory_obligations":sorted(mandatory&set(retrieval["verification"]))}
     result["plan_id"]=digest(result)
     return result
 
@@ -259,6 +264,9 @@ def check_evidence(step,evidence,plan):
         for k,v in records.items():
             if v.get("status") not in {"PASS","FAIL","NOT_TESTED","BLOCKED","NOT_APPLICABLE"} or not isinstance(v.get("evidence"),str) or not v["evidence"].strip():raise ValueError("Missing review evidence: "+k)
         if evidence.get("assessment") not in {"accepted","incomplete","failed"}:raise ValueError("Explicit assessment required")
+        mandatory=set(plan.get("mandatory_obligations",[]))
+        if any(k in mandatory and v["status"]=="NOT_APPLICABLE" for k,v in records.items()):
+            raise ValueError("Mandatory applicable checks cannot be waived as not applicable")
         if evidence["assessment"]=="accepted" and any(v["status"] not in {"PASS","NOT_APPLICABLE"} for v in records.values()):raise ValueError("Accepted verification cannot have unresolved checks")
         if evidence["assessment"]=="incomplete" and not isinstance(evidence.get("blocker"),str):raise ValueError("Incomplete verification must state its blocker")
         if evidence["assessment"]=="incomplete" and not evidence["blocker"].strip():raise ValueError("Incomplete verification must state its blocker")
