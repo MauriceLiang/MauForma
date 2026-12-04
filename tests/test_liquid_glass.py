@@ -31,10 +31,10 @@ class LiquidGlassGuideTests(unittest.TestCase):
             self.assertIn(token, text)
 
     def test_actual_optical_engine_and_no_legacy_imitation(self):
-        demo = (ROOT / "examples/glisse-showcase/src.jsx").read_text("utf-8")
-        self.assertIn("from 'glisse'", demo)
+        demo = (ROOT / "examples/glisse-showcase/OpticalCalibration.jsx").read_text("utf-8")
+        self.assertIn('from "glisse"', demo)
         self.assertIn("data-glisse-backdrop", demo)
-        self.assertIn("glisseRefraction", demo)
+        self.assertIn("data-glisse-refraction", demo)
         self.assertFalse((ROOT / "assets/liquid-glass-layer-lab.html").exists())
         self.assertFalse((ROOT / "tests/liquid_glass_browser_smoke.mjs").exists())
         review = (ROOT / "tests/glisse_showcase_browser_smoke.mjs").read_text("utf-8")

@@ -15,6 +15,7 @@ FILES = (
     "references/visual-tech-selection-12.md",
     "references/visual-qa.md",
     "examples/glisse-showcase/src.jsx",
+    "examples/glisse-showcase/OpticalCalibration.jsx",
     "references/glisse-component-reference.md",
     "vendor/glisse/src/internal/optics.ts",
     "assets/visual-tech-catalog.json",
@@ -53,13 +54,12 @@ def validate_repository(root: Path = ROOT) -> list[str]:
     for item in ("Safari", "Firefox", "Chromium", "Glisse", "ordinary"):
         if item not in guide:
             issues.append(f"Optics guide missing compatibility or selection clue: {item}")
-    lab = contents["examples/glisse-showcase/src.jsx"]
-    for item in ("from 'glisse'", "data-glisse-backdrop", "data-glisse-refraction", "glisseRefraction", "reference-glass"):
-        # React sets data-glisse-refraction via dataset.glisseRefraction.
-        if item == "data-glisse-refraction":
-            continue
+    lab = contents["examples/glisse-showcase/OpticalCalibration.jsx"]
+    for item in ('from "glisse"', "data-glisse-backdrop", "data-glisse-refraction", "reference-glass"):
         if item not in lab:
             issues.append(f"Optical showcase missing actual engine or control: {item}")
+    if "<OpticalCalibration" not in contents["examples/glisse-showcase/src.jsx"]:
+        issues.append("Optical calibration is not mounted in the catalog")
     for name in ("assets/liquid-glass-layer-lab.html", "tests/liquid_glass_browser_smoke.mjs"):
         if (root / name).exists():
             issues.append(f"Retired plastic-glass implementation remains: {name}")
