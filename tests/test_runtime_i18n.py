@@ -31,7 +31,7 @@ class RuntimeEnglishContractTests(unittest.TestCase):
         self.assertTrue(all(x["translated_status"] == "reviewed_second_pass"
                             for x in self.manifest["entries"]))
 
-    def test_readmes_reflect_reviewed_migration_and_retain_chinese_semantic_qa(self):
+    def test_reviewed_migration_and_bilingual_boundary_discovery(self):
         inventory = json.loads(
             (ROOT / "assets/i18n-phase2-migration-inventory.json").read_text("utf-8")
         )
@@ -43,8 +43,8 @@ class RuntimeEnglishContractTests(unittest.TestCase):
 
         for name in ("README.md", "README.zh-CN.md"):
             readme = (ROOT / name).read_text("utf-8")
-            for anchor in ("83", "4", "references/semantic-boundaries.zh-CN.md",
-                           "assets/i18n-phase2-translation-contract.json"):
+            for anchor in ("references/semantic-boundaries.zh-CN.md",
+                           "references/semantic-boundaries.en.md", "assets/semantic-boundary-contract.json"):
                 self.assertIn(anchor, readme, f"{name}: missing {anchor}")
 
         english_readme = (ROOT / "README.md").read_text("utf-8")
@@ -90,11 +90,8 @@ class RuntimeEnglishContractTests(unittest.TestCase):
                     self.assertIn(expected, matrix,
                                   f"{rule['id']} {field}_{locale} missing")
 
-        for readme in ("README.md", "README.zh-CN.md"):
-            self.assertIn(
-                "assets/i18n-semantic-regression-matrix.zh-CN.md",
-                (ROOT / readme).read_text("utf-8")
-            )
+        # Traceability is verified directly in the maintained matrix and inventory;
+        # the public homepage need not repeat historical migration evidence.
         self.assertIn("不是新的 Agent 执行入口", matrix)
         self.assertIn("STATIC CHECK", matrix)
 
