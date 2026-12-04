@@ -40,7 +40,7 @@ try{
   await page.screenshot({path:path.join(out,'material-dark-'+width+'.png'),fullPage:true});
   await page.getByRole('radio',{name:'组件交互',exact:true}).click();
   await page.getByRole('button',{name:'主要操作'}).click();
-  assert.equal(await page.getByRole('status').textContent(),'已触发主要操作');
+  assert.equal(await page.locator('p.notice[role=status]').textContent(),'已触发主要操作');
   await page.getByRole('textbox',{name:'名称'}).fill('MauForma');
   assert.equal(await page.getByRole('textbox',{name:'名称'}).inputValue(),'MauForma');
   const sw=page.getByRole('switch',{name:'示例开关'});const before=await sw.getAttribute('aria-checked');await sw.click();assert.notEqual(await sw.getAttribute('aria-checked'),before);
