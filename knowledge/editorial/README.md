@@ -2,6 +2,8 @@
 
 A guide has one primary responsibility; a cross-reference is not a second authority. Keep global contracts, contextual rules, methods, implementation examples and evidence criteria distinct. Preserve stable knowledge IDs, source provenance, exceptions, prohibitions and acceptance conditions when editing. A shorter text is not automatically better.
 
+The `governance.guide_review` field of `python3 engine/mauforma.py audit-knowledge` lists every guide, including pending guides. `role-mapped` records a family responsibility. `sections-reviewed` links a scoped comparison to its owner, disposition, rationale and preserved exception in [families.json](families.json). A changed or removed cited section is labeled `needs-recheck`. Record a new fingerprint only after re-reading the affected text and its peers.
+
 First ownership pass:
 - Component library selection and authorization: `knowledge/guides/component-library-first-gate.md`.
 - Shared component architecture and APIs: `knowledge/guides/component-first.md`.

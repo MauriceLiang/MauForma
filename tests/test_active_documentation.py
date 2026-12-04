@@ -6,6 +6,10 @@ design guide or the actual quality of Agent-generated UI.
 from __future__ import annotations
 
 import re
+import json
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 from urllib.parse import unquote
@@ -43,6 +47,34 @@ def linked_paths(document: Path):
 
 
 class ActiveDocumentationTests(unittest.TestCase):
+    def test_documented_read_only_task_through_cli(self):
+        guide = (ROOT / "core/WORKFLOW.md").read_text("utf-8")
+        task = json.loads(re.search(r"```json\n(.*?)\n```", guide, re.S)[1])
+        with tempfile.TemporaryDirectory() as folder:
+            work = Path(folder)
+            cli = [sys.executable, str(ROOT / "engine/mauforma.py")]
+            def run(*args):
+                return json.loads(subprocess.check_output([*cli, *args], cwd=work))
+            def save(name, value):
+                (work / name).write_text(json.dumps(value), encoding="utf-8")
+            save("task.json", task)
+            task["template"], = run("search", "task.json")["suggested_templates"]
+            save("task.json", task)
+            plan = run("plan", "task.json")
+            save("plan.json", plan)
+            save("state.json", run("init", "plan.json"))
+            args = ["plan.json", "state.json"]
+            for step_id in ("investigate", "locate", "navigation-audit"):
+                step = run("next", *args, "--step", step_id)
+                while batch := step["resources"]["read_now"]:
+                    save("state.json", run("read", *args, *[r["id"] for r in batch], "--step", step_id))
+                    step = run("next", *args, "--step", step_id)
+                save("evidence.json", {"outputs": {key: "CLI regression fixture" for key in step["step"]["produces"]}})
+                save("state.json", run("complete", *args, step_id, "evidence.json"))
+            self.assertEqual(run("next", *args)["ready_steps"], ["form-audit"])
+            self.assertEqual(run("replan", *args, "task.json")["invalidated"], [])
+            self.assertNotIn("navigation-audit", run("rewind", *args, "navigation-audit")["completed"])
+
     def test_historical_artifacts_are_absent(self):
         for item in REMOVED:
             with self.subTest(item=item):

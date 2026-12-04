@@ -4,27 +4,32 @@
     "navigation-review": {
       "signal": "navigation",
       "step": "navigation-design",
-      "before": "resources"
+      "before": "resources",
+      "audit_step": "navigation-audit"
     },
     "form-review": {
       "signal": "forms",
       "step": "form-design",
-      "before": "resources"
+      "before": "resources",
+      "audit_step": "form-audit"
     },
     "chart-review": {
       "signal": "charts",
       "step": "chart-design",
-      "before": "resources"
+      "before": "resources",
+      "audit_step": "chart-audit"
     },
     "copy-review": {
       "signal": "copy",
       "step": "copy-design",
-      "before": "resources"
+      "before": "resources",
+      "audit_step": "copy-audit"
     },
     "spacing-review": {
       "signal": "spacing",
       "step": "spacing-design",
-      "before": "resources"
+      "before": "resources",
+      "audit_step": "spacing-audit"
     }
   }
 }

@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
+from sections import address_sections, validate_reading_sections
 
 ROOT=Path(__file__).resolve().parents[1]
 TYPES={"guide","topic","policy","principle","rule","method","pattern","technique","capability","reference","implementation","study","verification","repository-check","tool","catalog","template","diagnostic"}
@@ -112,7 +113,7 @@ def compile_graph(root=ROOT,check_compatibility=True):
                 continue
             if fence:continue
             head=re.match(r"^(#{1,6})\s+(.+?)\s*$",line)
-            if head:headings.append({"id":"section-"+str(len(headings)+1),"title":head[2],"level":len(head[1]),"start":i})
+            if head:headings.append({"title":head[2],"level":len(head[1]),"start":i})
             for target in re.findall(r"\]\(([^)\s]+)\)",line):
                 target=target.split("#",1)[0]
                 if not target or "://" in target or target.startswith(("mailto:","/")):continue
@@ -121,9 +122,9 @@ def compile_graph(root=ROOT,check_compatibility=True):
                 relative=p.resolve().relative_to(root.resolve()).as_posix()
                 if relative in guides and guides[relative]!=key:
                     document_links.append({"source":key,"relation":"links_to","target":guides[relative],"line":i})
-        for j,h in enumerate(headings):
-            h["end"]=next((k["start"]-1 for k in headings[j+1:] if k["level"]<=h["level"]),len(lines))
+        address_sections(headings, lines)
         sections[key]=headings
+    validate_reading_sections(nodes, sections)
     for e in document_links:backlinks[e["target"]].append(e)
     source_paths={p for n in nodes.values() for p in ([n["path"]] if n.get("path") else [])+n.get("source_files",[])}
     fingerprints={p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in sorted(source_paths)}

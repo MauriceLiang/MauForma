@@ -80,22 +80,41 @@ def prepare(config_path,out):
         manifest["runs"].append(row);write_json(out/"manifest.json",manifest)
     return manifest
 
-def codex_metrics(path):
-    # Explicit observed JSONL events only; adapters may provide richer metrics.
-    tokens=[];tool_calls=0;observed=False;session=None
-    for line in path.read_text(encoding="utf-8",errors="replace").splitlines():
-        try:e=json.loads(line)
-        except ValueError:continue
-        if not isinstance(e,dict):continue
-        if e.get("type")=="thread.started" and isinstance(e.get("thread_id"),str):session=e["thread_id"];observed=True
-        if e.get("type")=="turn.completed":
-            observed=True
-            u=e.get("usage",{})
-            if isinstance(u,dict) and all(type(u.get(k))==int and u[k]>=0 for k in ("input_tokens","output_tokens")):
-                tokens.append(u["input_tokens"]+u["output_tokens"])
-        if e.get("type")=="item.completed" and isinstance(e.get("item"),dict):
-            if e["item"].get("type") in {"command_execution","mcp_tool_call","web_search","file_change","tool_call"}:tool_calls+=1
-    return {"tokens":sum(tokens) if tokens else "UNAVAILABLE","tool_calls":tool_calls if observed else "UNAVAILABLE","observed_session":session}
+def codex_metrics(path, process_completed=True):
+    """Report totals only for a completed event stream with observed usage."""
+    tokens = 0
+    tool_calls = 0
+    complete_turn = False
+    usage_available = True
+    session = None
+    tool_types = {"command_execution", "mcp_tool_call", "web_search", "file_change", "tool_call"}
+    with path.open(encoding="utf-8", errors="replace") as stream:
+        for line in stream:
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            if not isinstance(event, dict):
+                continue
+            kind = event.get("type")
+            if kind == "thread.started":
+                session = event.get("thread_id")
+            if kind in {"thread.started", "turn.started", "turn.failed", "item.started", "item.completed"}:
+                complete_turn = False
+            if kind == "item.completed":
+                item = event.get("item")
+                if isinstance(item, dict) and item.get("type") in tool_types:
+                    tool_calls += 1
+            if kind == "turn.completed":
+                complete_turn = True
+                usage = event.get("usage")
+                if isinstance(usage, dict) and all(type(usage.get(k)) is int and usage[k] >= 0 for k in ("input_tokens", "output_tokens")):
+                    tokens += usage["input_tokens"] + usage["output_tokens"]
+                else:
+                    usage_available = False
+    complete = process_completed and complete_turn and isinstance(session, str) and bool(session.strip())
+    return {"tokens": tokens if complete and usage_available else "UNAVAILABLE",
+            "tool_calls": tool_calls if complete else "UNAVAILABLE", "observed_session": session}
 
 def run_trial(out,run_id):
     out=out.resolve();path=out/"manifest.json";manifest=read_json(path)
@@ -129,7 +148,7 @@ def run_trial(out,run_id):
     row["exit_code"]=code;row["execution_failure"]=failure
     row["transcript"]=str(transcript);row["transcript_sha256"]=sha(transcript) if transcript.is_file() else None
     if transcript.is_file():
-        row.update(codex_metrics(transcript))
+        row.update(codex_metrics(transcript, process_completed=code == 0 and failure is None))
         row["session"]=row.get("observed_session")
     # Include added files in the diff on this disposable worktree without committing.
     untracked=git(worktree,"ls-files","--others","--exclude-standard","-z").split(b"\0")

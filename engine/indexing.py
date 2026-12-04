@@ -79,7 +79,7 @@ def near_duplicate_candidates(graph,root=ROOT,limit=60):
         lines=(root/n["path"]).read_text(encoding="utf-8").splitlines()
         for h in graph["sections"].get(key,[]):
             # Audit direct section text, not repeated descendant bodies.
-            end=min([x["start"]-1 for x in graph["sections"][key] if h["start"]<x["start"]<=h["end"]]+[h["end"]])
+            end=h["direct_end"]
             text=" ".join(lines[h["start"]:end])
             if len(text)>4500:long_sections.append({"id":key,"section":h["id"],"title":h["title"],"characters":len(text)})
         fence=None

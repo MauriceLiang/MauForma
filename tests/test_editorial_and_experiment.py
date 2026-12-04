@@ -20,6 +20,13 @@ class ExperimentContractTests(unittest.TestCase):
             rows=[{"type":"thread.started","thread_id":"session-1"},{"type":"item.completed","item":{"type":"command_execution"}},{"type":"turn.completed","usage":{"input_tokens":8,"output_tokens":3}}]
             f.write_text("\n".join(json.dumps(x) for x in rows),"utf-8")
             self.assertEqual(module.codex_metrics(f),{"tokens":11,"tool_calls":1,"observed_session":"session-1"})
+            f.write_text(json.dumps(rows[0]), encoding="utf-8")
+            self.assertEqual(module.codex_metrics(f)["tool_calls"], "UNAVAILABLE")
+            f.write_text("\n".join(json.dumps(x) for x in [*rows, {"type":"turn.started"}]), encoding="utf-8")
+            self.assertEqual(module.codex_metrics(f)["tokens"], "UNAVAILABLE")
+            f.write_text("\n".join(json.dumps(x) for x in (rows[0], rows[-1])), encoding="utf-8")
+            self.assertEqual(module.codex_metrics(f)["tool_calls"], 0)
+            self.assertEqual(module.codex_metrics(f, process_completed=False)["tool_calls"], "UNAVAILABLE")
 
     def test_runner_template_has_balanced_arms(self):
         module=load("runner","verification/evaluation/run_experiment.py")

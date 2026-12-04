@@ -374,6 +374,86 @@
       "completion": [
         "Record spacing ownership, responsive behavior and intentional exceptions."
       ]
+    },
+    "navigation-audit": {
+      "title": "Navigation paths",
+      "kind": "audit",
+      "topics": [
+        "navigation"
+      ],
+      "produces": [
+        "navigation-findings"
+      ],
+      "actions": [
+        "Trace actual destinations, return paths and keyboard navigation at the supported widths."
+      ],
+      "completion": [
+        "Record the observed behavior, its location and any untested states."
+      ]
+    },
+    "form-audit": {
+      "title": "Form behavior",
+      "kind": "audit",
+      "topics": [
+        "forms"
+      ],
+      "produces": [
+        "form-findings"
+      ],
+      "actions": [
+        "Inspect the actual field labels, expanded selectors, invalid inputs and error recovery."
+      ],
+      "completion": [
+        "Record the observed behavior, its location and any untested states."
+      ]
+    },
+    "chart-audit": {
+      "title": "Chart interpretation",
+      "kind": "audit",
+      "topics": [
+        "charts"
+      ],
+      "produces": [
+        "chart-findings"
+      ],
+      "actions": [
+        "Check the chart against its data source, units, missing values and accessible alternative."
+      ],
+      "completion": [
+        "Record the observed behavior, its location and any untested states."
+      ]
+    },
+    "copy-audit": {
+      "title": "Copy and meaning",
+      "kind": "audit",
+      "topics": [
+        "copy"
+      ],
+      "produces": [
+        "copy-findings"
+      ],
+      "actions": [
+        "Compare visible headings, nearby text and navigation in the actual product locale."
+      ],
+      "completion": [
+        "Record the observed behavior, its location and any untested states."
+      ]
+    },
+    "spacing-audit": {
+      "title": "Spacing relationships",
+      "kind": "audit",
+      "topics": [
+        "spacing"
+      ],
+      "produces": [
+        "spacing-findings"
+      ],
+      "actions": [
+        "Inspect peer and section gaps across supported widths, including intentional connections."
+      ],
+      "completion": [
+        "Record the observed behavior, its location and any untested states."
+      ]
     }
   }
 }

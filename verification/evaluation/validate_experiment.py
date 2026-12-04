@@ -42,7 +42,7 @@ def validate(report):
         if not isinstance(r.get("hard_blockers"),list):errors.append(label+": missing hard blockers")
         for k in ("elapsed_seconds","tool_calls","tokens"):
             v=r.get(k)
-            if k=="tokens" and v=="UNAVAILABLE":continue
+            if k in {"tokens","tool_calls"} and v=="UNAVAILABLE":continue
             if type(v) not in (float,int) or v<0 or (k in {"tool_calls","tokens"} and type(v)!=int):errors.append(label+": missing metric "+k)
         d=r.get("device",{})
         if not isinstance(d,dict) or d.get("kind")!="physical" or not all(nonempty(d.get(k)) for k in ("model","os","browser_build","viewport","scale","input","motion_setting","capture_provenance")):

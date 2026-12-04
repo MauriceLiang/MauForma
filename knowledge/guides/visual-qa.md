@@ -339,9 +339,9 @@ See knowledge/guides/component-library-first-gate.md.
 
 ## Liquid Glass — optional material QA
 
-- [ ] Does the user/confirmed brand genuinely require lens/liquid glass, rather than defaulting all navigation/Cards/Tables to glass?
+- [ ] Does the chosen optical surface serve a specific product role within an explicit request, approved design or specific delegation? Ordinary CSS frosting follows the product's material choices.
 - [ ] Can **transmission, refraction, specular highlight, elevation/shadow** be inspected separately, blur optional? Ordinary blur is **not** claimed as genuine refraction.
-- [ ] Was actual background displacement via Canvas map + SVG feDisplacementMap + backdrop-filter:url(#...) compared in **target browser screenshots with an on/off toggle**? Merely passing CSS syntax is not compatibility proof.
+- [ ] For the implementation actually used, do matched on/off captures show displacement of the same backdrop in the target browser? Identify the sampled-media, live-backdrop or ordinary-material path in the result.
 - [ ] Do untested Safari/WebKit/Firefox or other browsers fall back to legible material? No black surfaces, transparent text or disabled controls from filter failure.
 - [ ] Is highlight directional and shadow restrained; on complex backgrounds, contrast/focus/disabled/loading/overlays/click areas still work?
 - [ ] Were rendered area and refresh costs checked under load, static enhancement used for low motion/low performance, and Observers/textures/shaders cleaned on unmount?
