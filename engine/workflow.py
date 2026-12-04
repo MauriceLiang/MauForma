@@ -45,7 +45,7 @@ def task_search(raw,graph,root=ROOT):
 
 def normalize(raw,graph,root=ROOT):
     templates,_,_=catalogs(root);config=read(root/"core/architecture.json")
-    allowed={"intent","scope","template","query","signals","excluded","permissions","selected","observed","declined","framework","mode","gpu","media","broad","ui","work_modules"}
+    allowed={"intent","scope","template","query","signals","excluded","permissions","selected","observed","declined","framework","mode","gpu","media","broad","ui","work_modules","work_links"}
     if set(raw)-allowed:raise ValueError("Unknown task fields: "+str(sorted(set(raw)-allowed)))
     template=raw.get("template")
     if "intent" in raw or "scope" in raw:
@@ -93,7 +93,28 @@ def normalize(raw,graph,root=ROOT):
             raise ValueError("Work module requires a confirmed applicable signal: "+key)
     # Canonical order independent of the Agent's JSON selection order.
     result["work_modules"]=sorted(result["work_modules"])
+    selected_steps={catalog[k]["step"] for k in result["work_modules"]}
+    links=raw.get("work_links",[])
+    if not isinstance(links,list):raise ValueError("Expected work_links array")
+    edges=set()
+    for link in links:
+        if not isinstance(link,dict) or set(link)!={"before","after"} or not all(isinstance(v,str) for v in link.values()):
+            raise ValueError("Each work link needs before and after step IDs")
+        a,b=link["before"],link["after"]
+        if a==b or {a,b}-selected_steps:raise ValueError("Work links must join distinct explicitly selected module steps")
+        edges.add((a,b))
+    result["work_links"]=[{"before":a,"after":b} for a,b in sorted(edges)]
+    order_specialists(sorted(selected_steps),result["work_links"])
     return result
+
+def order_specialists(seq,links):
+    remaining=list(seq);ordered=[]
+    deps={key:{e["before"] for e in links if e["after"]==key} for key in seq}
+    while remaining:
+        ready=next((key for key in remaining if deps[key]<=set(ordered)),None)
+        if ready is None:raise ValueError("Cyclic specialist work links")
+        remaining.remove(ready);ordered.append(ready)
+    return ordered
 
 def validate_catalogs(graph,root=ROOT):
     templates,steps,modules=catalogs(root)
@@ -145,6 +166,12 @@ def make_plan(raw,graph,root=ROOT):
         if m["step"] not in seq:seq.insert(seq.index(m["before"]),m["step"])
     plan=[]
     specialist_steps={name for m in modules.values() for name in m["steps"]}|{m["step"] for m in extra.values()}
+    if task["work_links"]:
+        positions=[i for i,key in enumerate(seq) if key in specialist_steps]
+        if positions!=list(range(positions[0],positions[-1]+1)):
+            raise ValueError("Cannot link separated specialist phases")
+        ordered=order_specialists([seq[i] for i in positions],task["work_links"])
+        for i,key in zip(positions,ordered):seq[i]=key
     for i,key in enumerate(seq):
         step=steps[key]
         ids=[]
@@ -169,6 +196,7 @@ def make_plan(raw,graph,root=ROOT):
             j=i-1
             while j>=0 and seq[j] in specialist_steps:j-=1
             deps=seq[j+1:i]
+        deps=list(dict.fromkeys(deps+[e["before"] for e in task["work_links"] if e["after"]==key]))
         plan.append({"id":key,"title":step["title"],"depends_on":deps,"produces":step["produces"],
                      "actions":step["actions"],"completion":step["completion"],"kind":step["kind"],"knowledge":list(dict.fromkeys(ids)),
                      "obligations":retrieval["verification"] if step["kind"]=="verification" else []})
@@ -204,6 +232,11 @@ def validate_state(plan,state,graph=None):
             if key=="implement":ids.extend(k for d in complete.get("resources",{}).get("capability_resources",{}).values() for k in d.get("ids",[]))
             pending=node_resources(graph,plan["task"],ids,state["loaded"],budget=3)
             if pending["blocked_required"] or any(n["type"]=="guide" for n in pending["read_now"]+pending["pending"]):raise ValueError("Completed step lacks required knowledge: "+key)
+            if key=="implement":
+                chosen={k for d in complete.get("resources",{}).get("capability_resources",{}).values() for k in d.get("ids",[])}
+                loaded_paths={graph["nodes"][k].get("path") for k in state["loaded"]}
+                if any(graph["nodes"][k].get("path") not in loaded_paths for k in chosen):
+                    raise ValueError("Completed implementation lacks selected source inspection")
         if key in {"resources","implement"} and plan["retrieval"]["unresolved_capabilities"]:raise ValueError("Completed step has unresolved capabilities")
         if s["kind"]=="delivery" and evidence["status"]!=delivery_status(plan,complete):raise ValueError("Delivery contradicts recorded checks")
     return True
@@ -305,7 +338,20 @@ def replan(old,state,raw,graph,root=ROOT):
     a=dict(old["task"]);b=dict(fresh["task"])
     for item in (a,b):item.pop("selected",None);item.pop("observed",None);item.pop("declined",None)
     new=initial_state(fresh)
-    if old["graph_revision"]==fresh["graph_revision"] and a==b:
-        new["loaded"]=state["loaded"][:]
-        if "investigate" in state["completed"]:new["completed"]["investigate"]=state["completed"]["investigate"]
+    if old["graph_revision"]==fresh["graph_revision"]:
+        validate_state(old,state,graph)
+        if a==b:
+            new["loaded"]=state["loaded"][:]
+            if "investigate" in state["completed"]:new["completed"]["investigate"]=state["completed"]["investigate"]
+        elif all(old["task"].get(k)==fresh["task"].get(k) for k in set(old["task"])|set(fresh["task"]) if k not in {"work_modules","work_links"}):
+            # Only workflow composition changed. Preserve equal, still-ready work
+            # contracts, not implementation or downstream certification.
+            new["loaded"]=state["loaded"][:]
+            old_steps={s["id"]:s for s in old["steps"]}
+            for s in fresh["steps"]:
+                key=s["id"]
+                if key in {"resources","implement","verify","refine","report"}:continue
+                if old_steps.get(key)==s and key in state["completed"] and set(s["depends_on"])<=new["completed"].keys():
+                    new["completed"][key]=state["completed"][key]
+        validate_state(fresh,new,graph)
     return {"plan":fresh,"state":new,"invalidated":[k for k in state["completed"] if k not in new["completed"]]}

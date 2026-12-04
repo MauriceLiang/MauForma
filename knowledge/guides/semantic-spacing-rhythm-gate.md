@@ -4,7 +4,7 @@ Applies across all Web modes, frameworks and styles. **Layout alignment ≠ corr
 
 ## v6.20 — Discover inherited bad spacing before protecting good spacing
 
-If two independent Sections already touch, v6.19 “preserve existing spacing” is **not** evidence that the arrangement is good. Vague polish must first follow `knowledge/guides/proactive-visual-defect-discovery-gate.md`: inspect the real UI using baseline-free `verification/tools/audit_existing_visual_defects.mjs`, including ordinary Block Flow, Grid/Flex and simple wrappers. Fix inherited mistakes; use before/after to protect **already good** gaps. Scanners mostly identify obvious framed panels; open compositions/Canvas/complex nesting still need visual review.
+Identify the actual spatial relationship using SR0 below. The canonical baseline-free diagnosis is in `knowledge/guides/proactive-visual-defect-discovery-gate.md`; preservation and repair of inherited gaps are in `knowledge/guides/spacing-regression-protection-gate.md`. An inherited zero-gap relationship is not evidence of approval. Preserve meaningful connections and repair unjustified contact.
 
 ## v6.19 — Do not unintentionally collapse inherited spacing
 

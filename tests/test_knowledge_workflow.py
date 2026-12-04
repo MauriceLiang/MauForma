@@ -51,6 +51,24 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         with self.assertRaises(ValueError):self.plan(template="design-audit",signals=["forms"],work_modules=["form-review"])
         self.assertEqual(p,make_plan(p["task"],self.graph))
 
+    def test_explicit_specialist_links_and_cycles(self):
+        task=dict(signals=["navigation","forms"],work_modules=["navigation-review","form-review"])
+        p=self.plan(**task,work_links=[{"before":"navigation-design","after":"form-design"}])
+        steps={s["id"]:s for s in p["steps"]}
+        self.assertIn("navigation-design",steps["form-design"]["depends_on"])
+        self.assertEqual(set(steps["resources"]["depends_on"]),{"navigation-design","form-design"})
+        self.assertEqual(p,make_plan(p["task"],self.graph))
+        with self.assertRaises(ValueError):
+            self.plan(**task,work_links=[{"before":"navigation-design","after":"form-design"},{"before":"form-design","after":"navigation-design"}])
+        with self.assertRaises(ValueError):
+            self.plan(**task,work_links=[{"before":"verify","after":"form-design"}])
+
+    def test_section_search(self):
+        from section_search import search_sections
+        results=search_sections(self.graph,"reduced motion",{"permissions":[],"framework":"react","mode":"Operate"})
+        self.assertTrue(results)
+        self.assertTrue(all(row["selection_required"] and row["start"]<=row["matched_line"]<=row["end"] for row in results))
+
     def test_compound_retrieval_and_compatibility_reasons(self):
         from graph import find_resources,lookup_knowledge
         task={"framework":"react","mode":"Operate","permissions":["optics"]}

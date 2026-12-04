@@ -4,7 +4,7 @@ This gate asks whether visible copy adds **real information** on every kind of W
 
 ## Title self-sufficiency — a stronger default than decorative explanation
 
-**When a visible heading is necessary, one readable, informative heading is the normal result.** A semantic page name is not an obligation to render a large visual heading; see the information-necessity workflow below. A pretitle that paraphrases, translates, categorizes or merely introduces an already-clear heading is expendable even when the prefix has a different font, color, language or CSS class. Do not demand proof that it is "harmful" before deleting it; instead demand proof of independent information loss before keeping it. Even useful data does not justify an ornamental line above the heading: move status, sources, period, steps and mode information to the relevant control or metadata area. Approved brand/editorial narratives and genuinely necessary sections remain valid, with evidence for both meaning and placement. Gate H-S in `knowledge/guides/title-prefix-role-gate.md` applies to inherited and newly generated UI.
+Decide whether a visible heading adds orientation before designing its container. The canonical H-S pretitle rule and its information-loss / placement evidence are owned by [Title-Prefix Role Gate](title-prefix-role-gate.md). This guide owns the broader information-necessity decision, including all visible copy, not only heading relationships.
 
 ## Synthetic counterexamples and appropriate handling
 
@@ -21,17 +21,11 @@ The examples are original, generic test scenarios, not actual user product mater
 
 ## Universal title-copy gate — inherited content is not exempt
 
-When creating, polishing, refactoring or reviewing **any page type**, inspect both inherited and newly introduced pre-H1/hero eyebrow, overline, kicker, Chinese/English/mixed-language prefix, wide-tracking label and ornamental number. Resolve each by `keep / merge / move / delete` according to authentic navigation, identity, status, real chapter structure, incremental information or approved brand narrative. “It was there before,” a color change, or a font-size tweak does not excuse a redundant prefix.
-
-Operational pages must not generate or retain explanatory decorative title prefixes. Learning, scientific, reading, marketing, brand and creative pages must also remove *functionless* prefixes, but actual event slogans, chapter numbers and evidenced narrative kickers are not automatically invalid. Split a line combining a genuine brand and generic functional description: preserve the identity in the brand area; remove the redundant text. Put dates, scope, sources, permission and data states near the relevant filters/charts/actions. Put necessary incremental help below the title or next to the corresponding task. See `knowledge/guides/page-header-antipatterns.md`, H-Base/H0.
+Apply H-Base/H0 through [Page Header Anti-Patterns](page-header-antipatterns.md) and H-S through [Title-Prefix Role Gate](title-prefix-role-gate.md), including existing and newly introduced copy. For general copy outside the title group, decide its useful owner: scope and dates beside the relevant data, constraints beside the action, incremental help beside its task, identity in its actual brand region. Preserve truthful state and approved language strategy.
 
 ## Title prefix versus real section heading: classify the relationship first
 
-`knowledge/guides/title-prefix-role-gate.md` covers all pages and title groups (H1–H6, Card/Section/Dialog, etc.). Whether a line is a title preamble depends on its **structural relationship** to the next title—not on blue versus black, size, weight, letter spacing, language, CSS class or element tag.
-
-Make three separate decisions: (1) find independent preceding text within each title group, including old components and defaults; (2) classify as decoration, real navigation, chapter/step, state, source, brand, independent heading or explanatory copy; (3) even if the text is valuable, decide **independently** whether it belongs in a separate pre-title line. Prefer breadcrumb, stepper, legend, status, below-title description or other appropriate role where applicable. “Meaningful copy” does not automatically justify an ornamental pretitle. Inspect actual rendering and old content.
-
-Static and DOM scans supply **candidates only**. Agents must decide semantics. Never bulk-delete legitimate chapter headings based on appearance.
+Use the canonical three-pass classification in `knowledge/guides/title-prefix-role-gate.md` for H1–H6 and Card/Section/Dialog title groups. The distinctive case here is an independently necessary section heading or paragraph: it introduces its own content and should not be deleted merely because it is near another title. Static and DOM scans supply candidates only; verify actual semantic ownership.
 
 ## Four tests of necessity
 
