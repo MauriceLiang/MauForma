@@ -27,6 +27,10 @@ The **single Agent entrypoint is [SKILL.md](SKILL.md)** (English-first and task-
 
 The [reference router](references/reference-routing.md) recommends stage-specific guides from confirmed task facets, active framework and actual findings. Bilingual query matches remain unconfirmed hints; the router respects specialist authorization, tracks unread work, and leaves mandatory gates independent of the reading budget. Use `python3 scripts/route_references.py --list` to discover routes, or `python3 scripts/route_references.py --lookup "scroll performance"` for specific guides. The static SKILL.md table remains available as a fallback. Repository tests validate coverage and routing contracts, not Agent compliance.
 
+## Content-driven composition
+
+MauForma separates engineering component boundaries from visible surfaces. It maps real content, focal hierarchy and alignment before painting containers, compares recomposed open/weak-shell alternatives for shell-dominated pages, and reviews major surfaces across different layout wrappers. Coverage and nesting metrics trigger review, never a universal card quota. Real values, scope, accessibility and actions must remain intact. See [layout archetype selection](references/layout-archetype-selection.md) and [page design review](references/page-design-review-gate.md).
+
 ## Capabilities
 
 | Area | What MauForma does |

@@ -59,6 +59,16 @@ class RoutingTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.route(**kw)
 
+    def test_content_driven_broad_routing_and_narrow_scope(self):
+        for stage in ("design", "implement", "verify"):
+            r = self.route(stage=stage, broad=True)
+            self.assertTrue(any(x["route"] == "layout" for x in r["read_now"] + r["pending_reads"]))
+        r = self.route(query="大面积卡片容器化，要求内容驱动设计")
+        self.assertTrue(any(x["id"] == "layout" for x in r["unconfirmed_hints"]))
+        r = self.route(signals=["layout"])
+        self.assertIn("scripts/audit_regional_composition.mjs", r["mandatory_acceptance_candidates"])
+        self.assertEqual(r["read_now"][0]["path"], "references/layout-archetype-selection.md")
+
     def test_lookup_specialist_and_no_match(self):
         self.assertEqual(lookup("scroll performance")[0]["path"], "references/scroll-performance-evidence.md")
         self.assertEqual(lookup("对话")[0]["route"], "workspace")

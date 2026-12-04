@@ -86,6 +86,55 @@ export async function auditRegionalComposition(page,{selector='body'}={}){
     'Repeated painted shells: compare list/table/open flow or gallery/dashboard based on actual task. Independent objects can justify cards, but assess whether each visible frame is needed.',
     {cardCount:cards.length,visiblePeerCount:peers.length,mediaCount:media,interactiveCount:interactive,shortContentCount:short});
   }
+  // Whole-scope surface coverage: independent of sibling count, class names or
+  // transparent layout wrappers. Rectangular area is a triage signal, not pixels
+  // painted or an aesthetic quota; media, panes and brand surfaces may be valid.
+  const scopeRect=rect(root);
+  const area=r=>Math.max(0,r.right-r.left)*Math.max(0,r.bottom-r.top);
+  const clip=(a,b)=>({left:Math.max(a.left,b.left),right:Math.min(a.right,b.right),top:Math.max(a.top,b.top),bottom:Math.min(a.bottom,b.bottom)});
+  const scopeBox={left:scopeRect.left,right:scopeRect.right,top:scopeRect.top,bottom:scopeRect.bottom};
+  const viewportBox=clip(scopeBox,{left:0,top:0,right:innerWidth,bottom:innerHeight});
+  const painted=e=>{
+   if(excluded(e)||e.closest('nav,[role="navigation"],[role="tablist"],form,fieldset,dialog,[role="dialog"],button,[role="button"]')||!e.matches('div,section,article,aside,main,li,a,[role="region"],[role="listitem"]'))return false;
+   const r=rect(e),s=style(e),p=e.parentElement;
+   if(r.width<Math.max(100,scopeRect.width*.16)||r.height<72)return false;
+   const radius=Math.max(...['TopLeft','TopRight','BottomLeft','BottomRight'].map(k=>px(s['border'+k+'Radius'])));
+   const padding=px(s.paddingTop)+px(s.paddingBottom)+px(s.paddingLeft)+px(s.paddingRight);
+   const fill=color(s.backgroundColor)&&p&&s.backgroundColor!==style(p).backgroundColor;
+   const gradient=/gradient\(/i.test(s.backgroundImage);
+   // Flat full-bleed landmark background is a base surface, not a card.
+   const hard=framed(e)||s.boxShadow!=='none';
+   if(e.matches('main,[role="main"]')&&!hard&&radius<3&&r.width>=scopeRect.width*.95)return false;
+   return (hard||((fill||gradient)&&(radius>=3||padding>=12)))&&(!!text(e)||!!e.querySelector('img,picture,video,canvas,svg'));
+  };
+  const shells=all.filter(painted),shellSet=new Set(shells);
+  const ancestorShell=e=>{for(let n=e.parentElement;n&&n!==root;n=n.parentElement)if(shellSet.has(n))return n;return null};
+  const outerShells=shells.filter(e=>!ancestorShell(e));
+  const depth=e=>{let d=1;for(let n=e.parentElement;n&&n!==root;n=n.parentElement)if(shellSet.has(n))d++;return d};
+  // Union of axis-aligned rectangles avoids double-counting nested/overlapping shells.
+  const union=boxes=>{
+   const valid=boxes.filter(b=>area(b)>0),xs=[...new Set(valid.flatMap(b=>[b.left,b.right]))].sort((a,b)=>a-b);let sum=0;
+   for(let i=1;i<xs.length;i++){
+    const l=xs[i-1],r=xs[i];const spans=valid.filter(b=>b.left<r&&b.right>l).map(b=>[b.top,b.bottom]).sort((a,b)=>a[0]-b[0]);
+    let total=0,start=null,end=null;
+    for(const [a,b] of spans){if(start===null){start=a;end=b}else if(a>end){total+=end-start;start=a;end=b}else end=Math.max(end,b)}
+    if(start!==null)total+=end-start;sum+=(r-l)*total;
+   }return sum;
+  };
+  const ratio=(els,box)=>area(box)>0?Math.min(1,union(els.map(e=>clip(rect(e),box)))/area(box)):0;
+  const rounded=n=>+n.toFixed(4);
+  const scopeCoverage=ratio(outerShells,scopeBox),viewportCoverage=ratio(outerShells,viewportBox);
+  const contentSurfaces={shellCount:shells.length,outerShellCount:outerShells.length,maxDepth:shells.reduce((m,e)=>Math.max(m,depth(e)),0),scopeCoverage:rounded(scopeCoverage),viewportCoverage:rounded(viewportCoverage),shells:outerShells.map(e=>({path:loc(e),scopeShare:rounded(ratio([e],scopeBox)),viewportShare:rounded(ratio([e],viewportBox)),nestedShells:shells.filter(n=>n!==e&&e.contains(n)).length}))};
+  // Broad dominance triggers review even for two different-sized/dispersed panels.
+  // The thresholds only select candidates; legitimate surfaces can be retained.
+  const dominant=outerShells.length>=2&&Math.max(scopeCoverage,viewportCoverage)>=.35;
+  for(const e of outerShells){
+   const m=contentSurfaces.shells.find(x=>x.path===loc(e));
+   const subjects=e.querySelectorAll('h1,h2,h3,h4,h5,h6,[role="heading"],section,article,[role="region"]').length;
+   const large=Math.max(m.scopeShare,m.viewportShare)>=.55&&(subjects>=2||m.nestedShells>0);
+   if((dominant&&Math.max(m.scopeShare,m.viewportShare)>=.06)||large)
+    add('CONTENT_SURFACE_DOMINANCE_REVIEW',[e],'Major painted content surface: render a recomposed open/weak-shell alternative with the same data and controls. Retain only a task-justified surface; this is not a card ban.',{...m,scopeCoverage:contentSurfaces.scopeCoverage,viewportCoverage:contentSurfaces.viewportCoverage,outerShellCount:outerShells.length});
+  }
   // Only compare genuinely nested, evenly inset circular corners; independent
   // controls, elliptical and asymmetrical corners are not forced into this geometry.
   const uniformRadius=e=>{
@@ -202,6 +251,6 @@ export async function auditRegionalComposition(page,{selector='body'}={}){
    const separate=items.filter(e=>!items.some(o=>o!==e&&o.contains(e)));
    if(new Set(separate.map(owner)).size>=2)add('CROSS_REGION_NOTICE_TIMING_REVIEW',separate,'Same explicit notice in separate regions. Review audience, trigger, severity and timing; preserve all safety, privacy, source and consent clauses and pre-action visibility. Repetition may be required.');
   }
-  return {rootFound:true,candidates,coverage:{regions:regions.length,surfaces:surfaces.length,horizontalEdges:lines.length,headingCount:heads.length,cardCollections,cardShells,material,paintedBadges:badges.length,experience:{multilineEditors:editors.length,explicitActionTargets:destinations.size,explicitNotices:notices.length}},scope:'Local geometry/semantic candidates, not aesthetic verdicts. Inspect all meaningful regions, spacing, data, styles and states manually; no raw visible text exported.'};
+  return {rootFound:true,candidates,coverage:{regions:regions.length,surfaces:surfaces.length,horizontalEdges:lines.length,headingCount:heads.length,cardCollections,cardShells,contentSurfaces,material,paintedBadges:badges.length,experience:{multilineEditors:editors.length,explicitActionTargets:destinations.size,explicitNotices:notices.length}},scope:'Local geometry/semantic candidates, not aesthetic verdicts. Inspect all meaningful regions, spacing, data, styles and states manually; no raw visible text exported.'};
  },selector);
 }

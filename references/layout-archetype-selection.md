@@ -21,6 +21,16 @@ Identify the main verb, actual data shape, object identity, number of records, s
 
 A page may combine several archetypes, with a clear principal task. Choose an archetype for each meaningful region, not one for every product. Compare at least one materially different structure for broad work with real trade-offs; for an already approved structure, compare within its scope and explain what must remain.
 
+## Content-driven composition — a buildable counterfactual
+
+Before importing or choosing visual containers, produce a content map for the actual page: principal object and decision, supporting values and their shared units/context, meaningful independent objects, actions, and protected warnings or provenance. Allocate focal weight, reading order, shared alignment axes, section rhythm and responsive behavior. Component boundaries are engineering boundaries: a Metric, Chart or Section component can render directly on the parent surface.
+
+For broad creation/polish, construct an open/weak-shell composition using actual content and the intended layout, not empty placeholder boxes. For a shell-dominated existing page, render a materially different alternative in a temporary local preview/worktree (or reversible code/state change); keep data, values, controls, scope, viewport, theme and state matched. A CSS paint-off view is a useful diagnostic but is not a finished design: recompose spacing, proportion, alignment and focal scale before choosing. Compare the actual render against the baseline, including narrow widths, text zoom and relevant open/selected states. Keep the better task-serving arrangement, even if it intentionally retains cards. Do not ship experimental changes outside scope or claim success when the browser is unavailable.
+
+Positive composition vocabulary: a dominant value with supporting labels, aligned shared metrics, open data rows, editorial section flow, one primary chart/canvas, grouped tools, contextual inspector, selectively bounded independent object, and deliberate full-bleed narrative. Mix these where the real task warrants it. Avoid substituting empty whitespace, repeated dividers, arbitrary opacity, or invisible control boundaries for removed shells. A gallery of independent destinations, a resizable pane, a protected state or a branded scene can legitimately remain bounded. Density, material and card count are not aesthetic quotas.
+
+For each major shell, ask what distinct comprehension, state, independent interaction or ownership would be lost in the open alternative. If nothing material is lost, prefer the open structure. Inspect large two-panel compositions, shells dispersed across wrappers, single enclosing panels, nested shells and cards with no literal Card class. A useful panel may coexist with open content. Capture the alternative and final, record content preservation and actual source changes, not only reasons. The page audit measures approximate rectangle coverage and depth as triage; it cannot decide artistic quality.
+
 ## 2. Card decision — content independence is necessary but not sufficient
 
 A conceptual unit and its visible shell are separate choices. Decide in this order:

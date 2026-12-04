@@ -105,6 +105,8 @@ def plan(*, stage, intent, mode=None, framework=None, signals=(), exclude=(),
         chosen.append("fidelity")
     if broad:
         chosen.append(db["stage_defaults"][stage])
+        if stage in ("design", "implement", "verify"):
+            chosen.append("layout")
     for rid in unique(chosen):
         r = routes[rid]
         if rid in exclude:
