@@ -21,7 +21,7 @@ Content determines composition. Interaction determines motion. The product deter
 
 ## Capabilities
 
-| | |
+| Capability | Purpose |
 | :--- | :--- |
 | **Product experience** | Information architecture, user journeys and task-oriented interactions. |
 | **Visual craft** | Content-led composition, art direction, typography, color, depth and material. |
@@ -34,13 +34,13 @@ From focused workspaces and data applications to editorial experiences, brand we
 
 ## Quick start
 
-Install this repository in your agent's supported Skill directory.
+From the skills root configured by your agent, clone MauForma into its own subdirectory.
 
 ```bash
 git clone https://github.com/MauriceLiang/MauForma.git mauforma
 ```
 
-Run the command from that directory's parent location, then invoke `mauforma` in a design or frontend task using your agent's supported Skill mechanism.
+Then invoke `mauforma` in a design or frontend task using your agent's supported Skill mechanism.
 
 For example:
 
@@ -50,9 +50,9 @@ For example:
 
 ## How it works
 
-**Discover → Design → Implement → Refine → Verify**
+**Discover → Design → Establish components → Implement → Refine**
 
-Understand the actual product and its constraints. Establish a visual direction and interaction strategy. Build within the existing architecture. Inspect the rendered interface and refine what matters.
+Understand the actual product and its constraints. Establish a visual direction and interaction strategy. Establish a coherent design system, build within the existing architecture, then render, critique and verify the result.
 
 The workflow applies to both new designs and existing products; a review does not automatically authorize implementation.
 
