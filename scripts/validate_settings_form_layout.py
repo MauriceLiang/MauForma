@@ -89,7 +89,7 @@ def validate_repo() -> list[str]:
         return errors
     data = json.loads((ROOT / paths[1]).read_text(encoding="utf-8"))
     errors.extend(validate(data))
-    for required in ("SKILL.md", "README.md", "references/product-experience-routing-gate.md", "references/progressive-visual-refinement-gate.md"):
+    for required in ("SKILL.md", "references/product-experience-routing-gate.md", "references/progressive-visual-refinement-gate.md"):
         content = (ROOT / required).read_text(encoding="utf-8")
         if "settings-form-layout-gate.md" not in content:
             errors.append(f"{required}: missing scenario gate link")

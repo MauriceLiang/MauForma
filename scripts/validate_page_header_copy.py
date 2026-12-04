@@ -95,8 +95,7 @@ def validate_repo() -> list[str]:
         "references/title-prefix-role-gate.md": ("every visible heading level", "structural relationship", "information role", "presentation role", "not a CSS class", "CANDIDATES_FOR_REVIEW", "Gate H-S", "self-sufficient heading", "above-heading placement"),
         "references/proactive-visual-defect-discovery-gate.md": ("H-Base/H0", "inherited and new"),
         "references/semantic-copy-hygiene.md": ("Universal title-copy gate", "inherited content", "H-Base/H0", "title-prefix-role-gate.md"),
-        "README.md": ("page-header-antipatterns.md", "new and existing", "Gate H0"),
-        "README.zh-CN.md": ("页头文案审查", "原有及新增"),
+        # Enforce detailed rules in active runtime guidance, not public homepages.
     }
     for path, fragments in required_fragments.items():
         target = ROOT / path

@@ -7,7 +7,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-ENTRYPOINTS = (ROOT / "SKILL.md", ROOT / "README.md")
+ENTRYPOINTS = (ROOT / "SKILL.md", ROOT / "README.md", ROOT / "README.zh-CN.md")
 
 # User-owned application identifiers must never become reusable design rules.
 PROJECT_NAMES = (
@@ -34,6 +34,16 @@ def validate_entrypoint(name: str, content: str) -> list[str]:
     for project in PROJECT_NAMES:
         if re.search(re.escape(project), content, re.IGNORECASE):
             errors.append(f"{name}: user project name must not appear ({project})")
+    if name in ("README.md", "README.zh-CN.md"):
+        # Editorial budget for a project homepage, not an instruction manual.
+        # Deliberate changes require updating this policy, rather than appending
+        # each implementation milestone to the public landing page.
+        if len(content.splitlines()) > 110 or len(content.encode("utf-8")) > 9000:
+            errors.append(f"{name}: homepage exceeds editorial budget (110 lines / 9 KB)")
+        if re.search(r"^#{1,6}\s+(?:changelog|release notes|development progress|implementation progress|migration status|test results|开发进度|迭代记录|更新日志|迁移进度|测试结果|阶段性成果)(?:\b|[：:]|$)", content, re.I | re.M):
+            errors.append(f"{name}: move progress, release and test-result sections out of homepage")
+        if "(ACKNOWLEDGMENTS.md)" not in content:
+            errors.append(f"{name}: missing consolidated credits link")
     if name == "SKILL.md":
         if len(content.splitlines()) > 230:
             errors.append(f"{name}: too many lines for a routing entrypoint")

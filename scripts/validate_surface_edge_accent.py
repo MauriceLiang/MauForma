@@ -105,8 +105,8 @@ def validate_repo() -> list[str]:
         "references/proactive-visual-defect-discovery-gate.md": ("surface-edge-accent-gate.md", "new and existing"),
         "references/component-craft-gate.md": ("surface-edge-accent-gate.md",),
         "references/visual-critique-loop.md": ("surface-edge-accent-gate.md",),
-        "README.md": ("surface-edge-accent-gate.md", "new and existing", "colored"),
-        "README.zh-CN.md": ("surface-edge-accent-gate.md", "新建页面", "既有"),
+        # Public homepages are not runtime policies; the six active contracts above
+        # and synthetic lifecycle cases retain the same enforcement.
     }
     for name, fragments in expected.items():
         p = ROOT / name
