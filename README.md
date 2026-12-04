@@ -23,6 +23,10 @@ It is **not** a UI library, one-size-fits-all dashboard template, animation-engi
 
 The **single Agent entrypoint is [SKILL.md](SKILL.md)** (English-first and task-routed). A [concise English execution handbook](references/execution-handbook.en.md) and task-specific [references](references/) and [scripts](scripts/) provide the details. For documentation in Chinese, use the complete [简体中文 README](README.zh-CN.md); it is not a second runtime instruction file.
 
+## Contextual reference routing
+
+The [reference router](references/reference-routing.md) recommends stage-specific guides from confirmed task facets, active framework and actual findings. Bilingual query matches remain unconfirmed hints; the router respects specialist authorization, tracks unread work, and leaves mandatory gates independent of the reading budget. Use `python3 scripts/route_references.py --list` to discover routes, or `python3 scripts/route_references.py --lookup "scroll performance"` for specific guides. The static SKILL.md table remains available as a fallback. Repository tests validate coverage and routing contracts, not Agent compliance.
+
 ## Capabilities
 
 | Area | What MauForma does |
