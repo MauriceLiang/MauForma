@@ -13,6 +13,7 @@ def main():
     sub.add_parser("index")
     sub.add_parser("validate")
     n=sub.add_parser("node");n.add_argument("id")
+    m=sub.add_parser("map");m.add_argument("domain")
     for cmd in ("search","plan"):
         pl=sub.add_parser(cmd);pl.add_argument("task",type=Path)
     st=sub.add_parser("init");st.add_argument("plan",type=Path)
@@ -28,6 +29,20 @@ def main():
             validate_catalogs(graph);result={"nodes":len(graph["nodes"]),"relations":len(graph["relations"]),"status":"PASS","scope":"graph and workflow contracts only"}
         elif a.cmd=="index":result=graph
         elif a.cmd=="node":result={"node":graph["nodes"][a.id],"backlinks":graph["backlinks"][a.id]}
+        elif a.cmd=="map":
+            nodes=graph["nodes"]
+            chosen=[n for n in nodes.values() if n["domain"]==a.domain]
+            if not chosen:raise ValueError("Unknown domain")
+            def label(key):
+                n=nodes[key]
+                return f"[{key}](../{n['path']})" if n.get("path") else f"[{key}](../knowledge/{n['domain']}/nodes.json)"
+            print("# "+a.domain+" knowledge map\n")
+            for n in sorted(chosen,key=lambda n:(n["type"],n["id"])):
+                print("## "+n["title"]+"\n\n"+label(n["id"])+" · "+n["type"]+" · "+n["maturity"]+"\n")
+                for relation,targets in n.get("relations",{}).items():
+                    if targets:print("- "+relation+": "+", ".join(label(k) for k in targets))
+                print()
+            return 0
         elif a.cmd=="search":result=retrieve(graph,normalize(read(a.task),graph))
         elif a.cmd=="plan":result=make_plan(read(a.task),graph)
         else:
