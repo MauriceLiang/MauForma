@@ -28,6 +28,39 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         self.assertEqual(set(steps["resources"]["depends_on"]),{"optics-design","motion-design"})
         self.assertEqual(steps["optics-design"]["depends_on"],steps["motion-design"]["depends_on"])
 
+    def test_compound_retrieval_and_compatibility_reasons(self):
+        from graph import find_resources,lookup_knowledge
+        task={"framework":"react","mode":"Operate","permissions":["optics"]}
+        rows=find_resources(self.graph,"优化分段选择器拖动效果",task)
+        self.assertEqual(rows[0]["id"],"implementation.glisse.segmented-control")
+        rows=find_resources(self.graph,"Glisse segmented control",task)
+        self.assertTrue(any(x["id"]=="implementation.glisse.segmented-control" for x in rows[:3]))
+        blocked=find_resources(self.graph,"分段选择器",{**task,"framework":"vue"})
+        self.assertIn("framework",blocked[0]["blocked_reasons"])
+        self.assertTrue(lookup_knowledge(self.graph,"reduced motion",task))
+
+    def test_scope_and_final_verification(self):
+        result=task_search({"intent":"refine","scope":"product","query":"layout","signals":["layout"]},self.graph)
+        self.assertEqual(result["suggested_templates"],["product-redesign"])
+        p=self.plan()
+        self.assertIn("rule.components",p["retrieval"]["active_rules"])
+        steps={s["id"]:s for s in p["steps"]}
+        self.assertEqual(steps["verify"]["obligations"],steps["refine"]["obligations"])
+        self.assertTrue(steps["refine"]["obligations"])
+
+    def test_rewind_keeps_independent_design_branches(self):
+        p=self.plan()
+        state=initial_state(p)
+        for s in p["steps"]:
+            if s["id"]=="resources":break
+            state=self.read_required(p,state)
+            state=advance(p,state,self.graph,s["id"],self.evidence(s))
+        state=rewind(p,state,"composition-design")
+        self.assertIn("interaction-design",state["completed"])
+        self.assertIn("art-direction",state["completed"])
+        self.assertNotIn("design",state["completed"])
+        self.assertEqual(next_step(p,state,self.graph)["step"]["id"],"composition-design")
+
     def test_generated_sections_and_compatibility(self):
         self.assertGreater(len(self.graph["sections"]["guide.visual-qa"]),20)
         self.assertTrue(self.graph["document_links"])

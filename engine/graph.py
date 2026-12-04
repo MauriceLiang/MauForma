@@ -125,23 +125,29 @@ def compile_graph(root=ROOT,check_compatibility=True):
             h["end"]=next((k["start"]-1 for k in headings[j+1:] if k["level"]<=h["level"]),len(lines))
         sections[key]=headings
     for e in document_links:backlinks[e["target"]].append(e)
-    fingerprints={n["path"]:hashlib.sha256((root/n["path"]).read_bytes()).hexdigest() for n in nodes.values() if n.get("path")}
+    source_paths={p for n in nodes.values() for p in ([n["path"]] if n.get("path") else [])+n.get("source_files",[])}
+    fingerprints={p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in sorted(source_paths)}
     payload={"schema":1,"nodes":nodes,"relations":edges,"document_links":document_links,"sections":sections,"backlinks":backlinks,"resource_digests":fingerprints,"legacy_projection":projection}
     payload["revision"]=hashlib.sha256(json.dumps(payload,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     return payload
 
-def compatible(node,task):
+def incompatibilities(node,task):
+    reasons=[]
     if node.get("permission") and node["permission"] not in task["permissions"]:
-        return False
+        reasons.append("authorization:"+node["permission"])
     if node.get("frameworks") and task.get("framework") not in node["frameworks"]:
-        return False
+        reasons.append("framework")
     if node.get("modes") and task.get("mode") not in node["modes"]:
-        return False
+        reasons.append("product-mode")
     if node.get("requiresGpu") and not task.get("gpu",False):
-        return False
+        reasons.append("gpu")
     if set(node.get("requiresMedia",[]))-set(task.get("media",[])):
-        return False
-    return node.get("maturity")!="deprecated"
+        reasons.append("media")
+    if node.get("maturity")=="deprecated":reasons.append("deprecated")
+    return reasons
+
+def compatible(node,task):
+    return not incompatibilities(node,task)
 
 def match(text,alias):
     a=alias.casefold()
@@ -165,6 +171,10 @@ def retrieve(graph,task):
         scope=n["scope"]
         if (scope=="global" or scope=="ui" and task["ui"] or scope=="broad" and task["broad"] or scope=="conditional" and (effective.intersection(n.get("signals",[])) or chosen.intersection(n.get("capabilities",[]))) or scope=="capability" and chosen.intersection(n.get("capabilities",[]))):
             active.append(key)
+    for key in chosen:
+        if key in nodes:
+            for target in nodes[key].get("relations",{}).get("applies_to",[]):
+                if target not in active:active.append(target)
     # A specialized requirement inherits its actual parent, never every related topic.
     for key in active:
         for target in nodes[key].get("relations",{}).get("specializes",[]):
@@ -194,12 +204,15 @@ def retrieve(graph,task):
     return {"unresolved_capabilities":unresolved,"declined":sorted(declined),"rule_details":rule_details,"candidate_details":details,"active_rules":active,"topics":topics,"candidates":candidates,"blocked":blocked,"hints":hints,"selected":selected,"observed":task["observed"],"verification":obligations,"repository_checks":repo_checks}
 
 def node_resources(graph,task,ids,loaded=(),budget=3):
-    nodes=graph["nodes"];seen=set();ordered=[];by_path=set();optional=set()
+    nodes=graph["nodes"];seen=set();ordered=[];by_path=set();optional=set();blocked_required=[]
     def add(key):
         if key in seen:return
         seen.add(key);n=nodes[key]
-        if not compatible(n,task):return
-        for target in n.get("relations",{}).get("requires",[]):add(target)
+        if not compatible(n,task):
+            blocked_required.append({"id":key,"reasons":incompatibilities(n,task)})
+            return
+        for rel in ("requires","specializes"):
+            for target in n.get("relations",{}).get(rel,[]):add(target)
         if n.get("path") and n["type"]!="repository-check" and n["path"] not in by_path:
             by_path.add(n["path"]);ordered.append(key)
         for target in n.get("relations",{}).get("primary",[]):add(target)
@@ -210,32 +223,58 @@ def node_resources(graph,task,ids,loaded=(),budget=3):
     loaded_paths={nodes[k].get("path") for k in loaded if k in nodes}
     pending=[key for key in ordered if key not in loaded and nodes[key]["path"] not in loaded_paths]
     describe=lambda key:{"id":key,"type":nodes[key]["type"],"title":nodes[key]["title"],"path":nodes[key].get("path"),"maturity":nodes[key]["maturity"],"source_files":nodes[key].get("source_files",[])}
-    return {"read_now":[describe(k) for k in pending[:budget]],"pending":[describe(k) for k in pending[budget:]],"optional_resources":[describe(k) for k in sorted(optional-seen)],"related_lookup":{key:nodes[key].get("relations",{}).get("related_to",[]) for key in seen if nodes[key].get("relations",{}).get("related_to")}}
+    return {"blocked_required":blocked_required,"read_now":[describe(k) for k in pending[:budget]],"pending":[describe(k) for k in pending[budget:]],"optional_resources":[describe(k) for k in sorted(optional-seen)],"related_lookup":{key:nodes[key].get("relations",{}).get("related_to",[]) for key in seen if nodes[key].get("relations",{}).get("related_to")}}
 
+
+def normalized(text):
+    import unicodedata
+    return unicodedata.normalize("NFKC",text).casefold().strip()
+
+def terms(text):
+    return re.findall(r"[a-z0-9]+|[\u3400-\u9fff]+",normalized(text))
+
+def lexical_score(query,label):
+    q=normalized(query);s=normalized(label)
+    if not s or not q:return 0
+    if q==s:return 160
+    if match(q,s):return 105+min(len(s),40)
+    if match(s,q):return 80+min(len(q),40)
+    qt=set(terms(q));st=set(terms(s))
+    common=qt&st
+    if common:return int(40*len(common)/max(1,len(qt))+25*len(common)/max(1,len(st)))
+    # Chinese compounds may have no spaces. Match substantial shared substrings,
+    # never single Han characters or isolated Latin letters.
+    han=re.findall(r"[\u3400-\u9fff]+",q)
+    chunks={h[i:i+k] for h in han for k in (2,3,4) for i in range(len(h)-k+1)}
+    hits={x for x in chunks if x in s}
+    return min(38,7*len(hits)) if hits else 0
+
+def ranked_lookup(graph,query,task,types=None,limit=12):
+    if not query.strip():raise ValueError("Query required")
+    nodes=graph["nodes"];hits=[]
+    for key,n in nodes.items():
+        if types is not None and n["type"] not in types:continue
+        labels=[key,n["title"],*n.get("aliases",[]),*n.get("facets",[])]
+        matches=[{"field":label,"score":lexical_score(query,label)} for label in labels]
+        matches=sorted([m for m in matches if m["score"]],key=lambda m:-m["score"])
+        sections=[]
+        for h in graph["sections"].get(key,[]):
+            score=lexical_score(query,h["title"])
+            if score:sections.append({**h,"score":score})
+        sections.sort(key=lambda h:(-h["score"],h["start"]))
+        score=max([m["score"] for m in matches]+[max(1,h["score"]-12) for h in sections]+[0])
+        if not score:continue
+        reasons=incompatibilities(n,task)
+        hits.append({"id":key,"type":n["type"],"title":n["title"],"path":n.get("path"),"maturity":n["maturity"],
+                     "score":score,"matches":matches[:3],"sections":sections[:3],"compatible":not reasons,"blocked_reasons":reasons,
+                     "permission":n.get("permission"),"source_files":n.get("source_files",[]),"selection_required":True})
+    # Suitability is a hard filter in execution, not a lexical scoring bonus.
+    # At equal relevance favor actual implementations and reviewed resources.
+    maturity={"curated":0,"verified":1,"engineering-reference":2,"active-contract":2,"experimental":3,"deprecated":9}
+    return sorted(hits,key=lambda n:(not n["compatible"],-n["score"],maturity.get(n["maturity"],4),n["id"]))[:limit]
 
 def find_resources(graph,query,task,limit=8):
-    if not query.strip():raise ValueError("Resource query required")
-    q=query.casefold().strip();hits=[]
-    for key,n in graph["nodes"].items():
-        if n["type"] not in {"implementation","reference","study","tool","catalog","template","diagnostic"}:continue
-        labels=[key,n["title"],*n.get("aliases",[]),*n.get("facets",[])]
-        score=max([100 if q==x.casefold() else 10+len(x) if match(q,x) else 0 for x in labels],default=0)
-        if score:
-            hits.append({"id":key,"title":n["title"],"type":n["type"],"path":n["path"],"maturity":n["maturity"],"compatible":compatible(n,task),"permission":n.get("permission"),"source_files":n.get("source_files",[]),"score":score,"selection_required":True})
-    return sorted(hits,key=lambda n:(not n["compatible"],-n["score"],n["id"]))[:limit]
-
+    return ranked_lookup(graph,query,task,{"implementation","reference","study","tool","catalog","template","diagnostic"},limit)
 
 def lookup_knowledge(graph,query,task,limit=12):
-    """Rank metadata candidates; compatibility is not authorization to adopt."""
-    q=query.casefold().strip()
-    if not q:raise ValueError("Query required")
-    hits=[]
-    for key,n in graph["nodes"].items():
-        labels=[key,n["title"],*n.get("aliases",[]),*n.get("facets",[])]
-        score=max([100 if q==x.casefold() else 10+len(x) if match(q,x) else 0 for x in labels],default=0)
-        for section in graph["sections"].get(key,[]):
-            title=section["title"].casefold()
-            if q in title:score=max(score,30+len(q))
-        if score:
-            hits.append({"id":key,"type":n["type"],"title":n["title"],"path":n.get("path"),"maturity":n["maturity"],"score":score,"compatible":compatible(n,task),"permission":n.get("permission")})
-    return sorted(hits,key=lambda n:(not n["compatible"],-n["score"],n["id"]))[:limit]
+    return ranked_lookup(graph,query,task,None,limit)
