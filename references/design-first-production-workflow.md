@@ -16,6 +16,8 @@ Map the actual product capabilities, work object, cross-region action/notice sco
 
 Choose an interaction pattern and compare key task traces using interaction-archetype-selection.md; preserve legitimate confirmation/recovery and adapt on supported devices. Use contextual-visual-language.md to choose coherent shape, type, color and material roles without imposing a minimalist or glass skin.
 
+Apply [advanced design craft](advanced-design-craft.md): compare actual content-led compositions, choose a meaningful visual expression (or deliberate quiet craft), then search the original study catalog by confirmed content/task. Read a relevant running example and its design rationale where available, record the specific transfer/rejection and build within the existing stack. Do not stop at abstract guidance or copy a complete external layout.
+
 Produce a short design decision, with a region sketch or measured layout description and an actual component strategy. Choose what deserves space, what is supporting, what belongs in detail or a secondary state. Compare an open/compact structure with the current one when appropriate. Use a real, authorized reference from the same product mode if available; extract specific hierarchy, proportions and interaction decisions. Do not imitate visual assets or invent product data. For an existing UI, explicitly choose retain, restructure or replace for major regions. A decision must change the implementation when a material defect exists.
 
 ## 3. Establish working components

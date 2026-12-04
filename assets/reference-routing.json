@@ -703,6 +703,35 @@
         "设计漂移",
         "增量修改"
       ]
+    },
+    {
+      "id": "craft",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "references/advanced-design-craft.md",
+      "related": [
+        "references/art-direction-critique.md",
+        "references/composition-first-design.md"
+      ],
+      "aliases": [
+        "art direction",
+        "visual focal point",
+        "design craft",
+        "editorial composition",
+        "signature moment",
+        "高级设计",
+        "艺术指导",
+        "视觉主体",
+        "视觉记忆点",
+        "构图设计",
+        "图文融合",
+        "空间层次",
+        "动效编排",
+        "交互表现力"
+      ]
     }
   ],
   "lookup_only": [

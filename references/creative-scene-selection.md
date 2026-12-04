@@ -12,3 +12,5 @@ If no match is useful, design a simpler original scene; Operate/Read routes do n
 ## WebGL and fallback
 
 The elastic-interaction example implements a subdivided WebGL2 mesh, local displacement, damped spring, pointer capture, keyboard movement, two original palettes, visibility gating, reduced motion and cleanup. The shader-contact example implements a procedural fragment-shader light field, pointer tracking and a static gradient fallback. Both use a device pixel ratio cap and dispose shaders, programs and buffers. These are intentionally simple original studies, not licensed character artwork or a multi-expression animation library. Use the relevant scene, copy only necessary source, and test hardware, context loss, keyboard/touch, reduced motion and actual media independently. GPU support is optional; never hide essential information or controls when it is unavailable.
+
+For ordinary product composition, use the local design-study selector documented in [advanced design craft](advanced-design-craft.md). The nine procedural studies remain technique studies; do not rank them as independently reviewed product references.

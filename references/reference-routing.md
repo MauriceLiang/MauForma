@@ -20,3 +20,7 @@ Read `read_now` in order (at most three new guides per batch). Lookup returns ca
 ## Maintain the index
 
 The curated source is `assets/reference-routing.json`. Each route has phases, a primary, related guides, bilingual aliases and optional permission/check requirements. The lookup-only list is intentionally discoverable but not automatically loaded (for general contracts and specialist lookups); keep it current. New references must be assigned to a route or deliberately designated lookup-only. Run `python3 scripts/route_references.py --validate` and repository unit tests. Test ambiguous, compound, narrow, denied and multi-stage tasks. These deterministic tests establish routing contracts, not real Agent compliance or design outcomes; use the independent benchmark for that.
+
+## Positive design craft and runnable studies
+
+Broad design includes the craft route in the existing batch budget; it is not an extra mandatory reading set for narrow fixes. Use the craft route for confirmed focal hierarchy, art direction, editorial composition or expression questions. Once actual content/task is understood, select local studies with `scripts/search_design_studies.py` by mode, stage and confirmed facets. A query is only a hint and never authorizes special effects. Inspect the selected design note and source; reject mismatches. Keep technique studies separate from independent product quality evidence.
