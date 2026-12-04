@@ -34,7 +34,7 @@ export function createSpring({value=0,stiffness=420,damping=32,paint,reduced=()=
   if(reduced()||document.hidden){snap();return}
   const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
   state=stepSpring(state,dt,stiffness,damping);
-  if(Math.abs(state.target-state.value)<.02&&Math.abs(state.velocity)<.05){snap();return}
+  if(Math.abs(state.target-state.value)<.001&&Math.abs(state.velocity)<.005){snap();return}
   draw();frame=requestAnimationFrame(tick);
  }
  function set(target,velocity){

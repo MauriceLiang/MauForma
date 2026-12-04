@@ -169,6 +169,7 @@ def check_evidence(step,evidence,plan):
             ids=decision.get("ids",[])
             if not isinstance(ids,list) or not all(isinstance(k,str) for k in ids):raise ValueError("Resource IDs must be a list")
             if decision["mode"]!="original" and not ids:raise ValueError("Adopt/adapt needs actual resource IDs")
+            if decision["mode"]=="original" and ids:raise ValueError("Original implementation cannot claim adopted resource IDs")
     if step["kind"]=="verification":
         records=evidence.get("checks",{})
         if set(records)!=set(step["obligations"]):raise ValueError("Resolve all applicable verification obligations")
@@ -209,7 +210,7 @@ def advance(plan,state,graph,step_id,evidence):
             for key in decision.get("ids",[]):
                 n=graph["nodes"].get(key)
                 if not n or n["type"] not in {"implementation","study","reference","template","catalog"} or not compatible(n,plan["task"]):raise ValueError("Incompatible selected implementation resource: "+key)
-                if decision["mode"]=="adopt" and n["type"]!="implementation":raise ValueError("A study/catalog/reference cannot be directly adopted as an implementation")
+                if decision["mode"]=="adopt" and (n["type"]!="implementation" or n.get("usage")=="mechanism-reference-only"):raise ValueError("A study or mechanism reference cannot be directly adopted as an implementation")
     unread=[x["id"] for x in item["resources"]["read_now"]+item["resources"]["pending"] if x["type"]=="guide"]
     if unread:raise ValueError("Read required guides before completing step: "+", ".join(unread))
     if step_id=="implement":
