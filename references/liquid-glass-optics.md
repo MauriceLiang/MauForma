@@ -4,7 +4,7 @@
 
 ## Primary high-fidelity route: actual optical rendering
 
-The old four-layer CSS demonstration is a fallback diagnostic, **not a high-fidelity glass reference**. For authorized optical material, use [Glisse component reference](glisse-component-reference.md) and [the runnable Glisse showcase](../examples/glisse-showcase/README.md). The full MIT source is pinned locally in `vendor/glisse`. React may use its mature component implementation when approved; other frameworks learn the underlying optical mechanisms without installing React. Prefer real background sampling, shape-aware edge normals, nonlinear bevel refraction, thin directional highlights, restrained tint, and optional subtle color dispersion. Select Clear/Regular by backdrop and content. Do not use strong inner bevel, thick white border, broad surface gradient, or blur as a substitute for optics. Preserve the existing component system and permission boundary. Marked readable media and arbitrary DOM are different rendering inputs. Inspect actual pixels and target-browser fallback before adopting.
+For authorized optical material, use [Glisse component reference](glisse-component-reference.md) and [the runnable Glisse showcase](../examples/glisse-showcase/README.md). The full MIT source is pinned locally in `vendor/glisse`. React may use its mature component implementation when approved; other frameworks learn the underlying optical mechanisms without installing React. Prefer real background sampling, shape-aware edge normals, nonlinear bevel refraction, thin directional highlights, restrained tint, and optional subtle color dispersion. Select Clear/Regular by backdrop and content. Do not use strong inner bevel, thick white border, broad surface gradient, or blur as a substitute for optics. Preserve the existing component system and permission boundary. Marked readable media and arbitrary DOM are different rendering inputs. Inspect actual pixels and target-browser fallback before adopting.
 
 ## 1. Four optical layers — blur is not refraction
 
@@ -32,62 +32,21 @@ output(x, y) = source(
 
 A neutral value near 127.5 (commonly 128 in 8-bit encoding) yields approximately zero shift. Deviating from neutral increases offset. **scale multiplies map strength**: with a fixed texture, changing scale changes intensity without generating a new map; however, changing **shape, dimensions or edge slope requires regenerating the map**. Source: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feDisplacementMap.
 
-## 2. Implementation paths, in priority order
+## 2. Implementation paths — actual optics first
 
-### A. Inexpensive translucent fallback — cross-browser baseline
+### A. Explicitly sampleable media — preferred for optical glass
 
-1. Keep real content as normal DOM with real text selection, input and accessibility.
-2. Add a separate tint surface, optional mild blur, **directionally varied highlights**, and a soft external shadow.
-3. Retain genuine focus-visible, hover, selected and disabled states. Do not trade contrast for ornamentation.
-4. Label this **glass-like / translucent fallback**. Do **not** claim that background refraction has been implemented.
+Use the pinned Glisse implementation as the reference: read the appropriate section of glisse-component-reference.md, then the actual source for the selected surface. The marked same-origin/CORS-readable image, video or canvas is the sampling input. Compute edge distance and normal from actual geometry; apply a nonlinear bevel profile, weighted chromatic sampling when appropriate, controlled softness/tint and a narrow directional rim. Keep foreground text and controls in real DOM. Use Clear for a quiet readable background and Regular when more frosting is needed. Do not recreate decorative CSS that merely resembles thick plastic.
 
-Illustrative layering only, **not** a drop-in universal component:
+### B. Live backdrop — only with verified support
 
-~~~html
-<div class="glass-surface">
-  <div class="glass-tint" aria-hidden="true"></div>
-  <div class="glass-highlight" aria-hidden="true"></div>
-  <div class="glass-content">Readable real controls and text</div>
-</div>
-~~~
+Glisse uses shape-aware SVG displacement for supported live backdrops. Inspect the pinned lens/refraction implementation rather than generating a fixed rectangular map. Canvas/SVG Filter feDisplacementMap reads xChannelSelector=R, yChannelSelector=G from in2; scale controls displacement strength. CSS.supports("backdrop-filter","url(#...)") is not pixel evidence. In Safari/WebKit or Firefox the actual path may require explicit readable media or ordinary material. A CSS filter applied to the foreground element is not background sampling. Use on/off pixel comparisons on the actual target browser. Check resize, shape changes, unique filter identity, focus and cleanup.
 
-~~~css
-.glass-surface {
-  position: relative; isolation: isolate; overflow: hidden; border-radius: var(--glass-radius);
-  box-shadow: 0 12px 35px rgb(0 0 0 / .16);
-  background: rgb(255 255 255 / .12);
-}
-.glass-tint, .glass-highlight { position:absolute; inset:0; pointer-events:none; }
-.glass-tint { background: rgb(255 255 255 / .06); backdrop-filter: blur(4px); }
-.glass-highlight {
-  border: 0.5px solid rgb(255 255 255 / .18);
-  border-radius: inherit;
-  background: transparent;
-}
-.glass-content { position: relative; z-index: 1; }
-~~~
+### C. Compatibility — ordinary material, not fake optical glass
 
-The CSS highlight approximates directional lighting; it does **not compute a physical Fresnel reflection**. Its border only delineates an edge, not optical validation. Add decorative glass layers to supported surface/overlay/theme extension points of an existing mature component library. **Do not reimplement Select, Dialog, Popover or keyboard primitives** to gain a glass effect.
+If no verified optical path is available or the performance budget does not permit it, choose a legible ordinary solid or restrained translucent/frosted surface. Retain content, contrast and controls. Do not reconstruct the rejected thick bevel, broad highlight, white outline or fake refraction aesthetic. Do not label a simple blur as liquid-glass optical fidelity.
 
-### B. Experimental Web optical refraction — Canvas map + SVG Filter + CSS
-
-1. Measure the desired shape dimensions and corner radius. Generate a pixel displacement field with a rounded-rectangle signed-distance function or edge-normal approximation: offsets near zero at center, stronger near edges. Encode X in red, Y in green, blue neutral and alpha=255.
-2. Export displacement as a Canvas PNG or Blob URL; feed it to SVG feImage or a compatible SVG image input as **in2**. Use feDisplacementMap with in=SourceGraphic, in2=map, xChannelSelector=R, yChannelSelector=G; adjust scale for intensity.
-3. Enable backdrop-filter:url(#...) **only after observing actual refracted background pixels on the target browser**. CSS.supports("backdrop-filter","url(#...)") alone **does not prove** working optical refraction.
-4. Regenerate on changes to control width, height or radius; throttle via ResizeObserver, not per-frame ImageData creation. Changing scale alone does not require rebuilding the displacement image. Revoke Object URLs, remove SVG filters/observers on teardown, and give every component instance a unique filter ID.
-5. Use test backgrounds with readable stripes/text so displacement can actually be observed. A flat color does not allow visual confirmation.
-6. Debug rounding, edge highlight and shadow as **independently switchable layers**. If refraction is unsupported, fall straight back to A; a control must never disappear or become a black rectangle.
-
-**Filter input ownership matters:** CSS filter:url(#...) applied to an element changes that element's **own rendered content**, which is not equivalent to distorting the page **behind** it. Only an SVG filter genuinely applied during backdrop sampling produces a refracted background. Wide availability of feDisplacementMap **does not imply** that the combined CSS+SVG backdrop pipeline works across browsers.
-
-### C. Higher fidelity — WebGL / GLSL when actually needed
-
-WebGL shaders may support dynamic curvature, RGB dispersion, pointer/touch-driven high-frequency distortion, varying radii and volumetric material effects. However:
-
-- Shaders **cannot automatically read arbitrary pixels behind any DOM**. Design a **sampleable background texture** (separate Canvas/texture, prerendered imagery or authorized background capture). Check permissions, cross-origin media and synchronization with updates.
-- RGB channel-splitting raises sampling/performance cost; the lightweight SVG example **does not implement chromatic dispersion**. Do not claim "the same dynamic liquid glass as Apple" without an actual rendering implementation.
-- Budget GPU/DPR/effected area, including scrolling and low-powered devices. Apply to a few focal surfaces rather than making full-screen WebGL the product's default background.
-- In SSR applications, initialize visual processing only on the client; dispose textures, programs, Canvas/renderer and subscriptions when components unmount. Real business controls remain semantic, keyboard-operable DOM.
+Shaders cannot automatically read arbitrary DOM pixels behind a component. Budget texture size, DPR and surface area. Share source textures where possible; pause hidden rendering and release resources on unmount. Respect reduced transparency/contrast and prefers-reduced-motion. Inspect target device behavior; mark untested combinations NOT TESTED.
 
 ## 3. Component contexts and roles
 
@@ -135,8 +94,8 @@ Official support and issues:
 2. Does the component's role, size and backdrop texture support useful refraction? Skip heavy processing for flat backgrounds and dense data screens.
 3. Does the established library expose surface/theme slots? Use them without recreating interaction behavior.
 4. Is there a **readable ordinary-material fallback**, target browser evidence and a performance budget? If not, implement **only A**.
-5. Can the **four layers toggle independently** for verification? Do not hide blur, highlights and distortion inside an inscrutable CSS blob.
+5. Can actual refraction be compared on/off on an identical backdrop, with readable content and measured costs? Inspect tint, softness, geometry and rim separately in the actual engine.
 
-The legacy fallback diagnostic, assets/liquid-glass-layer-lab.html, lets developers independently inspect transparency, refraction toggle, specular highlight, shadow and blur. It is **not proof** of working SVG backdrop refraction on every browser or real product. All effects must be reversible and context-specific.
+The only optical implementation reference is the pinned Glisse source and its runnable local showcase at examples/glisse-showcase/README.md. Verify actual pixel displacement, rim shape and foreground readability in the target browser.
 
 **Learning provenance:** The four-layer model and basic implementation order derive from text extracted from a user-supplied liquid-glass educational video, generalized into Web design knowledge. SVG channel formulas, CSS and browser limits are checked separately against MDN/WebKit/browser compatibility records. No user-specific screenshot or business data is included.

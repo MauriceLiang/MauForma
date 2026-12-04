@@ -14,9 +14,11 @@ FILES = (
     "references/liquid-glass-optics.md",
     "references/visual-tech-selection-12.md",
     "references/visual-qa.md",
-    "assets/liquid-glass-layer-lab.html",
+    "examples/glisse-showcase/src.jsx",
+    "references/glisse-component-reference.md",
+    "vendor/glisse/src/internal/optics.ts",
     "assets/visual-tech-catalog.json",
-    "tests/liquid_glass_browser_smoke.mjs",
+    "tests/glisse_showcase_browser_smoke.mjs",
 )
 ROUTES = ("SKILL.md", "README.md", "references/visual-tech-selection-12.md", "references/visual-qa.md")
 LAYER_MARKERS = ("Transmission", "Refraction", "Specular", "Elevation")
@@ -48,22 +50,19 @@ def validate_repository(root: Path = ROOT) -> list[str]:
     for item in LAYER_MARKERS + TECH_MARKERS:
         if item not in guide:
             issues.append(f"Optics guide missing concept: {item}")
-    for item in (
-        "Safari", "Firefox", "Chromium", "透明", "折射", "高光", "阴影",
-        "未自动验证", "data-refraction-attempt",
-    ):
-        # No requirement for Chromium literal in the demo: compatibility note is in the guide.
-        source = guide if item in ("Safari", "Firefox", "Chromium") else contents["assets/liquid-glass-layer-lab.html"]
-        if item not in source:
-            issues.append(f"Guide/demo missing compatibility or state clue: {item}")
-    lab = contents["assets/liquid-glass-layer-lab.html"]
-    for item in (
-        'id="opacity"', 'id="strength"', 'id="specular"', 'id="elevation"', 'id="blur"',
-        'id="refract-toggle"', 'id="lg-displacement-image"',
-        'id="lg-displacement"', 'pointer-events:none', 'aria-live="polite"',
-    ):
+    for item in ("Safari", "Firefox", "Chromium", "Glisse", "ordinary"):
+        if item not in guide:
+            issues.append(f"Optics guide missing compatibility or selection clue: {item}")
+    lab = contents["examples/glisse-showcase/src.jsx"]
+    for item in ("from 'glisse'", "data-glisse-backdrop", "data-glisse-refraction", "glisseRefraction", "reference-glass"):
+        # React sets data-glisse-refraction via dataset.glisseRefraction.
+        if item == "data-glisse-refraction":
+            continue
         if item not in lab:
-            issues.append(f"Demo lacks layer control/accessible fallback: {item}")
+            issues.append(f"Optical showcase missing actual engine or control: {item}")
+    for name in ("assets/liquid-glass-layer-lab.html", "tests/liquid_glass_browser_smoke.mjs"):
+        if (root / name).exists():
+            issues.append(f"Retired plastic-glass implementation remains: {name}")
     try:
         data = json.loads(contents["assets/visual-tech-catalog.json"])
         tools = data["tools"]
@@ -90,7 +89,7 @@ def main() -> int:
     issues = validate_repository()
     if args.json:
         print(json.dumps({"passed": not issues, "issues": issues,
-                          "scope": "documentation and demo-state contract only"}, ensure_ascii=False, indent=2))
+                          "scope": "documentation, actual engine routing and removal contract only"}, ensure_ascii=False, indent=2))
     else:
         for err in issues:
             print("ERROR:", err)
