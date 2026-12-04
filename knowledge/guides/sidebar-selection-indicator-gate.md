@@ -77,4 +77,4 @@ node verification/tools/audit_sidebar_indicator.mjs http://localhost:5173
 
 Only annotated nav groups are checked for geometry, contact, excessively tall rails, inset borders and multiple active markers. Unannotated/unopened pages cannot pass this audit. This script does not independently certify navigation structure, aesthetics or accessibility; human review remains necessary.
 
-Concept comparison: `resources/data/sidebar-refinement-gallery.html`; automated regression `tests/sidebar_indicator_browser_smoke.mjs`. Palette remains subject to `knowledge/guides/sidebar-color-discovery.md` and user-approved tokens.
+Concept comparison: `laboratory/diagnostics/sidebar-refinement-gallery.html`; automated regression `tests/sidebar_indicator_browser_smoke.mjs`. Palette remains subject to `knowledge/guides/sidebar-color-discovery.md` and user-approved tokens.

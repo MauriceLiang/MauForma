@@ -119,7 +119,7 @@ Role-specific PageTitle, Section, Body, KPI Value/Label, Chart Axis/Legend and M
 
 Agent researches and recommends palettes; **user owns final color decisions**. Inspect existing Sidebar/Topbar/Main/Card/Chart color roles. Preserve explicit color and exact HEX *character-for-character*. Fix adjacent contrast by adjusting surrounding values before rewriting user chosen brand. If undecided, draw from **mechanisms** in Linear/Primer/Carbon/shadcn/Atlassian official cases and offer **2–3 distinct whole-page candidates** with trade-offs for selection. Never record preferred graphite/green/blue as confirmed without consent.
 
-Only explicit authority to decide color becomes delegated; permission for layout or "continue development" is **not** authority to change confirmed brand colors. Inspect Sidebar↔Main↔Topbar↔Card↔Chart together in real screenshots. Relevant: sidebar-color-discovery.md, resources/data/sidebar-color-directions.json, resources/data/sidebar-color-preview.html and resources/data/sidebar-color-decision.schema.json.
+Only explicit authority to decide color becomes delegated; permission for layout or "continue development" is **not** authority to change confirmed brand colors. Inspect Sidebar↔Main↔Topbar↔Card↔Chart together in real screenshots. Relevant: sidebar-color-discovery.md, resources/data/sidebar-color-directions.json, laboratory/diagnostics/sidebar-color-preview.html and resources/data/sidebar-color-decision.schema.json.
 
 ## Navigation Architecture is a structural choice, not Sidebar CSS variation
 

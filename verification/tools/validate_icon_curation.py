@@ -9,7 +9,7 @@ SAMPLE=ROOT/"resources/data/icon-curation-patterns.json"
 MODES={"Operate","Persuade","Read","Experience"}
 REQUIRED=(
  "knowledge/guides/icon-art-direction-gate.md","resources/data/icon-curation-patterns.json",
- "resources/data/icon-art-direction-lab.html","verification/tools/validate_icon_curation.py",
+ "laboratory/diagnostics/icon-art-direction-lab.html","verification/tools/validate_icon_curation.py",
  "verification/tools/audit_icon_consistency.mjs","tests/test_icon_curation.py",
  "tests/icon_art_direction_browser_smoke.mjs","SKILL.md"
 )

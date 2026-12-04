@@ -6,7 +6,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 import {auditIcons} from '../verification/tools/audit_icon_consistency.mjs';
 const dir=path.dirname(fileURLToPath(import.meta.url));
-const url=pathToFileURL(path.join(dir,'../resources/data/icon-art-direction-lab.html')).href;
+const url=pathToFileURL(path.join(dir,'../laboratory/diagnostics/icon-art-direction-lab.html')).href;
 async function run(){
  const browser=await chromium.launch({headless:true});
  const out=path.resolve('icon-art-direction-browser-artifacts');fs.mkdirSync(out,{recursive:true});

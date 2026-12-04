@@ -17,7 +17,7 @@ REFERENCES = (
     "knowledge/guides/navigation-architecture.md",
     "resources/data/navigation-pattern-catalog.json",
     "resources/data/navigation-decision.schema.json",
-    "resources/data/navigation-layout-lab.html",
+    "laboratory/diagnostics/navigation-layout-lab.html",
     "laboratory/examples/navigation-decision.pending.json",
     "verification/tools/validate_navigation_architecture.py",
     "tests/test_navigation_architecture.py",

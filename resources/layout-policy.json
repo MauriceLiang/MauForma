@@ -27,18 +27,33 @@
     }
   ],
   "migration": {
-    "status": "PENDING_PATH_CONSUMER_REWRITE",
+    "status": "MIGRATED",
     "source": "resources/data",
     "target": "laboratory/diagnostics",
-    "exclude": [
-      "preview.template.html"
+    "files": [
+      "comparison-layout-lab.html",
+      "component-motion-lab.html",
+      "composition-layout-lab.html",
+      "creative-effects-gallery.html",
+      "grid-and-viewport-lab.html",
+      "icon-art-direction-lab.html",
+      "icon-art-direction-lucide-license.txt",
+      "motion-choice-layout-lab.html",
+      "motion-continuity-lab.html",
+      "motion-continuity-lab.scenario.json",
+      "motion-gallery.html",
+      "navigation-layout-lab.html",
+      "page-density-lab.html",
+      "page-header-antipattern-gallery.html",
+      "preview.html",
+      "sidebar-color-preview.html",
+      "sidebar-refinement-gallery.html",
+      "spacing-rhythm-lab-contract.json",
+      "spacing-rhythm-lab.html",
+      "surface-control-layout-lab.html",
+      "task-center-layout-lab.html",
+      "typography-reading-lab.html"
     ],
-    "requirements": [
-      "preserve stable graph IDs",
-      "update relative imports and links",
-      "update graph metadata and generated maps",
-      "update all tests and CI",
-      "no duplicate executable source"
-    ]
+    "exception": "preview.template.html is a reusable generation template, not a runnable diagnostic"
   }
 }

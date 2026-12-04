@@ -412,7 +412,7 @@
       "type": "diagnostic",
       "domain": "composition",
       "title": "composition-layout-lab.html",
-      "path": "resources/data/composition-layout-lab.html",
+      "path": "laboratory/diagnostics/composition-layout-lab.html",
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}
@@ -422,7 +422,7 @@
       "type": "diagnostic",
       "domain": "composition",
       "title": "page-density-lab.html",
-      "path": "resources/data/page-density-lab.html",
+      "path": "laboratory/diagnostics/page-density-lab.html",
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}
@@ -432,7 +432,7 @@
       "type": "diagnostic",
       "domain": "composition",
       "title": "surface-control-layout-lab.html",
-      "path": "resources/data/surface-control-layout-lab.html",
+      "path": "laboratory/diagnostics/surface-control-layout-lab.html",
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}
@@ -472,7 +472,7 @@
       "type": "diagnostic",
       "domain": "composition",
       "title": "page-header-antipattern-gallery.html",
-      "path": "resources/data/page-header-antipattern-gallery.html",
+      "path": "laboratory/diagnostics/page-header-antipattern-gallery.html",
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}
@@ -542,7 +542,7 @@
       "type": "diagnostic",
       "domain": "composition",
       "title": "spacing-rhythm-lab.html",
-      "path": "resources/data/spacing-rhythm-lab.html",
+      "path": "laboratory/diagnostics/spacing-rhythm-lab.html",
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}
@@ -572,7 +572,7 @@
       "type": "diagnostic",
       "domain": "composition",
       "title": "grid-and-viewport-lab.html",
-      "path": "resources/data/grid-and-viewport-lab.html",
+      "path": "laboratory/diagnostics/grid-and-viewport-lab.html",
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}

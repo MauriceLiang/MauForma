@@ -31,7 +31,7 @@ for family in ['Quad','Cubic','Quart','Quint','Sine','Expo','Circ','Bounce','Bac
         assert f'`{prefix}{family}`' in eases
 for ease in ['linear','in','out','inOut','outIn']:
     assert f'`{ease}`' in eases
-html=(root/'resources/data/motion-gallery.html').read_text()
+html=(root/'laboratory/diagnostics/motion-gallery.html').read_text()
 for item in effects:
     assert f'"id":"{item["id"]}"' in html, item['id']
 print('PASS: 114 preserved + 9 new = 123 recipes, 12 categories, 45 easing names, markdown/gallery sync')

@@ -42,4 +42,4 @@ Code reviews should record: visual region, current state signal, business meanin
 - Do Tabs, Search, Data Table and Split Pane **work**, or only look polished?
 - Which bold designs remain justified by this particular product? Explain instead of treating all “AI style” as objectively wrong.
 
-More sidebar rules: `knowledge/guides/sidebar-navigation-design.md`; synthetic comparison: `resources/data/sidebar-refinement-gallery.html`.
+More sidebar rules: `knowledge/guides/sidebar-navigation-design.md`; synthetic comparison: `laboratory/diagnostics/sidebar-refinement-gallery.html`.

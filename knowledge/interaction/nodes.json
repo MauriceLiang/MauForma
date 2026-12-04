@@ -266,7 +266,7 @@
       "type": "diagnostic",
       "domain": "interaction",
       "title": "navigation-layout-lab.html",
-      "path": "resources/data/navigation-layout-lab.html",
+      "path": "laboratory/diagnostics/navigation-layout-lab.html",
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}
@@ -276,7 +276,7 @@
       "type": "diagnostic",
       "domain": "interaction",
       "title": "sidebar-color-preview.html",
-      "path": "resources/data/sidebar-color-preview.html",
+      "path": "laboratory/diagnostics/sidebar-color-preview.html",
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}
@@ -286,7 +286,7 @@
       "type": "diagnostic",
       "domain": "interaction",
       "title": "sidebar-refinement-gallery.html",
-      "path": "resources/data/sidebar-refinement-gallery.html",
+      "path": "laboratory/diagnostics/sidebar-refinement-gallery.html",
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}

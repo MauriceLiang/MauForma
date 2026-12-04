@@ -30,7 +30,7 @@ REFERENCE_DOCS = (
     "knowledge/guides/sidebar-color-discovery.md",
     "knowledge/guides/sidebar-color-reference-cases.md",
     "laboratory/examples/sidebar-color-discovery-dialogues.md",
-    "resources/data/sidebar-color-preview.html",
+    "laboratory/diagnostics/sidebar-color-preview.html",
     "resources/data/sidebar-color-decision.schema.json",
     "tests/test_sidebar_color_choice.py",
 )

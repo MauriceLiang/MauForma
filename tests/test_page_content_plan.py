@@ -114,7 +114,7 @@ class PageContentPlanTests(unittest.TestCase):
         self.assertTrue(any("carbondesignsystem.com" in x for x in links))
 
     def test_gallery_contains_overview_and_detail_modes(self):
-        html = (ROOT / "resources/data/page-density-lab.html").read_text("utf-8")
+        html = (ROOT / "laboratory/diagnostics/page-density-lab.html").read_text("utf-8")
         for text in ('data-variant="overloaded"', 'data-variant="curated"',
                      'data-variant="analysis"', 'id="first-visit"',
                      'id="workbench"', 'id="main-region"'):

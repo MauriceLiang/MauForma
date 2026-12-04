@@ -62,42 +62,42 @@ Source: [resource.assets.typography-role-guidelines](../resources/data/typograph
 
 resource.assets.composition-layout-lab · composition-layout-lab.html · diagnostic · review-required
 
-Source: [resource.assets.composition-layout-lab](../resources/data/composition-layout-lab.html)
+Source: [resource.assets.composition-layout-lab](../laboratory/diagnostics/composition-layout-lab.html)
 
 
 ## resource-assets-grid-and-viewport-lab
 
 resource.assets.grid-and-viewport-lab · grid-and-viewport-lab.html · diagnostic · review-required
 
-Source: [resource.assets.grid-and-viewport-lab](../resources/data/grid-and-viewport-lab.html)
+Source: [resource.assets.grid-and-viewport-lab](../laboratory/diagnostics/grid-and-viewport-lab.html)
 
 
 ## resource-assets-page-density-lab
 
 resource.assets.page-density-lab · page-density-lab.html · diagnostic · review-required
 
-Source: [resource.assets.page-density-lab](../resources/data/page-density-lab.html)
+Source: [resource.assets.page-density-lab](../laboratory/diagnostics/page-density-lab.html)
 
 
 ## resource-assets-page-header-antipattern-gallery
 
 resource.assets.page-header-antipattern-gallery · page-header-antipattern-gallery.html · diagnostic · review-required
 
-Source: [resource.assets.page-header-antipattern-gallery](../resources/data/page-header-antipattern-gallery.html)
+Source: [resource.assets.page-header-antipattern-gallery](../laboratory/diagnostics/page-header-antipattern-gallery.html)
 
 
 ## resource-assets-spacing-rhythm-lab
 
 resource.assets.spacing-rhythm-lab · spacing-rhythm-lab.html · diagnostic · review-required
 
-Source: [resource.assets.spacing-rhythm-lab](../resources/data/spacing-rhythm-lab.html)
+Source: [resource.assets.spacing-rhythm-lab](../laboratory/diagnostics/spacing-rhythm-lab.html)
 
 
 ## resource-assets-surface-control-layout-lab
 
 resource.assets.surface-control-layout-lab · surface-control-layout-lab.html · diagnostic · review-required
 
-Source: [resource.assets.surface-control-layout-lab](../resources/data/surface-control-layout-lab.html)
+Source: [resource.assets.surface-control-layout-lab](../laboratory/diagnostics/surface-control-layout-lab.html)
 
 
 ## guide-grid-alignment-and-viewport-safety
@@ -275,7 +275,7 @@ Source: [resource.scripts.validate-surface-control](../verification/tools/valida
 topic.copy · copy · topic · legacy-unreviewed
 
 - primary: [guide.semantic-copy-hygiene](../knowledge/guides/semantic-copy-hygiene.md)
-- related_to: [guide.title-prefix-role-gate](../knowledge/guides/title-prefix-role-gate.md), [guide.page-header-antipatterns](../knowledge/guides/page-header-antipatterns.md), [guide.typography-hierarchy](../knowledge/guides/typography-hierarchy.md), [resource.scripts.audit-readability](../verification/tools/audit_readability.py), [resource.scripts.validate-page-header-copy](../verification/tools/validate_page_header_copy.py), [resource.assets.page-header-copy-cases](../resources/data/page-header-copy-cases.json), [resource.assets.page-header-antipattern-gallery](../resources/data/page-header-antipattern-gallery.html), [resource.assets.typography-role-guidelines](../resources/data/typography-role-guidelines.json)
+- related_to: [guide.title-prefix-role-gate](../knowledge/guides/title-prefix-role-gate.md), [guide.page-header-antipatterns](../knowledge/guides/page-header-antipatterns.md), [guide.typography-hierarchy](../knowledge/guides/typography-hierarchy.md), [resource.scripts.audit-readability](../verification/tools/audit_readability.py), [resource.scripts.validate-page-header-copy](../verification/tools/validate_page_header_copy.py), [resource.assets.page-header-copy-cases](../resources/data/page-header-copy-cases.json), [resource.assets.page-header-antipattern-gallery](../laboratory/diagnostics/page-header-antipattern-gallery.html), [resource.assets.typography-role-guidelines](../resources/data/typography-role-guidelines.json)
 - verified_by: [guide.title-prefix-role-gate](../knowledge/guides/title-prefix-role-gate.md), [guide.page-header-antipatterns](../knowledge/guides/page-header-antipatterns.md), [resource.scripts.audit-title-prefixes](../verification/tools/audit_title_prefixes.mjs), [resource.scripts.validate-title-prefix-review](../verification/tools/validate_title_prefix_review.mjs)
 
 ## topic-layout
@@ -283,7 +283,7 @@ topic.copy · copy · topic · legacy-unreviewed
 topic.layout · layout · topic · legacy-unreviewed
 
 - primary: [guide.layout-archetype-selection](../knowledge/guides/layout-archetype-selection.md)
-- related_to: [guide.recursive-composition](../knowledge/guides/recursive-composition.md), [guide.whitespace-and-surface-composition](../knowledge/guides/whitespace-and-surface-composition.md), [guide.surface-architecture-gate](../knowledge/guides/surface-architecture-gate.md), [guide.page-density-and-content-priority](../knowledge/guides/page-density-and-content-priority.md), [guide.overview-density-case](../knowledge/guides/overview-density-case.md), [resource.scripts.audit-page-composition](../verification/tools/audit_page_composition.mjs), [resource.scripts.audit-regional-composition](../verification/tools/audit_regional_composition.mjs), [resource.scripts.audit-information-necessity](../verification/tools/audit_information_necessity.mjs), [resource.scripts.validate-page-content-plan](../verification/tools/validate_page_content_plan.py), [resource.scripts.validate-surface-control](../verification/tools/validate_surface_control.py), [resource.assets.page-density-profiles](../resources/data/page-density-profiles.json), [resource.assets.page-content-plan.schema](../resources/data/page-content-plan.schema.json), [resource.assets.surface-control-patterns](../resources/data/surface-control-patterns.json), [resource.assets.composition-layout-lab](../resources/data/composition-layout-lab.html), [resource.assets.page-density-lab](../resources/data/page-density-lab.html), [resource.assets.surface-control-layout-lab](../resources/data/surface-control-layout-lab.html)
+- related_to: [guide.recursive-composition](../knowledge/guides/recursive-composition.md), [guide.whitespace-and-surface-composition](../knowledge/guides/whitespace-and-surface-composition.md), [guide.surface-architecture-gate](../knowledge/guides/surface-architecture-gate.md), [guide.page-density-and-content-priority](../knowledge/guides/page-density-and-content-priority.md), [guide.overview-density-case](../knowledge/guides/overview-density-case.md), [resource.scripts.audit-page-composition](../verification/tools/audit_page_composition.mjs), [resource.scripts.audit-regional-composition](../verification/tools/audit_regional_composition.mjs), [resource.scripts.audit-information-necessity](../verification/tools/audit_information_necessity.mjs), [resource.scripts.validate-page-content-plan](../verification/tools/validate_page_content_plan.py), [resource.scripts.validate-surface-control](../verification/tools/validate_surface_control.py), [resource.assets.page-density-profiles](../resources/data/page-density-profiles.json), [resource.assets.page-content-plan.schema](../resources/data/page-content-plan.schema.json), [resource.assets.surface-control-patterns](../resources/data/surface-control-patterns.json), [resource.assets.composition-layout-lab](../laboratory/diagnostics/composition-layout-lab.html), [resource.assets.page-density-lab](../laboratory/diagnostics/page-density-lab.html), [resource.assets.surface-control-layout-lab](../laboratory/diagnostics/surface-control-layout-lab.html)
 - verified_by: [resource.scripts.audit-regional-composition](../verification/tools/audit_regional_composition.mjs), [resource.scripts.audit-page-design](../verification/tools/audit_page_design.mjs), [resource.scripts.validate-page-design-review](../verification/tools/validate_page_design_review.mjs)
 - demonstrated_by: [study.usage](../laboratory/examples/design-studies/usage/index.html), [study.analysis](../laboratory/examples/design-studies/analysis/index.html)
 
@@ -292,5 +292,5 @@ topic.layout · layout · topic · legacy-unreviewed
 topic.spacing · spacing · topic · legacy-unreviewed
 
 - primary: [guide.semantic-spacing-rhythm-gate](../knowledge/guides/semantic-spacing-rhythm-gate.md)
-- related_to: [guide.grid-alignment-and-viewport-safety](../knowledge/guides/grid-alignment-and-viewport-safety.md), [guide.spacing-regression-protection-gate](../knowledge/guides/spacing-regression-protection-gate.md), [guide.grid-alignment-case](../knowledge/guides/grid-alignment-case.md), [resource.scripts.validate-spacing-rhythm](../verification/tools/validate_spacing_rhythm.py), [resource.scripts.audit-spacing-rhythm](../verification/tools/audit_spacing_rhythm.mjs), [resource.scripts.audit-panel-spacing](../verification/tools/audit_panel_spacing.mjs), [resource.scripts.validate-layout-integrity](../verification/tools/validate_layout_integrity.py), [resource.assets.spacing-rhythm-patterns](../resources/data/spacing-rhythm-patterns.json), [resource.assets.spacing-rhythm-lab](../resources/data/spacing-rhythm-lab.html), [resource.assets.layout-integrity.schema](../resources/data/layout-integrity.schema.json), [resource.assets.layout-integrity-patterns](../resources/data/layout-integrity-patterns.json), [resource.assets.grid-and-viewport-lab](../resources/data/grid-and-viewport-lab.html)
+- related_to: [guide.grid-alignment-and-viewport-safety](../knowledge/guides/grid-alignment-and-viewport-safety.md), [guide.spacing-regression-protection-gate](../knowledge/guides/spacing-regression-protection-gate.md), [guide.grid-alignment-case](../knowledge/guides/grid-alignment-case.md), [resource.scripts.validate-spacing-rhythm](../verification/tools/validate_spacing_rhythm.py), [resource.scripts.audit-spacing-rhythm](../verification/tools/audit_spacing_rhythm.mjs), [resource.scripts.audit-panel-spacing](../verification/tools/audit_panel_spacing.mjs), [resource.scripts.validate-layout-integrity](../verification/tools/validate_layout_integrity.py), [resource.assets.spacing-rhythm-patterns](../resources/data/spacing-rhythm-patterns.json), [resource.assets.spacing-rhythm-lab](../laboratory/diagnostics/spacing-rhythm-lab.html), [resource.assets.layout-integrity.schema](../resources/data/layout-integrity.schema.json), [resource.assets.layout-integrity-patterns](../resources/data/layout-integrity-patterns.json), [resource.assets.grid-and-viewport-lab](../laboratory/diagnostics/grid-and-viewport-lab.html)
 

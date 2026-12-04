@@ -57,9 +57,9 @@ Static typography scripts provide **review candidates only**, not a verdict that
 | Confirmation dialogs | P1 | Independent div modal engines | One accessible Dialog | components/ui/Dialog | Tab/Escape/focus return/screen reader |
 | Table-row hover | P3 | Heavy shadow and bounce | Brief border/color change | components/ui/Table | Hover/touch/low-powered device |
 
-Detailed operational PageHeader examples: page-header-antipatterns.md and resources/data/page-header-antipattern-gallery.html.
+Detailed operational PageHeader examples: page-header-antipatterns.md and laboratory/diagnostics/page-header-antipattern-gallery.html.
 
-**v6.3:** For patterns #23–29, see sidebar-navigation-design.md, workspace-component-refinement.md and resources/data/sidebar-refinement-gallery.html. A CSS border-left alone cannot prove a page was AI-generated or that its navigation is invalid.
+**v6.3:** For patterns #23–29, see sidebar-navigation-design.md, workspace-component-refinement.md and laboratory/diagnostics/sidebar-refinement-gallery.html. A CSS border-left alone cannot prove a page was AI-generated or that its navigation is invalid.
 
 ## v6.8 — Whitespace and page-density anti-patterns
 

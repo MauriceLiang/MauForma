@@ -983,7 +983,7 @@
       "type": "diagnostic",
       "domain": "visual",
       "title": "typography-reading-lab.html",
-      "path": "resources/data/typography-reading-lab.html",
+      "path": "laboratory/diagnostics/typography-reading-lab.html",
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}
@@ -1023,7 +1023,7 @@
       "type": "diagnostic",
       "domain": "visual",
       "title": "icon-art-direction-lab.html",
-      "path": "resources/data/icon-art-direction-lab.html",
+      "path": "laboratory/diagnostics/icon-art-direction-lab.html",
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}
@@ -1073,7 +1073,7 @@
       "type": "diagnostic",
       "domain": "visual",
       "title": "comparison-layout-lab.html",
-      "path": "resources/data/comparison-layout-lab.html",
+      "path": "laboratory/diagnostics/comparison-layout-lab.html",
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}

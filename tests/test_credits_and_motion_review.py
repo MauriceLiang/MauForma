@@ -31,7 +31,7 @@ class CreditsAndMotionReviewTests(unittest.TestCase):
             "Lucide license notice",
         ):
             self.assertIn(term, credits, term)
-        self.assertTrue((ROOT / "resources/data/icon-art-direction-lucide-license.txt").is_file())
+        self.assertTrue((ROOT / "laboratory/diagnostics/icon-art-direction-lucide-license.txt").is_file())
 
     def test_motion_rules_are_not_a_source_bibliography(self):
         for file in (

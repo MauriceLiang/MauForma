@@ -48,21 +48,21 @@ Source: [resource.assets.sidebar-palette-examples](../resources/data/sidebar-pal
 
 resource.assets.navigation-layout-lab · navigation-layout-lab.html · diagnostic · review-required
 
-Source: [resource.assets.navigation-layout-lab](../resources/data/navigation-layout-lab.html)
+Source: [resource.assets.navigation-layout-lab](../laboratory/diagnostics/navigation-layout-lab.html)
 
 
 ## resource-assets-sidebar-color-preview
 
 resource.assets.sidebar-color-preview · sidebar-color-preview.html · diagnostic · review-required
 
-Source: [resource.assets.sidebar-color-preview](../resources/data/sidebar-color-preview.html)
+Source: [resource.assets.sidebar-color-preview](../laboratory/diagnostics/sidebar-color-preview.html)
 
 
 ## resource-assets-sidebar-refinement-gallery
 
 resource.assets.sidebar-refinement-gallery · sidebar-refinement-gallery.html · diagnostic · review-required
 
-Source: [resource.assets.sidebar-refinement-gallery](../resources/data/sidebar-refinement-gallery.html)
+Source: [resource.assets.sidebar-refinement-gallery](../laboratory/diagnostics/sidebar-refinement-gallery.html)
 
 
 ## guide-interaction-archetype-selection
@@ -148,5 +148,5 @@ topic.interaction · interaction · topic · legacy-unreviewed
 topic.navigation · navigation · topic · legacy-unreviewed
 
 - primary: [guide.navigation-architecture](../knowledge/guides/navigation-architecture.md)
-- related_to: [guide.sidebar-navigation-design](../knowledge/guides/sidebar-navigation-design.md), [guide.sidebar-selection-indicator-gate](../knowledge/guides/sidebar-selection-indicator-gate.md), [guide.sidebar-color-discovery](../knowledge/guides/sidebar-color-discovery.md), [guide.sidebar-color-reference-cases](../knowledge/guides/sidebar-color-reference-cases.md), [resource.assets.navigation-pattern-catalog](../resources/data/navigation-pattern-catalog.json), [resource.assets.navigation-decision.schema](../resources/data/navigation-decision.schema.json), [resource.scripts.validate-navigation-architecture](../verification/tools/validate_navigation_architecture.py), [resource.scripts.audit-sidebar-indicator](../verification/tools/audit_sidebar_indicator.mjs), [resource.scripts.validate-sidebar-color-decision](../verification/tools/validate_sidebar_color_decision.py), [resource.assets.sidebar-color-decision.schema](../resources/data/sidebar-color-decision.schema.json), [resource.assets.sidebar-color-directions](../resources/data/sidebar-color-directions.json), [resource.assets.sidebar-palette-examples](../resources/data/sidebar-palette-examples.json), [resource.assets.navigation-layout-lab](../resources/data/navigation-layout-lab.html), [resource.assets.sidebar-color-preview](../resources/data/sidebar-color-preview.html), [resource.assets.sidebar-refinement-gallery](../resources/data/sidebar-refinement-gallery.html)
+- related_to: [guide.sidebar-navigation-design](../knowledge/guides/sidebar-navigation-design.md), [guide.sidebar-selection-indicator-gate](../knowledge/guides/sidebar-selection-indicator-gate.md), [guide.sidebar-color-discovery](../knowledge/guides/sidebar-color-discovery.md), [guide.sidebar-color-reference-cases](../knowledge/guides/sidebar-color-reference-cases.md), [resource.assets.navigation-pattern-catalog](../resources/data/navigation-pattern-catalog.json), [resource.assets.navigation-decision.schema](../resources/data/navigation-decision.schema.json), [resource.scripts.validate-navigation-architecture](../verification/tools/validate_navigation_architecture.py), [resource.scripts.audit-sidebar-indicator](../verification/tools/audit_sidebar_indicator.mjs), [resource.scripts.validate-sidebar-color-decision](../verification/tools/validate_sidebar_color_decision.py), [resource.assets.sidebar-color-decision.schema](../resources/data/sidebar-color-decision.schema.json), [resource.assets.sidebar-color-directions](../resources/data/sidebar-color-directions.json), [resource.assets.sidebar-palette-examples](../resources/data/sidebar-palette-examples.json), [resource.assets.navigation-layout-lab](../laboratory/diagnostics/navigation-layout-lab.html), [resource.assets.sidebar-color-preview](../laboratory/diagnostics/sidebar-color-preview.html), [resource.assets.sidebar-refinement-gallery](../laboratory/diagnostics/sidebar-refinement-gallery.html)
 

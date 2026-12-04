@@ -53,7 +53,7 @@ Source: [resource.assets.measured-design-heuristics](../resources/data/measured-
 
 resource.assets.motion-continuity-lab.scenario · motion-continuity-lab.scenario.json · catalog · engineering-reference
 
-Source: [resource.assets.motion-continuity-lab.scenario](../resources/data/motion-continuity-lab.scenario.json)
+Source: [resource.assets.motion-continuity-lab.scenario](../laboratory/diagnostics/motion-continuity-lab.scenario.json)
 
 
 ## resource-assets-motion-decision-patterns
@@ -74,42 +74,42 @@ Source: [resource.assets.motion-rehearsal-scenario.example](../resources/data/mo
 
 resource.assets.component-motion-lab · component-motion-lab.html · diagnostic · review-required
 
-Source: [resource.assets.component-motion-lab](../resources/data/component-motion-lab.html)
+Source: [resource.assets.component-motion-lab](../laboratory/diagnostics/component-motion-lab.html)
 
 
 ## resource-assets-creative-effects-gallery
 
 resource.assets.creative-effects-gallery · creative-effects-gallery.html · diagnostic · review-required
 
-Source: [resource.assets.creative-effects-gallery](../resources/data/creative-effects-gallery.html)
+Source: [resource.assets.creative-effects-gallery](../laboratory/diagnostics/creative-effects-gallery.html)
 
 
 ## resource-assets-motion-choice-layout-lab
 
 resource.assets.motion-choice-layout-lab · motion-choice-layout-lab.html · diagnostic · review-required
 
-Source: [resource.assets.motion-choice-layout-lab](../resources/data/motion-choice-layout-lab.html)
+Source: [resource.assets.motion-choice-layout-lab](../laboratory/diagnostics/motion-choice-layout-lab.html)
 
 
 ## resource-assets-motion-continuity-lab
 
 resource.assets.motion-continuity-lab · motion-continuity-lab.html · diagnostic · review-required
 
-Source: [resource.assets.motion-continuity-lab](../resources/data/motion-continuity-lab.html)
+Source: [resource.assets.motion-continuity-lab](../laboratory/diagnostics/motion-continuity-lab.html)
 
 
 ## resource-assets-motion-gallery
 
 resource.assets.motion-gallery · motion-gallery.html · diagnostic · review-required
 
-Source: [resource.assets.motion-gallery](../resources/data/motion-gallery.html)
+Source: [resource.assets.motion-gallery](../laboratory/diagnostics/motion-gallery.html)
 
 
 ## resource-assets-preview
 
 resource.assets.preview · preview.html · diagnostic · review-required
 
-Source: [resource.assets.preview](../resources/data/preview.html)
+Source: [resource.assets.preview](../laboratory/diagnostics/preview.html)
 
 
 ## guide-animation-engine-extension
@@ -373,7 +373,7 @@ Source: [resource.scripts.validate-motion-decision](../verification/tools/valida
 topic.continuity · continuity · topic · legacy-unreviewed
 
 - primary: [guide.spatial-motion-continuity](../knowledge/guides/spatial-motion-continuity.md)
-- related_to: [guide.motion-craft-and-continuity](../knowledge/guides/motion-craft-and-continuity.md), [guide.motion-consent-experience-gate](../knowledge/guides/motion-consent-experience-gate.md), [guide.motion-rehearsal-and-evidence](../knowledge/guides/motion-rehearsal-and-evidence.md), [guide.animation-engine-selection](../knowledge/guides/animation-engine-selection.md), [resource.assets.continuity-graph.example](../resources/data/continuity-graph.example.json), [resource.assets.motion-continuity-lab](../resources/data/motion-continuity-lab.html), [resource.assets.motion-continuity-lab.scenario](../resources/data/motion-continuity-lab.scenario.json)
+- related_to: [guide.motion-craft-and-continuity](../knowledge/guides/motion-craft-and-continuity.md), [guide.motion-consent-experience-gate](../knowledge/guides/motion-consent-experience-gate.md), [guide.motion-rehearsal-and-evidence](../knowledge/guides/motion-rehearsal-and-evidence.md), [guide.animation-engine-selection](../knowledge/guides/animation-engine-selection.md), [resource.assets.continuity-graph.example](../resources/data/continuity-graph.example.json), [resource.assets.motion-continuity-lab](../laboratory/diagnostics/motion-continuity-lab.html), [resource.assets.motion-continuity-lab.scenario](../laboratory/diagnostics/motion-continuity-lab.scenario.json)
 - verified_by: [resource.scripts.validate-continuity-graph](../verification/tools/validate_continuity_graph.py), [resource.scripts.motion-rehearsal](../verification/tools/motion_rehearsal.mjs)
 
 ## topic-effects
@@ -381,14 +381,14 @@ topic.continuity · continuity · topic · legacy-unreviewed
 topic.effects · effects · topic · legacy-unreviewed
 
 - primary: [guide.expressive-motion-vocabulary](../knowledge/guides/expressive-motion-vocabulary.md)
-- related_to: [guide.animation-engine-selection](../knowledge/guides/animation-engine-selection.md), [guide.animejs-motion-recipes](../knowledge/guides/animejs-motion-recipes.md), [guide.animejs-easing-complete](../knowledge/guides/animejs-easing-complete.md), [guide.animejs-official-capabilities](../knowledge/guides/animejs-official-capabilities.md), [guide.animation-engine-extension](../knowledge/guides/animation-engine-extension.md), [guide.creative-component-libraries](../knowledge/guides/creative-component-libraries.md), [resource.assets.motion-gallery](../resources/data/motion-gallery.html), [resource.assets.creative-effects-gallery](../resources/data/creative-effects-gallery.html), [resource.assets.preview](../resources/data/preview.html)
+- related_to: [guide.animation-engine-selection](../knowledge/guides/animation-engine-selection.md), [guide.animejs-motion-recipes](../knowledge/guides/animejs-motion-recipes.md), [guide.animejs-easing-complete](../knowledge/guides/animejs-easing-complete.md), [guide.animejs-official-capabilities](../knowledge/guides/animejs-official-capabilities.md), [guide.animation-engine-extension](../knowledge/guides/animation-engine-extension.md), [guide.creative-component-libraries](../knowledge/guides/creative-component-libraries.md), [resource.assets.motion-gallery](../laboratory/diagnostics/motion-gallery.html), [resource.assets.creative-effects-gallery](../laboratory/diagnostics/creative-effects-gallery.html), [resource.assets.preview](../laboratory/diagnostics/preview.html)
 
 ## topic-motion
 
 topic.motion · motion · topic · legacy-unreviewed
 
 - primary: [guide.motion-craft-and-continuity](../knowledge/guides/motion-craft-and-continuity.md)
-- related_to: [guide.motion-consent-experience-gate](../knowledge/guides/motion-consent-experience-gate.md), [guide.component-motion-choreography-gate](../knowledge/guides/component-motion-choreography-gate.md), [guide.motion-rehearsal-and-evidence](../knowledge/guides/motion-rehearsal-and-evidence.md), [guide.motion-and-interaction](../knowledge/guides/motion-and-interaction.md), [guide.motion-governance](../knowledge/guides/motion-governance.md), [guide.animation-integration-lifecycle](../knowledge/guides/animation-integration-lifecycle.md), [reference.motion-recipes](../resources/data/motion-effects.json), [resource.scripts.validate-component-motion](../verification/tools/validate_component_motion.py), [resource.scripts.validate-motion-decision](../verification/tools/validate_motion_decision.py), [resource.scripts.validate-motion-catalog](../verification/tools/validate_motion_catalog.py), [resource.assets.component-motion-patterns](../resources/data/component-motion-patterns.json), [resource.assets.motion-decision-patterns](../resources/data/motion-decision-patterns.json), [resource.assets.component-motion-lab](../resources/data/component-motion-lab.html), [resource.assets.motion-choice-layout-lab](../resources/data/motion-choice-layout-lab.html), [resource.assets.motion-rehearsal-scenario.example](../resources/data/motion-rehearsal-scenario.example.json)
+- related_to: [guide.motion-consent-experience-gate](../knowledge/guides/motion-consent-experience-gate.md), [guide.component-motion-choreography-gate](../knowledge/guides/component-motion-choreography-gate.md), [guide.motion-rehearsal-and-evidence](../knowledge/guides/motion-rehearsal-and-evidence.md), [guide.motion-and-interaction](../knowledge/guides/motion-and-interaction.md), [guide.motion-governance](../knowledge/guides/motion-governance.md), [guide.animation-integration-lifecycle](../knowledge/guides/animation-integration-lifecycle.md), [reference.motion-recipes](../resources/data/motion-effects.json), [resource.scripts.validate-component-motion](../verification/tools/validate_component_motion.py), [resource.scripts.validate-motion-decision](../verification/tools/validate_motion_decision.py), [resource.scripts.validate-motion-catalog](../verification/tools/validate_motion_catalog.py), [resource.assets.component-motion-patterns](../resources/data/component-motion-patterns.json), [resource.assets.motion-decision-patterns](../resources/data/motion-decision-patterns.json), [resource.assets.component-motion-lab](../laboratory/diagnostics/component-motion-lab.html), [resource.assets.motion-choice-layout-lab](../laboratory/diagnostics/motion-choice-layout-lab.html), [resource.assets.motion-rehearsal-scenario.example](../resources/data/motion-rehearsal-scenario.example.json)
 - verified_by: [guide.motion-consent-experience-gate](../knowledge/guides/motion-consent-experience-gate.md), [resource.scripts.motion-rehearsal](../verification/tools/motion_rehearsal.mjs)
 - demonstrated_by: [study.continuity](../laboratory/examples/design-studies/continuity/index.html)
 

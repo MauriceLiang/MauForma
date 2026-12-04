@@ -48,7 +48,7 @@ Source: [resource.assets.task-center-run.schema](../resources/data/task-center-r
 
 resource.assets.task-center-layout-lab · task-center-layout-lab.html · diagnostic · review-required
 
-Source: [resource.assets.task-center-layout-lab](../resources/data/task-center-layout-lab.html)
+Source: [resource.assets.task-center-layout-lab](../laboratory/diagnostics/task-center-layout-lab.html)
 
 
 ## guide-aesthetic-authorship
@@ -204,7 +204,7 @@ topic.design · design · topic · legacy-unreviewed
 topic.monitor · monitor · topic · legacy-unreviewed
 
 - primary: [guide.task-center-run-monitor-design](../knowledge/guides/task-center-run-monitor-design.md)
-- related_to: [guide.run-monitor-case](../knowledge/guides/run-monitor-case.md), [resource.scripts.validate-task-center](../verification/tools/validate_task_center.py), [resource.assets.task-center-run.schema](../resources/data/task-center-run.schema.json), [resource.assets.task-center-reference-cases](../resources/data/task-center-reference-cases.json), [resource.assets.task-center-layout-lab](../resources/data/task-center-layout-lab.html)
+- related_to: [guide.run-monitor-case](../knowledge/guides/run-monitor-case.md), [resource.scripts.validate-task-center](../verification/tools/validate_task_center.py), [resource.assets.task-center-run.schema](../resources/data/task-center-run.schema.json), [resource.assets.task-center-reference-cases](../resources/data/task-center-reference-cases.json), [resource.assets.task-center-layout-lab](../laboratory/diagnostics/task-center-layout-lab.html)
 
 ## topic-overview
 

@@ -21,7 +21,7 @@ FILES = (
     "knowledge/guides/overview-density-case.md",
     "resources/data/page-density-profiles.json",
     "resources/data/page-content-plan.schema.json",
-    "resources/data/page-density-lab.html",
+    "laboratory/diagnostics/page-density-lab.html",
     "laboratory/examples/page-content-plan-demo.json",
     "verification/tools/validate_page_content_plan.py",
     "tests/test_page_content_plan.py",

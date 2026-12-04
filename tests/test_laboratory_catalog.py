@@ -11,6 +11,8 @@ class LaboratoryCatalogTests(unittest.TestCase):
             self.assertTrue(p.resolve().is_relative_to(ROOT.resolve()))
             self.assertNotIn("liquid-glass-layer-lab",row["path"])
             self.assertNotEqual(row["status"],"curated")
-        expected={p.relative_to(ROOT).as_posix() for p in (ROOT/"resources/data").glob("*.html") if not p.name.endswith(".template.html")}
+        expected={p.relative_to(ROOT).as_posix() for p in (ROOT/"laboratory/diagnostics").glob("*.html") if not p.name.endswith(".template.html")}
         self.assertTrue(expected<={r["path"] for r in rows})
+        self.assertEqual({p.name for p in (ROOT/"resources/data").glob("*.html")},{"preview.template.html"})
+        self.assertTrue(expected)
         self.assertEqual([r["id"] for r in rows if r["launch"]=="vite"],["glisse"])

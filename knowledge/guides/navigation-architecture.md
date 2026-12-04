@@ -41,7 +41,7 @@ Where structure is unresolved and materially affects UX, select **2–3 differen
 - Exactly how narrow-screen navigation transforms, which destinations remain direct, where others go, and how back/navigation works;
 - Product-specific benefits, costs and constraints; finalize only after actual user selection or explicit delegation.
 
-Do **not** offer three variants where only icons, darkness or corner radius of the same sidebar changes. These are visual alternatives, **not navigation architecture**. `resources/data/navigation-layout-lab.html` is an original synthetic conceptual lab, not acceptance of a real user application.
+Do **not** offer three variants where only icons, darkness or corner radius of the same sidebar changes. These are visual alternatives, **not navigation architecture**. `laboratory/diagnostics/navigation-layout-lab.html` is an original synthetic conceptual lab, not acceptance of a real user application.
 
 ## 3 — Cross-screen conservation of identity and state
 

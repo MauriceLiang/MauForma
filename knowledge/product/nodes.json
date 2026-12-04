@@ -452,7 +452,7 @@
       "type": "diagnostic",
       "domain": "product",
       "title": "task-center-layout-lab.html",
-      "path": "resources/data/task-center-layout-lab.html",
+      "path": "laboratory/diagnostics/task-center-layout-lab.html",
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}

@@ -16,7 +16,7 @@ REQUIRED=(
  "knowledge/guides/whitespace-and-surface-composition.md",
  "knowledge/guides/grid-alignment-and-viewport-safety.md",
  "resources/data/spacing-rhythm-patterns.json",
- "resources/data/spacing-rhythm-lab.html","resources/data/spacing-rhythm-lab-contract.json",
+ "laboratory/diagnostics/spacing-rhythm-lab.html","laboratory/diagnostics/spacing-rhythm-lab-contract.json",
  "verification/tools/validate_spacing_rhythm.py","verification/tools/audit_spacing_rhythm.mjs",
  "tests/test_spacing_rhythm.py","tests/spacing_rhythm_browser_smoke.mjs",
  "knowledge/guides/spacing-regression-protection-gate.md",

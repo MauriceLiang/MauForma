@@ -16,7 +16,7 @@ REQUIRED = (
     "knowledge/guides/surface-architecture-gate.md",
     "knowledge/guides/control-geometry-gate.md",
     "resources/data/surface-control-patterns.json",
-    "resources/data/surface-control-layout-lab.html",
+    "laboratory/diagnostics/surface-control-layout-lab.html",
     "verification/tools/validate_surface_control.py",
     "tests/test_surface_control.py",
     "tests/surface_control_browser_smoke.mjs",

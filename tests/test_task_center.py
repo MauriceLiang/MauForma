@@ -119,7 +119,7 @@ class TaskCenterTests(unittest.TestCase):
         self.assertTrue({"github-actions","gitlab-pipelines","trigger-runs","inngest","linear"}.issubset(names))
 
     def test_html_and_browser_script_hooks_exist(self):
-        h=(ROOT/"resources/data/task-center-layout-lab.html").read_text("utf-8")
+        h=(ROOT/"laboratory/diagnostics/task-center-layout-lab.html").read_text("utf-8")
         b=(ROOT/"tests/task_center_browser_smoke.mjs").read_text("utf-8")
         # The sample rows are built dynamically: dataset setters produce data-mf-* DOM attributes.
         for key in ("dataset.mfTaskId", "dataset.mfTaskState", "dataset.mfTaskAction",

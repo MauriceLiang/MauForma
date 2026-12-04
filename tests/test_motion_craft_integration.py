@@ -25,13 +25,13 @@ class MotionCraftIntegrationTests(unittest.TestCase):
                      "knowledge/guides/motion-rehearsal-and-evidence.md",
                      "verification/tools/motion_rehearsal.mjs",
                      "resources/data/motion-rehearsal-scenario.example.json",
-                     "resources/data/motion-continuity-lab.html",
-                     "resources/data/motion-continuity-lab.scenario.json"):
+                     "laboratory/diagnostics/motion-continuity-lab.html",
+                     "laboratory/diagnostics/motion-continuity-lab.scenario.json"):
             self.assertTrue((ROOT / name).is_file(), name)
 
     def test_demo_scenario_selectors_exist_in_synthetic_lab(self):
-        scenario = json.loads((ROOT / "resources/data/motion-continuity-lab.scenario.json").read_text(encoding="utf-8"))
-        lab = (ROOT / "resources/data/motion-continuity-lab.html").read_text(encoding="utf-8")
+        scenario = json.loads((ROOT / "laboratory/diagnostics/motion-continuity-lab.scenario.json").read_text(encoding="utf-8"))
+        lab = (ROOT / "laboratory/diagnostics/motion-continuity-lab.html").read_text(encoding="utf-8")
         self.assertTrue(scenario["steps"])
         for step in scenario["steps"]:
             self.assertIn(step["action"], {"click", "hover", "fill", "press", "wait", "reduced-motion"})

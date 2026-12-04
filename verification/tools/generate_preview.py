@@ -12,6 +12,6 @@ def render():
     return result
 
 if __name__ == "__main__":
-    target = ASSETS / "preview.html"
+    target = ROOT / "laboratory/diagnostics/preview.html"
     target.write_text(render(), encoding="utf-8")
     print(f"Generated {target.relative_to(ROOT)}")

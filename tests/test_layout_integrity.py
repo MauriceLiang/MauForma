@@ -104,7 +104,7 @@ class LayoutIntegrityTests(unittest.TestCase):
         self.assertEqual(validate_plan(d,self.catalog),[])
 
     def test_lab_has_end_scroller_and_grid_variants(self):
-        s=(ROOT/"resources/data/grid-and-viewport-lab.html").read_text("utf-8")
+        s=(ROOT/"laboratory/diagnostics/grid-and-viewport-lab.html").read_text("utf-8")
         for token in ('data-variant="masonry"','data-variant="shared-grid"','data-variant="hero-span"','id="scroll-shell"','id="last-release"'):
             self.assertIn(token,s)
 

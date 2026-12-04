@@ -25,7 +25,7 @@ Offer 2–3 candidates matching this project, explaining:
 3. Which candidate suits the actual product type, why, and its long-session tradeoffs.
 4. Coordination with dark/light modes and chart data colors; not merely a sidebar color swatch.
 
-**Required principle:** Compare the **sidebar in the entire page**, not five isolated sidebar images. `resources/data/sidebar-color-preview.html` contains five *original fictional full-workbench* directions as references, but usually show real users only 2–3 relevant options.
+**Required principle:** Compare the **sidebar in the entire page**, not five isolated sidebar images. `laboratory/diagnostics/sidebar-color-preview.html` contains five *original fictional full-workbench* directions as references, but usually show real users only 2–3 relevant options.
 
 ### C. User approval and actual implementation
 

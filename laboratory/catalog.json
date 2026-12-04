@@ -22,7 +22,7 @@
     {
       "id": "assets.comparison-layout-lab",
       "title": "comparison layout lab",
-      "path": "resources/data/comparison-layout-lab.html",
+      "path": "laboratory/diagnostics/comparison-layout-lab.html",
       "kind": "diagnostic",
       "category": "product",
       "status": "review-required",
@@ -31,7 +31,7 @@
     {
       "id": "assets.component-motion-lab",
       "title": "component motion lab",
-      "path": "resources/data/component-motion-lab.html",
+      "path": "laboratory/diagnostics/component-motion-lab.html",
       "kind": "diagnostic",
       "category": "motion",
       "status": "review-required",
@@ -40,7 +40,7 @@
     {
       "id": "assets.composition-layout-lab",
       "title": "composition layout lab",
-      "path": "resources/data/composition-layout-lab.html",
+      "path": "laboratory/diagnostics/composition-layout-lab.html",
       "kind": "diagnostic",
       "category": "composition",
       "status": "review-required",
@@ -49,7 +49,7 @@
     {
       "id": "assets.creative-effects-gallery",
       "title": "creative effects gallery",
-      "path": "resources/data/creative-effects-gallery.html",
+      "path": "laboratory/diagnostics/creative-effects-gallery.html",
       "kind": "diagnostic",
       "category": "composition",
       "status": "review-required",
@@ -58,7 +58,7 @@
     {
       "id": "assets.grid-and-viewport-lab",
       "title": "grid and viewport lab",
-      "path": "resources/data/grid-and-viewport-lab.html",
+      "path": "laboratory/diagnostics/grid-and-viewport-lab.html",
       "kind": "diagnostic",
       "category": "composition",
       "status": "review-required",
@@ -67,7 +67,7 @@
     {
       "id": "assets.icon-art-direction-lab",
       "title": "icon art direction lab",
-      "path": "resources/data/icon-art-direction-lab.html",
+      "path": "laboratory/diagnostics/icon-art-direction-lab.html",
       "kind": "diagnostic",
       "category": "visual",
       "status": "review-required",
@@ -76,7 +76,7 @@
     {
       "id": "assets.motion-choice-layout-lab",
       "title": "motion choice layout lab",
-      "path": "resources/data/motion-choice-layout-lab.html",
+      "path": "laboratory/diagnostics/motion-choice-layout-lab.html",
       "kind": "diagnostic",
       "category": "motion",
       "status": "review-required",
@@ -85,7 +85,7 @@
     {
       "id": "assets.motion-continuity-lab",
       "title": "motion continuity lab",
-      "path": "resources/data/motion-continuity-lab.html",
+      "path": "laboratory/diagnostics/motion-continuity-lab.html",
       "kind": "diagnostic",
       "category": "motion",
       "status": "review-required",
@@ -94,7 +94,7 @@
     {
       "id": "assets.motion-gallery",
       "title": "motion gallery",
-      "path": "resources/data/motion-gallery.html",
+      "path": "laboratory/diagnostics/motion-gallery.html",
       "kind": "diagnostic",
       "category": "motion",
       "status": "review-required",
@@ -103,7 +103,7 @@
     {
       "id": "assets.navigation-layout-lab",
       "title": "navigation layout lab",
-      "path": "resources/data/navigation-layout-lab.html",
+      "path": "laboratory/diagnostics/navigation-layout-lab.html",
       "kind": "diagnostic",
       "category": "composition",
       "status": "review-required",
@@ -112,7 +112,7 @@
     {
       "id": "assets.page-density-lab",
       "title": "page density lab",
-      "path": "resources/data/page-density-lab.html",
+      "path": "laboratory/diagnostics/page-density-lab.html",
       "kind": "diagnostic",
       "category": "composition",
       "status": "review-required",
@@ -121,7 +121,7 @@
     {
       "id": "assets.page-header-antipattern-gallery",
       "title": "page header antipattern gallery",
-      "path": "resources/data/page-header-antipattern-gallery.html",
+      "path": "laboratory/diagnostics/page-header-antipattern-gallery.html",
       "kind": "diagnostic",
       "category": "composition",
       "status": "review-required",
@@ -130,7 +130,7 @@
     {
       "id": "assets.preview",
       "title": "preview",
-      "path": "resources/data/preview.html",
+      "path": "laboratory/diagnostics/preview.html",
       "kind": "diagnostic",
       "category": "composition",
       "status": "review-required",
@@ -139,7 +139,7 @@
     {
       "id": "assets.sidebar-color-preview",
       "title": "sidebar color preview",
-      "path": "resources/data/sidebar-color-preview.html",
+      "path": "laboratory/diagnostics/sidebar-color-preview.html",
       "kind": "diagnostic",
       "category": "visual",
       "status": "review-required",
@@ -148,7 +148,7 @@
     {
       "id": "assets.sidebar-refinement-gallery",
       "title": "sidebar refinement gallery",
-      "path": "resources/data/sidebar-refinement-gallery.html",
+      "path": "laboratory/diagnostics/sidebar-refinement-gallery.html",
       "kind": "diagnostic",
       "category": "composition",
       "status": "review-required",
@@ -157,7 +157,7 @@
     {
       "id": "assets.spacing-rhythm-lab",
       "title": "spacing rhythm lab",
-      "path": "resources/data/spacing-rhythm-lab.html",
+      "path": "laboratory/diagnostics/spacing-rhythm-lab.html",
       "kind": "diagnostic",
       "category": "composition",
       "status": "review-required",
@@ -166,7 +166,7 @@
     {
       "id": "assets.surface-control-layout-lab",
       "title": "surface control layout lab",
-      "path": "resources/data/surface-control-layout-lab.html",
+      "path": "laboratory/diagnostics/surface-control-layout-lab.html",
       "kind": "diagnostic",
       "category": "composition",
       "status": "review-required",
@@ -175,7 +175,7 @@
     {
       "id": "assets.task-center-layout-lab",
       "title": "task center layout lab",
-      "path": "resources/data/task-center-layout-lab.html",
+      "path": "laboratory/diagnostics/task-center-layout-lab.html",
       "kind": "diagnostic",
       "category": "product",
       "status": "review-required",
@@ -184,7 +184,7 @@
     {
       "id": "assets.typography-reading-lab",
       "title": "typography reading lab",
-      "path": "resources/data/typography-reading-lab.html",
+      "path": "laboratory/diagnostics/typography-reading-lab.html",
       "kind": "diagnostic",
       "category": "visual",
       "status": "review-required",

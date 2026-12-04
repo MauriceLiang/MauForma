@@ -70,7 +70,7 @@ State distinctions:
 - Nav row owns the indicator, **outside link/Button DOM** as decorative sibling or parent element; reserve uniform gutter without changing NavItem left border, padding, radius or background.
 - Show for only the current route, deriving from actual router state. Other rows' indicators are transparent/absent, text starts aligned.
 - Keep rail short with visible positive gap; no clipping of icons or rails in collapsed/narrow Sidebar. Focus ring is still separate.
-- `resources/data/sidebar-refinement-gallery.html` compares no rail, valid external rail and invalid attached border. The attached example is a **negative** fixture, not reusable production code.
+- `laboratory/diagnostics/sidebar-refinement-gallery.html` compares no rail, valid external rail and invalid attached border. The attached example is a **negative** fixture, not reusable production code.
 
 ## 3 — Separate nav / recent / help / account areas
 
@@ -97,13 +97,13 @@ State distinctions:
 
 **Valid optional:** Short external rail in gutter, visible gap, intact four-sided item border/radius. Other rows have no rail. **Tree exception:** Connector lines encode hierarchy rather than nav item selected border.
 
-`resources/data/sidebar-refinement-gallery.html` is an original conceptual demo, not a real user app screenshot or tested repair. Actual product QA remains required.
+`laboratory/diagnostics/sidebar-refinement-gallery.html` is an original conceptual demo, not a real user app screenshot or tested repair. Actual product QA remains required.
 
 ## Sidebar palette and selection are user decisions
 
 Given a Sidebar screenshot, inspect **Sidebar/Main/Topbar/Card/Chart** together, not just a dark sidebar that “looks technical.” For new/redesign without resolved color, read `knowledge/guides/sidebar-color-discovery.md` and `knowledge/guides/sidebar-color-reference-cases.md`, recommend 2–3 coordinated whole-page directions, and let the user decide. Official examples provide semantic color methods, not directly transferable brand HEX values.
 
-Respect explicit black/white/green/purple/blue or specific HEX choices. Where contrast fails, adjust **surrounding** text/selected/hover/focus/main, not secretly rewrite the selected brand color. `resources/data/sidebar-color-preview.html` is a conceptual whole-page preview; verify on the actual app. Unapproved recommendations cannot be committed as final theme. Existing confirmed colors can be inherited. Sidebar tokens remain owned by global MASTER, not a competing brand theme.
+Respect explicit black/white/green/purple/blue or specific HEX choices. Where contrast fails, adjust **surrounding** text/selected/hover/focus/main, not secretly rewrite the selected brand color. `laboratory/diagnostics/sidebar-color-preview.html` is a conceptual whole-page preview; verify on the actual app. Unapproved recommendations cannot be committed as final theme. Existing confirmed colors can be inherited. Sidebar tokens remain owned by global MASTER, not a competing brand theme.
 
 ## Decide whether Sidebar is needed before styling it
 

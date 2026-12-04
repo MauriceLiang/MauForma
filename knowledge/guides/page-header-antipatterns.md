@@ -197,7 +197,7 @@ A fictional admin header shows a colorful small category label **“Accounts & P
 
 Multiple H01/H02/H03/H05/H08 symptoms on a task page indicate a **high-priority information architecture defect**, not a trivial aesthetic preference. Never indiscriminately shrink or erase legitimate information; preserve readability, navigation and help.
 
-Visual comparison: `resources/data/page-header-antipattern-gallery.html` (standalone offline, responsive, 14 synthetic side-by-side examples).
+Visual comparison: `laboratory/diagnostics/page-header-antipattern-gallery.html` (standalone offline, responsive, 14 synthetic side-by-side examples).
 
 ## Additional anti-patterns H15–H20
 

@@ -106,7 +106,7 @@ class NavigationArchitectureTests(unittest.TestCase):
         self.assertTrue(any("Atlassian" in x["title"] for x in self.catalog["references"]))
 
     def test_preview_preserves_responsive_labels(self):
-        html = (ROOT / "resources/data/navigation-layout-lab.html").read_text("utf-8")
+        html = (ROOT / "laboratory/diagnostics/navigation-layout-lab.html").read_text("utf-8")
         for token in ("data-pattern","data-viewport","aria-current","bottom-actions","bottom-nav","top-nav","side-nav"):
             self.assertIn(token, html)
 

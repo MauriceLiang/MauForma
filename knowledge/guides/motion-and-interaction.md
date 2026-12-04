@@ -9,7 +9,7 @@ Read these references first when the task involves animation and interaction (se
 - [animejs-easing-complete.md](animejs-easing-complete.md) — 45 built-in easing names and custom generators.
 - [animejs-motion-recipes.md](animejs-motion-recipes.md) — original 114 recipes; expanded catalog of **123** at `resources/data/motion-effects.json`.
 - [animejs-v4-snippets.md](../../laboratory/examples/animejs-v4-snippets.md) — 16 code examples.
-- [motion-gallery.html](../../resources/data/motion-gallery.html) — searchable/filterable/playable gallery of 123 recipes; see [expressive-motion-vocabulary.md](expressive-motion-vocabulary.md) for 22 curated expressive concepts.
+- [motion-gallery.html](../../laboratory/diagnostics/motion-gallery.html) — searchable/filterable/playable gallery of 123 recipes; see [expressive-motion-vocabulary.md](expressive-motion-vocabulary.md) for 22 curated expressive concepts.
 
 The historical entrypoint repeated this identical reading list; repetition does not change any rules.
 

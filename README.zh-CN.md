@@ -62,7 +62,7 @@ git clone https://github.com/MauriceLiang/MauForma.git mauforma
 | [组件系统](knowledge/guides/component-library-first-gate.md) · [Figma 还原](knowledge/guides/figma-fidelity-workflow.md) | 前端工程与设计实现 |
 | [动效工艺](knowledge/guides/motion-craft-and-continuity.md) · [空间连续性](knowledge/guides/spatial-motion-continuity.md) · [动效词汇](knowledge/guides/expressive-motion-vocabulary.md) | 交互与转场编排 |
 | [原创设计研究](laboratory/examples/design-studies/README.md) · [创意场景](laboratory/examples/creative-scenes/README.md) | 可运行参考作品 |
-| [动效实验室](resources/data/motion-continuity-lab.html) · [液态玻璃](knowledge/guides/liquid-glass-optics.md) | 按需探索专项技术 |
+| [动效实验室](laboratory/diagnostics/motion-continuity-lab.html) · [液态玻璃](knowledge/guides/liquid-glass-optics.md) | 按需探索专项技术 |
 | [知识地图](maps/README.md) · [工作流](core/WORKFLOW.md) · [统一实验室](laboratory/README.md) | 知识、任务规划及可运行实验 |
 | [参考索引](knowledge/guides/reference-routing.md) · [执行手册](knowledge/guides/execution-handbook.en.md) · [工具](knowledge/guides/skill-gap-workflows.md) | 专项资料与工作流 |
 

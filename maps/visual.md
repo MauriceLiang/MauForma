@@ -69,21 +69,21 @@ Source: [resource.assets.visual-tech-catalog](../resources/data/visual-tech-cata
 
 resource.assets.comparison-layout-lab · comparison-layout-lab.html · diagnostic · review-required
 
-Source: [resource.assets.comparison-layout-lab](../resources/data/comparison-layout-lab.html)
+Source: [resource.assets.comparison-layout-lab](../laboratory/diagnostics/comparison-layout-lab.html)
 
 
 ## resource-assets-icon-art-direction-lab
 
 resource.assets.icon-art-direction-lab · icon-art-direction-lab.html · diagnostic · review-required
 
-Source: [resource.assets.icon-art-direction-lab](../resources/data/icon-art-direction-lab.html)
+Source: [resource.assets.icon-art-direction-lab](../laboratory/diagnostics/icon-art-direction-lab.html)
 
 
 ## resource-assets-typography-reading-lab
 
 resource.assets.typography-reading-lab · typography-reading-lab.html · diagnostic · review-required
 
-Source: [resource.assets.typography-reading-lab](../resources/data/typography-reading-lab.html)
+Source: [resource.assets.typography-reading-lab](../laboratory/diagnostics/typography-reading-lab.html)
 
 
 ## guide-advanced-design-craft
@@ -413,7 +413,7 @@ Source: [resource.scripts.validate-visual-priority](../verification/tools/valida
 topic.charts · charts · topic · legacy-unreviewed
 
 - primary: [guide.chart-interior-alignment](../knowledge/guides/chart-interior-alignment.md)
-- related_to: [guide.comparison-page-design](../knowledge/guides/comparison-page-design.md), [guide.comparison-ux-case](../knowledge/guides/comparison-ux-case.md), [resource.scripts.validate-comparison-contract](../verification/tools/validate_comparison_contract.py), [resource.scripts.audit-comparison-ui](../verification/tools/audit_comparison_ui.mjs), [resource.assets.comparison-contract.schema](../resources/data/comparison-contract.schema.json), [resource.assets.comparison-reference-cases](../resources/data/comparison-reference-cases.json), [resource.assets.comparison-layout-lab](../resources/data/comparison-layout-lab.html)
+- related_to: [guide.comparison-page-design](../knowledge/guides/comparison-page-design.md), [guide.comparison-ux-case](../knowledge/guides/comparison-ux-case.md), [resource.scripts.validate-comparison-contract](../verification/tools/validate_comparison_contract.py), [resource.scripts.audit-comparison-ui](../verification/tools/audit_comparison_ui.mjs), [resource.assets.comparison-contract.schema](../resources/data/comparison-contract.schema.json), [resource.assets.comparison-reference-cases](../resources/data/comparison-reference-cases.json), [resource.assets.comparison-layout-lab](../laboratory/diagnostics/comparison-layout-lab.html)
 
 ## topic-craft
 
@@ -436,7 +436,7 @@ topic.creative · creative · topic · legacy-unreviewed
 topic.icons · icons · topic · legacy-unreviewed
 
 - primary: [guide.icon-art-direction-gate](../knowledge/guides/icon-art-direction-gate.md)
-- related_to: [guide.component-craft-gate](../knowledge/guides/component-craft-gate.md), [resource.scripts.validate-icon-curation](../verification/tools/validate_icon_curation.py), [resource.scripts.audit-icon-consistency](../verification/tools/audit_icon_consistency.mjs), [resource.assets.icon-curation-patterns](../resources/data/icon-curation-patterns.json), [resource.assets.icon-art-direction-lab](../resources/data/icon-art-direction-lab.html)
+- related_to: [guide.component-craft-gate](../knowledge/guides/component-craft-gate.md), [resource.scripts.validate-icon-curation](../verification/tools/validate_icon_curation.py), [resource.scripts.audit-icon-consistency](../verification/tools/audit_icon_consistency.mjs), [resource.assets.icon-curation-patterns](../resources/data/icon-curation-patterns.json), [resource.assets.icon-art-direction-lab](../laboratory/diagnostics/icon-art-direction-lab.html)
 
 ## topic-reference
 
@@ -450,6 +450,6 @@ topic.reference · reference · topic · legacy-unreviewed
 topic.visual · visual · topic · legacy-unreviewed
 
 - primary: [guide.contextual-visual-language](../knowledge/guides/contextual-visual-language.md)
-- related_to: [guide.palette-art-direction](../knowledge/guides/palette-art-direction.md), [guide.theme-design](../knowledge/guides/theme-design.md), [guide.design-system](../knowledge/guides/design-system.md), [guide.clean-enterprise-design](../knowledge/guides/clean-enterprise-design.md), [guide.typography-hierarchy](../knowledge/guides/typography-hierarchy.md), [guide.icon-art-direction-gate](../knowledge/guides/icon-art-direction-gate.md), [reference.style-knowledge](../resources/data/style-knowledge.json), [resource.scripts.search-design-knowledge](../verification/tools/search_design_knowledge.py), [resource.scripts.search-visual-tech](../verification/tools/search_visual_tech.py), [resource.scripts.validate-visual-priority](../verification/tools/validate_visual_priority.py), [resource.scripts.generate-themes](../verification/tools/generate_themes.py), [resource.assets.visual-tech-catalog](../resources/data/visual-tech-catalog.json), [resource.assets.visual-priority-patterns](../resources/data/visual-priority-patterns.json), [resource.assets.theme-presets](../resources/data/theme-presets.json), [resource.assets.themes](../resources/data/themes.css), [resource.assets.typography-reading-lab](../resources/data/typography-reading-lab.html)
+- related_to: [guide.palette-art-direction](../knowledge/guides/palette-art-direction.md), [guide.theme-design](../knowledge/guides/theme-design.md), [guide.design-system](../knowledge/guides/design-system.md), [guide.clean-enterprise-design](../knowledge/guides/clean-enterprise-design.md), [guide.typography-hierarchy](../knowledge/guides/typography-hierarchy.md), [guide.icon-art-direction-gate](../knowledge/guides/icon-art-direction-gate.md), [reference.style-knowledge](../resources/data/style-knowledge.json), [resource.scripts.search-design-knowledge](../verification/tools/search_design_knowledge.py), [resource.scripts.search-visual-tech](../verification/tools/search_visual_tech.py), [resource.scripts.validate-visual-priority](../verification/tools/validate_visual_priority.py), [resource.scripts.generate-themes](../verification/tools/generate_themes.py), [resource.assets.visual-tech-catalog](../resources/data/visual-tech-catalog.json), [resource.assets.visual-priority-patterns](../resources/data/visual-priority-patterns.json), [resource.assets.theme-presets](../resources/data/theme-presets.json), [resource.assets.themes](../resources/data/themes.css), [resource.assets.typography-reading-lab](../laboratory/diagnostics/typography-reading-lab.html)
 - demonstrated_by: [study.editorial](../laboratory/examples/design-studies/editorial/index.html)
 

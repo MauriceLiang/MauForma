@@ -16,7 +16,7 @@ MECHANISMS={"none","indicator-travel","spatial-reveal","state-morph","layout-con
 REQUIRED=(
     "SKILL.md","knowledge/guides/component-motion-choreography-gate.md",
     "knowledge/guides/motion-consent-experience-gate.md",
-    "resources/data/component-motion-patterns.json","resources/data/component-motion-lab.html",
+    "resources/data/component-motion-patterns.json","laboratory/diagnostics/component-motion-lab.html",
     "verification/tools/validate_component_motion.py","tests/test_component_motion.py",
     "tests/component_motion_browser_smoke.mjs",
 )

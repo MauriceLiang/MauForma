@@ -20,7 +20,7 @@ REQUIRED=(
  "knowledge/guides/comparison-ux-case.md",
  "resources/data/comparison-reference-cases.json",
  "resources/data/comparison-contract.schema.json",
- "resources/data/comparison-layout-lab.html",
+ "laboratory/diagnostics/comparison-layout-lab.html",
  "laboratory/examples/comparison-contract-demo.json",
  "verification/tools/validate_comparison_contract.py",
  "verification/tools/audit_comparison_ui.mjs",

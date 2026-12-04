@@ -48,4 +48,4 @@
 - [animejs-easing-complete.md](animejs-easing-complete.md) — 45 built-in easing names.
 - [animejs-motion-recipes.md](animejs-motion-recipes.md) — 114 original composite recipes.
 - [animejs-v4-snippets.md](../../laboratory/examples/animejs-v4-snippets.md) — runnable usage examples.
-- Interactive gallery: `resources/data/motion-gallery.html`.
+- Interactive gallery: `laboratory/diagnostics/motion-gallery.html`.
