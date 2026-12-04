@@ -69,7 +69,7 @@ See knowledge/guides/design-reference-learning-gate.md, knowledge/guides/clean-e
 - [ ] Do actual icons load without compression/cropping, and do icon-only buttons have accessible names? Without a text label, users must not have to guess actions.
 - [ ] verification/tools/audit_icon_consistency.mjs can check **explicitly annotated** groups for geometry/stroke/family/render risks. Actual artistic and semantic judgment still requires the full page or Gallery. If not reviewed by a person, mark **NOT VISUALLY VERIFIED**.
 
-See knowledge/guides/icon-art-direction-gate.md, resources/data/icon-curation-patterns.json, resources/data/icon-art-direction-lab.html.
+See knowledge/guides/icon-art-direction-gate.md, resources/data/icon-curation-patterns.json, laboratory/diagnostics/icon-art-direction-lab.html.
 
 ## Semantic Spacing / Visual Rhythm Gate
 
@@ -81,7 +81,7 @@ See knowledge/guides/icon-art-direction-gate.md, resources/data/icon-curation-pa
 - [ ] Do gaps survive desktop/small-screen, 200% text, error/empty, expansion/collapse, fixed action bars and actual bottom scrolling?
 - [ ] In a live browser, verification/tools/audit_spacing_rhythm.mjs may check **explicitly annotated DOM relations** and horizontal overflow. Without annotations mark NOT AUDITED; script PASS is **not** a human aesthetic score.
 
-See knowledge/guides/semantic-spacing-rhythm-gate.md, resources/data/spacing-rhythm-patterns.json, resources/data/spacing-rhythm-lab.html, verification/tools/validate_spacing_rhythm.py.
+See knowledge/guides/semantic-spacing-rhythm-gate.md, resources/data/spacing-rhythm-patterns.json, laboratory/diagnostics/spacing-rhythm-lab.html, verification/tools/validate_spacing_rhythm.py.
 
 ## Motion Craft & Frame-by-Frame Rehearsal Gate
 
@@ -103,7 +103,7 @@ See knowledge/guides/motion-craft-and-continuity.md, knowledge/guides/motion-reh
 - [ ] Does **none** and prefers-reduced-motion preserve all functionality? A failed motion dependency must not break business state or content.
 - [ ] Does the delivery report component, trigger, mechanism, purpose, tests and missing checks? animationDuration>0 and a Mock smoke do not prove target-product experience.
 
-See knowledge/guides/component-motion-choreography-gate.md, resources/data/component-motion-patterns.json, resources/data/component-motion-lab.html, verification/tools/validate_component_motion.py.
+See knowledge/guides/component-motion-choreography-gate.md, resources/data/component-motion-patterns.json, laboratory/diagnostics/component-motion-lab.html, verification/tools/validate_component_motion.py.
 
 ## Motion Choice & Interaction Experience Gate
 
@@ -114,7 +114,7 @@ See knowledge/guides/component-motion-choreography-gate.md, resources/data/compo
 - [ ] Under prefers-reduced-motion/manual reduction, are states still visible, dialogs operable, keyboard and actual results intact? Honor preference in browser and JS animation.
 - [ ] Were actual browser before/during/after, mobile if supported, **200% text**, weak devices and long content examined? Unrun cases must be listed; a static plan or Mock is not real-product verification.
 
-See knowledge/guides/motion-consent-experience-gate.md, resources/data/motion-choice-layout-lab.html, verification/tools/validate_motion_decision.py.
+See knowledge/guides/motion-consent-experience-gate.md, laboratory/diagnostics/motion-choice-layout-lab.html, verification/tools/validate_motion_decision.py.
 
 ## Surface & Control Geometry independent acceptance
 
@@ -126,7 +126,7 @@ See knowledge/guides/motion-consent-experience-gate.md, resources/data/motion-ch
 - [ ] Were errors, varying permissions, more actions, long CJK/English, small supported phone viewport and 200% font tested? Include screenshots of action columns and scroll end; if not, mark **NOT AUDITED**.
 - [ ] verification/tools/validate_surface_control.py --repository only checks synthetic design decisions. A standalone browser-demo PASS does **not** verify the target project.
 
-See knowledge/guides/surface-architecture-gate.md, knowledge/guides/control-geometry-gate.md, resources/data/surface-control-layout-lab.html.
+See knowledge/guides/surface-architecture-gate.md, knowledge/guides/control-geometry-gate.md, laboratory/diagnostics/surface-control-layout-lab.html.
 
 ## All-Web perceptual hierarchy and component-quality gate
 
@@ -199,7 +199,7 @@ See knowledge/guides/component-consistency-and-selection-gate.md; verification/t
 - [ ] Small labels, English headings and subtitles provide distinct real information; unjustified ornament was removed.
 - [ ] Primary action remains beside title and actual list/form appears early in a normal supported viewport.
 - [ ] Equivalent task pages use UiPageHeader or existing shared equivalent; preserve real breadcrumbs, technical terminology and essential warnings.
-- [ ] Compare knowledge/guides/page-header-antipatterns.md and resources/data/page-header-antipattern-gallery.html; record before/after and rationale.
+- [ ] Compare knowledge/guides/page-header-antipatterns.md and laboratory/diagnostics/page-header-antipattern-gallery.html; record before/after and rationale.
 
 ## Specialist visual-technology checks
 
@@ -219,7 +219,7 @@ See knowledge/guides/component-consistency-and-selection-gate.md; verification/t
 - [ ] Are aria-current, hover and focus-visible distinct, with keyboard focus still visible even without accent rail?
 - [ ] Are main Nav, Recently Visited, Help and account areas hierarchically distinct, and business warning dots meaningful with text?
 - [ ] Were Topbar, Card, DataTable, Tabs, Search and Split Pane checked against workspace-component-refinement.md for Tokens, interactions and error/empty states?
-- [ ] Were component examples and actual light/dark screenshots supplied? resources/data/sidebar-refinement-gallery.html is a synthetic comparison, **not real-product QA**.
+- [ ] Were component examples and actual light/dark screenshots supplied? laboratory/diagnostics/sidebar-refinement-gallery.html is a synthetic comparison, **not real-product QA**.
 
 ## Page screenshot gate — structural correctness first
 
@@ -267,7 +267,7 @@ verification/tools/validate_sidebar_color_decision.py --repository tests static 
 - [ ] Can fixed/sticky BottomBar, keyboard, safe area, overlay and Drawer mask occlude focus or primary content?
 - [ ] Do multiple nav elements have distinct accessible names; aria-current for actual current page, **aria-selected only for Tabs**, keyboard and Skip to main?
 - [ ] Are confirmed navigation architecture/color inherited; no Agent suggestion treated as user approval?
-- [ ] Were actual desktop/mobile browser screenshots, menu opens and route changes exercised? Otherwise **NOT RUN**; resources/data/navigation-layout-lab.html is concept only.
+- [ ] Were actual desktop/mobile browser screenshots, menu opens and route changes exercised? Otherwise **NOT RUN**; laboratory/diagnostics/navigation-layout-lab.html is concept only.
 
 See knowledge/guides/navigation-architecture.md; python3 verification/tools/validate_navigation_architecture.py --repository is static.
 
@@ -339,9 +339,9 @@ See knowledge/guides/component-library-first-gate.md.
 
 ## Liquid Glass — optional material QA
 
-- [ ] Does the user/confirmed brand genuinely require lens/liquid glass, rather than defaulting all navigation/Cards/Tables to glass?
+- [ ] Does the chosen optical surface serve a specific product role within an explicit request, approved design or specific delegation? Ordinary CSS frosting follows the product's material choices.
 - [ ] Can **transmission, refraction, specular highlight, elevation/shadow** be inspected separately, blur optional? Ordinary blur is **not** claimed as genuine refraction.
-- [ ] Was actual background displacement via Canvas map + SVG feDisplacementMap + backdrop-filter:url(#...) compared in **target browser screenshots with an on/off toggle**? Merely passing CSS syntax is not compatibility proof.
+- [ ] For the implementation actually used, do matched on/off captures show displacement of the same backdrop in the target browser? Identify the sampled-media, live-backdrop or ordinary-material path in the result.
 - [ ] Do untested Safari/WebKit/Firefox or other browsers fall back to legible material? No black surfaces, transparent text or disabled controls from filter failure.
 - [ ] Is highlight directional and shadow restrained; on complex backgrounds, contrast/focus/disabled/loading/overlays/click areas still work?
 - [ ] Were rendered area and refresh costs checked under load, static enhancement used for low motion/low performance, and Observers/textures/shaders cleaned on unmount?

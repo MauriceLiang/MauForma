@@ -113,7 +113,7 @@ class SidebarChoiceTests(unittest.TestCase):
         self.assertTrue({"linear", "carbon", "primer", "shadcn", "atlassian"}.issubset(ids))
 
     def test_preview_shows_whole_workbench(self):
-        html = (ROOT / "resources/data/sidebar-color-preview.html").read_text("utf-8")
+        html = (ROOT / "laboratory/diagnostics/sidebar-color-preview.html").read_text("utf-8")
         for key in ("class=\"sidebar\"", "class=\"app\"", "class=\"top\"", "class=\"metric\"",
                     "class=\"panel\"", "id=\"custom-color\"", "id=\"hex\"", "data", "contrast"):
             self.assertIn(key, html)
@@ -121,7 +121,7 @@ class SidebarChoiceTests(unittest.TestCase):
 
     def test_gallery_embedded_colors_match_catalog(self):
         import re
-        html = (ROOT / "resources/data/sidebar-color-preview.html").read_text("utf-8")
+        html = (ROOT / "laboratory/diagnostics/sidebar-color-preview.html").read_text("utf-8")
         match = re.search(r'<script type="application/json" id="palette-data">(.*?)</script>', html, re.DOTALL)
         self.assertIsNotNone(match, "Preview needs embedded structured palette data")
         palettes = json.loads(match.group(1))

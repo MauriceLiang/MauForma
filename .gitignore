@@ -1,3 +1,18 @@
-# Local install artifacts for the optional Glisse showcase.
-/laboratory/examples/glisse-showcase/node_modules/
+# Dependencies and generated output (including pre-migration showcase installs).
+node_modules/
+/examples/glisse-showcase/package-lock.json
 /laboratory/examples/glisse-showcase/package-lock.json
+/laboratory/examples/glisse-showcase/dist/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local indexes, captured browser evidence and private experiment workspaces.
+/mauforma-index/
+/*-browser-artifacts/
+/test-results/
+/verification/evaluation/runs/
+.env
+.env.local
+.env.*.local

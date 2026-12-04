@@ -141,7 +141,7 @@ def validate_catalog(data: dict | None = None) -> list[str]:
     if missing:
         errors.append(f"Missing workspace type roles: {sorted(missing)}")
     for doc in ("knowledge/guides/semantic-copy-hygiene.md", "knowledge/guides/typography-hierarchy.md",
-                "resources/data/typography-reading-lab.html", "verification/tools/audit_readability.py",
+                "laboratory/diagnostics/typography-reading-lab.html", "verification/tools/audit_readability.py",
                 "tests/test_content_typography.py"):
         if not (ROOT / doc).is_file():
             errors.append(f"Missing typography artifact: {doc}")

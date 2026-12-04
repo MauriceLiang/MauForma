@@ -1,4 +1,4 @@
-<!-- Adapted MIT-licensed implementation; notice in resources/data/scroll-patterns-mit-license.txt. Read the scene guide first; examples are illustrative, not mandatory defaults. -->
+<!-- Adapted MIT-licensed implementation; notice in resources/references/scroll-patterns-mit-license.txt. Read the scene guide first; examples are illustrative, not mandatory defaults. -->
 
 # The layered stage
 

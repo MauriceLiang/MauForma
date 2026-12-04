@@ -4,6 +4,8 @@
 
 **An anti-pattern is not inherently a particular color, CSS value, component or animation.** It is a pattern without information value or user-task justification, or one that damages usability and coherence. For each observed flaw report its **actual location, impact, replacement and verification**, not an aesthetic slogan.
 
+### Identity, hierarchy and surface composition
+
 | # | Bad pattern | Why it fails | Better approach | Valid exception |
 | --- | --- | --- | --- | --- |
 | 1 | Functional H1 preceded by generic "Accounts & Access" microheading | Duplicates meaning without navigation value | Compact PageHeader, one H1 plus necessary explanation | Real breadcrumb |
@@ -15,6 +17,11 @@
 | 7 | 32px radius everywhere | Wrong proportions in dense data/forms | Radius scale appropriate to density/containment | Strong approved creative brand direction |
 | 8 | Meaningless icons/emoji everywhere | Cognitive burden and inconsistent vocabulary | One icon family, icons for real action/status | Legitimate playful/children's content |
 | 9 | Several competing saturated gradients | Content loses the focal point | Semantic colors and restrained accents | Art/event experiences with deliberate gradients |
+
+### Real interaction, animation and engineering boundaries
+
+| # | Bad pattern | Why it fails | Better approach | Valid exception |
+| --- | --- | --- | --- | --- |
 | 10 | A beautiful but static Mock called complete | Real actions unavailable | Real pending/error/empty/permission/success flows | Explicitly labeled static design mock |
 | 11 | 700ms fly-in animation for every list item | Slow scanning and scrolling | Brief/no entrances for routine data | Slower portfolio entrances may be justified |
 | 12 | Content only appears if animation/CDN succeeds | Accessibility/business failure | Visible content by default, progressively enhanced | None |
@@ -28,6 +35,11 @@
 | 20 | Pretty components replace keyboard behavior | Mouse-only interaction | Semantics, ARIA, keyboard/focus and proven primitives | None |
 | 21 | Excess Magic UI/Aceternity effects | Large bundle and attention theft | A few approved brand-fit effects | Art experiments/portfolio showcase |
 | 22 | Stable existing controls rebuilt merely for looks | Doubles maintenance and diverges behavior | Adapt inherited theme/variants first | Real severe accessibility failure may justify replacement |
+
+### Workbench navigation and dense data surfaces
+
+| # | Bad pattern | Why it fails | Better approach | Valid exception |
+| --- | --- | --- | --- | --- |
 | 23 | One nav selected item has bright fill, attached bar, glow and highlighted icon | Duplicated emphasis, generic template appearance | One clear primary selected signal; separate keyboard focus | Real tree hierarchy/chapter/timeline information |
 | 24 | "Recently opened" objects share the strongest main-route selected style | Current route and historical object become confused | Quieter Recent selection with accurate object context | Current object actually is the sole workspace destination |
 | 25 | Dark blue sidebar plus blue fill, cyan rail and unexplained orange dot | Competing cues and unclear status | Coherent neutrals, primary accent and separate semantic states | Actual warning/failure/unread with explanatory meaning |
@@ -57,9 +69,9 @@ Static typography scripts provide **review candidates only**, not a verdict that
 | Confirmation dialogs | P1 | Independent div modal engines | One accessible Dialog | components/ui/Dialog | Tab/Escape/focus return/screen reader |
 | Table-row hover | P3 | Heavy shadow and bounce | Brief border/color change | components/ui/Table | Hover/touch/low-powered device |
 
-Detailed operational PageHeader examples: page-header-antipatterns.md and resources/data/page-header-antipattern-gallery.html.
+Detailed operational PageHeader examples: page-header-antipatterns.md and laboratory/diagnostics/page-header-antipattern-gallery.html.
 
-**v6.3:** For patterns #23–29, see sidebar-navigation-design.md, workspace-component-refinement.md and resources/data/sidebar-refinement-gallery.html. A CSS border-left alone cannot prove a page was AI-generated or that its navigation is invalid.
+**v6.3:** For patterns #23–29, see sidebar-navigation-design.md, workspace-component-refinement.md and laboratory/diagnostics/sidebar-refinement-gallery.html. A CSS border-left alone cannot prove a page was AI-generated or that its navigation is invalid.
 
 ## v6.8 — Whitespace and page-density anti-patterns
 

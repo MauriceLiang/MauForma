@@ -16,7 +16,7 @@ REQUIRED_FILES=(
 "SKILL.md","knowledge/guides/motion-consent-experience-gate.md",
 "knowledge/guides/design-discovery-interview.md","knowledge/guides/animation-engine-selection.md",
 "knowledge/guides/visual-qa.md","resources/data/motion-decision-patterns.json",
-"resources/data/motion-choice-layout-lab.html","verification/tools/validate_motion_decision.py",
+"laboratory/diagnostics/motion-choice-layout-lab.html","verification/tools/validate_motion_decision.py",
 "tests/test_motion_decision.py","tests/motion_choice_browser_smoke.mjs"
 )
 

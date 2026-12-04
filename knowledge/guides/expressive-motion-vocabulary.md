@@ -8,6 +8,8 @@
 
 “Basic entrance” is counted as one family, although fade/slide/zoom are separate motions. The video’s headline count does not define a hard catalog limit. Sample 300ms and 80ms intervals are illustrations, not universal rules.
 
+### Feedback, easing and entrance composition
+
 | English / 中文 | What to ask the Agent to create | Current MauForma entry / extension | Best-fit and caution |
 | --- | --- | --- | --- |
 | **Easing 缓动** | Meaningful acceleration, deceleration and settling; tune movement according to action and mass | Existing `animejs-easing-complete.md` and motion craft | Every designed transition; not “ease-out everywhere” |
@@ -17,11 +19,21 @@
 | **Stagger 交错出现** | Related sibling elements enter in purposeful reading order | Existing `sequential-cards` / `stagger-scroll` | Limited groups; avoid hundreds of list rows |
 | **Blur reveal 模糊显现** | Brief focus-like transition from mild blur to sharp content | Existing `blur-reveal` | Media-driven hero; avoid body reading blur |
 | **Mask/clip reveal 裁切揭示** | Image, headline or object uncovered through a controlled wipe/crop | Existing `clip-reveal` / `mask-wipe` | Key product moment; content remains accessible |
+
+### Typographic movement
+
+| English / 中文 | What to ask the Agent to create | Current MauForma entry / extension | Best-fit and caution |
+| --- | --- | --- | --- |
 | **Text shimmer 文字流光** | One bounded beam glides across a short label, then rests | **New** `text-shimmer`; NOT `skeleton-shimmer` | Launch badge; not continuously scanning all headings |
 | **Character reveal 字符显现** | Logo/word letters arrive sequentially, with correct CJK handling | Existing `char-reveal` | Short name or phrase; preserve semantics |
 | **Scramble text 乱码解码** | Predefined decorative characters resolve to a truthful final string | Existing `text-scramble` | A fictional technology title; never fake real values |
 | **Text morphing 文字变形** | Short words visually transform with stable width and atomic accessible label | **New** `text-morph`; NOT `svg-morph` | Brand vocabulary / concept words, not data tables |
 | **Typewriter 打字机** | Typed characters and optional *clearly simulated* physical-key feedback | Existing `typewriter` / `cursor-blink` | Short demo; do not delay real user input |
+
+### Scroll-driven movement, media and galleries
+
+| English / 中文 | What to ask the Agent to create | Current MauForma entry / extension | Best-fit and caution |
+| --- | --- | --- | --- |
 | **Smooth scroll 平滑滚动** | Gentle *intentional anchor* navigation, without taking over wheel/touch scroll | **New** `smooth-scroll` | Chapter/anchor jumps; native behavior preferred |
 | **Scroll-triggered 滚动触发** | One finite timed entrance when element becomes visible | Existing `scroll-reveal` | Below-fold introduction; not linked to every pixel |
 | **Scroll-linked 跟随滚动** | Progress tracks the scroll position continuously in both directions | Existing `scroll-scrub` / `scroll-progress` | Real product inspection / reading progress |

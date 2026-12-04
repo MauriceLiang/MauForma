@@ -5,7 +5,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const dirname=path.dirname(fileURLToPath(import.meta.url));
-const url=pathToFileURL(path.join(dirname,'../resources/data/motion-choice-layout-lab.html')).href;
+const url=pathToFileURL(path.join(dirname,'../laboratory/diagnostics/motion-choice-layout-lab.html')).href;
 async function run(){
  const browser=await chromium.launch({headless:true});
  const out=path.resolve('motion-choice-browser-artifacts');fs.mkdirSync(out,{recursive:true});

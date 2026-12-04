@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { auditSidebarIndicators } from '../verification/tools/audit_sidebar_indicator.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const url = pathToFileURL(path.resolve(here, '../resources/data/sidebar-refinement-gallery.html')).href;
+const url = pathToFileURL(path.resolve(here, '../laboratory/diagnostics/sidebar-refinement-gallery.html')).href;
 
 async function run() {
   const browser = await chromium.launch({headless:true});

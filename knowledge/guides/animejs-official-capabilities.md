@@ -1,4 +1,4 @@
-> v4 scope note: MauForma directly targets Web frontends. A few legacy SwiftUI/AppKit references are for transferring design semantics only; they do not authorize installing or generating native UI code.
+> Web-only implementation: see [framework scope](framework-support-matrix.md#web-implementation-scope). Native examples convey design semantics, not native implementation authority.
 
 # Anime.js v4 Official Capability Catalog (reviewed 2026-11-02)
 

@@ -1,6 +1,6 @@
 # MauForma — English Execution Handbook
 
-This is the standalone English reference for international Agent users and contributors. It contains the operative rules; Chinese detail files remain available for depth and historical parity. It is not a product-specific design system, a style preset, or a claim that any browser test has passed.
+Use this handbook to interpret common design tasks. Follow the [Skill entrypoint](../../SKILL.md) for authority and the [workflow contract](../../core/WORKFLOW.md) for selecting, recording and resuming steps.
 
 ## 1. Minimal workflow by task
 

@@ -11,7 +11,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
-const url=pathToFileURL(path.join(root,"resources/data/comparison-layout-lab.html")).href;
+const url=pathToFileURL(path.join(root,"laboratory/diagnostics/comparison-layout-lab.html")).href;
 const output=path.resolve(process.env.CI_SCREENSHOT_DIR||"comparison-browser-artifacts");
 await mkdir(output,{recursive:true});
 const browser=await chromium.launch({headless:true});

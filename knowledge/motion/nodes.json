@@ -671,7 +671,7 @@
       "type": "diagnostic",
       "domain": "motion",
       "title": "component-motion-lab.html",
-      "path": "resources/data/component-motion-lab.html",
+      "path": "laboratory/diagnostics/component-motion-lab.html",
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}
@@ -681,7 +681,7 @@
       "type": "diagnostic",
       "domain": "motion",
       "title": "motion-choice-layout-lab.html",
-      "path": "resources/data/motion-choice-layout-lab.html",
+      "path": "laboratory/diagnostics/motion-choice-layout-lab.html",
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}
@@ -691,7 +691,7 @@
       "type": "catalog",
       "domain": "motion",
       "title": "motion-rehearsal-scenario.example.json",
-      "path": "resources/data/motion-rehearsal-scenario.example.json",
+      "path": "laboratory/fixtures/motion-rehearsal-scenario.example.json",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
@@ -701,7 +701,7 @@
       "type": "catalog",
       "domain": "motion",
       "title": "continuity-graph.example.json",
-      "path": "resources/data/continuity-graph.example.json",
+      "path": "laboratory/fixtures/continuity-graph.example.json",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
@@ -711,7 +711,7 @@
       "type": "diagnostic",
       "domain": "motion",
       "title": "motion-continuity-lab.html",
-      "path": "resources/data/motion-continuity-lab.html",
+      "path": "laboratory/diagnostics/motion-continuity-lab.html",
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}
@@ -721,7 +721,7 @@
       "type": "catalog",
       "domain": "motion",
       "title": "motion-continuity-lab.scenario.json",
-      "path": "resources/data/motion-continuity-lab.scenario.json",
+      "path": "laboratory/diagnostics/motion-continuity-lab.scenario.json",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
@@ -731,7 +731,7 @@
       "type": "diagnostic",
       "domain": "motion",
       "title": "motion-gallery.html",
-      "path": "resources/data/motion-gallery.html",
+      "path": "laboratory/diagnostics/motion-gallery.html",
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}
@@ -741,7 +741,7 @@
       "type": "diagnostic",
       "domain": "motion",
       "title": "creative-effects-gallery.html",
-      "path": "resources/data/creative-effects-gallery.html",
+      "path": "laboratory/diagnostics/creative-effects-gallery.html",
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}
@@ -751,7 +751,7 @@
       "type": "diagnostic",
       "domain": "motion",
       "title": "preview.html",
-      "path": "resources/data/preview.html",
+      "path": "laboratory/diagnostics/preview.html",
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}

@@ -294,6 +294,166 @@
       "completion": [
         "Art direction is coherent with product, content and user authority."
       ]
+    },
+    "navigation-design": {
+      "title": "Navigation architecture",
+      "kind": "work",
+      "topics": [
+        "navigation"
+      ],
+      "produces": [
+        "navigation-plan"
+      ],
+      "actions": [
+        "Map task paths, navigation ownership and current/future states; compare plausible alternatives."
+      ],
+      "completion": [
+        "Record selected navigation pattern, rationale, responsive and keyboard behavior."
+      ]
+    },
+    "form-design": {
+      "title": "Form architecture",
+      "kind": "work",
+      "topics": [
+        "forms"
+      ],
+      "produces": [
+        "form-plan"
+      ],
+      "actions": [
+        "Map field groups, dependencies, validation, error recovery and actual control ownership."
+      ],
+      "completion": [
+        "Record field geometry, interaction states, validation and recovery."
+      ]
+    },
+    "chart-design": {
+      "title": "Data visualization",
+      "kind": "work",
+      "topics": [
+        "charts"
+      ],
+      "produces": [
+        "chart-plan"
+      ],
+      "actions": [
+        "Map actual data, user question, chart encoding, empty/missing data and accessible alternatives."
+      ],
+      "completion": [
+        "Record chart selection, data mapping, hierarchy, failure states and interaction."
+      ]
+    },
+    "copy-design": {
+      "title": "Semantic content",
+      "kind": "work",
+      "topics": [
+        "copy"
+      ],
+      "produces": [
+        "copy-plan"
+      ],
+      "actions": [
+        "Inventory title roles, redundant copy, terminology and actual target locale."
+      ],
+      "completion": [
+        "Record keep/merge/move/split/delete decisions and semantic headings."
+      ]
+    },
+    "spacing-design": {
+      "title": "Spatial rhythm",
+      "kind": "work",
+      "topics": [
+        "spacing"
+      ],
+      "produces": [
+        "spacing-plan"
+      ],
+      "actions": [
+        "Map inside, peer, section and connected relationships at actual viewport widths."
+      ],
+      "completion": [
+        "Record spacing ownership, responsive behavior and intentional exceptions."
+      ]
+    },
+    "navigation-audit": {
+      "title": "Navigation paths",
+      "kind": "audit",
+      "topics": [
+        "navigation"
+      ],
+      "produces": [
+        "navigation-findings"
+      ],
+      "actions": [
+        "Trace actual destinations, return paths and keyboard navigation at the supported widths."
+      ],
+      "completion": [
+        "Record the observed behavior, its location and any untested states."
+      ]
+    },
+    "form-audit": {
+      "title": "Form behavior",
+      "kind": "audit",
+      "topics": [
+        "forms"
+      ],
+      "produces": [
+        "form-findings"
+      ],
+      "actions": [
+        "Inspect the actual field labels, expanded selectors, invalid inputs and error recovery."
+      ],
+      "completion": [
+        "Record the observed behavior, its location and any untested states."
+      ]
+    },
+    "chart-audit": {
+      "title": "Chart interpretation",
+      "kind": "audit",
+      "topics": [
+        "charts"
+      ],
+      "produces": [
+        "chart-findings"
+      ],
+      "actions": [
+        "Check the chart against its data source, units, missing values and accessible alternative."
+      ],
+      "completion": [
+        "Record the observed behavior, its location and any untested states."
+      ]
+    },
+    "copy-audit": {
+      "title": "Copy and meaning",
+      "kind": "audit",
+      "topics": [
+        "copy"
+      ],
+      "produces": [
+        "copy-findings"
+      ],
+      "actions": [
+        "Compare visible headings, nearby text and navigation in the actual product locale."
+      ],
+      "completion": [
+        "Record the observed behavior, its location and any untested states."
+      ]
+    },
+    "spacing-audit": {
+      "title": "Spacing relationships",
+      "kind": "audit",
+      "topics": [
+        "spacing"
+      ],
+      "produces": [
+        "spacing-findings"
+      ],
+      "actions": [
+        "Inspect peer and section gaps across supported widths, including intentional connections."
+      ],
+      "completion": [
+        "Record the observed behavior, its location and any untested states."
+      ]
     }
   }
 }

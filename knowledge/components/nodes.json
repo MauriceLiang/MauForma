@@ -238,7 +238,7 @@
       "type": "template",
       "domain": "components",
       "title": "components.css",
-      "path": "resources/data/components.css",
+      "path": "resources/styles/components.css",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
@@ -248,7 +248,7 @@
       "type": "template",
       "domain": "components",
       "title": "web-tokens.css",
-      "path": "resources/data/web-tokens.css",
+      "path": "resources/styles/web-tokens.css",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
@@ -258,7 +258,7 @@
       "type": "template",
       "domain": "components",
       "title": "desktop-tokens.css",
-      "path": "resources/data/desktop-tokens.css",
+      "path": "resources/styles/desktop-tokens.css",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}

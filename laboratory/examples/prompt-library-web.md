@@ -188,7 +188,7 @@ $mauforma
 逐块判断 primary/supporting/conditional/deferred/removed。总览不能把“从仓库开始 + 三步说明 + 分析功能三卡 + 重复页脚入口”同时渲染；移出后确保帮助或详情页仍有入口。保留 Mock/真实数据来源、警告与错误。
 将首页设计为舒展清楚的任务入口；数据分析详情允许更高信息密度，紧凑组织图表、指标、筛选而不牺牲轴/图例/样本可读性。
 优先删除重复板块与无意义外层容器，再用 macro/meso/micro spacing 表达分组，不用固定 min-height 或大 padding 冒充高级留白。沿用用户确认的导航、配色与密度。
-依据 knowledge/guides/page-density-and-content-priority.md、knowledge/guides/whitespace-and-surface-composition.md、resources/data/page-density-lab.html；浏览器中复核桌面/窄屏、不同用户状态，没跑就标 NOT RUN。
+依据 knowledge/guides/page-density-and-content-priority.md、knowledge/guides/whitespace-and-surface-composition.md、laboratory/diagnostics/page-density-lab.html；浏览器中复核桌面/窄屏、不同用户状态，没跑就标 NOT RUN。
 ```
 
 ## 修复数据页面上下错列、底部贴边或内容不可达
@@ -199,7 +199,7 @@ $mauforma
 2. 检查必要图表/模块是否冗余，若有重复先做内容删减；真正数据、版本记录、图例、X 轴、来源说明保持完整可读。
 3. 先区分正常首屏以下内容和无法滚到的裁切。查看 window / main-scroll 的真实滚动，检查 min-height:0、minmax(0,1fr)、fixed 底栏及 safe area 占位。禁止靠 height:100vh + overflow:hidden 假修复。
 4. 在实际浏览器中截图首屏 + 滚动到最大位置的终点，分别查看宽屏、低高笔记本窗口和手机；检查最后记录/按钮、横向溢出与 200% 字体放大。
-5. knowledge/guides/grid-alignment-and-viewport-safety.md 和 resources/data/grid-and-viewport-lab.html 仅是设计指导；可选 node verification/tools/audit_rendered_layout.mjs --url http://localhost:5173 做浏览器几何审查（需本地 Playwright），没执行写 NOT RUN。
+5. knowledge/guides/grid-alignment-and-viewport-safety.md 和 laboratory/diagnostics/grid-and-viewport-lab.html 仅是设计指导；可选 node verification/tools/audit_rendered_layout.mjs --url http://localhost:5173 做浏览器几何审查（需本地 Playwright），没执行写 NOT RUN。
 沿用用户已确认的导航/配色，Agent 的布局建议与真实修复必须区分。
 ```
 
@@ -218,6 +218,6 @@ $mauforma
 使用 $mauforma。对于任务中心/批处理/采集/Agent Runs，先分析用户最关心：正在跑什么、是否失败/卡住、进展到哪、我能做什么、从哪里看日志。参考 knowledge/guides/task-center-run-monitor-design.md 和 resources/data/task-center-reference-cases.json 中 GitHub Actions、GitLab、Trigger.dev、Inngest、Linear、Vercel 的成熟模式，区别机器 Run 与人工任务。
 先筛选不必要的信息：三个状态数字如果有意义应成为可操作状态 Tab/Filter，而不是长期占用巨大侧卡；任务记录按仓库/类型、状态、实际进度或阶段、更新时刻、合法操作呈现。删除每行重复的“百分比未知”，无确定进度时显示真实阶段，不假造 ETA。
 按生命周期与真实权限决定 retry/cancel；失败/部分覆盖显示有效原因，详细日志/尝试次数/时间线进入详情。过滤计数与实际任务集一致，刷新时保留上下文，200% 放大及手机能滚到最后。
-先执行 verification/tools/validate_task_center.py 的状态/进度/权限检查，再在真实浏览器验证状态过滤、搜索、重试与详情。resources/data/task-center-layout-lab.html 是独立模拟示例，不允许将其结果当作 合成工作台 后端 E2E 已通过。
+先执行 verification/tools/validate_task_center.py 的状态/进度/权限检查，再在真实浏览器验证状态过滤、搜索、重试与详情。laboratory/diagnostics/task-center-layout-lab.html 是独立模拟示例，不允许将其结果当作 合成工作台 后端 E2E 已通过。
 保持用户已选配色/导航与页面品牌的一致性。
 ```

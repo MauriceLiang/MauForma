@@ -25,12 +25,12 @@ Offer 2–3 candidates matching this project, explaining:
 3. Which candidate suits the actual product type, why, and its long-session tradeoffs.
 4. Coordination with dark/light modes and chart data colors; not merely a sidebar color swatch.
 
-**Required principle:** Compare the **sidebar in the entire page**, not five isolated sidebar images. `resources/data/sidebar-color-preview.html` contains five *original fictional full-workbench* directions as references, but usually show real users only 2–3 relevant options.
+**Required principle:** Compare the **sidebar in the entire page**, not five isolated sidebar images. `laboratory/diagnostics/sidebar-color-preview.html` contains five *original fictional full-workbench* directions as references, but usually show real users only 2–3 relevant options.
 
 ### C. User approval and actual implementation
 
 - Offer “Recommended A (reason), B (tradeoffs), custom color (Chinese/name/HEX/screenshot).” **Agent recommendation is not user confirmation.**
-- Save project decision as `design-system/sidebar-color-decision.json` using `resources/data/sidebar-color-decision.schema.json`. While `status=pending`, a palette has **not** been approved; never apply it as the final site theme.
+- Save project decision as `design-system/sidebar-color-decision.json` using `resources/schemas/sidebar-color-decision.schema.json`. While `status=pending`, a palette has **not** been approved; never apply it as the final site theme.
 - After selection record `status=approved`, `source=confirmed`, selected candidate/custom value and the user's actual words. Explicit delegation permits `delegated`; previously approved retained setup can be `inherited`. Never invent a user quotation.
 - Integrate through existing theme variables or unified `MASTER`—do not establish a detached second brand palette for the sidebar. Sidebar may have separate semantic roles but derives from the same project theme.
 - Inspect **Sidebar ↔ Topbar ↔ Main ↔ Card ↔ Chart** together for temperature, surface hierarchy, boundary transitions, text contrast and chart-series meaning. A lone sidebar edit with other pages untouched is **not** proof of site-wide coordination.

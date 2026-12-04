@@ -25,7 +25,7 @@ class RuntimeEnglishContractTests(unittest.TestCase):
 
     def test_second_pass_review_has_explicit_bounded_evidence(self):
         self.assertEqual(self.manifest["status"], "reviewed_and_approved")
-        self.assertEqual(self.manifest["review_record"], "resources/data/i18n-phase2-semantic-review.md")
+        self.assertEqual(self.manifest["review_record"], "resources/references/i18n-phase2-semantic-review.md")
         self.assertTrue((ROOT / self.manifest["review_record"]).is_file())
         self.assertEqual(len(self.manifest["entries"]), 83)
         self.assertTrue(all(x["translated_status"] == "reviewed_second_pass"
@@ -59,7 +59,7 @@ class RuntimeEnglishContractTests(unittest.TestCase):
                             for entry in self.manifest["entries"]))
 
     def test_chinese_origin_semantic_regression_matrix_is_traceable(self):
-        matrix_path = ROOT / "resources/data/i18n-semantic-regression-matrix.zh-CN.md"
+        matrix_path = ROOT / "resources/references/i18n-semantic-regression-matrix.zh-CN.md"
         matrix = matrix_path.read_text("utf-8")
         boundaries = json.loads(
             (ROOT / "resources/data/semantic-boundary-contract.json").read_text("utf-8")
@@ -107,7 +107,7 @@ class RuntimeEnglishContractTests(unittest.TestCase):
         self.assertIn("With explicit approval", rules["B12"]["exception_en"])
 
     def test_heading_self_sufficiency_has_chinese_semantic_regression_guard(self):
-        matrix = (ROOT / "resources/data/i18n-semantic-regression-matrix.zh-CN.md").read_text("utf-8")
+        matrix = (ROOT / "resources/references/i18n-semantic-regression-matrix.zh-CN.md").read_text("utf-8")
         skill = (ROOT / "SKILL.md").read_text("utf-8")
         guide = (ROOT / "knowledge/guides/title-prefix-role-gate.md").read_text("utf-8")
         for phrase in ("主标题自足", "独立的、必要的", "不自动取得", "既有内容不豁免"):

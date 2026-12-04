@@ -37,10 +37,94 @@
       "title": "glisse component reference",
       "path": "knowledge/guides/glisse-component-reference.md",
       "maturity": "legacy-unreviewed",
-      "aliases": [],
+      "aliases": [
+        "Glisse",
+        "ScrollArea",
+        "SegmentedControl",
+        "onOpenChange",
+        "onValueChange",
+        "玻璃组件库"
+      ],
       "relations": {},
       "role": "specialist-guide",
-      "authority": "read-in-linked-context"
+      "authority": "read-in-linked-context",
+      "reading_sections": {
+        "always": [
+          "s-adoption-and-state",
+          "s-material-and-theme"
+        ],
+        "by_source": {
+          "implementation.glisse.segmented-control": [
+            "s-choice-and-navigation"
+          ],
+          "implementation.glisse.tab-bar": [
+            "s-choice-and-navigation"
+          ],
+          "implementation.glisse.radio-group": [
+            "s-choice-and-navigation"
+          ],
+          "implementation.glisse.select": [
+            "s-choice-and-navigation"
+          ],
+          "implementation.glisse.combobox": [
+            "s-choice-and-navigation"
+          ],
+          "implementation.glisse.sidebar": [
+            "s-choice-and-navigation"
+          ],
+          "implementation.glisse.menu": [
+            "s-menus-and-overlays"
+          ],
+          "implementation.glisse.context-menu": [
+            "s-menus-and-overlays"
+          ],
+          "implementation.glisse.sheet": [
+            "s-menus-and-overlays"
+          ],
+          "implementation.glisse.dialog": [
+            "s-menus-and-overlays"
+          ],
+          "implementation.glisse.modal": [
+            "s-menus-and-overlays"
+          ],
+          "implementation.glisse.scroll-area": [
+            "s-scrolling-under-a-toolbar"
+          ],
+          "implementation.glisse.toolbar": [
+            "s-scrolling-under-a-toolbar"
+          ],
+          "implementation.glisse.button": [
+            "s-fields-actions-and-feedback"
+          ],
+          "implementation.glisse.checkbox": [
+            "s-fields-actions-and-feedback"
+          ],
+          "implementation.glisse.switch": [
+            "s-fields-actions-and-feedback"
+          ],
+          "implementation.glisse.input": [
+            "s-fields-actions-and-feedback"
+          ],
+          "implementation.glisse.search-field": [
+            "s-fields-actions-and-feedback"
+          ],
+          "implementation.glisse.slider": [
+            "s-fields-actions-and-feedback"
+          ],
+          "implementation.glisse.stepper": [
+            "s-fields-actions-and-feedback"
+          ],
+          "implementation.glisse.progress": [
+            "s-fields-actions-and-feedback"
+          ],
+          "implementation.glisse.spinner": [
+            "s-fields-actions-and-feedback"
+          ],
+          "implementation.glisse.glass": [
+            "s-material-and-theme"
+          ]
+        }
+      }
     },
     {
       "id": "guide.liquid-glass-optics",
@@ -105,6 +189,9 @@
           "implementation.glisse.switch",
           "implementation.glisse.tab-bar",
           "implementation.glisse.toolbar"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "frameworks": [
@@ -215,6 +302,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -247,6 +337,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -280,6 +373,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -313,6 +409,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -345,6 +444,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -381,6 +483,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -413,6 +518,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -447,6 +555,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -479,6 +590,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -511,6 +625,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -543,6 +660,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -575,6 +695,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -607,6 +730,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -639,6 +765,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -675,6 +804,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -707,6 +839,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -739,6 +874,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -772,6 +910,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -805,6 +946,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -837,6 +981,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -871,6 +1018,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -907,6 +1057,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"
@@ -939,6 +1092,9 @@
           "implementation.glisse",
           "guide.glisse-component-reference",
           "study.glisse"
+        ],
+        "requires": [
+          "guide.glisse-component-reference"
         ]
       },
       "authority": "optional-resource"

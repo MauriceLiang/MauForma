@@ -25,7 +25,7 @@ class ExpressiveMotionVocabularyTests(unittest.TestCase):
     def setUpClass(cls):
         cls.doc = (ROOT / "knowledge/guides/expressive-motion-vocabulary.md").read_text("utf-8")
         cls.data = json.loads((ROOT / "resources/data/motion-effects.json").read_text("utf-8"))
-        cls.gallery = (ROOT / "resources/data/motion-gallery.html").read_text("utf-8")
+        cls.gallery = (ROOT / "laboratory/diagnostics/motion-gallery.html").read_text("utf-8")
         cls.legacy = (ROOT / "knowledge/guides/animejs-motion-recipes.md").read_text("utf-8")
 
     def test_twenty_two_curated_terms_are_documented_independently(self):

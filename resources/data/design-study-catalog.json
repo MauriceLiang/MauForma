@@ -74,7 +74,7 @@
         "laboratory/examples/design-studies/continuity/index.html",
         "laboratory/examples/design-studies/continuity/style.css",
         "laboratory/examples/design-studies/continuity/app.js",
-        "resources/data/continuity-graph.example.json",
+        "laboratory/fixtures/continuity-graph.example.json",
         "knowledge/guides/spatial-motion-continuity.md"
       ]
     },

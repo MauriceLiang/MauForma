@@ -28,9 +28,9 @@ def main():
     data = json.loads((ASSETS / "theme-presets.json").read_text(encoding="utf-8"))
     problems = []
     expected = render(data)
-    if (ASSETS / "themes.css").read_text(encoding="utf-8") != expected:
+    if (ROOT / "resources/styles/themes.css").read_text(encoding="utf-8") != expected:
         problems.append("themes.css is out of date: run verification/tools/generate_themes.py")
-    if (ASSETS / "preview.html").read_text(encoding="utf-8") != render_preview():
+    if (ROOT / "laboratory/diagnostics/preview.html").read_text(encoding="utf-8") != render_preview():
         problems.append("preview.html is out of date: run verification/tools/generate_preview.py")
     required = {"page-bg","surface","surface-soft","text","text-soft","text-muted", "border","control-border","focus","success","warning","danger","on-accent"}
     for scheme in ("light", "dark"):

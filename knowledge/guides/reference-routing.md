@@ -1,6 +1,6 @@
 # Contextual reference routing — compatibility and manual lookup
 
-The current runtime is `core/WORKFLOW.md` and `engine/mauforma.py`. This page preserves the legacy command and manual lookup for existing integrations. The legacy JSON catalog is generated from the canonical graph, not edited independently. Neither router is an autonomous decision maker. Use the actual task, source and rendered evidence first. The single authority remains SKILL.md, including mandatory acceptance gates. The static table remains a fallback when Python is unavailable.
+The current runtime is `core/WORKFLOW.md` and `engine/mauforma.py`. This page preserves the legacy command and manual lookup for existing integrations. The legacy JSON catalog is generated from the canonical graph, not edited independently. Neither router is an autonomous decision maker. Use the actual task, source and rendered evidence first. The single authority remains SKILL.md, including mandatory acceptance gates. When Python is unavailable, use the [domain maps](../../maps/README.md).
 
 ## Select, read, re-evaluate
 
@@ -19,7 +19,7 @@ Read `read_now` in order (at most three new guides per batch). Lookup returns ca
 
 ## Maintain the index
 
-The curated source is `resources/data/reference-routing.json`. Each route has phases, a primary, related guides, bilingual aliases and optional permission/check requirements. The lookup-only list is intentionally discoverable but not automatically loaded (for general contracts and specialist lookups); keep it current. New references must be assigned to a route or deliberately designated lookup-only. Run `python3 verification/tools/route_references.py --validate` and repository unit tests. Test ambiguous, compound, narrow, denied and multi-stage tasks. These deterministic tests establish routing contracts, not real Agent compliance or design outcomes; use the independent benchmark for that.
+Edit topic nodes under `knowledge/<domain>/nodes.json` and compatibility settings in `core/architecture.json`. Generate `resources/data/reference-routing.json` with `python3 engine/mauforma.py legacy-index`. Each route has phases, a primary, related guides, bilingual aliases and optional permission/check requirements. The lookup-only list is intentionally discoverable but not automatically loaded (for general contracts and specialist lookups); keep it current. New references must be assigned to a route or deliberately designated lookup-only. Run `python3 verification/tools/route_references.py --validate` and repository unit tests. Test ambiguous, compound, narrow, denied and multi-stage tasks. These deterministic tests establish routing contracts, not real Agent compliance or design outcomes; use the independent benchmark for that.
 
 ## Positive design craft and runnable studies
 

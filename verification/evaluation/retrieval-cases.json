@@ -1,0 +1,13 @@
+[
+  {"query":"Glisse 更多菜单在窄窗口弹出屏幕", "guides":["guide.glisse-component-reference"]},
+  {"query":"keep notes readable while scrolling under a Glisse toolbar", "guides":["guide.glisse-component-reference"]},
+  {"query":"切换液态玻璃的折射效果，怎么观察背景是否真的发生位移", "guides":["guide.liquid-glass-optics"]},
+  {"query":"移除卡片左侧竖条，但保留键盘焦点边框", "guides":["guide.surface-edge-accent-gate"]},
+  {"query":"an eyebrow that repeats the page title", "guides":["guide.title-prefix-role-gate","guide.semantic-copy-hygiene","guide.page-header-antipatterns"]},
+  {"query":"跨路由保留同一对象，返回时还原焦点", "guides":["guide.spatial-motion-continuity"]},
+  {"query":"下拉选择器展开时，标签和控件没对齐", "guides":["guide.settings-form-layout-gate","guide.component-consistency-and-selection-gate","guide.control-geometry-gate"]},
+  {"query":"reduce the gap between unrelated sections without losing grouping", "guides":["guide.spacing-regression-protection-gate","guide.semantic-spacing-rhythm-gate"]},
+  {"query":"修复分段选择器拖动错位", "framework":"react", "permissions":["optics"], "resource":"implementation.glisse.segmented-control", "compatible":true},
+  {"query":"Glisse ScrollArea", "framework":"vue", "permissions":["optics"], "resource":"implementation.glisse.scroll-area", "compatible":false},
+  {"query":"Glisse SegmentedControl", "framework":"react", "permissions":[], "resource":"implementation.glisse.segmented-control", "compatible":false}
+]

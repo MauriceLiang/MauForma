@@ -123,7 +123,7 @@ For each issue: **specific component/page → violated rule → user-facing or m
 - **Fix:** Determine page purpose, then use UiPageHeader or an established equivalent; remove labels lacking new information, forced translations and giant decorative wrappers.
 - **Exceptions:** Brand/marketing/portfolio Heroes may legitimately use intentional eyebrows, English and large headings. Breadcrumb terminal label may match H1 without redundancy.
 - **Verify:** Core action and at least some real working content visible in typical supported first screen. Every pretitle has an explainable purpose.
-- See page-header-antipatterns.md and resources/data/page-header-antipattern-gallery.html.
+- See page-header-antipatterns.md and laboratory/diagnostics/page-header-antipattern-gallery.html.
 
 ## 18. Copy necessity: hierarchy versus decorative pseudo-information (v6.5)
 

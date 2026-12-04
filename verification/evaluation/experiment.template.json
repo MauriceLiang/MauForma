@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "status": "INCOMPLETE",
+  "baseline_commit": "",
+  "current_skill_revision": "",
+  "previous_skill_revision": "7c29ca06e69ebcd43f1d674f4ea87fd3b2cb8640",
+  "task": "",
+  "prompt_hash": "",
+  "model_config": "",
+  "budget": "",
+  "data_mode": "",
+  "runs": [],
+  "review": null,
+  "blockers": [
+    "Actual independent runs and physical-device reviews not yet collected"
+  ]
+}

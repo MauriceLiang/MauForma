@@ -3,8 +3,10 @@ from __future__ import annotations
 from collections import defaultdict
 import json
 import re
+from itertools import combinations
 from pathlib import Path
 from graph import ROOT
+from editorial import governance
 
 def render_map(graph,domain):
     nodes=graph["nodes"]
@@ -67,4 +69,47 @@ def audit(graph,root=ROOT):
         finish()
     duplicates=[{"sample":text[:240],"locations":items} for text,items in paragraphs.items() if len({r["id"] for r in items})>1]
     orphan=[key for key,n in graph["nodes"].items() if not any(n.get("relations",{}).values()) and not graph["backlinks"][key]]
-    return {"scope":"mechanical duplicate/orphan candidates only; not semantic editorial review","guide_count":len(graph["sections"]),"duplicate_paragraphs":duplicates,"isolated_nodes":orphan}
+    return {"scope":"mechanical duplicate/orphan candidates only; not semantic editorial review","guide_count":len(graph["sections"]),"duplicate_paragraphs":duplicates,"isolated_nodes":orphan,"editorial":near_duplicate_candidates(graph,root),"governance":governance(graph,root)}
+
+def near_duplicate_candidates(graph,root=ROOT,limit=60):
+    """Bounded, bilingual lexical candidate ranking; never delete on similarity."""
+    records=[]; long_sections=[]
+    for key,n in sorted(graph["nodes"].items()):
+        if n["type"]!="guide":continue
+        lines=(root/n["path"]).read_text(encoding="utf-8").splitlines()
+        for h in graph["sections"].get(key,[]):
+            # Audit direct section text, not repeated descendant bodies.
+            end=h["direct_end"]
+            text=" ".join(lines[h["start"]:end])
+            if len(text)>4500:long_sections.append({"id":key,"section":h["id"],"title":h["title"],"characters":len(text)})
+        fence=None
+        for i,line in enumerate(lines,1):
+            mark=re.match(r"^\s{0,3}(`{3,}|~{3,})",line)
+            if mark:
+                if fence is None:fence=mark[1]
+                elif mark[1][0]==fence[0] and len(mark[1])>=len(fence):fence=None
+                continue
+            if fence or len(line.strip())<100 or line.startswith(("#","|","<")):continue
+            normalized=re.sub(r"[^\w\s]"," ",line.casefold())
+            words=re.findall(r"[a-z][a-z0-9]+",normalized)
+            han=re.findall(r"[\u3400-\u9fff]+",normalized)
+            features=set(words)|{w[j:j+2] for w in han for j in range(len(w)-1)}
+            if len(features)<12:continue
+            records.append((key,i,line.strip(),features))
+    postings=defaultdict(list)
+    for i,(_,_,_,features) in enumerate(records):
+        for term in features:postings[term].append(i)
+    pairs=defaultdict(int)
+    for group in postings.values():
+        # Common boilerplate cannot create quadratic candidate explosions.
+        if len(group)>100:continue
+        for a,b in combinations(group,2):
+            if records[a][0]!=records[b][0]:pairs[a,b]+=1
+    results=[]
+    for (a,b),shared in pairs.items():
+        if shared<8:continue
+        x,y=records[a],records[b]
+        score=len(x[3]&y[3])/len(x[3]|y[3])
+        if score<0.48 or x[2].casefold()==y[2].casefold():continue
+        results.append({"score":round(score,3),"locations":[{"id":r[0],"line":r[1],"sample":r[2][:240]} for r in (x,y)],"decision":"REVIEW_REQUIRED"})
+    return {"scope":"lexical near-duplicate candidates, not semantic equivalence","candidate_count":len(results),"candidates":sorted(results,key=lambda r:(-r["score"],str(r["locations"])))[:limit],"long_sections":sorted(long_sections,key=lambda r:-r["characters"])}

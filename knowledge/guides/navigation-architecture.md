@@ -11,7 +11,7 @@
 5. **Brand and approved design?** Inherit actual IA and visual direction. When the user already specified top/side/bottom, don't repeat the selection interview; explain genuine usability conflicts before offering viable alternatives.
 6. **Persistent secondary navigation?** Does a project tree, document contents, repository object list or settings category need to coexist with global destinations?
 
-Record decisions in `design-system/navigation-decision.json` following `resources/data/navigation-decision.schema.json`. An unselected Agent recommendation is `pending/unresolved`, **not confirmed**. Only explicit authority such as “decide the entire page design” grants `delegated`; permission to recolor is not permission to move navigation.
+Record decisions in `design-system/navigation-decision.json` following `resources/schemas/navigation-decision.schema.json`. An unselected Agent recommendation is `pending/unresolved`, **not confirmed**. Only explicit authority such as “decide the entire page design” grants `delegated`; permission to recolor is not permission to move navigation.
 
 ## 1 — Strategy map, not a rigid numeric formula
 
@@ -41,7 +41,7 @@ Where structure is unresolved and materially affects UX, select **2–3 differen
 - Exactly how narrow-screen navigation transforms, which destinations remain direct, where others go, and how back/navigation works;
 - Product-specific benefits, costs and constraints; finalize only after actual user selection or explicit delegation.
 
-Do **not** offer three variants where only icons, darkness or corner radius of the same sidebar changes. These are visual alternatives, **not navigation architecture**. `resources/data/navigation-layout-lab.html` is an original synthetic conceptual lab, not acceptance of a real user application.
+Do **not** offer three variants where only icons, darkness or corner radius of the same sidebar changes. These are visual alternatives, **not navigation architecture**. `laboratory/diagnostics/navigation-layout-lab.html` is an original synthetic conceptual lab, not acceptance of a real user application.
 
 ## 3 — Cross-screen conservation of identity and state
 

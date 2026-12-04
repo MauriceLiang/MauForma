@@ -28,6 +28,122 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         self.assertEqual(set(steps["resources"]["depends_on"]),{"optics-design","motion-design"})
         self.assertEqual(steps["optics-design"]["depends_on"],steps["motion-design"]["depends_on"])
 
+    def test_composable_work_modules_and_ready_branch_selection(self):
+        p=self.plan(signals=["navigation","forms"],work_modules=["navigation-review","form-review"])
+        steps={s["id"]:s for s in p["steps"]}
+        self.assertEqual(set(steps["resources"]["depends_on"]),{"navigation-design","form-design"})
+        self.assertEqual(steps["navigation-design"]["depends_on"],steps["form-design"]["depends_on"])
+        state=initial_state(p)
+        while next_step(p,state,self.graph)["step"]["id"]!="form-design":
+            step=next_step(p,state,self.graph)["step"]
+            state=self.read_required(p,state)
+            state=advance(p,state,self.graph,step["id"],self.evidence(step))
+        self.assertIn("navigation-design",next_step(p,state,self.graph)["ready_steps"])
+        while True:
+            item=next_step(p,state,self.graph,"navigation-design")
+            ids=[x["id"] for x in item["resources"]["read_now"]]
+            if not ids:break
+            state=mark_read(p,state,self.graph,ids,"navigation-design")
+        state=advance(p,state,self.graph,"navigation-design",self.evidence(steps["navigation-design"]))
+        self.assertEqual(next_step(p,state,self.graph)["step"]["id"],"form-design")
+        with self.assertRaises(ValueError):next_step(p,state,self.graph,"resources")
+        with self.assertRaises(ValueError):self.plan(work_modules=["form-review"])
+        audit=self.plan(template="design-audit",signals=["forms"],work_modules=["form-review"])
+        audit_steps={step["id"]:step for step in audit["steps"]}
+        self.assertEqual(audit_steps["form-audit"]["kind"], "audit")
+        self.assertEqual(audit_steps["verify"]["depends_on"], ["form-audit"])
+        self.assertFalse({"form-design", "resources", "implement"} & audit_steps.keys())
+
+    def test_audit_dependencies_and_replan(self):
+        from itertools import combinations
+        from workflow import composable_modules
+        catalog = composable_modules()
+        for size in range(1, len(catalog) + 1):
+            for selected in combinations(catalog, size):
+                p = self.plan(template="design-audit", signals=[catalog[k]["signal"] for k in selected],
+                              work_modules=list(selected))
+                steps = {s["id"]: s for s in p["steps"]}
+                self.assertEqual(set(steps["verify"]["depends_on"]), {catalog[k]["audit_step"] for k in selected})
+        p = self.plan(template="design-audit", signals=["forms","navigation"], work_modules=["form-review","navigation-review"])
+        state = initial_state(p)
+        for key in ("investigate","locate","form-audit","navigation-audit"):
+            step = next_step(p,state,self.graph,key)["step"]
+            while batch := next_step(p,state,self.graph,key)["resources"]["read_now"]:
+                state = mark_read(p,state,self.graph,[r["id"] for r in batch],key)
+            state = advance(p,state,self.graph,key,self.evidence(step))
+        self.assertEqual(replan(p,state,p["task"],self.graph)["state"], state)
+        linked = {**p["task"], "work_links":[{"before":"navigation-audit","after":"form-audit"}]}
+        self.assertEqual(replan(p,state,linked,self.graph)["invalidated"], ["form-audit"])
+        self.assertFalse(replan(p,state,{**linked,"permissions":["optics"]},self.graph)["state"]["completed"])
+
+    def test_component_excerpt_credit_and_required_source(self):
+        from workflow import validate_state
+        p = self.plan(template="component-engineering", signals=["optics"], permissions=["optics"], selected=["capability.optics"])
+        state = initial_state(p)
+        guide, source = "guide.glisse-component-reference", "implementation.glisse.menu"
+        while (step := next_step(p,state,self.graph)["step"])["id"] != "implement":
+            state = self.read_required(p,state)
+            evidence = self.evidence(step)
+            if step["id"] == "resources":
+                evidence["capability_resources"] = {"capability.optics":{"mode":"adapt","ids":[source],"reason":"menu placement"}}
+            state = advance(p,state,self.graph,step["id"],evidence)
+        read = []
+        while batch := next_step(p,state,self.graph)["resources"]["read_now"]:
+            row = batch[0]
+            if row["id"] == guide:
+                section = row["required_sections"][0]["id"]
+                with self.assertRaises(ValueError):
+                    mark_read(p,state,self.graph,[guide],sections=["s-choice-and-navigation"])
+                state = mark_read(p,state,self.graph,[guide],sections=[section])
+                read.append(section)
+            else:
+                if row["id"] == source:
+                    with self.assertRaises(ValueError):advance(p,state,self.graph,"implement",self.evidence(step))
+                state = mark_read(p,state,self.graph,[row["id"]])
+        self.assertEqual(set(read), {"s-adoption-and-state","s-menus-and-overlays","s-material-and-theme"})
+        self.assertNotIn(guide,state["loaded"])
+        self.assertIn(source,state["loaded"])
+        self.assertTrue(validate_state(p,advance(p,state,self.graph,"implement",self.evidence(step)),self.graph))
+        state["section_reads"][guide][read[0]] = "stale"
+        with self.assertRaises(ValueError):validate_state(p,state,self.graph)
+        self.assertEqual(p,make_plan(p["task"],self.graph))
+
+    def test_explicit_specialist_links_and_cycles(self):
+        task=dict(signals=["navigation","forms"],work_modules=["navigation-review","form-review"])
+        p=self.plan(**task,work_links=[{"before":"navigation-design","after":"form-design"}])
+        steps={s["id"]:s for s in p["steps"]}
+        self.assertIn("navigation-design",steps["form-design"]["depends_on"])
+        self.assertEqual(set(steps["resources"]["depends_on"]),{"navigation-design","form-design"})
+        self.assertEqual(p,make_plan(p["task"],self.graph))
+        with self.assertRaises(ValueError):
+            self.plan(**task,work_links=[{"before":"navigation-design","after":"form-design"},{"before":"form-design","after":"navigation-design"}])
+        with self.assertRaises(ValueError):
+            self.plan(**task,work_links=[{"before":"verify","after":"form-design"}])
+
+    def test_mandatory_checks_cannot_be_waived(self):
+        from workflow import check_evidence
+        p=self.plan()
+        step=next(s for s in p["steps"] if s["id"]=="verify")
+        self.assertTrue(p["mandatory_obligations"])
+        e=self.evidence(step)
+        e["checks"][p["mandatory_obligations"][0]]["status"]="NOT_APPLICABLE"
+        with self.assertRaises(ValueError):check_evidence(step,e,p)
+
+    def test_graph_and_workflow_revisions_and_extra_decisions(self):
+        from workflow import check_evidence,workflow_revision
+        p=self.plan()
+        self.assertEqual(p["workflow_revision"],workflow_revision())
+        step=next(s for s in p["steps"] if s["id"]=="resources")
+        e=self.evidence(step)
+        e["capability_resources"]={"capability.optics":{"mode":"original","reason":"unselected","ids":[]}}
+        with self.assertRaises(ValueError):check_evidence(step,e,p)
+
+    def test_section_search(self):
+        from section_search import search_sections
+        results=search_sections(self.graph,"reduced motion",{"permissions":[],"framework":"react","mode":"Operate"})
+        self.assertTrue(results)
+        self.assertTrue(all(row["selection_required"] and row["start"]<=row["matched_line"]<=row["end"] for row in results))
+
     def test_compound_retrieval_and_compatibility_reasons(self):
         from graph import find_resources,lookup_knowledge
         task={"framework":"react","mode":"Operate","permissions":["optics"]}
@@ -72,6 +188,29 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         self.assertIn("resources/vendor/glisse/src/internal/segments.tsx",results[0]["source_files"])
         denied=find_resources(self.graph,"分段选择器",{"framework":"vue","permissions":["optics"],"mode":"Operate"})
         self.assertFalse(denied[0]["compatible"])
+
+    def test_heading_insertions_and_review_drift(self):
+        from sections import address_sections, section_text
+        from editorial import governance
+        def address(lines):
+            headings = [{"title": line.lstrip("# "), "level": len(line) - len(line.lstrip("#")), "start": i}
+                        for i, line in enumerate(lines, 1) if line.startswith("#")]
+            address_sections(headings, lines)
+            return {h["title"]: h for h in headings}
+        old = address(["# Intro", "## Menu", "prefix", "### Focus", "return"])
+        lines = ["# Intro", "## Sheet", "## Menu", "prefix", "### Focus", "return"]
+        new = address(lines)
+        self.assertEqual(old["Menu"]["id"], new["Menu"]["id"])
+        self.assertEqual(old["Menu"]["fingerprint"], new["Menu"]["fingerprint"])
+        self.assertNotEqual(old["Menu"]["legacy_id"], new["Menu"]["legacy_id"])
+        self.assertEqual(section_text(lines, new["Menu"], direct=True), "## Menu\nprefix\n")
+        g = copy.deepcopy(self.graph)
+        record = governance(g)
+        self.assertEqual(set(record["guide_review"]), set(g["sections"]))
+        source = record["decisions"][0]["sources"][0]
+        section = next(s for s in g["sections"][source["guide"]] if s["id"] == source["section"])
+        section["fingerprint"] = "changed"
+        self.assertEqual(governance(g)["guide_review"][source["guide"]]["status"], "needs-recheck")
 
     def test_studies_and_implementations_are_optional(self):
         p=self.plan(signals=["optics"],permissions=["optics"],selected=["capability.optics"])

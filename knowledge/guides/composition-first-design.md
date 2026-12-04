@@ -131,10 +131,10 @@ Read knowledge/guides/palette-art-direction.md for brand-semantic color roles an
 
 ## Original structured deliverables, tests and blocking conditions
 
-- **resources/data/composition-brief.schema.json** defines plan records and evidence; passing its schema does **not** certify design quality.
+- **resources/schemas/composition-brief.schema.json** defines plan records and evidence; passing its schema does **not** certify design quality.
 - **laboratory/examples/composition/repo-analysis.json** contains **three genuinely distinct** repository-analysis arrangements; all simulated values are marked **demo**.
 - **verification/tools/validate_composition_brief.py** provides dependency-free checks of content citation, candidate differentiation, decision provenance and certain structural anomalies; **cannot replace expert screenshot critique**.
-- **resources/data/composition-layout-lab.html** is a static concept comparison with **no real backend**; never claim that running it proves the user's app works.
+- **laboratory/diagnostics/composition-layout-lab.html** is a static concept comparison with **no real backend**; never claim that running it proves the user's app works.
 - Example command to understand the contract, **not to copy demo values into business charts**: python3 verification/tools/validate_composition_brief.py laboratory/examples/composition/repo-analysis.json.
 - Recommended procedure: inspect the example, then create a **separate brief in the user's project**.
 

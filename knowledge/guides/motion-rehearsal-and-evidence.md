@@ -48,19 +48,19 @@ Recommended script: verification/tools/motion_rehearsal.mjs. Provide the local r
 ~~~bash
 node verification/tools/motion_rehearsal.mjs \
   --url http://localhost:3000 \
-  --scenario resources/data/motion-rehearsal-scenario.example.json \
+  --scenario laboratory/fixtures/motion-rehearsal-scenario.example.json \
   --out ./artifacts/motion-review
 ~~~
 
 The example data-motion-demo selector illustrates the scenario format; **replace it with actual DOM selectors** for the target product. Ensure the development server and Playwright browser already exist before testing. Report outputs of INCONCLUSIVE, NOT_RUN or errors cannot be relabeled VERIFIED. **CAPTURED_FOR_REVIEW only means frames were collected**, not quality approval. A fixed reference can be described through anchor and anchorTolerancePx; allowSnap applies only to explicitly legitimate instantaneous state changes.
 
-The repository provides a newly authored **Motion Continuity Lab** at resources/data/motion-continuity-lab.html and executable scenario resources/data/motion-continuity-lab.scenario.json for learning real click/disclosure/state sampling:
+The repository provides a newly authored **Motion Continuity Lab** at laboratory/diagnostics/motion-continuity-lab.html and executable scenario laboratory/diagnostics/motion-continuity-lab.scenario.json for learning real click/disclosure/state sampling:
 
 ~~~bash
 python3 -m http.server 8000
 node verification/tools/motion_rehearsal.mjs \
   --url http://127.0.0.1:8000/assets/motion-continuity-lab.html \
-  --scenario resources/data/motion-continuity-lab.scenario.json \
+  --scenario laboratory/diagnostics/motion-continuity-lab.scenario.json \
   --out ./artifacts/motion-lab
 ~~~
 

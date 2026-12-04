@@ -23,7 +23,7 @@ def inspect(contract: dict, root: Path = ROOT) -> list[str]:
         errors.append("Static contracts cannot assert independent semantic parity verification")
     if contract.get("status") == "reviewed_and_approved":
         review_path = contract.get("review_record")
-        if review_path != "resources/data/i18n-phase2-semantic-review.md":
+        if review_path != "resources/references/i18n-phase2-semantic-review.md":
             errors.append("Approved review must reference the bounded second-pass evidence record")
         elif not (root / review_path).is_file():
             errors.append("Second-pass semantic review evidence record is missing")

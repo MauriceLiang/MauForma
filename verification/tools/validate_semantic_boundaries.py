@@ -49,7 +49,7 @@ RUNTIME = {
 }
 # Links in Markdown URLs to upstream sources are not local repository files.
 LOCAL_REF = re.compile(
-    r"(?<![A-Za-z0-9/_])((?:knowledge/guides|laboratory/examples|resources/data|verification/tools|tests)/"
+    r"(?<![A-Za-z0-9/_])((?:knowledge/guides|laboratory/examples|resources/data|resources/schemas|resources/styles|resources/templates|resources/references|laboratory/fixtures|resources/schemas|resources/styles|resources/templates|resources/references|laboratory/fixtures|verification/tools|tests)/"
     r"[A-Za-z0-9._/*-]+)"
 )
 
@@ -88,7 +88,7 @@ def validate_repository(root: Path = ROOT) -> list[str]:
             if field == "docs":
                 if not isinstance(value, list) or not value or not all(
                     isinstance(x, str) and x.startswith(
-                        ("knowledge/guides/", "verification/tools/", "resources/data/", "SKILL.md")
+                        ("knowledge/guides/", "verification/tools/", "resources/data/", "resources/schemas/", "resources/styles/", "resources/templates/", "resources/references/", "laboratory/fixtures/", "SKILL.md")
                     ) for x in value
                 ):
                     problems.append(f"{label}: docs must be nonempty local paths")

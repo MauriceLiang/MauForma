@@ -50,7 +50,7 @@ class SidebarPaletteTests(unittest.TestCase):
             self.assertIn(component.casefold(), s.casefold())
 
     def test_gallery_switches_states_and_has_reduced_motion(self):
-        s = (ROOT / "resources/data/sidebar-refinement-gallery.html").read_text("utf-8")
+        s = (ROOT / "laboratory/diagnostics/sidebar-refinement-gallery.html").read_text("utf-8")
         for token in ("data-select-group", "aria-pressed", "aria-selected",
                       "ArrowRight", "prefers-reduced-motion"):
             self.assertIn(token, s)
@@ -62,7 +62,7 @@ class SidebarPaletteTests(unittest.TestCase):
             self.assertIn(token, guide)
 
     def test_gallery_has_good_and_bad_visual_examples(self):
-        gallery = (ROOT / "resources/data/sidebar-refinement-gallery.html").read_text("utf-8")
+        gallery = (ROOT / "laboratory/diagnostics/sidebar-refinement-gallery.html").read_text("utf-8")
         for token in ('data-mf-indicator-case="wrong"',
                       'data-mf-indicator-case="external"',
                       'data-mf-selection-indicator="external"',
@@ -74,7 +74,7 @@ class SidebarPaletteTests(unittest.TestCase):
         self.assertIn("column-gap:9px", gallery)
 
     def test_primary_selection_does_not_need_extra_rail(self):
-        s = (ROOT / "resources/data/sidebar-refinement-gallery.html").read_text("utf-8")
+        s = (ROOT / "laboratory/diagnostics/sidebar-refinement-gallery.html").read_text("utf-8")
         self.assertIn(".noisy .item[aria-pressed=true]", s)
         self.assertIn(".item[aria-pressed=true]", s)
         # Highlight rail is intentionally contained in the "before" counterexample.

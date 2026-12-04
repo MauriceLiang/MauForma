@@ -11,9 +11,9 @@ required = [
  'knowledge/guides/ai-frontend-prompt-policy.md','knowledge/guides/quality-antipatterns-by-page-type.md',
  'laboratory/examples/prompt-library-web.md','resources/data/framework-decision.json',
  'laboratory/examples/blueprints/vue/UiButton.vue','laboratory/examples/blueprints/react/UiButton.tsx',
- 'resources/data/motion-effects.json','resources/data/motion-gallery.html',
+ 'resources/data/motion-effects.json','laboratory/diagnostics/motion-gallery.html',
  'knowledge/guides/creative-component-libraries.md','knowledge/guides/enterprise-ui-library-guide.md',
- 'laboratory/examples/creative-library-recipes-react-vue.md','resources/data/creative-effects-gallery.html'
+ 'laboratory/examples/creative-library-recipes-react-vue.md','laboratory/diagnostics/creative-effects-gallery.html'
 ]
 errors=[]
 for path in required:
@@ -23,7 +23,7 @@ for n in ['vue3','nuxt','react','next','svelte','sveltekit','angular','solid','a
  if n not in dec['supported']: errors.append(f'Framework unsupported: {n}')
 for md in root.rglob('*.md'):
  source=md.read_text('utf-8')
- for path in re.findall(r'(?<![\w/])(?:knowledge/guides|laboratory/examples|resources/data|verification/tools)/[a-zA-Z0-9_./-]+\.(?:md|css|html|json|vue|tsx|py)',source):
+ for path in re.findall(r'(?<![\w/])(?:knowledge/guides|laboratory/examples|laboratory/diagnostics|resources/data|resources/schemas|resources/styles|resources/templates|resources/references|laboratory/fixtures|resources/schemas|resources/styles|resources/templates|resources/references|laboratory/fixtures|verification/tools)/[a-zA-Z0-9_./-]+\.(?:md|css|html|json|vue|tsx|py)',source):
   path=path.rstrip('.,;')
   if not (root/path).exists(): errors.append(f'Broken link in {md.relative_to(root)}: {path}')
 # README syntax checks: GitHub renders escaped backticks literally,

@@ -6,9 +6,7 @@
 
 ## Gate H-S — Default to one self-sufficient heading
 
-For **all title levels and page modes**, first determine whether a visible title is needed at all (see `semantic-copy-hygiene.md`). When needed, begin with a direct title that tells the reader what the page, section or object is. A navigation label and semantic heading can provide orientation without a redundant standalone visual header. **Do not add a second pre-title layer by default**, and do not preserve inherited explanatory labels merely because they already exist. Test whether removing the pretitle loses independently necessary information not already supplied by the heading or surrounding navigation, data and controls. If nothing important is lost, DELETE. This is a stronger default than finding a plausible-sounding reason to KEEP. "Provides context", "creates a premium feeling" and "adds visual hierarchy" alone are not sufficient justifications.
-
-If information *is* lost, first move it to the correct owner (breadcrumb, chapter/stepper, status, source, scope, below-title instructions). KEEP above the title only with evidence of both independent information value **and a specific need for that placement**. Intentional approved narrative, legitimate chapters and real navigable hierarchy remain possible. See `knowledge/guides/title-prefix-role-gate.md` (Gate H-S) for the evidence and completion contract, including H2–H6 and Card/Section/Dialog titles.
+The authoritative H-S rule, counterfactual tests and evidence for KEEP are in [Title-Prefix Role Gate](title-prefix-role-gate.md). Before applying the H1-specific patterns below, use [Semantic Copy Hygiene](semantic-copy-hygiene.md) to decide whether a visible title group is necessary. Preserve genuine navigation, state, data, chapters and approved narrative in their appropriate roles. This case library illustrates these rules rather than introducing a competing acceptance contract.
 
 ## Gate H-Base — Mandatory review of existing and new title copy on every page
 
@@ -199,7 +197,7 @@ A fictional admin header shows a colorful small category label **“Accounts & P
 
 Multiple H01/H02/H03/H05/H08 symptoms on a task page indicate a **high-priority information architecture defect**, not a trivial aesthetic preference. Never indiscriminately shrink or erase legitimate information; preserve readability, navigation and help.
 
-Visual comparison: `resources/data/page-header-antipattern-gallery.html` (standalone offline, responsive, 14 synthetic side-by-side examples).
+Visual comparison: `laboratory/diagnostics/page-header-antipattern-gallery.html` (standalone offline, responsive, 14 synthetic side-by-side examples).
 
 ## Additional anti-patterns H15–H20
 

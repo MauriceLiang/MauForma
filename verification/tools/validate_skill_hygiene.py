@@ -2,8 +2,11 @@
 """Prevent the public MauForma entrypoints from drifting into project-specific logs."""
 from __future__ import annotations
 
+import argparse
+import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -57,13 +60,27 @@ def validate_entrypoint(name: str, content: str) -> list[str]:
     return errors
 
 
+def tracked_artifacts(root: Path) -> list[str]:
+    """Check the Git index using the repository's own ignore rules in CI."""
+    result = subprocess.run(
+        ["git", "ls-files", "--cached", "--ignored", "--exclude-per-directory=.gitignore", "-z"],
+        cwd=root, capture_output=True, check=True,
+    )
+    return [os.fsdecode(path) for path in result.stdout.split(b"\0") if path]
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tracked", action="store_true", help="also inspect the repository's Git index")
+    args = parser.parse_args()
     problems: list[str] = []
     for path in ENTRYPOINTS:
         if not path.is_file():
             problems.append(f"Missing entrypoint: {path.name}")
             continue
         problems.extend(validate_entrypoint(path.name, path.read_text("utf-8")))
+    if args.tracked:
+        problems.extend(f"Remove ignored artifact from Git: {path}" for path in tracked_artifacts(ROOT))
     if problems:
         print("MauForma entrypoint hygiene FAILED:")
         print("\n".join(f" - {p}" for p in problems))

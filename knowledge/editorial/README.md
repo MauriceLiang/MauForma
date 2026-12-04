@@ -1,0 +1,18 @@
+# Knowledge editorial governance
+
+A guide has one primary responsibility; a cross-reference is not a second authority. Keep global contracts, contextual rules, methods, implementation examples and evidence criteria distinct. Preserve stable knowledge IDs, source provenance, exceptions, prohibitions and acceptance conditions when editing. A shorter text is not automatically better.
+
+The `governance.guide_review` field of `python3 engine/mauforma.py audit-knowledge` lists every guide, including pending guides. `role-mapped` records a family responsibility. `sections-reviewed` links a scoped comparison to its owner, disposition, rationale and preserved exception in [families.json](families.json). A changed or removed cited section is labeled `needs-recheck`. Record a new fingerprint only after re-reading the affected text and its peers.
+
+First ownership pass:
+- Component library selection and authorization: `knowledge/guides/component-library-first-gate.md`.
+- Shared component architecture and APIs: `knowledge/guides/component-first.md`.
+- Cross-control visual consistency and native popup evidence: `knowledge/guides/component-consistency-and-selection-gate.md`.
+
+Use `engine/mauforma.py audit-knowledge` to locate exact and near-duplicate candidates and long sections. Similarity is lexical, not a semantic verdict. For each candidate compare obligation, scope, authority, exception, timing, actual outputs and verification. Choose keep (different intent), link (same canonical rule), split (different reusable claims), merge (identical obligation), or revise (contradiction). Never delete from score alone. Preserve mandatory knowledge paths and section-level references; run graph validation and the full regression suite after changes. Document the canonical decision in the guide, not a growing incident log.
+
+Additional canonical ownership: `semantic-copy-hygiene.md` owns general information necessity; `title-prefix-role-gate.md` owns all-level title relationship decisions and evidence; `page-header-antipatterns.md` owns operational H1 cases and specialist patterns. `semantic-spacing-rhythm-gate.md` owns relationship selection, `spacing-regression-protection-gate.md` owns before/after preservation, and `proactive-visual-defect-discovery-gate.md` owns baseline-free diagnosis. Cross-references retain the mandatory rules without repeating their reasoning. These are reviewed families, not proof that the entire library is deduplicated.
+
+[Reviewed editorial families](families.json) explicitly separate component strategy, heading/copy, spatial rhythm, motion and verification roles. Every active rule has one authoritative guide owner derived from the graph; policy authority and evidence may share a guide but remain distinct rule IDs. `validate` checks ownership metadata and `audit-knowledge` returns the current ownership map. A case or optional checklist cannot silently become an additional source of mandatory rules. Actual semantic review remains required when changing wording or merging content.
+
+Candidate decisions: retain repeated MIT attribution notices in the eight scroll-pattern guides; retaining license provenance is not a design-rule duplication. Keep the same reference-library links in framework and Agent routing because both are distinct navigation entrypoints. The Web/native scope now has one canonical owner in the framework matrix, with short local links for standalone reading. The long acceptance schema, cross-product anti-pattern table and expressive-motion vocabulary are split by evidence type and design subject rather than arbitrary word counts. No case, effect or required review field was removed.

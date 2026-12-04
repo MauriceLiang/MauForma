@@ -75,7 +75,7 @@ Unify `IconBox` and semantic token roles such as `icon.navigation`, `icon.inline
 **Gate D, browser:** Test actual 16/20/24px where applicable, CJK/English, selected/hover/focus/disabled, light/dark and zoom. Inspect **blank icons, wrong viewBox, clipping, compression, baseline mismatch, optical weight conflicts and unrelated family mixing**. For abstract concepts, run a quick recognition test with labels hidden; recognition is a bonus, but if unintelligible, don't rely on the glyph alone in icon-only mode. **Whole-group screenshots/human visual review determine aesthetics**; no numeric “looks good” score.
 
 - `resources/data/icon-curation-patterns.json` and `python3 verification/tools/validate_icon_curation.py --repository` check mappings, candidate existence markers and family contracts.
-- `resources/data/icon-art-direction-lab.html` and `tests/icon_art_direction_browser_smoke.mjs` verify synthetic SVG rendering, ratios/states and detect intentionally inconsistent combinations.
+- `laboratory/diagnostics/icon-art-direction-lab.html` and `tests/icon_art_direction_browser_smoke.mjs` verify synthetic SVG rendering, ratios/states and detect intentionally inconsistent combinations.
 - `verification/tools/audit_icon_consistency.mjs` inspects marked `data-mf-icon-group`/`data-mf-ui-icon` geometry/styles. **It only reports technical candidates** for missing, stretched, mismatched size/family, not semantic or subjective taste. Unmarked user products were **not** audited.
 
 Linked gates: `knowledge/guides/perceptual-hierarchy-gate.md`, `knowledge/guides/component-craft-gate.md`, `knowledge/guides/control-geometry-gate.md`, `knowledge/guides/visual-qa.md`, `knowledge/guides/motion-consent-experience-gate.md`.

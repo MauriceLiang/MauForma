@@ -4,11 +4,11 @@ Applies across all Web modes, frameworks and styles. **Layout alignment ≠ corr
 
 ## v6.20 — Discover inherited bad spacing before protecting good spacing
 
-If two independent Sections already touch, v6.19 “preserve existing spacing” is **not** evidence that the arrangement is good. Vague polish must first follow `knowledge/guides/proactive-visual-defect-discovery-gate.md`: inspect the real UI using baseline-free `verification/tools/audit_existing_visual_defects.mjs`, including ordinary Block Flow, Grid/Flex and simple wrappers. Fix inherited mistakes; use before/after to protect **already good** gaps. Scanners mostly identify obvious framed panels; open compositions/Canvas/complex nesting still need visual review.
+Identify the actual spatial relationship using SR0 below. The canonical baseline-free diagnosis is in `knowledge/guides/proactive-visual-defect-discovery-gate.md`; preservation and repair of inherited gaps are in `knowledge/guides/spacing-regression-protection-gate.md`. An inherited zero-gap relationship is not evidence of approval. Preserve meaningful connections and repair unjustified contact.
 
 ## v6.19 — Do not unintentionally collapse inherited spacing
 
-The v6.16 explicit contract depends on real DOM annotations. Existing products also require `knowledge/guides/spacing-regression-protection-gate.md`: record visible **before** relationships, preserve normal gaps between independent modules and compare **after**. Without annotations, `verification/tools/audit_panel_spacing.mjs` can heuristically flag Grid/Flex Card/Panel zero gaps or large shrinkage. “More compact” is not permission for `row-gap:0`. A synthetic demo pass does not prove a real page passed; report areas the scanner cannot cover.
+The relationship contract below uses explicit DOM annotations. For inherited UI, follow `knowledge/guides/spacing-regression-protection-gate.md` for matched before/after measurements, heuristic fallback without annotations, and actual-product evidence. “More compact” is not permission for `row-gap:0`.
 
 ## Gate SR0 — Spatial Relationship Map before choosing numbers
 
@@ -87,7 +87,7 @@ Avoid un-gapped flex columns, `row-gap:0` with `column-gap:12px`, brittle `:last
 2. **Browser:** Candidate viewports may include 1280×720, 1440×900, 390×844 and 320px width, but actual supported user devices decide. Measure boundaries and watch for overlap/touching. When a two-column row stacks vertically, **the gap must not silently become zero**.
 3. **Rhythm:** Review peer consistency, section-vs-inside distinction and vertical spacing owned by the parent. Intentional connected regions may touch when declared in the contract.
 4. **Full page/scroll end:** Include first screen, below charts, last content item and clearance for fixed bars. Natural scrolling is not a bug. Global `overflow:hidden` cannot hide a defect.
-5. **Contract vs runtime geometry:** `verification/tools/validate_spacing_rhythm.py --repository` verifies general fixtures; `verification/tools/audit_spacing_rhythm.mjs --url ... --contract ...` audits explicitly marked regions. Only marked **real pages** with relevant contracts permit limited geometric conclusions. No scanner proves “premium art direction.” Synthetic `resources/data/spacing-rhythm-lab.html` and `tests/spacing_rhythm_browser_smoke.mjs` deliberately include touching failures.
+5. **Contract vs runtime geometry:** `verification/tools/validate_spacing_rhythm.py --repository` verifies general fixtures; `verification/tools/audit_spacing_rhythm.mjs --url ... --contract ...` audits explicitly marked regions. Only marked **real pages** with relevant contracts permit limited geometric conclusions. No scanner proves “premium art direction.” Synthetic `laboratory/diagnostics/spacing-rhythm-lab.html` and `tests/spacing_rhythm_browser_smoke.mjs` deliberately include touching failures.
 6. **Linked gates:** First ask `knowledge/guides/surface-architecture-gate.md` whether separate surfaces are appropriate; then `knowledge/guides/grid-alignment-and-viewport-safety.md` for row/column/scroll geometry, `knowledge/guides/perceptual-hierarchy-gate.md` for visual importance and `knowledge/guides/control-geometry-gate.md` to avoid squeezed actions.
 
 ## External principles and limits

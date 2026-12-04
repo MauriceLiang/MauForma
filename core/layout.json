@@ -12,7 +12,13 @@
     "resources": "resources/data",
     "examples": "laboratory/examples",
     "vendor": "resources/vendor",
-    "tools": "verification/tools"
+    "tools": "verification/tools",
+    "schemas": "resources/schemas",
+    "styles": "resources/styles",
+    "templates": "resources/templates",
+    "references": "resources/references",
+    "diagnostics": "laboratory/diagnostics",
+    "fixtures": "laboratory/fixtures"
   },
   "note": "Stable knowledge IDs remain unchanged; former root paths are not runtime dependencies."
 }

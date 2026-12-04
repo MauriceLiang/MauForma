@@ -1,4 +1,4 @@
-> v4 scope notice: MauForma's direct code rules apply to **Web frontends**. Historical SwiftUI/AppKit notes are transferable design semantics only, not instructions to install or generate native UI.
+> Web-only implementation: see [framework scope](framework-support-matrix.md#web-implementation-scope). Native examples convey design semantics, not native implementation authority.
 
 # Component-First — Components Before Business Pages
 
@@ -32,13 +32,11 @@ If one “Save” Button has radius 8px in settings, 12px in an edit dialog and 
 
 ## Primitive controls should reuse established libraries, not a new homemade Ui*
 
-Any page with complex controls must first follow `knowledge/guides/component-library-first-gate.md`: inventory installed packages and pick one compatible primary solution when needed, then **actually use it** for required Select, DropdownMenu, Button, Checkbox, Radio, Switch and Dialog. Showcases use real vendor components or mature headless primitives, **not** `div + click` to rebuild overlay, focus, ARIA, keyboard and selection logic.
-
-`UiButton`, `UiSelect` and `UiDialog` are business API/theme adapters, **not permission to reimplement accessible interaction engines**. Expressive visual character comes from tokens and shared components, not random page CSS. Native/custom specialist exceptions require a reason and real-route QA.
+The authoritative control-library selection, authority, reuse and native-exception requirements are in [Component Library First](component-library-first-gate.md). Apply them before designing the shared layer. This guide owns component architecture: `UiButton`, `UiSelect` and `UiDialog` expose stable business APIs and theme tokens without replacing mature interaction engines. Native/custom specialist exceptions remain subject to the canonical gate and real-route QA.
 
 ## Mandatory implementation gates
 
-1. **Inventory and choose a primary solution:** Enumerate required UI patterns, actual installed library/framework, and decide `reuse / wrap / implement / native-exception / defer`. If no mature solution exists, select and integrate one; do not handwrite first.
+1. **Consume the control implementation decision:** Apply the inventory, authority and selection procedure in [Component Library First](component-library-first-gate.md); carry its recorded strategy into component architecture.
 2. **Freeze tokens:** Establish typographic roles, semantic colors, density, radius, shadows and motion in one real shared token source.
 3. **Minimum needed set:** Build only required Button, Select, DropdownMenu, Input/Field, Checkbox, Dialog, Panel and Status with the chosen library/primitives. Stable props/events/slots API; no direct per-page `style` as the only variant control.
 4. **Gallery / QA:** Maintain a working component gallery/story for applicable normal, hover, focus, disabled, error and loading; use long Chinese/English, numbers and empty examples to test layout.
@@ -157,4 +155,4 @@ For cases and exceptions see [page-header-antipatterns.md](page-header-antipatte
 
 ## Desktop workbench components (v6.3)
 
-Where actual needs justify them, map or wrap `UiSidebar / UiRecentItem / UiTopbar / UiDataTable / UiTabs / UiSearch / UiSplitPane` from existing libraries. These have different roles; **do not force all object lists to look like the main active navigation Card**. QA covers hover, selected, focus-visible, disabled, long content, dark/light and collapsed separately. Never erase keyboard focus for “restraint.” See `knowledge/guides/sidebar-navigation-design.md`, `knowledge/guides/workspace-component-refinement.md` and `resources/data/sidebar-refinement-gallery.html`. These are design examples and contracts, **not production source to paste across frameworks**.
+Where actual needs justify them, map or wrap `UiSidebar / UiRecentItem / UiTopbar / UiDataTable / UiTabs / UiSearch / UiSplitPane` from existing libraries. These have different roles; **do not force all object lists to look like the main active navigation Card**. QA covers hover, selected, focus-visible, disabled, long content, dark/light and collapsed separately. Never erase keyboard focus for “restraint.” See `knowledge/guides/sidebar-navigation-design.md`, `knowledge/guides/workspace-component-refinement.md` and `laboratory/diagnostics/sidebar-refinement-gallery.html`. These are design examples and contracts, **not production source to paste across frameworks**.

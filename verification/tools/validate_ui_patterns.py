@@ -18,7 +18,7 @@ DOCS = (
     "verification/tools/audit_sidebar_indicator.mjs",
     "tests/sidebar_indicator_browser_smoke.mjs",
     "knowledge/guides/workspace-component-refinement.md",
-    "resources/data/sidebar-refinement-gallery.html",
+    "laboratory/diagnostics/sidebar-refinement-gallery.html",
     "tests/test_ui_patterns.py",
 )
 REQUIRED_ROLES = {
@@ -85,8 +85,8 @@ def validate(data: dict | None = None) -> list[str]:
         for term in ("aria-current", "focus-visible", "exception", "Recently opened", "selected", "sidebar-selection-indicator-gate.md"):
             if term not in text:
                 issues.append("Sidebar guide lacks semantic rule: " + term)
-    if (ROOT / "resources/data/sidebar-refinement-gallery.html").is_file():
-        gallery = (ROOT / "resources/data/sidebar-refinement-gallery.html").read_text(encoding="utf-8")
+    if (ROOT / "laboratory/diagnostics/sidebar-refinement-gallery.html").is_file():
+        gallery = (ROOT / "laboratory/diagnostics/sidebar-refinement-gallery.html").read_text(encoding="utf-8")
         for term in ("data-scheme", "aria-pressed", "aria-selected",
                      "prefers-reduced-motion", "data-select-group", "role=\"separator\""):
             if term not in gallery:

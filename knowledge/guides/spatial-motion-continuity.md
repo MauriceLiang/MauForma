@@ -6,7 +6,7 @@ For material route, detail drill-in/return, layout and theme changes, use with m
 
 Inspect actual routes, persistent layout, selected entity IDs and data scope, component ownership, async states, history, focus and scroll. For important transitions map both directions from real source and captures. Equal names, icons, colors or indexes do not establish identity.
 
-Create a compact visual continuity graph using resources/data/continuity-graph.example.json and verification/tools/validate_continuity_graph.py. Record concrete endpoints (selector, stable semantic identity and coordinate space), relationship, treatment and reason for meaningful subjects/actions, not every DOM node. If a route has no legitimate reverse (e.g. an expired flow), record reverseNotApplicableReason rather than invent navigation. Unique entity/scope/role/instance identity on both sides is required for shared elements. Missing/offscreen/virtualized source or direct navigation falls back, never invents a ghost.
+Create a compact visual continuity graph using laboratory/fixtures/continuity-graph.example.json and verification/tools/validate_continuity_graph.py. Record concrete endpoints (selector, stable semantic identity and coordinate space), relationship, treatment and reason for meaningful subjects/actions, not every DOM node. If a route has no legitimate reverse (e.g. an expired flow), record reverseNotApplicableReason rather than invent navigation. Unique entity/scope/role/instance identity on both sides is required for shared elements. Missing/offscreen/virtualized source or direct navigation falls back, never invents a ghost.
 
 | Relation | Treatment | Reject |
 |---|---|---|

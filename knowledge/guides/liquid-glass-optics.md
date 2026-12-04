@@ -93,7 +93,7 @@ Official support and issues:
 1. Does the actual product benefit from ordinary translucent/frosted material, or specifically authorized optical glass? Choose either where appropriate; no default skin. If optical authorization is absent, retain a readable ordinary material (solid or translucent).
 2. Does the component's role, size and backdrop texture support useful refraction? Skip heavy processing for flat backgrounds and dense data screens.
 3. Does the established library expose surface/theme slots? Use them without recreating interaction behavior.
-4. Is there a **readable ordinary-material fallback**, target browser evidence and a performance budget? If not, implement **only A**.
+4. Is there a **readable ordinary-material fallback**, target browser evidence and a performance budget? If any is missing, ship the ordinary solid or frosted material described in path C. Enable the optical path once these conditions are met.
 5. Can actual refraction be compared on/off on an identical backdrop, with readable content and measured costs? Inspect transmission, refraction, specular highlights and elevation independently in the actual engine; compare actual controls, captured pixels or isolated render passes without recreating a separate imitation. Inspect tint, softness, geometry and rim separately.
 
 The only optical implementation reference is the pinned Glisse source and its runnable local showcase at laboratory/examples/glisse-showcase/README.md. Verify actual pixel displacement, rim shape and foreground readability in the target browser.

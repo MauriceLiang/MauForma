@@ -6,7 +6,7 @@ import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {auditPanelSpacing} from '../verification/tools/audit_panel_spacing.mjs';
 const here=path.dirname(fileURLToPath(import.meta.url));
-const url=pathToFileURL(path.join(here,'../resources/data/spacing-rhythm-lab.html')).href;
+const url=pathToFileURL(path.join(here,'../laboratory/diagnostics/spacing-rhythm-lab.html')).href;
 
 async function run(){
  const browser=await chromium.launch({headless:true});

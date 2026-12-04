@@ -144,7 +144,7 @@ Allow custom ideas, “use the recommended choice” and “you decide.” The l
 
 ### Step 5 — Record choices without inventing consent
 
-Produce a short design-confirmation summary including purpose, audience, actual assets, chosen direction, **per-page** density, focal subject, color and motion baseline, tradeoffs and unresolved issues. Record in the user's project using resources/data/design-brief.schema.json. The original allowed source values are **confirmed / delegated / inherited / unresolved**. The Agent's suggestion alone **must not become confirmed**; “proposed” is an internal option, not an authorized final selection.
+Produce a short design-confirmation summary including purpose, audience, actual assets, chosen direction, **per-page** density, focal subject, color and motion baseline, tradeoffs and unresolved issues. Record in the user's project using resources/schemas/design-brief.schema.json. The original allowed source values are **confirmed / delegated / inherited / unresolved**. The Agent's suggestion alone **must not become confirmed**; “proposed” is an internal option, not an authorized final selection.
 
 The downstream sequence is content reconnaissance → real option selection → visual hierarchy/composition → unified Tokens → component/state showcase → business pages → motion and actual browser acceptance. A large airy brand homepage can coexist with a compact catalog and productive operations page without imposing one template across all pages.
 
@@ -190,7 +190,7 @@ After purpose/content/task discovery, sketch content priority and grayscale comp
 
 ### v6.6 — User color authority remains separate
 
-Do **not** default SaaS Sidebars to navy or gray-green. Read the approved palette across Main/Topbar. An explicit user color name or HEX must be used **as given without re-asking**. Otherwise compare **2–3 whole-page Sidebar + Main color systems**, not three isolated Sidebar swatches. An explicit “choose the colors” permits delegated choice; freedom on layout **does not grant color-change authority**, and previously confirmed HEX cannot be quietly overwritten. See knowledge/guides/sidebar-color-discovery.md and resources/data/sidebar-color-decision.schema.json.
+Do **not** default SaaS Sidebars to navy or gray-green. Read the approved palette across Main/Topbar. An explicit user color name or HEX must be used **as given without re-asking**. Otherwise compare **2–3 whole-page Sidebar + Main color systems**, not three isolated Sidebar swatches. An explicit “choose the colors” permits delegated choice; freedom on layout **does not grant color-change authority**, and previously confirmed HEX cannot be quietly overwritten. See knowledge/guides/sidebar-color-discovery.md and resources/schemas/sidebar-color-decision.schema.json.
 
 ### v6.7 — Decide navigation architecture by tasks before placement
 

@@ -1,4 +1,4 @@
-> v4 scope notice: MauForma directly targets **Web frontends**. A few historical SwiftUI/AppKit items transfer only design semantics; they do not instruct the Agent to install or generate native UI code.
+> Web-only implementation: see [framework scope](framework-support-matrix.md#web-implementation-scope). Native examples convey design semantics, not native implementation authority.
 
 # Theme Design — Creative Freedom With Coherent Roles
 
@@ -76,4 +76,4 @@ See two **non-mandatory** light/dark examples at `resources/data/sidebar-palette
 
 For new projects or major redesigns, first inspect `knowledge/guides/sidebar-color-discovery.md`, existing user color decisions, brand and the **actual main-content background**. Preview Sidebar, Topbar, Main, Panel and Chart **together**. The sidebar may be materially darker or lighter with a justified hierarchy, but `--sidebar-primary` must not silently replace a global brand accent without authorization. Keep a user-specified HEX exactly; when contrast fails, first adjust surrounding text/surfaces and discuss necessary design decisions.
 
-Old `resources/data/sidebar-palette-examples.json` shows state relationships; it is **not permission for Agent-default blue-gray sidebars**. `resources/data/sidebar-color-directions.json` includes five original full-page directions, but usually present 2–3 relevant options. Actual approval/provenance follows `resources/data/sidebar-color-decision.schema.json`; `pending` is **not** approved.
+Old `resources/data/sidebar-palette-examples.json` shows state relationships; it is **not permission for Agent-default blue-gray sidebars**. `resources/data/sidebar-color-directions.json` includes five original full-page directions, but usually present 2–3 relevant options. Actual approval/provenance follows `resources/schemas/sidebar-color-decision.schema.json`; `pending` is **not** approved.

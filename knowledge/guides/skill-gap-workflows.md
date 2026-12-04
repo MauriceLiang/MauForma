@@ -46,7 +46,7 @@ python3 verification/tools/check_design_drift.py --root ./target-project --stric
 
 ```bash
 node verification/tools/motion_rehearsal.mjs --url http://localhost:3000 \
-  --scenario resources/data/motion-rehearsal-scenario.example.json --out ./artifacts/motion --video
+  --scenario laboratory/fixtures/motion-rehearsal-scenario.example.json --out ./artifacts/motion --video
 ```
 
 Start rAF and pointerdown/pointerup sampling **before clicking**; collect screenshots and emit possible `possible-position-jump`, `possible-anchor-drift` and `screenshot-sampling-gap` candidates. Use each step's `contact-sheet.html` for quick review; `--video` supplies optional normal-speed playback evidence. Screenshot and sample clocks differ, and system scheduling affects results.
@@ -66,9 +66,9 @@ Default to supported UI source files; no global hooks installed. An exception JS
 
 ```bash
 python3 verification/tools/preview_design_variants.py \
-  --input resources/data/design-variant-options.example.json --output ./artifacts/options.html
+  --input laboratory/fixtures/design-variant-options.example.json --output ./artifacts/options.html
 # Only record selection when user has chosen; source remains unchanged
-python3 verification/tools/preview_design_variants.py --input resources/data/design-variant-options.example.json \
+python3 verification/tools/preview_design_variants.py --input laboratory/fixtures/design-variant-options.example.json \
   --output ./artifacts/options.html --choose calm --decision ./target-project/design-system/features/header/selected-variant.json
 python3 verification/tools/feature_design_flow.py --project-root ./target-project --feature header --action init
 python3 verification/tools/feature_design_flow.py --project-root ./target-project --feature header --action init --apply

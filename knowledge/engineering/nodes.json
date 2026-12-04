@@ -414,7 +414,7 @@
       "type": "diagnostic",
       "domain": "engineering",
       "title": "preview.template.html",
-      "path": "resources/data/preview.template.html",
+      "path": "resources/templates/preview.template.html",
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}

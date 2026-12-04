@@ -1,29 +1,54 @@
-# Glisse — optional high-fidelity optical material and component reference
+# Glisse components in React
 
-Source: [0kzh/glisse](https://github.com/0kzh/glisse), MIT, Copyright (c) 2026 Kelvin Zhang. The local `resources/vendor/glisse/` is based on revision `91ea5e93786588b57c952ba28add1a4192caecc0` (package 1.0.2). `resources/vendor/glisse/UPSTREAM.json` records the upstream blob hashes and the three intentional local patches; `verification/tools/validate_glisse_vendor.py` checks both. This is a third-party Apple-inspired React library, not Apple source or a new mandatory Skill. No proprietary Apple imagery or other media is bundled.
+## Adoption and state
 
-## Choice before adoption
+Use the package version already chosen by the target project. For a new optical treatment, establish its role and authority using [the optics guide](liquid-glass-optics.md). An existing Glisse control can be inspected and repaired within the scope of the request. For Vue, Svelte and other stacks, preserve the framework's controls and consult the optics guide if the material itself needs work.
 
-Use only when optical glass is explicitly requested or inherited from a confirmed brief, and the actual background and product role warrant it. Do not apply it as a global skin. Retain Component Library First, existing functional controls, semantic tokens, accessibility, permission and performance constraints. Inspect [liquid-glass-optics.md](liquid-glass-optics.md) first for the decision. If the target is React and a library choice is open or confirmed, the installed Glisse package or reviewed local source may be appropriate; check the installed version and React peers. Do not silently add a dependency or replace a mature component system. Vue, Svelte, Angular, Solid and vanilla should learn the optical model and adapt native/component-library extension points, not import React to render a button. Keep normal business state, portal, focus and event ownership.
+Import public components from `glisse`. The [export list](../../resources/vendor/glisse/src/index.ts) identifies available parts. The [component reference](../../resources/vendor/glisse/docs/components.md) documents each prop. The [local inventory](../../resources/vendor/glisse/UPSTREAM.json) pins MIT Glisse 1.0.2 and records MauForma's segment geometry and menu patches. The lab imports that local tree. Check the project's resolved package before relying on a local fix.
 
-## Complete local source and selective reading
+Keep one owner for each editable value. Glisse passes the new value directly to `onValueChange`, `onCheckedChange` or `onOpenChange`. Use the matching `defaultValue`, `defaultChecked` or `defaultOpen` for uncontrolled behavior. Give icon buttons, fields, groups and overlays an accessible name in the product's language. For detailed exceptions see the [composition rules](../../resources/vendor/glisse/docs/rules/composition.md) and [accessibility rules](../../resources/vendor/glisse/docs/rules/accessibility.md).
 
-- `resources/vendor/glisse/src/index.ts` is the complete public export surface. `resources/vendor/glisse/docs/components.md` documents the APIs. Read a relevant section and corresponding component, not the entire vendor tree.
-- Basic controls: Button, Checkbox, Input, SearchField, Switch, Slider, Stepper, RadioGroup, Select, Combobox; feedback: Progress, Spinner.
-- Navigation and layout: SegmentedControl, TabBar, Toolbar, Sidebar, ScrollArea; overlays: Menu, ContextMenu, Dialog, Modal, Sheet; optical surface: Glass. All 23 families are available, including exported subcomponents and types.
-- `resources/vendor/glisse/docs/theming.md`: tint, blur, bend, bevel depth, dispersion, zoom, rim shine, corners, semantic colors and global refraction switch. `docs/rules/` under the vendor root contains upstream glass, composition, styling and accessibility guidance. Read as upstream reference, not as authority over MauForma.
-- `src/internal/optics.ts` (relative to vendor root): sample actual marked image/video/canvas textures, rounded geometry, non-linear pull, weighted RGB sampling, directional narrow rim, tint, shared source cache.
-- `src/internal/lens.ts`, `refraction.ts`, `drawn.ts`: geometry, displacement maps, live backdrop capability, explicitly marked content and fallback. No assumption that WebGL reads arbitrary DOM pixels.
-- `src/internal/press.ts`, `spring.ts`, `segments.tsx`: reference for future motion work; this integration does not change MauForma's general motion implementation.
+## Choice and navigation
 
-## Practical optical recipe
+Use `SegmentedControl` for mutually exclusive values and `TabBar` for destinations. Both take an `items` array with stable values. Connect navigation to the actual router. Check that the lens aligns with the selected label at the first and last positions after resizing its parent. The lab's local segment patch matters when flex or grid stretches the bar. Use `RadioGroup` for visible alternatives, `Select` for a compact native list and `Combobox` for filtered choices. A combobox distinguishes the selected value (`onValueChange`, including null) from typed text (`onInputValueChange`). Preserve native list behavior on the target platform.
 
-Use a real scene (media, map, scrolling content), a unique material surface and an explicitly sampleable backdrop. For Glisse, put `data-glisse-backdrop` on actual same-origin or CORS-readable media/container in the supported relationship. Clear uses less frosting, Regular more; the actual foreground must remain legible. Let refraction communicate curvature; no thick white outlines, thick inner bevels, broad glossy gradients or stacked glass controls. Use low-amplitude color dispersion selectively. Keep shadows soft, foreground DOM crisp, and avoid decorative lens around every metric. A flat background cannot demonstrate refraction.
+For a sidebar, place `Sidebar` and `SidebarInset` inside `SidebarProvider`. Keep the selected destination on `Sidebar` and expansion on the provider. Follow the [Sidebar part hierarchy](../../resources/vendor/glisse/docs/components.md#sidebar).
 
-The upstream implementation chooses multiple paths: marked readable media can use an optical texture renderer, Chromium can use a live backdrop SVG path, and unsupported/unreadable inputs use a frost/rim or solid fallback. This is not universal arbitrary-DOM refraction. Verify target Safari, Chromium and Firefox separately; check CORS, motion/contrast/transparency preferences, resize, scrolling, overlays, context loss and hidden state. Render work only where needed. Do not claim Apple-identical rendering.
+## Menus and overlays
 
-## Verification
+`Menu` supplies the “more” trigger and opens beside it. Supply `items` with `onSelect`. Choose logical alignment to suit the trigger. Keep the popup clear of clipping ancestors and open it near both viewport edges to check the final item and keyboard focus. `ContextMenu` attaches to the subject of a right-click or long press. Use `Dialog` for a question and `Modal` for an editing panel.
 
-Run the curated local preview at [laboratory/examples/glisse-showcase/README.md](../../laboratory/examples/glisse-showcase/README.md), which imports the actual pinned source and requires only optional local React/Vite dependencies. Use calibration lines and original scene, matched on/off, Clear/Regular, circle/rounded rectangle, light/dark, meaningful labels, small/large viewport. A build, a canvas or a screenshot count is not a fidelity pass. Inspect actual edge displacement, center transmission, corner geometry, narrow highlights, subtle dispersion, fallback and text contrast. Test click, keyboard, drag, focus, overlay dismissal and real state independently. On unsupported paths label the result accurately. Compare normal-speed interaction and resource usage on target hardware. Independent human visual approval remains required.
+For a bottom sheet, a regular `Button` opens the same state that `Sheet` updates when dismissed. Keep a named close path and return focus to the trigger. Hook the primary action to the real operation.
 
-`python3 verification/tools/validate_glisse_vendor.py` verifies the exact source blob inventory and MIT license. This validates provenance, not aesthetics. The Glisse preview is the optical reference. Unsupported paths must use ordinary readable material rather than an imitation of optical glass.
+```tsx
+const [open, setOpen] = useState(false);
+return <>
+  <Button onClick={() => setOpen(true)}>Share album</Button>
+  <Sheet title="Share album" open={open} onOpenChange={setOpen}>
+    <label>Allow comments <Switch defaultChecked /></label>
+    <Button onClick={() => setOpen(false)}>Done</Button>
+  </Sheet>
+</>;
+```
+
+## Scrolling under a toolbar
+
+Place `Toolbar` over the top of a relatively positioned, height-constrained container. Make `ScrollArea` its sibling. Give both the same bar depth, accounting for the toolbar's padding. Content starts below the bar and softens across its full depth as it passes underneath. Omitting `bar` requests the small edge effect. Keep toolbar controls readable and allow the last item to scroll into view.
+
+```tsx
+<div style={{ position: "relative", display: "flex", flexDirection: "column", height: 320 }}>
+  <Toolbar aria-label="Notes" items={[<ToolbarTitle title="Notes" />]}
+    style={{ position: "absolute", inset: "0 0 auto", height: 56, zIndex: 1 }} />
+  <ScrollArea bar={56}>{rows}</ScrollArea>
+</div>
+```
+
+## Fields, actions and feedback
+
+Use `Input` or `SearchField` for text, `Slider` for a range and `Stepper` for increments. A `Switch` changes a setting immediately and a `Checkbox` marks an option. Preserve the field's label, value and submission semantics. Use `Button` for actions, including icon, filled, loading and destructive variants. Use `Progress` for an amount (`value={0.4}` with the default maximum means 40%) and `Spinner` for activity of unknown duration.
+
+## Material and theme
+
+`Glass` supplies a surface where there is no existing component for the task. Glisse controls already render their own glass. Anchor the shape with its border radius. Where optical sampling is needed, mark the supported actual backdrop with `data-glisse-backdrop` and compare readable same-origin or CORS-enabled media with refraction on and off. Select regular or clear against the actual background. See the [optical implementation and fallback paths](liquid-glass-optics.md).
+
+Use semantic foreground, background and accent tokens. The lab uses neutral charcoal surfaces for its dark region. Follow the product palette and set `data-theme` on a common ancestor such as the document root so menus and overlays share the theme. Check foreground contrast, keyboard focus and reduced motion in the working product. The [theme reference](../../resources/vendor/glisse/docs/theming.md) lists supported variables. The [interactive catalog](../../laboratory/examples/glisse-showcase/README.md) provides local examples of all 23 families.

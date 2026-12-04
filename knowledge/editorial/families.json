@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "families": [
+    {
+      "id": "component-strategy",
+      "members": [
+        {
+          "guide": "guide.component-library-first-gate",
+          "role": "authority and accessible control library selection"
+        },
+        {
+          "guide": "guide.component-first",
+          "role": "shared component architecture, API ownership and composition"
+        },
+        {
+          "guide": "guide.component-consistency-and-selection-gate",
+          "role": "same-role consistency, actual open-state and native-popup evidence"
+        }
+      ]
+    },
+    {
+      "id": "heading-and-copy",
+      "members": [
+        {
+          "guide": "guide.title-prefix-role-gate",
+          "role": "all heading levels, structural classification and H-S acceptance"
+        },
+        {
+          "guide": "guide.semantic-copy-hygiene",
+          "role": "general information necessity and ownership beyond title prefixes"
+        },
+        {
+          "guide": "guide.page-header-antipatterns",
+          "role": "operational H1 H0 and case library"
+        }
+      ]
+    },
+    {
+      "id": "spatial-rhythm",
+      "members": [
+        {
+          "guide": "guide.semantic-spacing-rhythm-gate",
+          "role": "classify spatial relationships and choose semantic gaps"
+        },
+        {
+          "guide": "guide.spacing-regression-protection-gate",
+          "role": "matched before/after preservation of valid existing gaps"
+        },
+        {
+          "guide": "guide.proactive-visual-defect-discovery-gate",
+          "role": "baseline-free diagnosis of inherited visual defects"
+        }
+      ]
+    },
+    {
+      "id": "motion",
+      "members": [
+        {
+          "guide": "guide.motion-governance",
+          "role": "purpose, timing heuristics, performance and accessibility"
+        },
+        {
+          "guide": "guide.motion-and-interaction",
+          "role": "reference navigation, context intensity and portable token example"
+        },
+        {
+          "guide": "guide.motion-craft-and-continuity",
+          "role": "storyboard, state continuity, layering and repair"
+        },
+        {
+          "guide": "guide.motion-rehearsal-and-evidence",
+          "role": "sampling and evidence collection"
+        },
+        {
+          "guide": "guide.component-motion-choreography-gate",
+          "role": "actual local operated-component inventory and interaction contracts"
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "members": [
+        {
+          "guide": "guide.visual-qa",
+          "role": "optional task-specific checklist, not independent design authority"
+        },
+        {
+          "guide": "guide.browser-qa-protocol",
+          "role": "browser procedure and report evidence"
+        },
+        {
+          "guide": "guide.page-design-review-gate",
+          "role": "actual whole-page acceptance"
+        },
+        {
+          "guide": "guide.ui-review-rubric",
+          "role": "qualitative review dimensions"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "optical-adoption",
+      "decision": "revise",
+      "owner": "guide.semantic-boundaries.en",
+      "reason": "Ordinary frosting follows the chosen palette. Experimental optics can be requested, inherited from an approved design or specifically delegated. The QA checklist accepts each basis.",
+      "preserved_exception": "An existing React control can be repaired in scope. Permission to sample or replace UI in another stack still depends on the actual task.",
+      "sources": [
+        {
+          "guide": "guide.semantic-boundaries.en",
+          "section": "s-b05-optional-visual-effects",
+          "fingerprint": "0cd4c1cc0413c56eef1362070f401f24885a9992003202bbd399bb900299c21c"
+        },
+        {
+          "guide": "guide.semantic-boundaries.zh-CN",
+          "section": "s-b05-optional-visual-effects-可选视觉特效",
+          "fingerprint": "78149b17d4882e931c2cc8f591c6ff92e6acd6626692444d58c51f93678ffdc9"
+        },
+        {
+          "guide": "guide.glisse-component-reference",
+          "section": "s-adoption-and-state",
+          "fingerprint": "129abca9724569fba17151d3d9a570418df691b6506646d0b31c440cf0125752"
+        },
+        {
+          "guide": "guide.visual-qa",
+          "section": "s-liquid-glass-optional-material-qa",
+          "fingerprint": "0033d9b8caf7f8c5fae6197ab09c5fad7d8c905d04b49ad62ad627e579e0e276"
+        }
+      ]
+    },
+    {
+      "id": "optical-fallback",
+      "decision": "revise",
+      "owner": "guide.liquid-glass-optics",
+      "reason": "When sampling, browser evidence or performance conditions are missing, follow the ordinary-material fallback. The obsolete reference to path A pointed to the sampled renderer.",
+      "preserved_exception": "Match on/off captures to the actual renderer. Both marked media and a supported live backdrop can provide displacement.",
+      "sources": [
+        {
+          "guide": "guide.liquid-glass-optics",
+          "section": "s-2-implementation-paths-actual-optics-first/c-compatibility-ordinary-material-not-fake-optical-glass",
+          "fingerprint": "69d56bad384a687db288f97da750f5730a92117342d24ba652ebcaeea538bcc9"
+        },
+        {
+          "guide": "guide.liquid-glass-optics",
+          "section": "s-5-accessibility-performance-safety-and-initial-acceptance/gate-should-glass-be-enabled-at-all",
+          "fingerprint": "08b4716889f0c89f1724dbcd32992ef5be59d8f57a660af48f12137758d28a23"
+        },
+        {
+          "guide": "guide.visual-qa",
+          "section": "s-liquid-glass-optional-material-qa",
+          "fingerprint": "0033d9b8caf7f8c5fae6197ab09c5fad7d8c905d04b49ad62ad627e579e0e276"
+        }
+      ]
+    },
+    {
+      "id": "card-ownership",
+      "decision": "keep",
+      "owner": "guide.layout-archetype-selection",
+      "reason": "Choose a layout from the task and data. The surface guide then evaluates the need for a boundary on each independent region.",
+      "preserved_exception": "Independent cards can suit a gallery or a distinct action. A repeated, comparable collection can remain an open list.",
+      "sources": [
+        {
+          "guide": "guide.layout-archetype-selection",
+          "section": "s-2-card-decision-content-independence-is-necessary-but-not-sufficient",
+          "fingerprint": "6c5ca069bcbf2ce3511b96fce3d2bc7e2a2f4490d1f0ea7a7dc614b0f6628523"
+        },
+        {
+          "guide": "guide.surface-architecture-gate",
+          "section": "s-2-surface-value-test-avoid-drawing-a-box-means-designing",
+          "fingerprint": "a78d03ebe499a884376ff99b52ea762377d8aa27159fd701e1c9e32dbb96b44a"
+        }
+      ]
+    },
+    {
+      "id": "spacing-preservation",
+      "decision": "keep",
+      "owner": "guide.semantic-spacing-rhythm-gate",
+      "reason": "Classify the spatial relationship before deciding whether to preserve or repair an inherited gap. Match before/after geometry when protecting a valid baseline.",
+      "preserved_exception": "Intentionally connected tab/panel and table header/row pairs can have zero gap. An accidental collision in the baseline can be repaired.",
+      "sources": [
+        {
+          "guide": "guide.semantic-spacing-rhythm-gate",
+          "section": "s-gate-sr0-spatial-relationship-map-before-choosing-numbers",
+          "fingerprint": "7c4e9f8a69eb1d1ccabdfba95fc708474d95d61c0a40397dcc90ab003edba34c"
+        },
+        {
+          "guide": "guide.spacing-regression-protection-gate",
+          "section": "s-v6-20-protect-only-good-inherited-gaps-never-an-already-broken-baseline",
+          "fingerprint": "47e74fe2c975287b8cd00bc875eedac18bb6852b03a806a5d405e91f54201ef2"
+        },
+        {
+          "guide": "guide.whitespace-and-surface-composition",
+          "section": "s-v6-19-preserve-by-default",
+          "fingerprint": "5678cc636b7b7f834a80c9d8b07fba89e86beba5398cc7e7ddb3026d19225929"
+        }
+      ]
+    }
+  ]
+}
