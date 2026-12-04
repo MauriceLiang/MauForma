@@ -5,6 +5,7 @@ This script checks declarative plans. It does NOT inspect live geometry.
 Use scripts/audit_rendered_layout.mjs with the target application's browser to do that.
 """
 from __future__ import annotations
+from graph_discovery import discoverable
 import argparse
 import json
 from pathlib import Path
@@ -138,7 +139,7 @@ def validate_repository():
     try:skill=(ROOT/"SKILL.md").read_text("utf-8")
     except OSError:skill=""
     for s in ("grid-alignment-and-viewport-safety.md","validate_layout_integrity.py","audit_rendered_layout.mjs"):
-        if s not in skill:errors.append("SKILL.md lacks v6.9 route: "+s)
+        if not discoverable(s, ROOT):errors.append("SKILL.md lacks v6.9 route: "+s)
     return errors
 
 

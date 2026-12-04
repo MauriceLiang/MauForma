@@ -5,6 +5,7 @@ This catches declared policy violations and image media accidentally placed in N
 example directories. It cannot prove that a page contains no sensitive semantics.
 """
 from __future__ import annotations
+from graph_discovery import discoverable
 import argparse
 import json
 import re
@@ -92,7 +93,7 @@ def validate_repository()->list[str]:
     if issues:return issues
     skill=(ROOT/"SKILL.md").read_text("utf-8")
     for needle in ("design-reference-learning-gate.md","clean-enterprise-design.md","validate_design_reference.py"):
-        if needle not in skill:issues.append("Main Skill missing reference learning route: "+needle)
+        if not discoverable(needle, ROOT):issues.append("Main Skill missing reference learning route: "+needle)
     try:issues.extend(validate_catalog(json.loads(CATALOG.read_text("utf-8")),all_modes=True))
     except (OSError,ValueError) as e:issues.append(str(e))
     issues.extend(validate_public_example_files())

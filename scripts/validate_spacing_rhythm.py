@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate semantic spacing design decisions; no aesthetic/geometry verdict."""
 from __future__ import annotations
+from graph_discovery import discoverable
 import argparse
 import json
 from pathlib import Path
@@ -73,7 +74,7 @@ def validate_repository()->list[str]:
     if issues:return issues
     skill=(ROOT/"SKILL.md").read_text("utf-8")
     for name in ("semantic-spacing-rhythm-gate.md","validate_spacing_rhythm.py","audit_spacing_rhythm.mjs","spacing-regression-protection-gate.md","audit_panel_spacing.mjs"):
-        if name not in skill:issues.append(f"SKILL.md missing spacing gate route: {name}")
+        if not discoverable(name, ROOT):issues.append(f"SKILL.md missing spacing gate route: {name}")
     try:issues.extend(validate_plan(json.loads(SAMPLE.read_text("utf-8")),require_modes=True))
     except (OSError,ValueError) as e:issues.append(str(e))
     return issues

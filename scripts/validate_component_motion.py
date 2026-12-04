@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate component motion plans, not actual animation quality."""
 from __future__ import annotations
+from graph_discovery import discoverable
 import argparse
 import json
 from pathlib import Path
@@ -82,7 +83,7 @@ def validate_repository()->list[str]:
     if issues:return issues
     skill=(ROOT/"SKILL.md").read_text("utf-8")
     for link in ("component-motion-choreography-gate.md","validate_component_motion.py"):
-        if link not in skill:issues.append("Missing main Skill route: "+link)
+        if not discoverable(link, ROOT):issues.append("Missing main Skill route: "+link)
     try:issues.extend(validate_plan(json.loads(SAMPLE.read_text("utf-8")),require_modes=True))
     except (OSError,ValueError) as e:issues.append(str(e))
     return issues

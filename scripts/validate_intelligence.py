@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate original MauForma style knowledge, provenance and required task routes."""
 from __future__ import annotations
+from graph_discovery import discoverable
 import json
 from pathlib import Path
 
@@ -176,7 +177,7 @@ def validate() -> list[str]:
         errors.append(f"Task center run monitoring validation unavailable: {exc}")
     skill = (ROOT / "SKILL.md").read_text("utf-8")
     for needed in ("search_design_knowledge.py", "art-direction-critique.md", "browser-qa-protocol.md", "project-design-hierarchy.md", "search_design_cases.py", "external-design-case-library.md", "search_visual_tech.py", "visual-tech-selection-12.md"):
-        if needed not in skill:
+        if not discoverable(needed, ROOT):
             errors.append(f"SKILL.md missing task route: {needed}")
     return errors
 

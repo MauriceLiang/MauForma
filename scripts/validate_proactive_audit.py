@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check that a vague UI optimization prompt routes to defect-first assessment."""
 from __future__ import annotations
+from graph_discovery import discoverable
 import argparse,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -48,7 +49,7 @@ def validate_repo():
  if missing:return missing
  s=(ROOT/"SKILL.md").read_text("utf-8")
  for needle in ("proactive-visual-defect-discovery-gate.md","audit_existing_visual_defects.mjs","validate_proactive_audit.py"):
-  if needle not in s:missing.append("SKILL.md missing proactive audit link: "+needle)
+  if not discoverable(needle, ROOT):missing.append("SKILL.md missing proactive audit link: "+needle)
  try:missing.extend(validate(json.loads(FILE.read_text("utf-8")),require_all=True))
  except (OSError,ValueError) as err:missing.append(str(err))
  return missing

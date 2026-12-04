@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate generic visual priority plans. Static intent contract, NOT aesthetic or WCAG proof."""
 from __future__ import annotations
+from graph_discovery import discoverable
 import argparse
 import json
 from pathlib import Path
@@ -102,7 +103,7 @@ def validate_repository() -> list[str]:
         return errors
     skill = (ROOT / "SKILL.md").read_text("utf-8")
     for needed in ("perceptual-hierarchy-gate.md", "component-craft-gate.md", "validate_visual_priority.py"):
-        if needed not in skill:
+        if not discoverable(needed, ROOT):
             errors.append(f"SKILL.md lacks mandatory generic gate route: {needed}")
     return errors + validate_plan(json.loads(EXAMPLE.read_text("utf-8")), all_modes=True)
 

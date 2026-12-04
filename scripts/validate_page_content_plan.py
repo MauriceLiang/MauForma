@@ -6,6 +6,7 @@ and honest screenshot evidence. Does not judge aesthetics or prescribe whitespac
 pixel quotas, and never rewrites UI code.
 """
 from __future__ import annotations
+from graph_discovery import discoverable
 
 import argparse
 import json
@@ -178,7 +179,7 @@ def validate_repository() -> list[str]:
     skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
     for key in ("page-density-and-content-priority.md", "whitespace-and-surface-composition.md",
                 "validate_page_content_plan.py"):
-        if key not in skill:
+        if not discoverable(key, ROOT):
             errors.append("SKILL.md lacks content density routing: " + key)
     return errors
 

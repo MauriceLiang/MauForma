@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate motion decision provenance and experience coverage, NOT visual quality."""
 from __future__ import annotations
+from graph_discovery import discoverable
 import argparse
 import json
 from pathlib import Path
@@ -88,7 +89,7 @@ def validate_repository()->list[str]:
     if issues:return issues
     skill=(ROOT/"SKILL.md").read_text("utf-8")
     for name in ("motion-consent-experience-gate.md","validate_motion_decision.py"):
-        if name not in skill:issues.append("SKILL.md lacks mandatory motion route: "+name)
+        if not discoverable(name, ROOT):issues.append("SKILL.md lacks mandatory motion route: "+name)
     try:issues.extend(validate_plan(json.loads(EXAMPLE.read_text("utf-8")),require_modes=True))
     except (ValueError,OSError) as e:issues.append(str(e))
     return issues

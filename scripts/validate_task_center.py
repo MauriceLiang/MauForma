@@ -5,6 +5,7 @@ Static contract validation only. Real UI actions, server status, permissions,
 and browser scroll reachability require actual E2E/integration testing.
 """
 from __future__ import annotations
+from graph_discovery import discoverable
 import argparse
 import json
 from datetime import datetime
@@ -172,7 +173,7 @@ def validate_repository():
     try:skill=(ROOT/"SKILL.md").read_text("utf-8")
     except OSError:skill=""
     for name in ("task-center-run-monitor-design.md","validate_task_center.py","task-center-layout-lab.html"):
-        if name not in skill:issues.append("SKILL.md needs run-monitor routing: "+name)
+        if not discoverable(name, ROOT):issues.append("SKILL.md needs run-monitor routing: "+name)
     return issues
 
 
