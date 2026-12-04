@@ -23,7 +23,7 @@ def compile_graph(root=ROOT):
             raise ValueError("Unknown node schema: "+str(source))
         for n in record["nodes"]:
             key=n["id"]
-            if not re.fullmatch(r"[a-z0-9]+(?:[.-][a-z0-9]+)+",key) or key in nodes:
+            if not re.fullmatch(r"[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)+",key) or key in nodes:
                 raise ValueError("Invalid or duplicate node ID: "+key)
             if n["type"] not in TYPES or n["domain"]!=source.parent.name or not n.get("title") or not n.get("maturity"):
                 raise ValueError("Invalid node metadata: "+key)
@@ -121,17 +121,18 @@ def retrieve(graph,task):
             (candidates if compatible(n,task) else blocked).append(key)
         if n["type"] not in {"policy","principle","rule"}:continue
         scope=n["scope"]
-        if (scope=="global" or scope=="ui" and task["ui"] or scope=="broad" and task["broad"] or scope=="conditional" and signals.intersection(n.get("signals",[])) or scope=="capability" and set(task["selected"]).intersection(n.get("capabilities",[]))):
+        if (scope=="global" or scope=="ui" and task["ui"] or scope=="broad" and task["broad"] or scope=="conditional" and (signals.intersection(n.get("signals",[])) or set(task["selected"]).intersection(n.get("capabilities",[]))) or scope=="capability" and set(task["selected"]).intersection(n.get("capabilities",[]))):
             active.append(key)
     selected=task["selected"]
     for key in selected:
         if key not in candidates:
             raise ValueError("Capability must be compatible, authorized and confirmed: "+key)
+    selected_topics={s for key in selected for s in nodes[key].get("signals",[])}
     topics=[]
     for signal in task["signals"]:
         n=nodes["topic."+signal]
-        if compatible(n,task):topics.append(n["id"])
-        else:blocked.append(n["id"])
+        if not compatible(n,task):blocked.append(n["id"])
+        elif not n.get("permission") or signal in selected_topics:topics.append(n["id"])
     obligations=[]
     repo_checks=[]
     for key in [*active,*topics,*selected]:
