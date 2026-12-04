@@ -10,12 +10,13 @@ def render_map(graph,domain):
     nodes=graph["nodes"]
     chosen=[n for n in nodes.values() if n["domain"]==domain]
     if not chosen:raise ValueError("Unknown domain")
+    slug=lambda key:key.replace(".","-").replace("_","-").lower()
     def label(key):
         n=nodes[key]
-        return f"[{key}](../{n['path']})" if n.get("path") else f"[{key}]({n['domain']}.md#"+key.replace(".","").replace("_","")+")"
+        return f"[{key}](../{n['path']})" if n.get("path") else f"[{key}]({n['domain']}.md#"+slug(key)+")"
     lines=["# "+domain+" knowledge map","","Generated from canonical graph metadata; do not edit this index.",""]
     for n in sorted(chosen,key=lambda n:(n["type"],n["id"])):
-        lines += ["## "+n["id"],"",n["title"]+" · "+n["type"]+" · "+n["maturity"],""]
+        lines += ["## "+slug(n["id"]),"",n["id"]+" · "+n["title"]+" · "+n["type"]+" · "+n["maturity"],""]
         if n.get("path"):lines += ["Source: "+label(n["id"]),""]
         for relation,targets in n.get("relations",{}).items():
             if targets:lines.append("- "+relation+": "+", ".join(label(k) for k in targets))

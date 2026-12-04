@@ -170,6 +170,11 @@ def retrieve(graph,task):
         for target in nodes[key].get("relations",{}).get("specializes",[]):
             if target not in active:active.append(target)
     selected=task["selected"]
+    declined=set(task.get("declined",[]))
+    known_candidates=set(candidates)|{k for k in blocked if k.startswith("capability.")}
+    if declined-known_candidates:raise ValueError("Decline only confirmed candidate capabilities")
+    if declined&chosen:raise ValueError("Cannot select/observe and decline the same capability")
+    unresolved=sorted(known_candidates-chosen-declined)
     for key in chosen:
         if key not in candidates:
             raise ValueError("Capability must be compatible, authorized and confirmed: "+key)
@@ -186,7 +191,7 @@ def retrieve(graph,task):
             if target not in dest:dest.append(target)
     details=[{"id":k,"title":nodes[k]["title"],"permission":nodes[k].get("permission"),"resources":[{"id":t,"type":nodes[t]["type"],"compatible":compatible(nodes[t],task)} for rel in ("implemented_by","demonstrated_by") for t in nodes[k].get("relations",{}).get(rel,[])]} for k in candidates]
     rule_details=[{"id":k,"title":nodes[k]["title"],"scope":nodes[k]["scope"],"authority":nodes[k].get("authority"),"scope_note":nodes[k].get("scope_note"),"guides":nodes[k].get("relations",{}).get("requires",[])} for k in active]
-    return {"rule_details":rule_details,"candidate_details":details,"active_rules":active,"topics":topics,"candidates":candidates,"blocked":blocked,"hints":hints,"selected":selected,"observed":task["observed"],"verification":obligations,"repository_checks":repo_checks}
+    return {"unresolved_capabilities":unresolved,"declined":sorted(declined),"rule_details":rule_details,"candidate_details":details,"active_rules":active,"topics":topics,"candidates":candidates,"blocked":blocked,"hints":hints,"selected":selected,"observed":task["observed"],"verification":obligations,"repository_checks":repo_checks}
 
 def node_resources(graph,task,ids,loaded=(),budget=3):
     nodes=graph["nodes"];seen=set();ordered=[];by_path=set();optional=set()

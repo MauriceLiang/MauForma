@@ -40,7 +40,7 @@ def task_search(raw,graph,root=ROOT):
 
 def normalize(raw,graph,root=ROOT):
     templates,_,_=catalogs(root);config=read(root/"core/architecture.json")
-    allowed={"intent","scope","template","query","signals","excluded","permissions","selected","observed","framework","mode","gpu","media","broad","ui"}
+    allowed={"intent","scope","template","query","signals","excluded","permissions","selected","observed","declined","framework","mode","gpu","media","broad","ui"}
     if set(raw)-allowed:raise ValueError("Unknown task fields: "+str(sorted(set(raw)-allowed)))
     template=raw.get("template")
     if "intent" in raw or "scope" in raw:
@@ -54,7 +54,7 @@ def normalize(raw,graph,root=ROOT):
     if result["framework"] is not None and result["framework"] not in config["frameworks"]:raise ValueError("Unknown framework")
     if result["mode"] is not None and result["mode"] not in config["modes"]:raise ValueError("Unknown product mode")
     if not isinstance(result["gpu"],bool):raise ValueError("gpu must be boolean")
-    for field in ("signals","excluded","permissions","selected","observed","media"):
+    for field in ("signals","excluded","permissions","selected","observed","declined","media"):
         value=raw.get(field,[])
         if not isinstance(value,list) or not all(isinstance(x,str) for x in value):raise ValueError("Expected string array: "+field)
         result[field]=list(dict.fromkeys(value))
@@ -204,6 +204,8 @@ def advance(plan,state,graph,step_id,evidence):
     if item.get("status")!="ready" or item["step"]["id"]!=step_id:raise ValueError("Cannot skip prerequisites or complete a different step")
     step=item["step"]
     check_evidence(step,evidence,plan)
+    if step_id in {"resources","implement"} and plan["retrieval"]["unresolved_capabilities"]:
+        raise ValueError("Resolve candidate capabilities before implementation: "+", ".join(plan["retrieval"]["unresolved_capabilities"]))
     if step_id=="resources":
         from graph import compatible
         for cap,decision in evidence.get("capability_resources",{}).items():
@@ -241,7 +243,7 @@ def replan(old,state,raw,graph,root=ROOT):
     validate_state(old,state)
     fresh=make_plan(raw,graph,root)
     a=dict(old["task"]);b=dict(fresh["task"])
-    for item in (a,b):item.pop("selected",None);item.pop("observed",None)
+    for item in (a,b):item.pop("selected",None);item.pop("observed",None);item.pop("declined",None)
     new=initial_state(fresh)
     if old["graph_revision"]==fresh["graph_revision"] and a==b:
         new["loaded"]=state["loaded"][:]

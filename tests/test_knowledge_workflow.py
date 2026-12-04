@@ -59,6 +59,26 @@ class KnowledgeWorkflowTests(unittest.TestCase):
             self.assertIn("guide_count",audit(self.graph))
             self.assertIn("implementation.glisse.segmented-control",render_map(self.graph,"materials"))
 
+    def test_all_domain_maps_and_no_isolated_nodes(self):
+        from indexing import render_map,audit
+        for domain in {n["domain"] for n in self.graph["nodes"].values()}:
+            self.assertEqual((ROOT/"maps"/(domain+".md")).read_text("utf-8"),render_map(self.graph,domain))
+        self.assertEqual(audit(self.graph)["isolated_nodes"],[])
+
+    def test_candidate_decision_required_before_resources(self):
+        p=self.plan(signals=["layout","optics"],permissions=["optics"])
+        self.assertEqual(p["retrieval"]["unresolved_capabilities"],["capability.optics"])
+        state=initial_state(p)
+        for step in p["steps"]:
+            state=self.read_required(p,state)
+            if step["id"]=="resources":
+                with self.assertRaises(ValueError):advance(p,state,self.graph,step["id"],self.evidence(step))
+                break
+            state=advance(p,state,self.graph,step["id"],self.evidence(step))
+        p=self.plan(signals=["layout","optics"],permissions=["optics"],declined=["capability.optics"])
+        self.assertEqual(p["retrieval"]["unresolved_capabilities"],[])
+        self.assertNotIn("rule.optics",p["retrieval"]["active_rules"])
+
     def test_complete_migration_and_backlinks(self):
         self.assertTrue(validate_catalogs(self.graph))
         nodes=self.graph["nodes"]

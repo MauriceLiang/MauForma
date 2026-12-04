@@ -35,7 +35,10 @@ def main():
     try:
         graph=compile_graph(check_compatibility=a.cmd!="legacy-index")
         if a.cmd=="validate":
-            validate_catalogs(graph);result={"nodes":len(graph["nodes"]),"relations":len(graph["relations"]),"status":"PASS","scope":"graph and workflow contracts only"}
+            validate_catalogs(graph)
+            for domain in {n["domain"] for n in graph["nodes"].values()}:
+                if (ROOT/"maps"/(domain+".md")).read_text(encoding="utf-8")!=render_map(graph,domain):raise ValueError("Stale generated domain map: "+domain)
+            result={"nodes":len(graph["nodes"]),"relations":len(graph["relations"]),"status":"PASS","scope":"graph and workflow contracts only"}
         elif a.cmd=="index":result=graph
         elif a.cmd=="legacy-index":result=graph["legacy_projection"]
         elif a.cmd=="build-index":result=bundle(graph,a.out)
