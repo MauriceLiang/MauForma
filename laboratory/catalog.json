@@ -11,6 +11,15 @@
       "launch": "vite"
     },
     {
+      "id": "motion-velocity",
+      "title": "速度连续性 · 弹簧对照",
+      "path": "laboratory/motion/index.html",
+      "kind": "technique-study",
+      "category": "motion",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
       "id": "assets.comparison-layout-lab",
       "title": "comparison layout lab",
       "path": "assets/comparison-layout-lab.html",

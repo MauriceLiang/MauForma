@@ -16,13 +16,17 @@
           "topic.continuity"
         ],
         "demonstrated_by": [
-          "study.continuity"
+          "study.continuity",
+          "study.motion-velocity"
         ],
         "verified_by": [
           "resource.scripts.motion-rehearsal"
         ],
         "applies_to": [
           "rule.motion"
+        ],
+        "implemented_by": [
+          "implementation.motion.spring"
         ]
       }
     },
@@ -791,6 +795,47 @@
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
+    },
+    {
+      "id": "implementation.motion.spring",
+      "type": "implementation",
+      "domain": "motion",
+      "title": "Interruptible analytic spring with velocity state",
+      "path": "resources/implementations/motion/spring.mjs",
+      "maturity": "experimental",
+      "authority": "optional-resource",
+      "aliases": [
+        "spring",
+        "velocity inheritance",
+        "速度继承",
+        "弹簧",
+        "回弹"
+      ],
+      "provenance": "MIT Glisse mathematical reference; local adapter, resources/implementations/motion/LICENSE.md",
+      "relations": {
+        "related_to": [
+          "guide.motion-craft-and-continuity",
+          "guide.spatial-motion-continuity"
+        ]
+      }
+    },
+    {
+      "id": "study.motion-velocity",
+      "type": "study",
+      "domain": "motion",
+      "title": "Actual segmented control velocity comparison",
+      "path": "laboratory/motion/index.html",
+      "maturity": "authored-unreviewed",
+      "authority": "optional-resource",
+      "aliases": [
+        "速度连续性",
+        "velocity continuity"
+      ],
+      "relations": {
+        "related_to": [
+          "implementation.motion.spring"
+        ]
+      }
     }
   ]
 }

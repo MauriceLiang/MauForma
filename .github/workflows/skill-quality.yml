@@ -180,6 +180,8 @@ jobs:
         run: |
           npm --prefix examples/glisse-showcase install --ignore-scripts --no-audit --no-fund
           npm --prefix examples/glisse-showcase run build
+      - name: Validate analytic spring state continuity
+        run: node tests/spring_model_test.mjs
       - name: Validate unified laboratory navigation and filters
         run: node tests/laboratory_browser_smoke.mjs
       - name: Validate real Glisse showcase rendering and local interactions
