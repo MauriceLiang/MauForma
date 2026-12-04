@@ -5,6 +5,7 @@ Checks evidence references, meaningful alternatives and selected-state provenanc
 Passing this script is NOT proof of visual beauty, correct live data, or browser QA.
 """
 from __future__ import annotations
+from graph_discovery import discoverable
 
 import argparse
 import json
@@ -170,7 +171,7 @@ def validate_repository() -> list[str]:
         errors.append(f"Composition data not readable: {exc}")
     skill = (ROOT / "SKILL.md").read_text("utf-8")
     for keyword in ("composition-first-design.md", "palette-art-direction.md", "visual-critique-loop.md"):
-        if keyword not in skill:
+        if not discoverable(keyword, ROOT):
             errors.append(f"SKILL.md missing composition task route: {keyword}")
     return errors
 
