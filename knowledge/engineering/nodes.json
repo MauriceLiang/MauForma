@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "nodes": [
+    {
+      "id": "guide.agent-team-handoff",
+      "type": "guide",
+      "domain": "engineering",
+      "title": "agent team handoff",
+      "path": "references/agent-team-handoff.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.ai-frontend-prompt-policy",
+      "type": "guide",
+      "domain": "engineering",
+      "title": "ai frontend prompt policy",
+      "path": "references/ai-frontend-prompt-policy.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.execution-handbook.en",
+      "type": "guide",
+      "domain": "engineering",
+      "title": "execution handbook.en",
+      "path": "references/execution-handbook.en.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "topic.maintenance"
+        ]
+      }
+    },
+    {
+      "id": "guide.figma-fidelity-workflow",
+      "type": "guide",
+      "domain": "engineering",
+      "title": "figma fidelity workflow",
+      "path": "references/figma-fidelity-workflow.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.framework-other-web",
+      "type": "guide",
+      "domain": "engineering",
+      "title": "framework other web",
+      "path": "references/framework-other-web.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.framework-react-next",
+      "type": "guide",
+      "domain": "engineering",
+      "title": "framework react next",
+      "path": "references/framework-react-next.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.framework-support-matrix",
+      "type": "guide",
+      "domain": "engineering",
+      "title": "framework support matrix",
+      "path": "references/framework-support-matrix.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.framework-vue-nuxt",
+      "type": "guide",
+      "domain": "engineering",
+      "title": "framework vue nuxt",
+      "path": "references/framework-vue-nuxt.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.frontend-architecture-and-gates",
+      "type": "guide",
+      "domain": "engineering",
+      "title": "frontend architecture and gates",
+      "path": "references/frontend-architecture-and-gates.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.full-source-handoff",
+      "type": "guide",
+      "domain": "engineering",
+      "title": "full source handoff",
+      "path": "references/full-source-handoff.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.react-component-engineering",
+      "type": "guide",
+      "domain": "engineering",
+      "title": "react component engineering",
+      "path": "references/react-component-engineering.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.reference-routing",
+      "type": "guide",
+      "domain": "engineering",
+      "title": "reference routing",
+      "path": "references/reference-routing.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "topic.maintenance"
+        ]
+      }
+    },
+    {
+      "id": "guide.semantic-boundaries.en",
+      "type": "guide",
+      "domain": "engineering",
+      "title": "semantic boundaries.en",
+      "path": "references/semantic-boundaries.en.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "topic.maintenance"
+        ]
+      }
+    },
+    {
+      "id": "guide.semantic-boundaries.zh-CN",
+      "type": "guide",
+      "domain": "engineering",
+      "title": "semantic boundaries.zh CN",
+      "path": "references/semantic-boundaries.zh-CN.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "topic.maintenance"
+        ]
+      }
+    },
+    {
+      "id": "guide.skill-gap-workflows",
+      "type": "guide",
+      "domain": "engineering",
+      "title": "skill gap workflows",
+      "path": "references/skill-gap-workflows.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.stack-guide-11-items",
+      "type": "guide",
+      "domain": "engineering",
+      "title": "stack guide 11 items",
+      "path": "references/stack-guide-11-items.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.vue-component-engineering",
+      "type": "guide",
+      "domain": "engineering",
+      "title": "vue component engineering",
+      "path": "references/vue-component-engineering.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.web-scope-and-app-types",
+      "type": "guide",
+      "domain": "engineering",
+      "title": "web scope and app types",
+      "path": "references/web-scope-and-app-types.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "topic.maintenance"
+        ]
+      }
+    },
+    {
+      "id": "topic.fidelity",
+      "type": "topic",
+      "title": "fidelity",
+      "domain": "engineering",
+      "aliases": [
+        "figma",
+        "pixel fidelity",
+        "还原设计稿",
+        "像素级还原"
+      ],
+      "stages": [
+        "discover",
+        "design",
+        "implement"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.figma-fidelity-workflow"
+        ],
+        "related_to": [
+          "guide.component-library-first-gate"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.framework",
+      "type": "topic",
+      "title": "framework",
+      "domain": "engineering",
+      "aliases": [
+        "framework",
+        "architecture",
+        "技术栈",
+        "架构"
+      ],
+      "stages": [
+        "implement"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.framework-support-matrix"
+        ],
+        "related_to": [
+          "guide.frontend-architecture-and-gates",
+          "guide.stack-guide-11-items",
+          "guide.react-component-engineering",
+          "guide.vue-component-engineering",
+          "guide.framework-vue-nuxt",
+          "guide.framework-react-next",
+          "guide.framework-other-web"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.handoff",
+      "type": "topic",
+      "title": "handoff",
+      "domain": "engineering",
+      "aliases": [
+        "handoff",
+        "source delivery",
+        "源码交付",
+        "交付源码",
+        "交接"
+      ],
+      "stages": [
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.full-source-handoff"
+        ],
+        "related_to": [
+          "guide.agent-team-handoff",
+          "guide.skill-gap-workflows"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.maintenance",
+      "type": "topic",
+      "title": "maintenance",
+      "domain": "engineering",
+      "aliases": [
+        "design drift",
+        "resumable",
+        "设计漂移",
+        "增量修改"
+      ],
+      "stages": [
+        "implement",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.skill-gap-workflows"
+        ],
+        "related_to": [
+          "guide.ai-frontend-prompt-policy"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    }
+  ]
+}

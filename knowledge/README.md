@@ -1,0 +1,3 @@
+# Knowledge network
+
+Canonical node metadata is stored by domain in `*/nodes.json`. Each stable ID links to its existing Markdown guide or actual resource, not a copied text. `guide` deliberately marks migrated mixed-content documents whose semantics have not yet been independently classified. Topics are retrieval entrypoints, not universal rules. Policy and rule nodes define activation separately. New graph edges must be deliberate and typed; broad associations do not imply prerequisites. Generate indexes with `python3 engine/mauforma.py index` and inspect backlinks with `node`. Existing reference paths and old router remain compatible during migration. The migration is not a completed editorial deduplication.

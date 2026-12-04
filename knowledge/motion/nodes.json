@@ -1,0 +1,520 @@
+{
+  "schema": 1,
+  "nodes": [
+    {
+      "id": "capability.continuity",
+      "type": "capability",
+      "domain": "motion",
+      "title": "Spatial continuity",
+      "permission": null,
+      "signals": [
+        "continuity"
+      ],
+      "maturity": "available",
+      "relations": {
+        "requires": [
+          "topic.continuity"
+        ],
+        "demonstrated_by": [
+          "study.continuity"
+        ],
+        "verified_by": [
+          "resource.scripts.motion-rehearsal"
+        ],
+        "applies_to": [
+          "rule.motion"
+        ]
+      }
+    },
+    {
+      "id": "capability.expressive-motion",
+      "type": "capability",
+      "domain": "motion",
+      "title": "Expressive motion",
+      "permission": "expressive-motion",
+      "signals": [
+        "effects"
+      ],
+      "maturity": "available",
+      "relations": {
+        "requires": [
+          "topic.effects"
+        ],
+        "related_to": [
+          "reference.motion-recipes"
+        ],
+        "applies_to": [
+          "rule.motion"
+        ]
+      }
+    },
+    {
+      "id": "capability.scroll",
+      "type": "capability",
+      "domain": "motion",
+      "title": "Scroll-led experience",
+      "permission": "expressive-motion",
+      "signals": [
+        "scroll"
+      ],
+      "maturity": "available",
+      "relations": {
+        "requires": [
+          "topic.scroll"
+        ],
+        "applies_to": [
+          "rule.motion"
+        ],
+        "demonstrated_by": [
+          "study.cinematic-product",
+          "study.layered-storytelling"
+        ]
+      }
+    },
+    {
+      "id": "guide.animation-engine-extension",
+      "type": "guide",
+      "domain": "motion",
+      "title": "animation engine extension",
+      "path": "references/animation-engine-extension.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.animation-engine-selection",
+      "type": "guide",
+      "domain": "motion",
+      "title": "animation engine selection",
+      "path": "references/animation-engine-selection.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.animation-integration-lifecycle",
+      "type": "guide",
+      "domain": "motion",
+      "title": "animation integration lifecycle",
+      "path": "references/animation-integration-lifecycle.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.animejs-easing-complete",
+      "type": "guide",
+      "domain": "motion",
+      "title": "animejs easing complete",
+      "path": "references/animejs-easing-complete.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.animejs-motion-recipes",
+      "type": "guide",
+      "domain": "motion",
+      "title": "animejs motion recipes",
+      "path": "references/animejs-motion-recipes.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.animejs-official-capabilities",
+      "type": "guide",
+      "domain": "motion",
+      "title": "animejs official capabilities",
+      "path": "references/animejs-official-capabilities.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.component-motion-choreography-gate",
+      "type": "guide",
+      "domain": "motion",
+      "title": "component motion choreography gate",
+      "path": "references/component-motion-choreography-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.creative-component-libraries",
+      "type": "guide",
+      "domain": "motion",
+      "title": "creative component libraries",
+      "path": "references/creative-component-libraries.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.expressive-motion-vocabulary",
+      "type": "guide",
+      "domain": "motion",
+      "title": "expressive motion vocabulary",
+      "path": "references/expressive-motion-vocabulary.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.measured-design-heuristics",
+      "type": "guide",
+      "domain": "motion",
+      "title": "measured design heuristics",
+      "path": "references/measured-design-heuristics.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.motion-and-interaction",
+      "type": "guide",
+      "domain": "motion",
+      "title": "motion and interaction",
+      "path": "references/motion-and-interaction.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.motion-consent-experience-gate",
+      "type": "guide",
+      "domain": "motion",
+      "title": "motion consent experience gate",
+      "path": "references/motion-consent-experience-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.motion-craft-and-continuity",
+      "type": "guide",
+      "domain": "motion",
+      "title": "motion craft and continuity",
+      "path": "references/motion-craft-and-continuity.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.motion-governance",
+      "type": "guide",
+      "domain": "motion",
+      "title": "motion governance",
+      "path": "references/motion-governance.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.motion-rehearsal-and-evidence",
+      "type": "guide",
+      "domain": "motion",
+      "title": "motion rehearsal and evidence",
+      "path": "references/motion-rehearsal-and-evidence.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.scroll-patterns.drawn",
+      "type": "guide",
+      "domain": "motion",
+      "title": "drawn",
+      "path": "references/scroll-patterns/drawn.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.scroll-patterns.engine",
+      "type": "guide",
+      "domain": "motion",
+      "title": "engine",
+      "path": "references/scroll-patterns/engine.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.scroll-patterns.film",
+      "type": "guide",
+      "domain": "motion",
+      "title": "film",
+      "path": "references/scroll-patterns/film.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.scroll-patterns.layers",
+      "type": "guide",
+      "domain": "motion",
+      "title": "layers",
+      "path": "references/scroll-patterns/layers.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.scroll-patterns.reel",
+      "type": "guide",
+      "domain": "motion",
+      "title": "reel",
+      "path": "references/scroll-patterns/reel.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.scroll-patterns.reveals",
+      "type": "guide",
+      "domain": "motion",
+      "title": "reveals",
+      "path": "references/scroll-patterns/reveals.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.scroll-patterns.type",
+      "type": "guide",
+      "domain": "motion",
+      "title": "type",
+      "path": "references/scroll-patterns/type.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.scroll-patterns.video-hero",
+      "type": "guide",
+      "domain": "motion",
+      "title": "video hero",
+      "path": "references/scroll-patterns/video-hero.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.scroll-performance-evidence",
+      "type": "guide",
+      "domain": "motion",
+      "title": "scroll performance evidence",
+      "path": "references/scroll-performance-evidence.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.scroll-scene-design",
+      "type": "guide",
+      "domain": "motion",
+      "title": "scroll scene design",
+      "path": "references/scroll-scene-design.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.spatial-motion-continuity",
+      "type": "guide",
+      "domain": "motion",
+      "title": "spatial motion continuity",
+      "path": "references/spatial-motion-continuity.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "reference.motion-recipes",
+      "type": "reference",
+      "domain": "motion",
+      "title": "Motion recipe catalog",
+      "path": "assets/motion-effects.json",
+      "maturity": "recipe-catalog",
+      "relations": {}
+    },
+    {
+      "id": "study.continuity",
+      "type": "study",
+      "domain": "motion",
+      "title": "Shared-subject route study",
+      "path": "examples/design-studies/continuity/index.html",
+      "maturity": "authored-unreviewed",
+      "relations": {}
+    },
+    {
+      "id": "topic.continuity",
+      "type": "topic",
+      "title": "continuity",
+      "domain": "motion",
+      "aliases": [
+        "shared element",
+        "shared element transition",
+        "route transition",
+        "page transition",
+        "container transform",
+        "visual continuity graph",
+        "layout morph",
+        "theme transition",
+        "subject handoff",
+        "跨页面转场",
+        "跨路由",
+        "页面切换",
+        "主体接续",
+        "共享元素",
+        "主题切换",
+        "转场",
+        "丝滑"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.spatial-motion-continuity"
+        ],
+        "related_to": [
+          "guide.motion-craft-and-continuity",
+          "guide.motion-consent-experience-gate",
+          "guide.motion-rehearsal-and-evidence",
+          "guide.animation-engine-selection"
+        ],
+        "verified_by": [
+          "resource.scripts.validate-continuity-graph",
+          "resource.scripts.motion-rehearsal"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.effects",
+      "type": "topic",
+      "title": "effects",
+      "domain": "motion",
+      "aliases": [
+        "signature motion",
+        "expressive motion",
+        "animejs",
+        "创意动效",
+        "表现性动效",
+        "流光",
+        "文字揭示"
+      ],
+      "stages": [
+        "design",
+        "implement"
+      ],
+      "permission": "expressive-motion",
+      "relations": {
+        "primary": [
+          "guide.expressive-motion-vocabulary"
+        ],
+        "related_to": [
+          "guide.animation-engine-selection",
+          "guide.animejs-motion-recipes",
+          "guide.animejs-easing-complete",
+          "guide.animejs-official-capabilities",
+          "guide.animation-engine-extension",
+          "guide.creative-component-libraries"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.motion",
+      "type": "topic",
+      "title": "motion",
+      "domain": "motion",
+      "aliases": [
+        "motion",
+        "animation",
+        "transition",
+        "spring",
+        "drag",
+        "reversal",
+        "动效",
+        "动画",
+        "过渡",
+        "回弹",
+        "拖动",
+        "连贯"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.motion-craft-and-continuity"
+        ],
+        "related_to": [
+          "guide.motion-consent-experience-gate",
+          "guide.component-motion-choreography-gate",
+          "guide.motion-rehearsal-and-evidence",
+          "guide.motion-and-interaction",
+          "guide.motion-governance",
+          "guide.animation-integration-lifecycle",
+          "reference.motion-recipes"
+        ],
+        "verified_by": [
+          "guide.motion-consent-experience-gate",
+          "resource.scripts.motion-rehearsal"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.scroll",
+      "type": "topic",
+      "title": "scroll",
+      "domain": "motion",
+      "aliases": [
+        "scroll story",
+        "scroll scene",
+        "parallax",
+        "frame sequence",
+        "滚动叙事",
+        "滚动场景",
+        "视差",
+        "逐帧序列"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "permission": "expressive-motion",
+      "relations": {
+        "primary": [
+          "guide.scroll-scene-design"
+        ],
+        "related_to": [
+          "guide.creative-scene-selection",
+          "guide.scroll-performance-evidence",
+          "guide.measured-design-heuristics",
+          "guide.scroll-patterns.engine",
+          "guide.scroll-patterns.drawn",
+          "guide.scroll-patterns.film",
+          "guide.scroll-patterns.layers",
+          "guide.scroll-patterns.reel",
+          "guide.scroll-patterns.reveals",
+          "guide.scroll-patterns.type",
+          "guide.scroll-patterns.video-hero"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    }
+  ]
+}

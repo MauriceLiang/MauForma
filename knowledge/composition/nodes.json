@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "nodes": [
+    {
+      "id": "guide.grid-alignment-and-viewport-safety",
+      "type": "guide",
+      "domain": "composition",
+      "title": "grid alignment and viewport safety",
+      "path": "references/grid-alignment-and-viewport-safety.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.grid-alignment-case",
+      "type": "guide",
+      "domain": "composition",
+      "title": "grid alignment case",
+      "path": "references/grid-alignment-case.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.layout-archetype-selection",
+      "type": "guide",
+      "domain": "composition",
+      "title": "layout archetype selection",
+      "path": "references/layout-archetype-selection.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.overview-density-case",
+      "type": "guide",
+      "domain": "composition",
+      "title": "overview density case",
+      "path": "references/overview-density-case.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.page-density-and-content-priority",
+      "type": "guide",
+      "domain": "composition",
+      "title": "page density and content priority",
+      "path": "references/page-density-and-content-priority.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.page-header-antipatterns",
+      "type": "guide",
+      "domain": "composition",
+      "title": "page header antipatterns",
+      "path": "references/page-header-antipatterns.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.recursive-composition",
+      "type": "guide",
+      "domain": "composition",
+      "title": "recursive composition",
+      "path": "references/recursive-composition.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.semantic-copy-hygiene",
+      "type": "guide",
+      "domain": "composition",
+      "title": "semantic copy hygiene",
+      "path": "references/semantic-copy-hygiene.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.semantic-spacing-rhythm-gate",
+      "type": "guide",
+      "domain": "composition",
+      "title": "semantic spacing rhythm gate",
+      "path": "references/semantic-spacing-rhythm-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.spacing-regression-protection-gate",
+      "type": "guide",
+      "domain": "composition",
+      "title": "spacing regression protection gate",
+      "path": "references/spacing-regression-protection-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.surface-architecture-gate",
+      "type": "guide",
+      "domain": "composition",
+      "title": "surface architecture gate",
+      "path": "references/surface-architecture-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.title-prefix-role-gate",
+      "type": "guide",
+      "domain": "composition",
+      "title": "title prefix role gate",
+      "path": "references/title-prefix-role-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.typography-hierarchy",
+      "type": "guide",
+      "domain": "composition",
+      "title": "typography hierarchy",
+      "path": "references/typography-hierarchy.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.whitespace-and-surface-composition",
+      "type": "guide",
+      "domain": "composition",
+      "title": "whitespace and surface composition",
+      "path": "references/whitespace-and-surface-composition.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "topic.copy",
+      "type": "topic",
+      "title": "copy",
+      "domain": "composition",
+      "aliases": [
+        "redundant copy",
+        "eyebrow",
+        "pretitle",
+        "title",
+        "文案",
+        "标题",
+        "眉题",
+        "副标题"
+      ],
+      "stages": [
+        "design",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.semantic-copy-hygiene"
+        ],
+        "related_to": [
+          "guide.title-prefix-role-gate",
+          "guide.page-header-antipatterns",
+          "guide.typography-hierarchy"
+        ],
+        "verified_by": [
+          "guide.title-prefix-role-gate",
+          "guide.page-header-antipatterns",
+          "resource.scripts.audit-title-prefixes",
+          "resource.scripts.validate-title-prefix-review"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.layout",
+      "type": "topic",
+      "title": "layout",
+      "domain": "composition",
+      "aliases": [
+        "card",
+        "cards",
+        "divider",
+        "composition",
+        "layout",
+        "卡片",
+        "分割线",
+        "布局",
+        "容器",
+        "嵌套",
+        "留白",
+        "content-driven",
+        "content driven design",
+        "container dominated",
+        "painted shells",
+        "over-carded",
+        "内容驱动",
+        "大面积卡片",
+        "容器化",
+        "去容器化",
+        "卡片滥用",
+        "内容构图"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.layout-archetype-selection"
+        ],
+        "related_to": [
+          "guide.recursive-composition",
+          "guide.whitespace-and-surface-composition",
+          "guide.surface-architecture-gate",
+          "guide.page-density-and-content-priority",
+          "guide.overview-density-case"
+        ],
+        "verified_by": [
+          "resource.scripts.audit-regional-composition",
+          "resource.scripts.audit-page-design",
+          "resource.scripts.validate-page-design-review"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.spacing",
+      "type": "topic",
+      "title": "spacing",
+      "domain": "composition",
+      "aliases": [
+        "spacing",
+        "alignment",
+        "grid",
+        "overflow",
+        "间距",
+        "对齐",
+        "栅格",
+        "溢出"
+      ],
+      "stages": [
+        "design",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.semantic-spacing-rhythm-gate"
+        ],
+        "related_to": [
+          "guide.grid-alignment-and-viewport-safety",
+          "guide.spacing-regression-protection-gate",
+          "guide.grid-alignment-case"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    }
+  ]
+}

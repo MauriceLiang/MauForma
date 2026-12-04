@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "nodes": [
+    {
+      "id": "guide.component-consistency-and-selection-gate",
+      "type": "guide",
+      "domain": "components",
+      "title": "component consistency and selection gate",
+      "path": "references/component-consistency-and-selection-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.component-craft-gate",
+      "type": "guide",
+      "domain": "components",
+      "title": "component craft gate",
+      "path": "references/component-craft-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.component-first",
+      "type": "guide",
+      "domain": "components",
+      "title": "component first",
+      "path": "references/component-first.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.component-library-first-gate",
+      "type": "guide",
+      "domain": "components",
+      "title": "component library first gate",
+      "path": "references/component-library-first-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.control-geometry-gate",
+      "type": "guide",
+      "domain": "components",
+      "title": "control geometry gate",
+      "path": "references/control-geometry-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.enterprise-ui-library-guide",
+      "type": "guide",
+      "domain": "components",
+      "title": "enterprise ui library guide",
+      "path": "references/enterprise-ui-library-guide.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.settings-form-layout-gate",
+      "type": "guide",
+      "domain": "components",
+      "title": "settings form layout gate",
+      "path": "references/settings-form-layout-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "topic.components",
+      "type": "topic",
+      "title": "components",
+      "domain": "components",
+      "aliases": [
+        "component library",
+        "native select",
+        "component",
+        "组件库",
+        "原生选择器",
+        "组件",
+        "控件"
+      ],
+      "stages": [
+        "implement",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.component-library-first-gate"
+        ],
+        "related_to": [
+          "guide.component-consistency-and-selection-gate",
+          "guide.enterprise-ui-library-guide",
+          "guide.component-first",
+          "guide.component-craft-gate",
+          "guide.control-geometry-gate"
+        ],
+        "verified_by": [
+          "guide.component-consistency-and-selection-gate",
+          "guide.component-library-first-gate"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.forms",
+      "type": "topic",
+      "title": "forms",
+      "domain": "components",
+      "aliases": [
+        "form",
+        "select",
+        "dropdown",
+        "settings",
+        "checkout",
+        "表单",
+        "下拉",
+        "选择器",
+        "设置页",
+        "输入框"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.settings-form-layout-gate"
+        ],
+        "related_to": [
+          "guide.component-library-first-gate",
+          "guide.control-geometry-gate",
+          "guide.component-craft-gate",
+          "guide.component-consistency-and-selection-gate"
+        ],
+        "verified_by": [
+          "guide.settings-form-layout-gate",
+          "resource.scripts.audit-form-controls",
+          "resource.scripts.validate-form-control-review"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    }
+  ]
+}

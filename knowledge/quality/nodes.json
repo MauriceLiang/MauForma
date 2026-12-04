@@ -1,0 +1,554 @@
+{
+  "schema": 1,
+  "nodes": [
+    {
+      "id": "guide.browser-qa-protocol",
+      "type": "guide",
+      "domain": "quality",
+      "title": "browser qa protocol",
+      "path": "references/browser-qa-protocol.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.good-vs-bad",
+      "type": "guide",
+      "domain": "quality",
+      "title": "good vs bad",
+      "path": "references/good-vs-bad.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.page-design-review-gate",
+      "type": "guide",
+      "domain": "quality",
+      "title": "page design review gate",
+      "path": "references/page-design-review-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.proactive-visual-defect-discovery-gate",
+      "type": "guide",
+      "domain": "quality",
+      "title": "proactive visual defect discovery gate",
+      "path": "references/proactive-visual-defect-discovery-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.quality-antipatterns-by-page-type",
+      "type": "guide",
+      "domain": "quality",
+      "title": "quality antipatterns by page type",
+      "path": "references/quality-antipatterns-by-page-type.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.real-project-benchmark",
+      "type": "guide",
+      "domain": "quality",
+      "title": "real project benchmark",
+      "path": "references/real-project-benchmark.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.surface-edge-accent-gate",
+      "type": "guide",
+      "domain": "quality",
+      "title": "surface edge accent gate",
+      "path": "references/surface-edge-accent-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.ui-review-rubric",
+      "type": "guide",
+      "domain": "quality",
+      "title": "ui review rubric",
+      "path": "references/ui-review-rubric.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.visual-overlap-and-legibility-gate",
+      "type": "guide",
+      "domain": "quality",
+      "title": "visual overlap and legibility gate",
+      "path": "references/visual-overlap-and-legibility-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.visual-qa",
+      "type": "guide",
+      "domain": "quality",
+      "title": "visual qa",
+      "path": "references/visual-qa.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.audit-form-controls",
+      "type": "verification",
+      "domain": "quality",
+      "title": "audit_form_controls.mjs",
+      "path": "scripts/audit_form_controls.mjs",
+      "maturity": "engineering-reference",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.audit-label-collisions",
+      "type": "verification",
+      "domain": "quality",
+      "title": "audit_label_collisions.mjs",
+      "path": "scripts/audit_label_collisions.mjs",
+      "maturity": "engineering-reference",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.audit-page-design",
+      "type": "verification",
+      "domain": "quality",
+      "title": "audit_page_design.mjs",
+      "path": "scripts/audit_page_design.mjs",
+      "maturity": "engineering-reference",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.audit-regional-composition",
+      "type": "verification",
+      "domain": "quality",
+      "title": "audit_regional_composition.mjs",
+      "path": "scripts/audit_regional_composition.mjs",
+      "maturity": "engineering-reference",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.audit-rendered-layout",
+      "type": "verification",
+      "domain": "quality",
+      "title": "audit_rendered_layout.mjs",
+      "path": "scripts/audit_rendered_layout.mjs",
+      "maturity": "engineering-reference",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.audit-surface-edges",
+      "type": "verification",
+      "domain": "quality",
+      "title": "audit_surface_edges.mjs",
+      "path": "scripts/audit_surface_edges.mjs",
+      "maturity": "engineering-reference",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.audit-title-prefixes",
+      "type": "verification",
+      "domain": "quality",
+      "title": "audit_title_prefixes.mjs",
+      "path": "scripts/audit_title_prefixes.mjs",
+      "maturity": "engineering-reference",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.motion-rehearsal",
+      "type": "verification",
+      "domain": "quality",
+      "title": "motion_rehearsal.mjs",
+      "path": "scripts/motion_rehearsal.mjs",
+      "maturity": "engineering-reference",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-continuity-graph",
+      "type": "verification",
+      "domain": "quality",
+      "title": "validate_continuity_graph.py",
+      "path": "scripts/validate_continuity_graph.py",
+      "maturity": "engineering-reference",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-form-control-review",
+      "type": "verification",
+      "domain": "quality",
+      "title": "validate_form_control_review.mjs",
+      "path": "scripts/validate_form_control_review.mjs",
+      "maturity": "engineering-reference",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-glisse-vendor",
+      "type": "repository-check",
+      "domain": "quality",
+      "title": "validate_glisse_vendor.py",
+      "path": "scripts/validate_glisse_vendor.py",
+      "maturity": "engineering-reference",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-page-design-review",
+      "type": "verification",
+      "domain": "quality",
+      "title": "validate_page_design_review.mjs",
+      "path": "scripts/validate_page_design_review.mjs",
+      "maturity": "engineering-reference",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-title-prefix-review",
+      "type": "verification",
+      "domain": "quality",
+      "title": "validate_title_prefix_review.mjs",
+      "path": "scripts/validate_title_prefix_review.mjs",
+      "maturity": "engineering-reference",
+      "relations": {}
+    },
+    {
+      "id": "resource.tests.glisse-showcase-browser-smoke",
+      "type": "repository-check",
+      "domain": "quality",
+      "title": "glisse_showcase_browser_smoke.mjs",
+      "path": "tests/glisse_showcase_browser_smoke.mjs",
+      "maturity": "engineering-reference",
+      "relations": {}
+    },
+    {
+      "id": "rule.components",
+      "type": "rule",
+      "domain": "quality",
+      "title": "Reuse compatible accessible component stack; confirm actual states and ownership.",
+      "scope": "conditional",
+      "signals": [
+        "components",
+        "forms"
+      ],
+      "capabilities": [],
+      "maturity": "active-contract",
+      "relations": {
+        "requires": [
+          "guide.component-library-first-gate"
+        ],
+        "verified_by": []
+      }
+    },
+    {
+      "id": "rule.content-first",
+      "type": "principle",
+      "domain": "quality",
+      "title": "Design content hierarchy and compare actual compositions; no blanket ban on cards.",
+      "scope": "broad",
+      "signals": [
+        "layout",
+        "craft"
+      ],
+      "capabilities": [],
+      "maturity": "active-contract",
+      "relations": {
+        "requires": [
+          "guide.recursive-composition"
+        ],
+        "verified_by": [
+          "resource.scripts.audit-page-design",
+          "resource.scripts.validate-page-design-review"
+        ]
+      }
+    },
+    {
+      "id": "rule.copy",
+      "type": "rule",
+      "domain": "quality",
+      "title": "Check meaningful heading roles and redundant prefixes in affected UI.",
+      "scope": "ui",
+      "signals": [],
+      "capabilities": [],
+      "maturity": "active-contract",
+      "relations": {
+        "requires": [
+          "guide.title-prefix-role-gate"
+        ],
+        "verified_by": [
+          "resource.scripts.audit-title-prefixes",
+          "resource.scripts.validate-title-prefix-review"
+        ]
+      }
+    },
+    {
+      "id": "rule.edge",
+      "type": "rule",
+      "domain": "quality",
+      "title": "No decorative attached surface rail; preserve genuine focus and data marks.",
+      "scope": "ui",
+      "signals": [],
+      "capabilities": [],
+      "maturity": "active-contract",
+      "relations": {
+        "requires": [
+          "guide.surface-edge-accent-gate"
+        ],
+        "verified_by": [
+          "resource.scripts.audit-surface-edges"
+        ]
+      }
+    },
+    {
+      "id": "rule.forms",
+      "type": "rule",
+      "domain": "quality",
+      "title": "Inspect actual expanded controls, label geometry, values and keyboard behavior.",
+      "scope": "conditional",
+      "signals": [
+        "forms"
+      ],
+      "capabilities": [],
+      "maturity": "active-contract",
+      "relations": {
+        "requires": [
+          "guide.settings-form-layout-gate"
+        ],
+        "verified_by": [
+          "resource.scripts.audit-form-controls",
+          "resource.scripts.validate-form-control-review"
+        ]
+      }
+    },
+    {
+      "id": "rule.motion",
+      "type": "rule",
+      "domain": "quality",
+      "title": "Preserve state identity, interruptibility, reduced motion and real evidence.",
+      "scope": "conditional",
+      "signals": [
+        "motion",
+        "continuity",
+        "effects",
+        "scroll"
+      ],
+      "capabilities": [],
+      "maturity": "active-contract",
+      "relations": {
+        "requires": [
+          "guide.motion-craft-and-continuity"
+        ],
+        "verified_by": [
+          "resource.scripts.motion-rehearsal"
+        ]
+      }
+    },
+    {
+      "id": "rule.optics",
+      "type": "rule",
+      "domain": "quality",
+      "title": "Verify actual optical background sampling, material readability and fallback; no fake fidelity.",
+      "scope": "capability",
+      "signals": [],
+      "capabilities": [
+        "capability.optics"
+      ],
+      "maturity": "active-contract",
+      "relations": {
+        "requires": [
+          "guide.liquid-glass-optics"
+        ],
+        "verified_by": []
+      }
+    },
+    {
+      "id": "rule.overlap",
+      "type": "rule",
+      "domain": "quality",
+      "title": "No independent text/control clipping or collisions; preserve reachable scroll end.",
+      "scope": "ui",
+      "signals": [],
+      "capabilities": [],
+      "maturity": "active-contract",
+      "relations": {
+        "requires": [
+          "guide.visual-overlap-and-legibility-gate"
+        ],
+        "verified_by": [
+          "resource.scripts.audit-label-collisions",
+          "resource.scripts.audit-rendered-layout"
+        ]
+      }
+    },
+    {
+      "id": "rule.product-review",
+      "type": "rule",
+      "domain": "quality",
+      "title": "Review the rendered whole page, actual interaction and visual quality; repair and recapture.",
+      "scope": "broad",
+      "signals": [],
+      "capabilities": [],
+      "maturity": "active-contract",
+      "relations": {
+        "requires": [
+          "guide.page-design-review-gate"
+        ],
+        "verified_by": [
+          "resource.scripts.audit-page-design",
+          "resource.scripts.validate-page-design-review"
+        ]
+      }
+    },
+    {
+      "id": "topic.audit",
+      "type": "topic",
+      "title": "audit",
+      "domain": "quality",
+      "aliases": [
+        "audit",
+        "review",
+        "visual defect",
+        "验收",
+        "审查",
+        "检查",
+        "缺陷",
+        "不好看"
+      ],
+      "stages": [
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.proactive-visual-defect-discovery-gate"
+        ],
+        "related_to": [
+          "guide.visual-critique-loop",
+          "guide.page-design-review-gate",
+          "guide.visual-qa",
+          "guide.browser-qa-protocol",
+          "guide.ui-review-rubric",
+          "guide.quality-antipatterns-by-page-type",
+          "guide.good-vs-bad"
+        ],
+        "verified_by": [
+          "guide.page-design-review-gate",
+          "resource.scripts.audit-page-design",
+          "resource.scripts.validate-page-design-review"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.benchmark",
+      "type": "topic",
+      "title": "benchmark",
+      "domain": "quality",
+      "aliases": [
+        "benchmark",
+        "independent comparison",
+        "对照实验",
+        "独立评测"
+      ],
+      "stages": [
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.real-project-benchmark"
+        ],
+        "related_to": []
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.edge",
+      "type": "topic",
+      "title": "edge",
+      "domain": "quality",
+      "aliases": [
+        "colored rail",
+        "side rail",
+        "color bar",
+        "彩边",
+        "彩色边条",
+        "左侧竖条",
+        "彩色竖条"
+      ],
+      "stages": [
+        "design",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.surface-edge-accent-gate"
+        ],
+        "related_to": [
+          "guide.sidebar-selection-indicator-gate"
+        ],
+        "verified_by": [
+          "guide.surface-edge-accent-gate",
+          "resource.scripts.audit-surface-edges"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.overlap",
+      "type": "topic",
+      "title": "overlap",
+      "domain": "quality",
+      "aliases": [
+        "overlap",
+        "clipping",
+        "collision",
+        "重叠",
+        "遮挡",
+        "裁切",
+        "碰撞"
+      ],
+      "stages": [
+        "design",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.visual-overlap-and-legibility-gate"
+        ],
+        "related_to": [
+          "guide.grid-alignment-and-viewport-safety",
+          "guide.typography-hierarchy"
+        ],
+        "verified_by": [
+          "guide.visual-overlap-and-legibility-gate",
+          "resource.scripts.audit-label-collisions",
+          "resource.scripts.audit-rendered-layout"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "verification.optical-product",
+      "type": "verification",
+      "domain": "quality",
+      "title": "Actual product optical review",
+      "path": "references/liquid-glass-optics.md",
+      "maturity": "active-contract",
+      "relations": {
+        "related_to": [
+          "study.glisse"
+        ]
+      },
+      "usage": "human-and-target-browser"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "frameworks": [
+    "vue",
+    "nuxt",
+    "react",
+    "next",
+    "svelte",
+    "sveltekit",
+    "angular",
+    "solid",
+    "astro",
+    "vanilla"
+  ],
+  "permissions": [
+    "optics",
+    "expressive-motion",
+    "creative-scene"
+  ],
+  "modes": [
+    "Operate",
+    "Read",
+    "Persuade",
+    "Experience"
+  ],
+  "source": "knowledge/*/nodes.json",
+  "relationTypes": [
+    "primary",
+    "related_to",
+    "requires",
+    "specializes",
+    "implemented_by",
+    "demonstrated_by",
+    "verified_by",
+    "applies_to",
+    "alternative_to",
+    "conflicts_with",
+    "supersedes",
+    "derived_from"
+  ],
+  "legacyCatalog": "assets/reference-routing.json"
+}

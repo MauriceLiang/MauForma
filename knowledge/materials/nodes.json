@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "nodes": [
+    {
+      "id": "capability.optics",
+      "type": "capability",
+      "domain": "materials",
+      "title": "Optical liquid glass",
+      "permission": "optics",
+      "signals": [
+        "optics"
+      ],
+      "maturity": "available",
+      "relations": {
+        "requires": [
+          "topic.optics"
+        ],
+        "implemented_by": [
+          "implementation.glisse",
+          "implementation.glisse-optics"
+        ],
+        "demonstrated_by": [
+          "study.glisse"
+        ],
+        "verified_by": [
+          "verification.optical-product"
+        ],
+        "applies_to": [
+          "rule.optics"
+        ]
+      }
+    },
+    {
+      "id": "guide.glisse-component-reference",
+      "type": "guide",
+      "domain": "materials",
+      "title": "glisse component reference",
+      "path": "references/glisse-component-reference.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.liquid-glass-optics",
+      "type": "guide",
+      "domain": "materials",
+      "title": "liquid glass optics",
+      "path": "references/liquid-glass-optics.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.visual-tech-selection-12",
+      "type": "guide",
+      "domain": "materials",
+      "title": "visual tech selection 12",
+      "path": "references/visual-tech-selection-12.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "implementation.glisse",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse pinned React source",
+      "path": "vendor/glisse/src/index.ts",
+      "maturity": "engineering-reference",
+      "relations": {
+        "related_to": [
+          "guide.glisse-component-reference"
+        ]
+      },
+      "frameworks": [
+        "react",
+        "next"
+      ],
+      "permission": "optics",
+      "provenance": "MIT; vendor/glisse/UPSTREAM.json"
+    },
+    {
+      "id": "implementation.glisse-optics",
+      "type": "implementation",
+      "domain": "materials",
+      "title": "Glisse optical engine mechanism",
+      "path": "vendor/glisse/src/internal/optics.ts",
+      "maturity": "engineering-reference",
+      "relations": {
+        "related_to": [
+          "implementation.glisse"
+        ]
+      },
+      "permission": "optics",
+      "usage": "mechanism-reference-only"
+    },
+    {
+      "id": "study.glisse",
+      "type": "study",
+      "domain": "materials",
+      "title": "Glisse component laboratory",
+      "path": "examples/glisse-showcase/README.md",
+      "maturity": "authored-unreviewed",
+      "relations": {
+        "related_to": [
+          "implementation.glisse",
+          "implementation.glisse-optics"
+        ]
+      },
+      "permission": "optics"
+    },
+    {
+      "id": "topic.optics",
+      "type": "topic",
+      "title": "optics",
+      "domain": "materials",
+      "aliases": [
+        "optical refraction",
+        "liquid glass",
+        "光学折射",
+        "液态玻璃",
+        "glisse",
+        "glass components",
+        "apple liquid glass",
+        "苹果液态玻璃",
+        "玻璃组件库",
+        "玻璃材质"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "permission": "optics",
+      "relations": {
+        "primary": [
+          "guide.liquid-glass-optics"
+        ],
+        "related_to": [
+          "guide.glisse-component-reference",
+          "guide.visual-tech-selection-12"
+        ],
+        "verified_by": [
+          "resource.scripts.validate-glisse-vendor",
+          "resource.tests.glisse-showcase-browser-smoke"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "nodes": [
+    {
+      "id": "policy.authority",
+      "type": "policy",
+      "domain": "core",
+      "title": "Respect user intent, scope, permission and functional preservation; review does not authorize edits.",
+      "scope": "global",
+      "signals": [],
+      "capabilities": [],
+      "maturity": "active-contract",
+      "relations": {
+        "requires": [
+          "guide.semantic-boundaries.en"
+        ],
+        "verified_by": []
+      }
+    },
+    {
+      "id": "policy.evidence",
+      "type": "policy",
+      "domain": "core",
+      "title": "Distinguish repository, synthetic and actual product evidence; never invent verification.",
+      "scope": "global",
+      "signals": [],
+      "capabilities": [],
+      "maturity": "active-contract",
+      "relations": {
+        "requires": [
+          "guide.visual-qa"
+        ],
+        "verified_by": []
+      }
+    }
+  ]
+}

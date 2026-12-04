@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "nodes": [
+    {
+      "id": "guide.aesthetic-authorship",
+      "type": "guide",
+      "domain": "product",
+      "title": "aesthetic authorship",
+      "path": "references/aesthetic-authorship.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.art-direction-critique",
+      "type": "guide",
+      "domain": "product",
+      "title": "art direction critique",
+      "path": "references/art-direction-critique.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.composition-first-design",
+      "type": "guide",
+      "domain": "product",
+      "title": "composition first design",
+      "path": "references/composition-first-design.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.design-craft-loop",
+      "type": "guide",
+      "domain": "product",
+      "title": "design craft loop",
+      "path": "references/design-craft-loop.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.design-discovery-interview",
+      "type": "guide",
+      "domain": "product",
+      "title": "design discovery interview",
+      "path": "references/design-discovery-interview.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.design-first-production-workflow",
+      "type": "guide",
+      "domain": "product",
+      "title": "design first production workflow",
+      "path": "references/design-first-production-workflow.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.design-style-catalog",
+      "type": "guide",
+      "domain": "product",
+      "title": "design style catalog",
+      "path": "references/design-style-catalog.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.perceptual-hierarchy-gate",
+      "type": "guide",
+      "domain": "product",
+      "title": "perceptual hierarchy gate",
+      "path": "references/perceptual-hierarchy-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.product-experience-integration",
+      "type": "guide",
+      "domain": "product",
+      "title": "product experience integration",
+      "path": "references/product-experience-integration.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.product-experience-routing-gate",
+      "type": "guide",
+      "domain": "product",
+      "title": "product experience routing gate",
+      "path": "references/product-experience-routing-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.progressive-visual-refinement-gate",
+      "type": "guide",
+      "domain": "product",
+      "title": "progressive visual refinement gate",
+      "path": "references/progressive-visual-refinement-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.project-design-hierarchy",
+      "type": "guide",
+      "domain": "product",
+      "title": "project design hierarchy",
+      "path": "references/project-design-hierarchy.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.run-monitor-case",
+      "type": "guide",
+      "domain": "product",
+      "title": "run monitor case",
+      "path": "references/run-monitor-case.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.task-center-run-monitor-design",
+      "type": "guide",
+      "domain": "product",
+      "title": "task center run monitor design",
+      "path": "references/task-center-run-monitor-design.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.visual-critique-loop",
+      "type": "guide",
+      "domain": "product",
+      "title": "visual critique loop",
+      "path": "references/visual-critique-loop.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "topic.design",
+      "type": "topic",
+      "title": "design",
+      "domain": "product",
+      "aliases": [
+        "redesign",
+        "overhaul",
+        "new site",
+        "整体改版",
+        "整页设计",
+        "新建页面",
+        "设计方案"
+      ],
+      "stages": [
+        "design"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.design-first-production-workflow"
+        ],
+        "related_to": [
+          "guide.design-craft-loop",
+          "guide.visual-critique-loop",
+          "guide.aesthetic-authorship",
+          "guide.composition-first-design",
+          "guide.perceptual-hierarchy-gate",
+          "guide.progressive-visual-refinement-gate",
+          "guide.project-design-hierarchy",
+          "guide.art-direction-critique"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.monitor",
+      "type": "topic",
+      "title": "monitor",
+      "domain": "product",
+      "aliases": [
+        "run monitor",
+        "task center",
+        "monitoring",
+        "任务中心",
+        "监控",
+        "运行状态"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.task-center-run-monitor-design"
+        ],
+        "related_to": [
+          "guide.run-monitor-case"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.overview",
+      "type": "topic",
+      "title": "overview",
+      "domain": "product",
+      "aliases": [
+        "brief",
+        "audience",
+        "unknown direction",
+        "需求不明确",
+        "受众",
+        "设计方向",
+        "产品定位"
+      ],
+      "stages": [
+        "discover"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.design-discovery-interview"
+        ],
+        "related_to": [
+          "guide.product-experience-routing-gate",
+          "guide.design-style-catalog"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.workspace",
+      "type": "topic",
+      "title": "workspace",
+      "domain": "product",
+      "aliases": [
+        "chat",
+        "conversation",
+        "composer",
+        "knowledge graph",
+        "editor",
+        "workspace",
+        "rag",
+        "对话",
+        "聊天",
+        "问答",
+        "知识图谱",
+        "编辑器",
+        "工作台"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.product-experience-integration"
+        ],
+        "related_to": [
+          "guide.workspace-component-refinement",
+          "guide.product-experience-routing-gate"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    }
+  ]
+}

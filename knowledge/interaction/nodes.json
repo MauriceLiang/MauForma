@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "nodes": [
+    {
+      "id": "guide.interaction-archetype-selection",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "interaction archetype selection",
+      "path": "references/interaction-archetype-selection.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.navigation-architecture",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "navigation architecture",
+      "path": "references/navigation-architecture.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.sidebar-color-discovery",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "sidebar color discovery",
+      "path": "references/sidebar-color-discovery.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.sidebar-color-reference-cases",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "sidebar color reference cases",
+      "path": "references/sidebar-color-reference-cases.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.sidebar-navigation-design",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "sidebar navigation design",
+      "path": "references/sidebar-navigation-design.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.sidebar-selection-indicator-gate",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "sidebar selection indicator gate",
+      "path": "references/sidebar-selection-indicator-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.workspace-component-refinement",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "workspace component refinement",
+      "path": "references/workspace-component-refinement.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "topic.interaction",
+      "type": "topic",
+      "title": "interaction",
+      "domain": "interaction",
+      "aliases": [
+        "interaction",
+        "drawer",
+        "dialog",
+        "modal",
+        "交互",
+        "抽屉",
+        "弹窗",
+        "操作流程"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.interaction-archetype-selection"
+        ],
+        "related_to": [
+          "guide.product-experience-integration",
+          "guide.workspace-component-refinement"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.navigation",
+      "type": "topic",
+      "title": "navigation",
+      "domain": "interaction",
+      "aliases": [
+        "navigation",
+        "sidebar",
+        "breadcrumb",
+        "tabs",
+        "导航",
+        "侧栏",
+        "侧边栏",
+        "面包屑",
+        "标签页"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.navigation-architecture"
+        ],
+        "related_to": [
+          "guide.sidebar-navigation-design",
+          "guide.sidebar-selection-indicator-gate",
+          "guide.sidebar-color-discovery",
+          "guide.sidebar-color-reference-cases"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    }
+  ]
+}

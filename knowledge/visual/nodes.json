@@ -1,0 +1,801 @@
+{
+  "schema": 1,
+  "nodes": [
+    {
+      "id": "capability.creative",
+      "type": "capability",
+      "domain": "visual",
+      "title": "Creative visual scene",
+      "permission": "creative-scene",
+      "signals": [
+        "creative"
+      ],
+      "maturity": "available",
+      "relations": {
+        "requires": [
+          "topic.creative"
+        ],
+        "related_to": [
+          "reference.external-design-cases"
+        ]
+      }
+    },
+    {
+      "id": "guide.advanced-design-craft",
+      "type": "guide",
+      "domain": "visual",
+      "title": "advanced design craft",
+      "path": "references/advanced-design-craft.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.chart-interior-alignment",
+      "type": "guide",
+      "domain": "visual",
+      "title": "chart interior alignment",
+      "path": "references/chart-interior-alignment.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.clean-enterprise-design",
+      "type": "guide",
+      "domain": "visual",
+      "title": "clean enterprise design",
+      "path": "references/clean-enterprise-design.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.comparison-page-design",
+      "type": "guide",
+      "domain": "visual",
+      "title": "comparison page design",
+      "path": "references/comparison-page-design.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.comparison-ux-case",
+      "type": "guide",
+      "domain": "visual",
+      "title": "comparison ux case",
+      "path": "references/comparison-ux-case.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.contextual-visual-language",
+      "type": "guide",
+      "domain": "visual",
+      "title": "contextual visual language",
+      "path": "references/contextual-visual-language.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.creative-scene-selection",
+      "type": "guide",
+      "domain": "visual",
+      "title": "creative scene selection",
+      "path": "references/creative-scene-selection.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.design-dna-protocol",
+      "type": "guide",
+      "domain": "visual",
+      "title": "design dna protocol",
+      "path": "references/design-dna-protocol.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.design-reference-learning-gate",
+      "type": "guide",
+      "domain": "visual",
+      "title": "design reference learning gate",
+      "path": "references/design-reference-learning-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.design-system",
+      "type": "guide",
+      "domain": "visual",
+      "title": "design system",
+      "path": "references/design-system.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.external-design-case-library",
+      "type": "guide",
+      "domain": "visual",
+      "title": "external design case library",
+      "path": "references/external-design-case-library.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.icon-art-direction-gate",
+      "type": "guide",
+      "domain": "visual",
+      "title": "icon art direction gate",
+      "path": "references/icon-art-direction-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.palette-art-direction",
+      "type": "guide",
+      "domain": "visual",
+      "title": "palette art direction",
+      "path": "references/palette-art-direction.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "guide.theme-design",
+      "type": "guide",
+      "domain": "visual",
+      "title": "theme design",
+      "path": "references/theme-design.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {}
+    },
+    {
+      "id": "reference.external-design-cases",
+      "type": "reference",
+      "domain": "visual",
+      "title": "External case catalog",
+      "path": "assets/external-design-cases.json",
+      "maturity": "reference-catalog",
+      "relations": {}
+    },
+    {
+      "id": "reference.style-knowledge",
+      "type": "reference",
+      "domain": "visual",
+      "title": "Style knowledge catalog",
+      "path": "assets/style-knowledge.json",
+      "maturity": "reference-catalog",
+      "relations": {}
+    },
+    {
+      "id": "study.analysis",
+      "type": "study",
+      "domain": "visual",
+      "title": "Investigate incident records",
+      "path": "examples/design-studies/analysis/index.html",
+      "maturity": "authored-unreviewed",
+      "relations": {},
+      "modes": [
+        "Operate",
+        "Read"
+      ],
+      "permission": null,
+      "facets": [
+        "master-detail",
+        "focal-hierarchy",
+        "open-collection"
+      ],
+      "aliases": [
+        "分析工作台",
+        "筛选",
+        "数据表",
+        "analysis workspace",
+        "investigation"
+      ],
+      "requiresGpu": false,
+      "requiresMedia": []
+    },
+    {
+      "id": "study.cinematic-product",
+      "type": "study",
+      "domain": "visual",
+      "title": "Scroll should reveal physical detail in meaningful holds.",
+      "path": "examples/creative-scenes/cinematic-product/index.html",
+      "maturity": "technique-study",
+      "relations": {},
+      "modes": [
+        "Persuade"
+      ],
+      "permission": "expressive-motion",
+      "facets": [
+        "temporal-composition",
+        "media-composition"
+      ],
+      "aliases": [
+        "product",
+        "luxury",
+        "watch",
+        "camera",
+        "scroll",
+        "产品",
+        "逐帧"
+      ],
+      "requiresGpu": false,
+      "requiresMedia": []
+    },
+    {
+      "id": "study.cinematic-saas",
+      "type": "study",
+      "domain": "visual",
+      "title": "Software value before decoration.",
+      "path": "examples/creative-scenes/cinematic-saas/index.html",
+      "maturity": "technique-study",
+      "relations": {},
+      "modes": [
+        "Persuade"
+      ],
+      "permission": "creative-scene",
+      "facets": [
+        "media-composition",
+        "local-material"
+      ],
+      "aliases": [
+        "saas",
+        "software",
+        "dark",
+        "hero",
+        "软件"
+      ],
+      "requiresGpu": false,
+      "requiresMedia": [
+        "original-video"
+      ]
+    },
+    {
+      "id": "study.creative-agency",
+      "type": "study",
+      "domain": "visual",
+      "title": "A recognizable editorial voice.",
+      "path": "examples/creative-scenes/creative-agency/index.html",
+      "maturity": "technique-study",
+      "relations": {},
+      "modes": [
+        "Persuade"
+      ],
+      "permission": "creative-scene",
+      "facets": [
+        "type-expression",
+        "media-composition"
+      ],
+      "aliases": [
+        "agency",
+        "studio",
+        "editorial",
+        "film",
+        "工作室"
+      ],
+      "requiresGpu": false,
+      "requiresMedia": [
+        "original-video"
+      ]
+    },
+    {
+      "id": "study.editorial",
+      "type": "study",
+      "domain": "visual",
+      "title": "Understand an illustrated short article",
+      "path": "examples/design-studies/editorial/index.html",
+      "maturity": "authored-unreviewed",
+      "relations": {},
+      "modes": [
+        "Read",
+        "Persuade"
+      ],
+      "permission": null,
+      "facets": [
+        "type-expression",
+        "media-composition",
+        "reading-flow"
+      ],
+      "aliases": [
+        "编辑式",
+        "专题阅读",
+        "排版艺术",
+        "editorial",
+        "reading flow"
+      ],
+      "requiresGpu": false,
+      "requiresMedia": []
+    },
+    {
+      "id": "study.editorial-exhibition",
+      "type": "study",
+      "domain": "visual",
+      "title": "Display typography and a visual artifact.",
+      "path": "examples/creative-scenes/editorial-exhibition/index.html",
+      "maturity": "technique-study",
+      "relations": {},
+      "modes": [
+        "Experience"
+      ],
+      "permission": "creative-scene",
+      "facets": [
+        "type-expression",
+        "media-composition"
+      ],
+      "aliases": [
+        "museum",
+        "art",
+        "exhibition",
+        "poster",
+        "展览"
+      ],
+      "requiresGpu": false,
+      "requiresMedia": [
+        "original-video"
+      ]
+    },
+    {
+      "id": "study.elastic-interaction",
+      "type": "study",
+      "domain": "visual",
+      "title": "Playful brand with a tactile object.",
+      "path": "examples/creative-scenes/elastic-interaction/index.html",
+      "maturity": "technique-study",
+      "relations": {},
+      "modes": [
+        "Experience"
+      ],
+      "permission": "creative-scene",
+      "facets": [
+        "pointer-feedback",
+        "spatial-depth"
+      ],
+      "aliases": [
+        "portfolio",
+        "character",
+        "physics",
+        "webgl",
+        "spring",
+        "弹性",
+        "拖拽"
+      ],
+      "requiresGpu": true,
+      "requiresMedia": []
+    },
+    {
+      "id": "study.graph",
+      "type": "study",
+      "domain": "visual",
+      "title": "Explore service relationships",
+      "path": "examples/design-studies/graph/index.html",
+      "maturity": "authored-unreviewed",
+      "relations": {},
+      "modes": [
+        "Operate",
+        "Experience"
+      ],
+      "permission": null,
+      "facets": [
+        "workspace-inspector",
+        "spatial-depth",
+        "pointer-feedback"
+      ],
+      "aliases": [
+        "图谱",
+        "拖动",
+        "模型检视",
+        "dependency map",
+        "graph drag"
+      ],
+      "requiresGpu": false,
+      "requiresMedia": []
+    },
+    {
+      "id": "study.hardware-launch",
+      "type": "study",
+      "domain": "visual",
+      "title": "A hardware proposition supported by tangible form.",
+      "path": "examples/creative-scenes/hardware-launch/index.html",
+      "maturity": "technique-study",
+      "relations": {},
+      "modes": [
+        "Persuade"
+      ],
+      "permission": "creative-scene",
+      "facets": [
+        "media-composition",
+        "type-expression"
+      ],
+      "aliases": [
+        "hardware",
+        "device",
+        "launch",
+        "video",
+        "产品",
+        "发布"
+      ],
+      "requiresGpu": false,
+      "requiresMedia": [
+        "original-video"
+      ]
+    },
+    {
+      "id": "study.layered-storytelling",
+      "type": "study",
+      "domain": "visual",
+      "title": "Sequential information with spatial depth.",
+      "path": "examples/creative-scenes/layered-storytelling/index.html",
+      "maturity": "technique-study",
+      "relations": {},
+      "modes": [
+        "Experience"
+      ],
+      "permission": "expressive-motion",
+      "facets": [
+        "temporal-composition",
+        "spatial-depth"
+      ],
+      "aliases": [
+        "travel",
+        "expedition",
+        "nature",
+        "story",
+        "path",
+        "视差",
+        "叙事"
+      ],
+      "requiresGpu": false,
+      "requiresMedia": []
+    },
+    {
+      "id": "study.light-enterprise",
+      "type": "study",
+      "domain": "visual",
+      "title": "Calm composition and readable information.",
+      "path": "examples/creative-scenes/light-enterprise/index.html",
+      "maturity": "technique-study",
+      "relations": {},
+      "modes": [
+        "Persuade"
+      ],
+      "permission": "creative-scene",
+      "facets": [
+        "media-composition",
+        "local-material"
+      ],
+      "aliases": [
+        "enterprise",
+        "b2b",
+        "light",
+        "operations",
+        "企业"
+      ],
+      "requiresGpu": false,
+      "requiresMedia": [
+        "original-video"
+      ]
+    },
+    {
+      "id": "study.process",
+      "type": "study",
+      "domain": "visual",
+      "title": "Explore a meaningful process with direct and reversible controls",
+      "path": "examples/design-studies/process/index.html",
+      "maturity": "authored-unreviewed",
+      "relations": {},
+      "modes": [
+        "Read",
+        "Experience",
+        "Operate"
+      ],
+      "permission": null,
+      "facets": [
+        "temporal-composition",
+        "spatial-depth",
+        "state-feedback"
+      ],
+      "aliases": [
+        "过程叙事",
+        "步骤可视化",
+        "进度联动",
+        "process story",
+        "timeline"
+      ],
+      "requiresGpu": false,
+      "requiresMedia": []
+    },
+    {
+      "id": "study.settings",
+      "type": "study",
+      "domain": "visual",
+      "title": "Change and recover local preferences",
+      "path": "examples/design-studies/settings/index.html",
+      "maturity": "authored-unreviewed",
+      "relations": {},
+      "modes": [
+        "Operate"
+      ],
+      "permission": null,
+      "facets": [
+        "state-feedback",
+        "control-craft",
+        "surface-selection"
+      ],
+      "aliases": [
+        "设置",
+        "保存失败",
+        "控件",
+        "settings",
+        "form feedback"
+      ],
+      "requiresGpu": false,
+      "requiresMedia": []
+    },
+    {
+      "id": "study.shader-contact",
+      "type": "study",
+      "domain": "visual",
+      "title": "A memorable closing moment without obscuring contact actions.",
+      "path": "examples/creative-scenes/shader-contact/index.html",
+      "maturity": "technique-study",
+      "relations": {},
+      "modes": [
+        "Persuade"
+      ],
+      "permission": "creative-scene",
+      "facets": [
+        "local-material",
+        "pointer-feedback"
+      ],
+      "aliases": [
+        "contact",
+        "footer",
+        "shader",
+        "webgl",
+        "gradient",
+        "联系",
+        "光影"
+      ],
+      "requiresGpu": true,
+      "requiresMedia": []
+    },
+    {
+      "id": "study.usage",
+      "type": "study",
+      "domain": "visual",
+      "title": "Scan related allowance and activity",
+      "path": "examples/design-studies/usage/index.html",
+      "maturity": "authored-unreviewed",
+      "relations": {},
+      "modes": [
+        "Operate",
+        "Read"
+      ],
+      "permission": null,
+      "facets": [
+        "shared-metrics",
+        "focal-hierarchy",
+        "surface-selection"
+      ],
+      "aliases": [
+        "用量",
+        "相关指标",
+        "卡片太多",
+        "shared metrics",
+        "quota"
+      ],
+      "requiresGpu": false,
+      "requiresMedia": []
+    },
+    {
+      "id": "topic.charts",
+      "type": "topic",
+      "title": "charts",
+      "domain": "visual",
+      "aliases": [
+        "chart",
+        "charts",
+        "graph chart",
+        "comparison",
+        "图表",
+        "数据可视化",
+        "雷达图",
+        "对比页"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.chart-interior-alignment"
+        ],
+        "related_to": [
+          "guide.comparison-page-design",
+          "guide.comparison-ux-case"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.craft",
+      "type": "topic",
+      "title": "craft",
+      "domain": "visual",
+      "aliases": [
+        "art direction",
+        "visual focal point",
+        "design craft",
+        "editorial composition",
+        "signature moment",
+        "高级设计",
+        "艺术指导",
+        "视觉主体",
+        "视觉记忆点",
+        "构图设计",
+        "图文融合",
+        "空间层次",
+        "动效编排",
+        "交互表现力"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.advanced-design-craft"
+        ],
+        "related_to": [
+          "guide.art-direction-critique",
+          "guide.composition-first-design",
+          "reference.external-design-cases"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.creative",
+      "type": "topic",
+      "title": "creative",
+      "domain": "visual",
+      "aliases": [
+        "webgl",
+        "shader",
+        "cinematic",
+        "沉浸",
+        "着色器",
+        "电影式"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "permission": "creative-scene",
+      "relations": {
+        "primary": [
+          "guide.creative-scene-selection"
+        ],
+        "related_to": [
+          "guide.visual-tech-selection-12",
+          "guide.measured-design-heuristics",
+          "guide.full-source-handoff",
+          "guide.scroll-performance-evidence"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.icons",
+      "type": "topic",
+      "title": "icons",
+      "domain": "visual",
+      "aliases": [
+        "icon",
+        "icons",
+        "badge",
+        "图标",
+        "徽章"
+      ],
+      "stages": [
+        "design",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.icon-art-direction-gate"
+        ],
+        "related_to": [
+          "guide.component-craft-gate"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.reference",
+      "type": "topic",
+      "title": "reference",
+      "domain": "visual",
+      "aliases": [
+        "reference site",
+        "design dna",
+        "reference learning",
+        "参考网站",
+        "设计参考",
+        "借鉴"
+      ],
+      "stages": [
+        "discover",
+        "design"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.design-reference-learning-gate"
+        ],
+        "related_to": [
+          "guide.design-dna-protocol",
+          "guide.external-design-case-library"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    },
+    {
+      "id": "topic.visual",
+      "type": "topic",
+      "title": "visual",
+      "domain": "visual",
+      "aliases": [
+        "gradient",
+        "radius",
+        "glass",
+        "palette",
+        "visual style",
+        "渐变",
+        "圆角",
+        "玻璃",
+        "配色",
+        "视觉风格",
+        "字体"
+      ],
+      "stages": [
+        "design",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.contextual-visual-language"
+        ],
+        "related_to": [
+          "guide.palette-art-direction",
+          "guide.theme-design",
+          "guide.design-system",
+          "guide.clean-enterprise-design",
+          "guide.typography-hierarchy",
+          "guide.icon-art-direction-gate",
+          "reference.style-knowledge"
+        ]
+      },
+      "maturity": "legacy-unreviewed"
+    }
+  ]
+}
