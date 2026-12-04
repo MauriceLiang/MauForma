@@ -15,97 +15,97 @@ jobs:
           python-version: '3.12'
       - name: Validate original skill
         run: |
-          python3 scripts/validate_web_skill.py
-          python3 scripts/validate_skill_hygiene.py
-          python3 scripts/validate_semantic_boundaries.py
-          python3 scripts/validate_design_craft.py --repository
-          python3 scripts/validate_design_system.py
-          python3 scripts/validate_motion_catalog.py
+          python3 verification/tools/validate_web_skill.py
+          python3 verification/tools/validate_skill_hygiene.py
+          python3 verification/tools/validate_semantic_boundaries.py
+          python3 verification/tools/validate_design_craft.py --repository
+          python3 verification/tools/validate_design_system.py
+          python3 verification/tools/validate_motion_catalog.py
       - name: Validate design intelligence
         run: |
-          python3 scripts/validate_intelligence.py
-          python3 scripts/route_references.py --validate
-          python3 scripts/search_design_studies.py --validate
-          python3 scripts/validate_continuity_graph.py assets/continuity-graph.example.json
+          python3 verification/tools/validate_intelligence.py
+          python3 verification/tools/route_references.py --validate
+          python3 verification/tools/search_design_studies.py --validate
+          python3 verification/tools/validate_continuity_graph.py resources/data/continuity-graph.example.json
           node --check tests/continuity_browser_smoke.mjs
-          node --input-type=module --check < examples/design-studies/continuity/app.js
+          node --input-type=module --check < laboratory/examples/design-studies/continuity/app.js
           node --check tests/design_studies_browser_smoke.mjs
-          python3 scripts/validate_liquid_glass.py --repository
-          python3 scripts/validate_glisse_vendor.py
+          python3 verification/tools/validate_liquid_glass.py --repository
+          python3 verification/tools/validate_glisse_vendor.py
           node --check tests/glisse_showcase_browser_smoke.mjs
-          python3 scripts/validate_ui_patterns.py
-          python3 scripts/validate_component_library_first.py --repository
-          python3 scripts/validate_runtime_i18n.py --repository
-          python3 scripts/validate_composition_brief.py examples/composition/repo-analysis.json --repository
-          python3 scripts/audit_readability.py --validate-catalog
-          python3 scripts/validate_visual_priority.py --repository
-          python3 scripts/validate_surface_control.py --repository
-          python3 scripts/validate_motion_decision.py --repository
-          python3 scripts/validate_component_motion.py --repository
-          python3 scripts/validate_spacing_rhythm.py --repository
-          python3 scripts/validate_icon_curation.py --repository
-          python3 scripts/validate_design_reference.py --repository
-          python3 scripts/validate_proactive_audit.py --repository
-          python3 scripts/validate_product_experience.py
-          python3 scripts/validate_settings_form_layout.py --repository
+          python3 verification/tools/validate_ui_patterns.py
+          python3 verification/tools/validate_component_library_first.py --repository
+          python3 verification/tools/validate_runtime_i18n.py --repository
+          python3 verification/tools/validate_composition_brief.py laboratory/examples/composition/repo-analysis.json --repository
+          python3 verification/tools/audit_readability.py --validate-catalog
+          python3 verification/tools/validate_visual_priority.py --repository
+          python3 verification/tools/validate_surface_control.py --repository
+          python3 verification/tools/validate_motion_decision.py --repository
+          python3 verification/tools/validate_component_motion.py --repository
+          python3 verification/tools/validate_spacing_rhythm.py --repository
+          python3 verification/tools/validate_icon_curation.py --repository
+          python3 verification/tools/validate_design_reference.py --repository
+          python3 verification/tools/validate_proactive_audit.py --repository
+          python3 verification/tools/validate_product_experience.py
+          python3 verification/tools/validate_settings_form_layout.py --repository
           node --check tests/settings_form_browser_smoke.mjs
-          python3 scripts/validate_sidebar_color_decision.py --repository
-          python3 scripts/validate_navigation_architecture.py --repository
-          python3 scripts/validate_page_content_plan.py examples/page-content-plan-demo.json --repository
-          python3 scripts/validate_layout_integrity.py examples/layout-integrity-demo.json --repository
-          node --check scripts/audit_rendered_layout.mjs
-          node --check scripts/audit_label_collisions.mjs
+          python3 verification/tools/validate_sidebar_color_decision.py --repository
+          python3 verification/tools/validate_navigation_architecture.py --repository
+          python3 verification/tools/validate_page_content_plan.py laboratory/examples/page-content-plan-demo.json --repository
+          python3 verification/tools/validate_layout_integrity.py laboratory/examples/layout-integrity-demo.json --repository
+          node --check verification/tools/audit_rendered_layout.mjs
+          node --check verification/tools/audit_label_collisions.mjs
           node --check tests/label_collision_browser_smoke.mjs
-          python3 scripts/validate_comparison_contract.py examples/comparison-contract-demo.json --repository
-          python3 scripts/validate_task_center.py examples/task-center-demo.json --repository
-          node --check scripts/audit_comparison_ui.mjs
+          python3 verification/tools/validate_comparison_contract.py laboratory/examples/comparison-contract-demo.json --repository
+          python3 verification/tools/validate_task_center.py laboratory/examples/task-center-demo.json --repository
+          node --check verification/tools/audit_comparison_ui.mjs
           node --check tests/surface_control_browser_smoke.mjs
           node --check tests/motion_choice_browser_smoke.mjs
           node --check tests/component_motion_browser_smoke.mjs
-          node --check scripts/audit_spacing_rhythm.mjs
-          node --check scripts/audit_panel_spacing.mjs
-          node --check scripts/audit_existing_visual_defects.mjs
-          node --check scripts/audit_surface_edges.mjs
+          node --check verification/tools/audit_spacing_rhythm.mjs
+          node --check verification/tools/audit_panel_spacing.mjs
+          node --check verification/tools/audit_existing_visual_defects.mjs
+          node --check verification/tools/audit_surface_edges.mjs
           node --check tests/surface_edge_browser_smoke.mjs
-          python3 scripts/validate_surface_edge_accent.py
-          node --check scripts/audit_title_prefixes.mjs
-          node --check scripts/validate_title_prefix_review.mjs
+          python3 verification/tools/validate_surface_edge_accent.py
+          node --check verification/tools/audit_title_prefixes.mjs
+          node --check verification/tools/validate_title_prefix_review.mjs
           node --check tests/title_prefix_review_contract.mjs
           node tests/title_prefix_review_contract.mjs
-          node --check scripts/audit_control_consistency.mjs
-          node --check scripts/audit_form_controls.mjs
-          node --check scripts/validate_form_control_review.mjs
+          node --check verification/tools/audit_control_consistency.mjs
+          node --check verification/tools/audit_form_controls.mjs
+          node --check verification/tools/validate_form_control_review.mjs
           node --check tests/form_control_review_browser_smoke.mjs
           node tests/form_control_review_contract.mjs
-          node --check scripts/audit_page_composition.mjs
-          node --check scripts/audit_information_necessity.mjs
-          node --check scripts/audit_regional_composition.mjs
+          node --check verification/tools/audit_page_composition.mjs
+          node --check verification/tools/audit_information_necessity.mjs
+          node --check verification/tools/audit_regional_composition.mjs
           node --check tests/regional_composition_browser_smoke.mjs
           node --check tests/information_necessity_browser_smoke.mjs
-          node --check scripts/audit_page_design.mjs
-          node --check scripts/validate_page_design_review.mjs
+          node --check verification/tools/audit_page_design.mjs
+          node --check verification/tools/validate_page_design_review.mjs
           node --check tests/page_composition_browser_smoke.mjs
           node tests/page_design_review_contract.mjs
-          node --check scripts/validate_real_project_benchmark.mjs
+          node --check verification/tools/validate_real_project_benchmark.mjs
           node tests/real_project_benchmark_contract.mjs
           node --check tests/control_consistency_browser_smoke.mjs
           node --check tests/title_prefix_browser_smoke.mjs
           node --check tests/existing_visual_defect_browser_smoke.mjs
           node --check tests/panel_spacing_browser_smoke.mjs
           node --check tests/spacing_rhythm_browser_smoke.mjs
-          node --check scripts/audit_icon_consistency.mjs
-          node --check scripts/audit_sidebar_indicator.mjs
+          node --check verification/tools/audit_icon_consistency.mjs
+          node --check verification/tools/audit_sidebar_indicator.mjs
           node --check tests/sidebar_indicator_browser_smoke.mjs
           node --check tests/icon_art_direction_browser_smoke.mjs
           node --check tests/design_reference_browser_smoke.mjs
-          node --check scripts/extract_design_dna.mjs
-          node --check scripts/motion_rehearsal.mjs
+          node --check verification/tools/extract_design_dna.mjs
+          node --check verification/tools/motion_rehearsal.mjs
           node --check tests/skill_gap_browser_smoke.mjs
-          python3 scripts/check_design_drift.py --help
-          python3 scripts/mauforma_check.py --help
-          python3 scripts/feature_design_flow.py --help
-          python3 scripts/preview_design_variants.py --help
-          python3 scripts/plan_ui_hardening.py --help
+          python3 verification/tools/check_design_drift.py --help
+          python3 verification/tools/mauforma_check.py --help
+          python3 verification/tools/feature_design_flow.py --help
+          python3 verification/tools/preview_design_variants.py --help
+          python3 verification/tools/plan_ui_hardening.py --help
           python3 engine/mauforma.py validate
           python3 engine/mauforma.py audit-knowledge > /tmp/mauforma-knowledge-audit.json
           python3 -c 'import json; d=json.load(open("/tmp/mauforma-knowledge-audit.json")); print(json.dumps(d, ensure_ascii=False))'
@@ -113,11 +113,11 @@ jobs:
           python3 -m unittest discover -s tests -v
       - name: Syntax check browser QA script
         run: |
-          node --check scripts/browser_qa.mjs
-          node --check scripts/generate_creative_media.mjs
-          node --check scripts/audit_scroll_performance.mjs
+          node --check verification/tools/browser_qa.mjs
+          node --check verification/tools/generate_creative_media.mjs
+          node --check verification/tools/audit_scroll_performance.mjs
           node --check tests/creative_scene_browser_smoke.mjs
-          node --check examples/creative-scenes/shared/scene.js
+          node --check laboratory/examples/creative-scenes/shared/scene.js
 
   comparison-browser:
     name: Comparison + task-center browser smoke
@@ -179,8 +179,8 @@ jobs:
         run: node tests/icon_art_direction_browser_smoke.mjs
       - name: Build local Glisse showcase (pinned vendor source)
         run: |
-          npm --prefix examples/glisse-showcase install --ignore-scripts --no-audit --no-fund
-          npm --prefix examples/glisse-showcase run build
+          npm --prefix laboratory/examples/glisse-showcase install --ignore-scripts --no-audit --no-fund
+          npm --prefix laboratory/examples/glisse-showcase run build
       - name: Validate analytic spring state continuity
         run: node tests/spring_model_test.mjs
       - name: Validate continuous spring interactions in Chromium
