@@ -127,7 +127,7 @@ export const Menu: ForwardRefExoticComponent<MenuProps & RefAttributes<HTMLDivEl
     const to = { width: card.offsetWidth, height: card.offsetHeight };
     const radius = parseFloat(getComputedStyle(card).borderTopLeftRadius);
     // Held by the trigger's start or end as the text runs: its left edge or its right.
-    const trailing = (card.dataset.align !== "start") !== (getComputedStyle(card).direction === "rtl");
+    const trailing = held(trigger, to.width, card.dataset.align === "start" ? "start" : "end");
     card.dataset.held = trailing ? "end" : "start";
     // With no room to fall it rises instead: the same motion turned over, from the trigger's foot.
     const up = !ahead && rises(trigger, to.height);
@@ -314,5 +314,25 @@ function rises(trigger: HTMLElement, height: number): boolean {
   const below = bottom - at.top - height;
   const above = at.bottom - height - top;
   return below < 8 && above > below;
+}
+
+/** Whether the menu should line up with the trigger's logical end, flipped when that side is short. */
+function held(trigger: HTMLElement, width: number, align: "start" | "end"): boolean {
+  const at = trigger.getBoundingClientRect();
+  let left = 0;
+  let right = innerWidth;
+  for (let around = trigger.parentElement; around; around = around.parentElement) {
+    if (getComputedStyle(around).overflowX === "visible") continue;
+    const rect = around.getBoundingClientRect();
+    left = Math.max(left, rect.left);
+    right = Math.min(right, rect.right);
+  }
+
+  const rtl = getComputedStyle(trigger).direction === "rtl";
+  let end = (align === "end") !== rtl;
+  const room = () => (end ? at.right - left : right - at.left);
+  const other = () => (end ? right - at.left : at.right - left);
+  if (room() < width && other() > room()) end = !end;
+  return end;
 }
 

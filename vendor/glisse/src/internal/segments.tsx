@@ -143,10 +143,18 @@ function attach(
   const measure = () => {
     const style = getComputedStyle(bar);
     padding = parseFloat(style.paddingLeft) || 0;
-    slot = (bar.clientWidth - padding - (parseFloat(style.paddingRight) || 0)) / tabs.length;
+    const contentWidth = bar.clientWidth - padding - (parseFloat(style.paddingRight) || 0);
+    const measuredSlot = tabs.length ? contentWidth / tabs.length : 0;
+    if (Number.isFinite(measuredSlot) && measuredSlot > 0) {
+      slot = measuredSlot;
+      // Grid and flex parents can stretch the bar beyond its natural width.
+      // Size each label and the thumb from the same measured slot so the
+      // selection cannot drift into empty space beside the labels.
+      bar.style.setProperty("--lg-tab-width", `${slot}px`);
+    }
     inset = parseFloat(style.getPropertyValue("--lg-thumb-inset")) || 0;
-    width = slot - 2 * inset;
-    height = lens.offsetHeight;
+    width = Math.max(1, slot - 2 * inset);
+    height = Math.max(1, lens.offsetHeight);
     growX = parseFloat(style.getPropertyValue("--lg-lens-grow-x")) || 0;
     growY = parseFloat(style.getPropertyValue("--lg-lens-grow-y")) || 0;
   };

@@ -1,6 +1,6 @@
 # Glisse — optional high-fidelity optical material and component reference
 
-Source: [0kzh/glisse](https://github.com/0kzh/glisse), MIT, Copyright (c) 2026 Kelvin Zhang. The local `vendor/glisse/` contains the complete public component implementation, shared CSS and optical/interaction internals from revision `91ea5e93786588b57c952ba28add1a4192caecc0` (package 1.0.2), with exact license and file hashes. This is a third-party Apple-inspired React library, not Apple source or a new mandatory Skill. No proprietary Apple imagery or other media is bundled.
+Source: [0kzh/glisse](https://github.com/0kzh/glisse), MIT, Copyright (c) 2026 Kelvin Zhang. The local `vendor/glisse/` is based on revision `91ea5e93786588b57c952ba28add1a4192caecc0` (package 1.0.2). `vendor/glisse/UPSTREAM.json` records the upstream blob hashes and the three intentional local patches; `scripts/validate_glisse_vendor.py` checks both. This is a third-party Apple-inspired React library, not Apple source or a new mandatory Skill. No proprietary Apple imagery or other media is bundled.
 
 ## Choice before adoption
 

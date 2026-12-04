@@ -3,6 +3,29 @@
   "commit": "91ea5e93786588b57c952ba28add1a4192caecc0",
   "license": "MIT",
   "version": "1.0.2",
+  "localPatches": [
+    {
+      "path": "src/internal/segments.tsx",
+      "upstreamSha": "66adc6ea0b9d8e0fa0e6ea817dd158de54589440",
+      "sha": "9b31ab73359b26aa20e2b4dfe51d974cebcabc38",
+      "size": 23953,
+      "reason": "Keep the selected lens and labels aligned when a segmented control is stretched by a grid or flex parent."
+    },
+    {
+      "path": "src/menu.tsx",
+      "upstreamSha": "3d0802a39d9f34c5638e6814c77b50476f67573a",
+      "sha": "48aec0c346726c69d12317f9074fb4de31cec725",
+      "size": 14715,
+      "reason": "Flip the menu toward the available viewport or clipping boundary when its preferred alignment would run offscreen."
+    },
+    {
+      "path": "src/styles.css",
+      "upstreamSha": "5541f1c21bde4fd5cc38ab850756e74c25dbe178",
+      "sha": "e7a179e973c4789826e9cbab7df31ced31fd7d63",
+      "size": 112812,
+      "reason": "Constrain menu width to the viewport so long menus stay visible on narrow screens."
+    }
+  ],
   "files": [
     {
       "upstream": "LICENSE",
