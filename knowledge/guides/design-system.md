@@ -1,4 +1,4 @@
-> v4 scope: MauForma's directly implemented targets are **Web frontends**. Historical native SwiftUI/AppKit details transfer **design semantics only**, not requirements to install or generate native UI source.
+> Web-only implementation: see [framework scope](framework-support-matrix.md#web-implementation-scope). Native examples convey design semantics, not native implementation authority.
 
 # MauForma — Visual Language and Design System v2.0
 

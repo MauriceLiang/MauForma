@@ -1,4 +1,4 @@
-> v4 scope notice: MauForma's direct code rules apply to **Web frontends**. Historical SwiftUI/AppKit notes are transferable design semantics only, not instructions to install or generate native UI.
+> Web-only implementation: see [framework scope](framework-support-matrix.md#web-implementation-scope). Native examples convey design semantics, not native implementation authority.
 
 # Component-First — Components Before Business Pages
 

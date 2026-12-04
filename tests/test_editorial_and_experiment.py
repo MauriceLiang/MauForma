@@ -42,6 +42,39 @@ class ExperimentContractTests(unittest.TestCase):
             row["transcript"]="../external"
             self.assertTrue(module.verify_artifacts(report,root))
 
+    def test_runner_worktree_and_transcript_integration(self):
+        # Synthetic executable exercises the runner only; not an Agent evaluation.
+        import subprocess
+        import sys
+        import tempfile
+        module=load("runner","verification/evaluation/run_experiment.py")
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            def repo(name):
+                p=root/name;p.mkdir()
+                def git(*args):return subprocess.check_output(["git","-C",str(p),*args],stderr=subprocess.STDOUT).decode().strip()
+                git("init");git("config","user.email","fixture@example.invalid");git("config","user.name","Fixture")
+                (p/"base.txt").write_text("baseline","utf-8");git("add",".");git("commit","-m","baseline")
+                return p,git
+            target,tgit=repo("target");skill,sgit=repo("skill")
+            baseline=tgit("rev-parse","HEAD");old=sgit("rev-parse","HEAD")
+            (skill/"SKILL.md").write_text("fixture skill","utf-8");sgit("add",".");sgit("commit","-m","current")
+            current=sgit("rev-parse","HEAD")
+            prompt=root/"prompt.txt";prompt.write_text("same prompt","utf-8")
+            fake="import sys,json;from pathlib import Path;assert sys.stdin.read()=='same prompt';Path('new.txt').write_text('fixture');print(json.dumps({'type':'thread.started','thread_id':'fixture-session'}));print(json.dumps({'type':'turn.completed','usage':{'input_tokens':2,'output_tokens':3}}))"
+            cfg={"target_repo":str(target),"skill_repo":str(skill),"baseline_commit":baseline,"previous_skill_revision":old,"current_skill_revision":current,"task":"runner fixture","model_config":"fixture","budget":"fixture","data_mode":"fixture","isolation_method":"fixture process","prompt_file":str(prompt),"timeout_seconds":30,"commands":{a:[sys.executable,"-c",fake] for a in module.ARMS}}
+            path=root/"config.json";path.write_text(json.dumps(cfg),"utf-8");out=root/"out"
+            manifest=module.prepare(path,out)
+            self.assertEqual(len(manifest["runs"]),6)
+            self.assertTrue(all(r["session"] is None for r in manifest["runs"]))
+            result=module.run_trial(out,"no-skill-1")
+            self.assertEqual(result["state"],"EXECUTED_UNREVIEWED")
+            self.assertEqual(result["tokens"],5)
+            self.assertIn("new.txt",Path(result["source_diff"]).read_text("utf-8"))
+            self.assertEqual(json.loads((out/"manifest.json").read_text("utf-8"))["status"],"INCOMPLETE")
+            self.assertFalse((target/"new.txt").exists())
+            with self.assertRaises(ValueError):module.run_trial(out,"no-skill-1")
+
     def test_incomplete_template_never_certifies(self):
         module=load("experiment","verification/evaluation/validate_experiment.py")
         report=json.loads((ROOT/"verification/evaluation/experiment.template.json").read_text("utf-8"))

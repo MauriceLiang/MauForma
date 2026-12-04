@@ -280,12 +280,30 @@ def check_evidence(step,evidence,plan):
 def delivery_status(plan,complete):
     return "INCOMPLETE" if any(complete.get(s["id"],{}).get("assessment")!="accepted" for s in plan["steps"] if s["kind"]=="verification") else "REPORTED"
 
+def capability_resource_ids(graph,cap):
+    nodes=graph["nodes"];root=nodes[cap]
+    relevant=set()
+    def collect(n):
+        for rel in ("implemented_by","demonstrated_by","related_to"):
+            relevant.update(n.get("relations",{}).get(rel,[]))
+    collect(root)
+    for key in root.get("relations",{}).get("requires",[]):
+        if nodes[key]["type"]=="topic":collect(nodes[key])
+    # Expand explicitly linked implementation family members, not arbitrary guide links.
+    for key in tuple(relevant):
+        if nodes[key]["type"]=="implementation":
+            relevant.update(k for k in nodes[key].get("relations",{}).get("related_to",[]) if nodes[k]["type"]=="implementation")
+    return relevant
+
 def validate_resource_decisions(plan,evidence,graph):
     from graph import compatible
     for cap,decision in evidence.get("capability_resources",{}).items():
+        if cap not in plan["retrieval"]["selected"]:raise ValueError("Unselected capability resource decision: "+cap)
+        relevant=capability_resource_ids(graph,cap)
         for key in decision.get("ids",[]):
             n=graph["nodes"].get(key)
             if not n or n["type"] not in {"implementation","study","reference","template","catalog"} or not compatible(n,plan["task"]):raise ValueError("Incompatible selected implementation resource: "+key)
+            if key not in relevant:raise ValueError("Resource is not linked to the selected capability: "+key)
             if decision["mode"]=="adopt" and (n["type"]!="implementation" or n.get("usage")=="mechanism-reference-only"):raise ValueError("A study or mechanism reference cannot be directly adopted as an implementation")
 
 def next_step(plan,state,graph,step_id=None):

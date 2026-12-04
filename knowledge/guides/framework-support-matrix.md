@@ -1,5 +1,9 @@
 # Supported Frontend Framework Matrix
 
+## Web implementation scope
+
+MauForma directly implements Web frontends. Legacy SwiftUI/AppKit references may inform transferable design semantics only; they never authorize installing native dependencies or generating native UI source. The active user scope and approved stack remain authoritative. This is the canonical Web/native boundary for the framework, theme, component and animation guides.
+
 **Rule:** These are **candidate choices**, not required installations. First inspect the target project's `package.json` and lockfile; retain its working solution when feasible. Compatibility in this matrix **does not** imply identical source, props or lifecycle APIs across frameworks.
 
 | Framework | Primary component candidates | Icons | Motion | Client state | Server state | Charts / complex data |

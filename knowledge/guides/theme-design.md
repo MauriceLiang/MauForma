@@ -1,4 +1,4 @@
-> v4 scope notice: MauForma directly targets **Web frontends**. A few historical SwiftUI/AppKit items transfer only design semantics; they do not instruct the Agent to install or generate native UI code.
+> Web-only implementation: see [framework scope](framework-support-matrix.md#web-implementation-scope). Native examples convey design semantics, not native implementation authority.
 
 # Theme Design — Creative Freedom With Coherent Roles
 
