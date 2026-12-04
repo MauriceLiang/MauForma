@@ -30,7 +30,9 @@
         "requires": [
           "guide.visual-qa"
         ],
-        "verified_by": []
+        "verified_by": [
+          "verification.product-behavior"
+        ]
       }
     }
   ]

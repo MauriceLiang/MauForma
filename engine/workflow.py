@@ -17,7 +17,7 @@ def catalogs(root=ROOT):
 
 def normalize(raw,graph,root=ROOT):
     templates,_,_=catalogs(root);config=read(root/"core/architecture.json")
-    allowed={"template","query","signals","excluded","permissions","selected","framework","mode","gpu","media","broad","ui"}
+    allowed={"template","query","signals","excluded","permissions","selected","observed","framework","mode","gpu","media","broad","ui"}
     if set(raw)-allowed:raise ValueError("Unknown task fields: "+str(sorted(set(raw)-allowed)))
     template=raw.get("template")
     if template not in templates:raise ValueError("Choose an explicit workflow template")
@@ -29,7 +29,7 @@ def normalize(raw,graph,root=ROOT):
     if result["framework"] is not None and result["framework"] not in config["frameworks"]:raise ValueError("Unknown framework")
     if result["mode"] is not None and result["mode"] not in config["modes"]:raise ValueError("Unknown product mode")
     if not isinstance(result["gpu"],bool):raise ValueError("gpu must be boolean")
-    for field in ("signals","excluded","permissions","selected","media"):
+    for field in ("signals","excluded","permissions","selected","observed","media"):
         value=raw.get(field,[])
         if not isinstance(value,list) or not all(isinstance(x,str) for x in value):raise ValueError("Expected string array: "+field)
         result[field]=list(dict.fromkeys(value))
@@ -37,6 +37,7 @@ def normalize(raw,graph,root=ROOT):
     if (set(result["signals"])|set(result["excluded"]))-topics:raise ValueError("Unknown topic")
     if set(result["signals"])&set(result["excluded"]):raise ValueError("Conflicting signals")
     if set(result["permissions"])-set(config["permissions"]):raise ValueError("Unknown permission")
+    if set(result["selected"])&set(result["observed"]):raise ValueError("Distinguish newly selected and existing observed capabilities")
     if result["selected"] and not t["edit"]:raise ValueError("Review cannot activate implementation modules; inspect existing capabilities via confirmed signals")
     if template=="motion-engineering" and "motion" not in result["excluded"] and "motion" not in result["signals"]:result["signals"].append("motion")
     if template=="component-engineering" and "components" not in result["excluded"] and "components" not in result["signals"]:result["signals"].append("components")
@@ -84,8 +85,8 @@ def make_plan(raw,graph,root=ROOT):
         else:ids=[k for k in retrieval["topics"] if k[6:] in step["topics"]]
         # Default topics are step-specific; no implicit permission expansion.
         ids+=["topic."+x for x in step["topics"] if x not in task["excluded"] and "topic."+x not in retrieval["blocked"]]
-        if key=="resources":ids+=retrieval["selected"]
-        if key=="implement":ids+=retrieval["selected"]
+        if key=="resources":ids+=retrieval["selected"]+retrieval["observed"]
+        if key=="implement":ids+=retrieval["selected"]+retrieval["observed"]
         plan.append({"id":key,"title":step["title"],"depends_on":[seq[i-1]] if i else [],"produces":step["produces"],
                      "kind":step["kind"],"knowledge":list(dict.fromkeys(ids)),
                      "obligations":retrieval["verification"] if step["kind"]=="verification" and key=="verify" else []})
@@ -138,6 +139,8 @@ def advance(plan,state,graph,step_id,evidence):
     if item.get("status")!="ready" or item["step"]["id"]!=step_id:raise ValueError("Cannot skip prerequisites or complete a different step")
     step=item["step"]
     check_evidence(step,evidence,plan)
+    unread=[x["id"] for x in item["resources"]["read_now"]+item["resources"]["pending"] if x["type"]=="guide"]
+    if unread:raise ValueError("Read required guides before completing step: "+", ".join(unread))
     if step["kind"]=="delivery" and evidence["status"]!=item["delivery_status"]:raise ValueError("Delivery must disclose incomplete verification")
     if step["kind"]=="verification" and evidence["assessment"]=="failed":raise ValueError("Failed verification: repair or rewind; record incomplete if blocked")
     state={**state,"completed":{**state["completed"],step_id:evidence}}

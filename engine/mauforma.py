@@ -4,8 +4,8 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from graph import compile_graph, read
-from workflow import make_plan, initial_state, next_step, advance, rewind, mark_read, validate_catalogs
+from graph import compile_graph, read, retrieve
+from workflow import normalize, make_plan, initial_state, next_step, advance, rewind, mark_read, validate_catalogs
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -13,7 +13,8 @@ def main():
     sub.add_parser("index")
     sub.add_parser("validate")
     n=sub.add_parser("node");n.add_argument("id")
-    pl=sub.add_parser("plan");pl.add_argument("task",type=Path)
+    for cmd in ("search","plan"):
+        pl=sub.add_parser(cmd);pl.add_argument("task",type=Path)
     st=sub.add_parser("init");st.add_argument("plan",type=Path)
     for cmd in ("next","complete","rewind","read"):
         s=sub.add_parser(cmd);s.add_argument("plan",type=Path);s.add_argument("state",type=Path)
@@ -27,6 +28,7 @@ def main():
             validate_catalogs(graph);result={"nodes":len(graph["nodes"]),"relations":len(graph["relations"]),"status":"PASS","scope":"graph and workflow contracts only"}
         elif a.cmd=="index":result=graph
         elif a.cmd=="node":result={"node":graph["nodes"][a.id],"backlinks":graph["backlinks"][a.id]}
+        elif a.cmd=="search":result=retrieve(graph,normalize(read(a.task),graph))
         elif a.cmd=="plan":result=make_plan(read(a.task),graph)
         else:
             plan=read(a.plan)

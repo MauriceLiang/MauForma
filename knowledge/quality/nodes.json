@@ -334,11 +334,13 @@
       "scope": "conditional",
       "signals": [
         "motion",
-        "continuity",
-        "effects",
-        "scroll"
+        "continuity"
       ],
-      "capabilities": [],
+      "capabilities": [
+        "capability.expressive-motion",
+        "capability.scroll",
+        "capability.continuity"
+      ],
       "maturity": "active-contract",
       "relations": {
         "requires": [
@@ -549,6 +551,15 @@
         ]
       },
       "usage": "human-and-target-browser"
+    },
+    {
+      "id": "verification.product-behavior",
+      "type": "verification",
+      "domain": "quality",
+      "title": "Actual affected product behavior, keyboard, contrast and target environment",
+      "path": "references/visual-qa.md",
+      "maturity": "active-contract",
+      "relations": {}
     }
   ]
 }

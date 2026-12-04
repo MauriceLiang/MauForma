@@ -87,7 +87,8 @@ def compile_graph(root=ROOT):
             raise ValueError("Legacy topic parity drift: "+route["id"])
         if paths(n["relations"].get("verified_by",[]))!=route.get("checks",[]):
             raise ValueError("Legacy check parity drift: "+route["id"])
-    payload={"schema":1,"nodes":nodes,"relations":edges,"backlinks":backlinks}
+    fingerprints={n["path"]:hashlib.sha256((root/n["path"]).read_bytes()).hexdigest() for n in nodes.values() if n.get("path")}
+    payload={"schema":1,"nodes":nodes,"relations":edges,"backlinks":backlinks,"resource_digests":fingerprints}
     payload["revision"]=hashlib.sha256(json.dumps(payload,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     return payload
 
@@ -113,6 +114,9 @@ def retrieve(graph,task):
     nodes=graph["nodes"]
     signals=set(task["signals"]);excluded=set(task["excluded"])
     active=[];candidates=[];blocked=[];hints=[]
+    chosen=set(task["selected"])|set(task["observed"])
+    selected_topics={s for key in chosen if key in nodes for s in nodes[key].get("signals",[])}
+    effective={s for s in signals if not nodes["topic."+s].get("permission") or s in selected_topics}
     for key,n in nodes.items():
         if n["type"]=="topic" and key[6:] not in signals|excluded:
             hits=[a for a in n.get("aliases",[]) if match(task["query"].casefold(),a)]
@@ -121,13 +125,12 @@ def retrieve(graph,task):
             (candidates if compatible(n,task) else blocked).append(key)
         if n["type"] not in {"policy","principle","rule"}:continue
         scope=n["scope"]
-        if (scope=="global" or scope=="ui" and task["ui"] or scope=="broad" and task["broad"] or scope=="conditional" and (signals.intersection(n.get("signals",[])) or set(task["selected"]).intersection(n.get("capabilities",[]))) or scope=="capability" and set(task["selected"]).intersection(n.get("capabilities",[]))):
+        if (scope=="global" or scope=="ui" and task["ui"] or scope=="broad" and task["broad"] or scope=="conditional" and (effective.intersection(n.get("signals",[])) or chosen.intersection(n.get("capabilities",[]))) or scope=="capability" and chosen.intersection(n.get("capabilities",[]))):
             active.append(key)
     selected=task["selected"]
-    for key in selected:
+    for key in chosen:
         if key not in candidates:
             raise ValueError("Capability must be compatible, authorized and confirmed: "+key)
-    selected_topics={s for key in selected for s in nodes[key].get("signals",[])}
     topics=[]
     for signal in task["signals"]:
         n=nodes["topic."+signal]
@@ -135,11 +138,11 @@ def retrieve(graph,task):
         elif not n.get("permission") or signal in selected_topics:topics.append(n["id"])
     obligations=[]
     repo_checks=[]
-    for key in [*active,*topics,*selected]:
+    for key in [*active,*topics,*sorted(chosen)]:
         for target in nodes[key].get("relations",{}).get("verified_by",[]):
             dest=repo_checks if nodes[target]["type"]=="repository-check" else obligations
             if target not in dest:dest.append(target)
-    return {"active_rules":active,"topics":topics,"candidates":candidates,"blocked":blocked,"hints":hints,"selected":selected,"verification":obligations,"repository_checks":repo_checks}
+    return {"active_rules":active,"topics":topics,"candidates":candidates,"blocked":blocked,"hints":hints,"selected":selected,"observed":task["observed"],"verification":obligations,"repository_checks":repo_checks}
 
 def node_resources(graph,task,ids,loaded=(),budget=3):
     nodes=graph["nodes"];seen=set();ordered=[]
