@@ -2030,7 +2030,7 @@
         "unique filter ID",
         "pointer-events:none",
         "NOT TESTED",
-        "four layers toggle independently"
+        "Inspect transmission, refraction, specular highlights and elevation independently"
       ],
       "semantic_pair_examples": [
         {

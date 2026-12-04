@@ -6,6 +6,8 @@
 
 MauForma is informed by generous public design and frontend engineering work. Special thanks to **Benji Taylor's Stageshow** for its thoughtful treatment of motion narratives, causality, continuity, choreography, frame evidence and independent review. The general principles are adapted into original framework-agnostic guidance for real applications, not copied as a React animation kit or demo code.
 
+- [Glisse — Kelvin Zhang](https://github.com/0kzh/glisse) — complete MIT-licensed React component and optical source pinned at 91ea5e9; [license](vendor/glisse/LICENSE) and [source inventory](vendor/glisse/UPSTREAM.json). Not Apple official source. Original local showcase assets are separate.
+
 ### Design Skills and methodology
 
 - [Scrolltide AI Studio](https://github.com/scrolltide/ai-studio-skill) — MIT-licensed scroll patterns and checkpoint capture, adapted for contextual design; [MIT notice](assets/scroll-patterns-mit-license.txt). Commercial builds and media are excluded.
@@ -94,3 +96,5 @@ Stageshow 的具体参考包括 [Motion](https://github.com/benjitaylor/skills/b
 - 项目和文档可能更新，涉及 API、兼容性、收费条款或许可证的内容应以各项目当前官方资料为准。
 
 再次感谢开源社区持续分享高质量的设计方法与工程实践。
+
+- [Glisse — Kelvin Zhang](https://github.com/0kzh/glisse)：MIT 许可的第三方液态玻璃组件与光学引擎，保留固定版本完整组件源码、版权及许可；不是 Apple 官方实现。

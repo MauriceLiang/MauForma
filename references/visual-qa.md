@@ -347,7 +347,7 @@ See references/component-library-first-gate.md.
 - [ ] Were rendered area and refresh costs checked under load, static enhancement used for low motion/low performance, and Observers/textures/shaders cleaned on unmount?
 - [ ] Is the isolated lab tagged **DEMO ONLY** and actual route/browser labeled **VERIFIED** only after real test?
 
-See references/liquid-glass-optics.md and assets/liquid-glass-layer-lab.html.
+See references/liquid-glass-optics.md, references/glisse-component-reference.md and examples/glisse-showcase/README.md.
 
 ## Art direction and Figma fidelity routing — when applicable
 

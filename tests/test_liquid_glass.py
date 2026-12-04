@@ -30,13 +30,15 @@ class LiquidGlassGuideTests(unittest.TestCase):
                       "NOT TESTED", "SVG Filter", "WebGL"):
             self.assertIn(token, text)
 
-    def test_demo_never_claims_actual_optical_proof(self):
-        demo = (ROOT / "assets/liquid-glass-layer-lab.html").read_text("utf-8")
-        self.assertIn('data-refraction-attempt="fallback"', demo)
-        self.assertIn("未自动验证", demo)
-        self.assertIn("候选语法", demo)
-        self.assertIn("CSS.supports", demo)
-        self.assertIn("aria-live", demo)
+    def test_actual_optical_engine_and_no_legacy_imitation(self):
+        demo = (ROOT / "examples/glisse-showcase/src.jsx").read_text("utf-8")
+        self.assertIn("from 'glisse'", demo)
+        self.assertIn("data-glisse-backdrop", demo)
+        self.assertIn("glisseRefraction", demo)
+        self.assertFalse((ROOT / "assets/liquid-glass-layer-lab.html").exists())
+        self.assertFalse((ROOT / "tests/liquid_glass_browser_smoke.mjs").exists())
+        review = (ROOT / "tests/glisse_showcase_browser_smoke.mjs").read_text("utf-8")
+        self.assertIn("DEMO_ONLY", review)
 
     def test_core_is_task_routed_not_default_theme(self):
         skill = (ROOT / "SKILL.md").read_text("utf-8")

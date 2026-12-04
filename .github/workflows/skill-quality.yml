@@ -31,6 +31,8 @@ jobs:
           node --input-type=module --check < examples/design-studies/continuity/app.js
           node --check tests/design_studies_browser_smoke.mjs
           python3 scripts/validate_liquid_glass.py --repository
+          python3 scripts/validate_glisse_vendor.py
+          node --check tests/glisse_showcase_browser_smoke.mjs
           python3 scripts/validate_ui_patterns.py
           python3 scripts/validate_component_library_first.py --repository
           python3 scripts/validate_runtime_i18n.py --repository
@@ -96,7 +98,6 @@ jobs:
           node --check tests/sidebar_indicator_browser_smoke.mjs
           node --check tests/icon_art_direction_browser_smoke.mjs
           node --check tests/design_reference_browser_smoke.mjs
-          node --check tests/liquid_glass_browser_smoke.mjs
           node --check scripts/extract_design_dna.mjs
           node --check scripts/motion_rehearsal.mjs
           node --check tests/skill_gap_browser_smoke.mjs
@@ -172,8 +173,12 @@ jobs:
         run: node tests/sidebar_indicator_browser_smoke.mjs
       - name: Validate curated icon geometry, labels and consistency in Chromium
         run: node tests/icon_art_direction_browser_smoke.mjs
-      - name: Validate optional liquid glass lab controls and fallback in Chromium
-        run: node tests/liquid_glass_browser_smoke.mjs
+      - name: Build local Glisse showcase (pinned vendor source)
+        run: |
+          npm --prefix examples/glisse-showcase install --ignore-scripts --no-audit --no-fund
+          npm --prefix examples/glisse-showcase run build
+      - name: Validate real Glisse showcase rendering and local interactions
+        run: node tests/glisse_showcase_browser_smoke.mjs
       - name: Validate synthetic reference-learning demo in Chromium
         run: node tests/design_reference_browser_smoke.mjs
       - name: Validate task-center interactions, status actions and scroll-end
@@ -196,5 +201,5 @@ jobs:
             icon-art-direction-browser-artifacts/
             sidebar-indicator-browser-artifacts/
             reference-learning-browser-artifacts/
-            liquid-glass-browser-artifacts/
+            glisse-showcase-browser-artifacts/
           if-no-files-found: ignore

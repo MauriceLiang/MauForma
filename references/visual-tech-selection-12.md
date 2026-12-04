@@ -71,7 +71,7 @@ Use: python3 scripts/search_visual_tech.py --goal "3D product presentation with 
 
 The search script suggests candidate technologies and their applicability. It does **not** install dependencies or prove performance. Catalog data: assets/visual-tech-catalog.json. For animation-engine order, see references/animation-engine-selection.md.
 
-## Optional optical material: four-layer Liquid Glass approximation
+## Optional optical material: actual Liquid Glass rendering
 
 For a specifically authorized lens-like Web glass treatment, consult references/liquid-glass-optics.md. Ordinary translucent or frosted CSS materials are normal contextual choices; see contextual-visual-language.md. Its layers are **transmission**, **background refraction**, **directional specular/Fresnel-like highlights** and **elevation**, with optional blur. This does **not** introduce a thirteenth standalone JavaScript animation library; existing CSS/SVG/WebGL tools can implement the effect.
 
@@ -81,7 +81,7 @@ For a specifically authorized lens-like Web glass treatment, consult references/
 - **Appropriate surfaces:** Floating toolbars, players, search capsules and a limited-area material Hero. Avoid expensive refraction behind dense forms, tables and long articles unless justified by a real product need and verified. A coherent ordinary translucent navigation or shell remains valid.
 - **Non-negotiable engineering:** Keep component-library interaction ownership intact; test prefers-reduced-motion, readable light/dark backgrounds, SSR/client lifecycle, measured performance and a fallback without refraction.
 
-The original synthetic four-layer interactive lab is assets/liquid-glass-layer-lab.html. It illustrates layers, controls and enhancement attempts; it **does not prove successful refraction in every browser**.
+Use the pinned Glisse optical source and examples/glisse-showcase/README.md for runnable optical and component references. Read references/glisse-component-reference.md. Test actual pixel displacement; unsupported paths use ordinary readable material, not decorative imitation.
 
 ## Official sources
 

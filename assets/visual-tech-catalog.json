@@ -643,7 +643,7 @@
       "optional": [
         "curtainsjs"
       ],
-      "why": "简单变形先 SVG/CSS，必须用 shader 时再考虑 Curtains.js；液态玻璃四层光学近似独立参考 references/liquid-glass-optics.md",
+      "why": "简单变形先 SVG/CSS，必须用 shader 时再考虑 Curtains.js；液态玻璃真实光学引擎独立参考 references/liquid-glass-optics.md",
       "avoid": "大面积连续 GPU 滤镜必须测性能和做静态降级；不得把只支持 blur 误认为折射兼容"
     }
   ]
