@@ -2,6 +2,10 @@
 
 > **Scope:** A generic Web visual capability, **not** MauForma's default appearance, a UI component library, or an equivalent implementation of Apple's native rendering. Ordinary translucent and static frosted CSS materials may be selected as part of a confirmed, inherited or delegated visual language without separate opt-in. Experimental optical/dynamic refraction needs a user request, confirmed direction or specific delegated authorization. See contextual-visual-language.md. Readable, performant, degradable **real interactions come first**.
 
+## Primary high-fidelity route: actual optical rendering
+
+The old four-layer CSS demonstration is a fallback diagnostic, **not a high-fidelity glass reference**. For authorized optical material, use [Glisse component reference](glisse-component-reference.md) and [the runnable Glisse showcase](../examples/glisse-showcase/README.md). The full MIT source is pinned locally in `vendor/glisse`. React may use its mature component implementation when approved; other frameworks learn the underlying optical mechanisms without installing React. Prefer real background sampling, shape-aware edge normals, nonlinear bevel refraction, thin directional highlights, restrained tint, and optional subtle color dispersion. Select Clear/Regular by backdrop and content. Do not use strong inner bevel, thick white border, broad surface gradient, or blur as a substitute for optics. Preserve the existing component system and permission boundary. Marked readable media and arbitrary DOM are different rendering inputs. Inspect actual pixels and target-browser fallback before adopting.
+
 ## 1. Four optical layers — blur is not refraction
 
 | Layer | Visual responsibility | Possible implementation | Parameters | Failure signs |
@@ -56,9 +60,9 @@ Illustrative layering only, **not** a drop-in universal component:
 .glass-tint, .glass-highlight { position:absolute; inset:0; pointer-events:none; }
 .glass-tint { background: rgb(255 255 255 / .06); backdrop-filter: blur(4px); }
 .glass-highlight {
-  border: 1px solid rgb(255 255 255 / .5);
+  border: 0.5px solid rgb(255 255 255 / .18);
   border-radius: inherit;
-  background: linear-gradient(135deg, rgb(255 255 255 / .25), transparent 40%, rgb(0 0 0 / .08));
+  background: transparent;
 }
 .glass-content { position: relative; z-index: 1; }
 ~~~
@@ -133,6 +137,6 @@ Official support and issues:
 4. Is there a **readable ordinary-material fallback**, target browser evidence and a performance budget? If not, implement **only A**.
 5. Can the **four layers toggle independently** for verification? Do not hide blur, highlights and distortion inside an inscrutable CSS blob.
 
-The original teaching demo, assets/liquid-glass-layer-lab.html, lets developers independently inspect transparency, refraction toggle, specular highlight, shadow and blur. It is **not proof** of working SVG backdrop refraction on every browser or real product. All effects must be reversible and context-specific.
+The legacy fallback diagnostic, assets/liquid-glass-layer-lab.html, lets developers independently inspect transparency, refraction toggle, specular highlight, shadow and blur. It is **not proof** of working SVG backdrop refraction on every browser or real product. All effects must be reversible and context-specific.
 
 **Learning provenance:** The four-layer model and basic implementation order derive from text extracted from a user-supplied liquid-glass educational video, generalized into Web design knowledge. SVG channel formulas, CSS and browser limits are checked separately against MDN/WebKit/browser compatibility records. No user-specific screenshot or business data is included.

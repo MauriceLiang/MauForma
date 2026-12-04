@@ -530,15 +530,26 @@
       ],
       "primary": "references/liquid-glass-optics.md",
       "related": [
+        "references/glisse-component-reference.md",
         "references/visual-tech-selection-12.md"
       ],
       "aliases": [
         "optical refraction",
         "liquid glass",
         "光学折射",
-        "液态玻璃"
+        "液态玻璃",
+        "glisse",
+        "glass components",
+        "apple liquid glass",
+        "苹果液态玻璃",
+        "玻璃组件库",
+        "玻璃材质"
       ],
-      "permission": "optics"
+      "permission": "optics",
+      "checks": [
+        "scripts/validate_glisse_vendor.py",
+        "tests/glisse_showcase_browser_smoke.mjs"
+      ]
     },
     {
       "id": "creative",
