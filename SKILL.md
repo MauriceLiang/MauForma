@@ -53,7 +53,7 @@ Run the real app and compare matched before/after whole-page screenshots, not ju
 
 ## 4. Efficient on-demand reference routing
 
-This is the single active Agent entrypoint. Route each material stage with `scripts/route_references.py` (confirmed facets, active stack, permissions, loaded paths); see `references/reference-routing.md`. Read one primary guide plus at most two supporting guides per batch; reroute for new evidence or material pending work. Hints never authorize scope; mandatory gates override budget. Use the table below if Python is unavailable. Detailed guide: `references/execution-handbook.en.md`.
+This is the single active Agent entrypoint. Route each material stage with `scripts/route_references.py` (confirmed facets, active stack, permissions, loaded paths); see `references/reference-routing.md`. Read one primary guide plus at most two supporting guides per batch; reroute for new evidence or material pending work. Hints never authorize scope; mandatory gates override the loading budget. Use the table below if Python is unavailable. Detailed guide: `references/execution-handbook.en.md`.
 
 | Trigger / task | Load only when relevant |
 | --- | --- |
