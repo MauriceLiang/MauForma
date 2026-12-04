@@ -20,6 +20,8 @@ Apply [advanced design craft](advanced-design-craft.md): compare actual content-
 
 Produce a short design decision, with a region sketch or measured layout description and an actual component strategy. Choose what deserves space, what is supporting, what belongs in detail or a secondary state. Compare an open/compact structure with the current one when appropriate. Use a real, authorized reference from the same product mode if available; extract specific hierarchy, proportions and interaction decisions. Do not imitate visual assets or invent product data. For an existing UI, explicitly choose retain, restructure or replace for major regions. A decision must change the implementation when a material defect exists.
 
+For broad multi-view work with meaningful navigation, map actual route/object/theme relationships before implementing motion using [spatial motion continuity](spatial-motion-continuity.md). Choose shared, persistent, handoff or instant by semantic identity under existing motion authorization; verify actual route/history and focus independently of effects.
+
 ## 3. Establish working components
 Inspect real imports and wrappers. For each high-risk control family, identify its actual source owner and intended component, not just the installed package. Prefer the existing compatible accessible library. Build one actual vertical slice of a field, selection popup and action before repeating it across pages. Confirm the popup, keyboard and application data behavior; retain intentional native UI only with specific need. Shared semantic tokens govern the visible component and its overlays. Avoid package bloat and conflicting libraries. Use the actual project APIs; no copied fictitious imports.
 
