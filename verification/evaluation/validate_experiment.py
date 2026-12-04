@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Validate declared experimental provenance, never actual evidence truth."""
+import argparse
 import json
 import sys
 from collections import Counter
@@ -63,9 +64,19 @@ def validate(report):
 
 if __name__=="__main__":
     try:
-        report=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-        errors=validate(report)
-        print(json.dumps({"status":"INVALID" if errors else "INCOMPLETE" if report["status"]=="INCOMPLETE" else "STRUCTURE_VALID_NOT_CERTIFIED","errors":errors},indent=2))
+        from evidence import artifact_manifest,verify_artifacts,summarize
+        p=argparse.ArgumentParser(description=__doc__)
+        p.add_argument("report",type=Path);p.add_argument("--evidence-root",type=Path)
+        p.add_argument("--write-manifest",type=Path)
+        a=p.parse_args()
+        report=json.loads(a.report.read_text(encoding="utf-8"));errors=validate(report)
+        if a.write_manifest:
+            if not a.evidence_root or errors or report.get("status")!="EVIDENCE_RECORDED":raise ValueError("Manifest requires a structurally complete report and local evidence root")
+            report["artifact_manifest"]=artifact_manifest(report,a.evidence_root)
+            a.write_manifest.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+        if a.evidence_root and report.get("status")=="EVIDENCE_RECORDED" and not errors:errors.extend(verify_artifacts(report,a.evidence_root))
+        status="INVALID" if errors else "INCOMPLETE" if report["status"]=="INCOMPLETE" else "ARTIFACTS_MATCH_NOT_CERTIFIED" if a.evidence_root else "STRUCTURE_VALID_NOT_CERTIFIED"
+        print(json.dumps({"status":status,"errors":errors,"summary":summarize(report) if not errors and report["status"]=="EVIDENCE_RECORDED" else None},indent=2))
         sys.exit(bool(errors))
     except (OSError,ValueError,IndexError,TypeError,KeyError) as e:
         print(str(e),file=sys.stderr);sys.exit(2)

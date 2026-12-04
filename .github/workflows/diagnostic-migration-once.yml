@@ -1,4 +1,4 @@
-name: One-time diagnostic path migration
+name: One-time typed resource migration
 on:
   push:
     branches: ['feat/knowledge-governance-adaptive-workflows']
@@ -17,10 +17,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Relocate diagnostics and validate graph
+      - name: Classify remaining resource types and validate graph
         run: |
-          python3 verification/tools/migrate_diagnostics.py
+          python3 verification/tools/migrate_resource_types.py
           python3 engine/mauforma.py validate
+          python3 verification/tools/validate_web_skill.py
+          python3 verification/tools/validate_semantic_boundaries.py
+          python3 verification/tools/validate_design_system.py
+          python3 verification/tools/validate_intelligence.py
           python3 -m unittest discover -s tests -v
       - name: Commit only validated migration to development branch
         run: |
@@ -30,7 +34,7 @@ jobs:
           git diff --cached --stat
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'refactor: relocate runnable diagnostic resources atomically'
+          git commit -m 'refactor: separate schemas, styles, templates, provenance and fixtures'
           git push origin HEAD:refs/heads/feat/knowledge-governance-adaptive-workflows
 
 # Retry after restoring the explicit semantic translation boundary.

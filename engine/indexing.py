@@ -6,6 +6,7 @@ import re
 from itertools import combinations
 from pathlib import Path
 from graph import ROOT
+from editorial import governance
 
 def render_map(graph,domain):
     nodes=graph["nodes"]
@@ -68,7 +69,7 @@ def audit(graph,root=ROOT):
         finish()
     duplicates=[{"sample":text[:240],"locations":items} for text,items in paragraphs.items() if len({r["id"] for r in items})>1]
     orphan=[key for key,n in graph["nodes"].items() if not any(n.get("relations",{}).values()) and not graph["backlinks"][key]]
-    return {"scope":"mechanical duplicate/orphan candidates only; not semantic editorial review","guide_count":len(graph["sections"]),"duplicate_paragraphs":duplicates,"isolated_nodes":orphan,"editorial":near_duplicate_candidates(graph,root)}
+    return {"scope":"mechanical duplicate/orphan candidates only; not semantic editorial review","guide_count":len(graph["sections"]),"duplicate_paragraphs":duplicates,"isolated_nodes":orphan,"editorial":near_duplicate_candidates(graph,root),"governance":governance(graph,root)}
 
 def near_duplicate_candidates(graph,root=ROOT,limit=60):
     """Bounded, bilingual lexical candidate ranking; never delete on similarity."""

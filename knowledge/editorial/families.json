@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "families": [
+    {
+      "id": "component-strategy",
+      "members": [
+        {
+          "guide": "guide.component-library-first-gate",
+          "role": "authority and accessible control library selection"
+        },
+        {
+          "guide": "guide.component-first",
+          "role": "shared component architecture, API ownership and composition"
+        },
+        {
+          "guide": "guide.component-consistency-and-selection-gate",
+          "role": "same-role consistency, actual open-state and native-popup evidence"
+        }
+      ]
+    },
+    {
+      "id": "heading-and-copy",
+      "members": [
+        {
+          "guide": "guide.title-prefix-role-gate",
+          "role": "all heading levels, structural classification and H-S acceptance"
+        },
+        {
+          "guide": "guide.semantic-copy-hygiene",
+          "role": "general information necessity and ownership beyond title prefixes"
+        },
+        {
+          "guide": "guide.page-header-antipatterns",
+          "role": "operational H1 H0 and case library"
+        }
+      ]
+    },
+    {
+      "id": "spatial-rhythm",
+      "members": [
+        {
+          "guide": "guide.semantic-spacing-rhythm-gate",
+          "role": "classify spatial relationships and choose semantic gaps"
+        },
+        {
+          "guide": "guide.spacing-regression-protection-gate",
+          "role": "matched before/after preservation of valid existing gaps"
+        },
+        {
+          "guide": "guide.proactive-visual-defect-discovery-gate",
+          "role": "baseline-free diagnosis of inherited visual defects"
+        }
+      ]
+    },
+    {
+      "id": "motion",
+      "members": [
+        {
+          "guide": "guide.motion-governance",
+          "role": "purpose, timing heuristics, performance and accessibility"
+        },
+        {
+          "guide": "guide.motion-and-interaction",
+          "role": "reference navigation, context intensity and portable token example"
+        },
+        {
+          "guide": "guide.motion-craft-and-continuity",
+          "role": "storyboard, state continuity, layering and repair"
+        },
+        {
+          "guide": "guide.motion-rehearsal-and-evidence",
+          "role": "sampling and evidence collection"
+        },
+        {
+          "guide": "guide.component-motion-choreography-gate",
+          "role": "actual local operated-component inventory and interaction contracts"
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "members": [
+        {
+          "guide": "guide.visual-qa",
+          "role": "optional task-specific checklist, not independent design authority"
+        },
+        {
+          "guide": "guide.browser-qa-protocol",
+          "role": "browser procedure and report evidence"
+        },
+        {
+          "guide": "guide.page-design-review-gate",
+          "role": "actual whole-page acceptance"
+        },
+        {
+          "guide": "guide.ui-review-rubric",
+          "role": "qualitative review dimensions"
+        }
+      ]
+    }
+  ]
+}

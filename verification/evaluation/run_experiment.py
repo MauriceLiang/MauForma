@@ -72,7 +72,7 @@ def prepare(config_path,out):
         git(target,"worktree","add","--detach",str(worktree),baseline)
         skill_revision={"no-skill":"none","previous-skill":previous,"current-skill":current}[arm]
         if arm!="no-skill":git(skill,"worktree","add","--detach",str(skilltree),skill_revision)
-        row={"id":run_id,"arm":arm,"session":run_id,"worktree":str(worktree),"skill_revision":skill_revision,
+        row={"id":run_id,"arm":arm,"session":None,"worktree":str(worktree),"skill_revision":skill_revision,
              "skill_path":str(skilltree) if arm!="no-skill" else "",**common,"state":"PREPARED"}
         manifest["runs"].append(row);write_json(out/"manifest.json",manifest)
     return manifest
@@ -125,7 +125,9 @@ def run_trial(out,run_id):
     row["elapsed_seconds"]=round(time.monotonic()-started,3)
     row["exit_code"]=code;row["execution_failure"]=failure
     row["transcript"]=str(transcript);row["transcript_sha256"]=sha(transcript) if transcript.is_file() else None
-    if transcript.is_file():row.update(codex_metrics(transcript))
+    if transcript.is_file():
+        row.update(codex_metrics(transcript))
+        row["session"]=row.get("observed_session")
     # Include added files in the diff on this disposable worktree without committing.
     untracked=git(worktree,"ls-files","--others","--exclude-standard","-z").split(b"\0")
     for raw in untracked:

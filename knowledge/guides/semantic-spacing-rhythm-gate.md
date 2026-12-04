@@ -8,7 +8,7 @@ Identify the actual spatial relationship using SR0 below. The canonical baseline
 
 ## v6.19 — Do not unintentionally collapse inherited spacing
 
-The v6.16 explicit contract depends on real DOM annotations. Existing products also require `knowledge/guides/spacing-regression-protection-gate.md`: record visible **before** relationships, preserve normal gaps between independent modules and compare **after**. Without annotations, `verification/tools/audit_panel_spacing.mjs` can heuristically flag Grid/Flex Card/Panel zero gaps or large shrinkage. “More compact” is not permission for `row-gap:0`. A synthetic demo pass does not prove a real page passed; report areas the scanner cannot cover.
+The relationship contract below uses explicit DOM annotations. For inherited UI, follow `knowledge/guides/spacing-regression-protection-gate.md` for matched before/after measurements, heuristic fallback without annotations, and actual-product evidence. “More compact” is not permission for `row-gap:0`.
 
 ## Gate SR0 — Spatial Relationship Map before choosing numbers
 

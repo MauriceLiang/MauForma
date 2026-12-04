@@ -31,12 +31,7 @@ The historical entrypoint repeated this identical reading list; repetition does 
 
 ## Implementation rules
 
-- Explain **state change** or **spatial relationship**, not spectacle alone.
-- Prefer appropriate compositable properties such as opacity/transform/color; avoid frequent layout recomputation and heavy blur.
-- **Core content is visible by default:** Never rely on `.card { opacity:0 }` and an animation script as the only path to visibility.
-- Use `:focus-visible` with `var(--spui-focus)`; never copy the reference's literal `#0071e3` into every theme.
-- Under `@media (prefers-reduced-motion: reduce)`, remove nonessential movement/loops while preserving clear state feedback.
-- Vue Transition, Motion and Anime.js are options according to the inherited stack; ordinary hover normally needs only CSS.
+Apply [Motion Governance](motion-governance.md) for purpose, performance, cancellation and accessibility, and [Motion Craft & Continuity](motion-craft-and-continuity.md) for actual state transitions. Core content is visible by default (never depend on `opacity:0` plus script success). The distinctive implementation example here is a token-based focus/hover transition, with `prefers-reduced-motion`; Vue Transition, Motion and Anime.js are stack-specific options, while ordinary hover normally needs only CSS. Use `:focus-visible` with `var(--spui-focus)`, not the reference's literal `#0071e3`.
 
 ```css
 .ui-interactive {

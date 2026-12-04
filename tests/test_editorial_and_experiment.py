@@ -27,6 +27,21 @@ class ExperimentContractTests(unittest.TestCase):
         self.assertEqual(set(cfg["commands"]),set(module.ARMS))
         self.assertGreaterEqual(cfg["repeats"],2)
 
+    def test_artifact_hashes_detect_changes(self):
+        import tempfile
+        module=load("evidence","verification/evaluation/evidence.py")
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);row={"id":"one"}
+            for k in module.ARTIFACTS:
+                (root/k).write_text(k,"utf-8");row[k]=k
+            report={"runs":[row]}
+            report["artifact_manifest"]=module.artifact_manifest(report,root)
+            self.assertEqual(module.verify_artifacts(report,root),[])
+            (root/"transcript").write_text("changed","utf-8")
+            self.assertTrue(module.verify_artifacts(report,root))
+            row["transcript"]="../external"
+            self.assertTrue(module.verify_artifacts(report,root))
+
     def test_incomplete_template_never_certifies(self):
         module=load("experiment","verification/evaluation/validate_experiment.py")
         report=json.loads((ROOT/"verification/evaluation/experiment.template.json").read_text("utf-8"))

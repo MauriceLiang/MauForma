@@ -7,6 +7,7 @@ from pathlib import Path
 from graph import compile_graph, read, retrieve, find_resources, lookup_knowledge, ROOT
 from indexing import bundle, audit, render_map
 from section_search import search_sections
+from editorial import governance
 from workflow import task_search, replan, make_plan, initial_state, next_step, advance, rewind, mark_read, validate_catalogs
 
 def main():
@@ -38,6 +39,7 @@ def main():
         graph=compile_graph(check_compatibility=a.cmd!="legacy-index")
         if a.cmd=="validate":
             validate_catalogs(graph)
+            governance(graph)
             for domain in {n["domain"] for n in graph["nodes"].values()}:
                 if (ROOT/"maps"/(domain+".md")).read_text(encoding="utf-8")!=render_map(graph,domain):raise ValueError("Stale generated domain map: "+domain)
             result={"nodes":len(graph["nodes"]),"relations":len(graph["relations"]),"status":"PASS","scope":"graph and workflow contracts only"}
