@@ -721,6 +721,15 @@
           "resource.assets.design-study-catalog",
           "resource.scripts.validate-design-craft",
           "resource.scripts.validate-visual-priority"
+        ],
+        "demonstrated_by": [
+          "study.usage",
+          "study.analysis",
+          "study.settings",
+          "study.graph",
+          "study.editorial",
+          "study.process",
+          "study.continuity"
         ]
       },
       "maturity": "legacy-unreviewed",
@@ -756,6 +765,17 @@
           "guide.scroll-performance-evidence",
           "resource.scripts.search-creative-scenes",
           "resource.assets.creative-scene-catalog"
+        ],
+        "demonstrated_by": [
+          "study.cinematic-product",
+          "study.cinematic-saas",
+          "study.creative-agency",
+          "study.editorial-exhibition",
+          "study.elastic-interaction",
+          "study.hardware-launch",
+          "study.layered-storytelling",
+          "study.light-enterprise",
+          "study.shader-contact"
         ]
       },
       "maturity": "legacy-unreviewed",
@@ -870,6 +890,9 @@
           "resource.assets.theme-presets",
           "resource.assets.themes",
           "resource.assets.typography-reading-lab"
+        ],
+        "demonstrated_by": [
+          "study.editorial"
         ]
       },
       "maturity": "legacy-unreviewed",

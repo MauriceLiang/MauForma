@@ -189,7 +189,7 @@ def retrieve(graph,task):
     return {"rule_details":rule_details,"candidate_details":details,"active_rules":active,"topics":topics,"candidates":candidates,"blocked":blocked,"hints":hints,"selected":selected,"observed":task["observed"],"verification":obligations,"repository_checks":repo_checks}
 
 def node_resources(graph,task,ids,loaded=(),budget=3):
-    nodes=graph["nodes"];seen=set();ordered=[];by_path=set()
+    nodes=graph["nodes"];seen=set();ordered=[];by_path=set();optional=set()
     def add(key):
         if key in seen:return
         seen.add(key);n=nodes[key]
@@ -197,13 +197,15 @@ def node_resources(graph,task,ids,loaded=(),budget=3):
         for target in n.get("relations",{}).get("requires",[]):add(target)
         if n.get("path") and n["type"]!="repository-check" and n["path"] not in by_path:
             by_path.add(n["path"]);ordered.append(key)
-        for rel in ("primary","implemented_by","demonstrated_by"):
-            for target in n.get("relations",{}).get(rel,[]):add(target)
+        for target in n.get("relations",{}).get("primary",[]):add(target)
+        for rel in ("implemented_by","demonstrated_by","related_to"):
+            for target in n.get("relations",{}).get(rel,[]):
+                if compatible(nodes[target],task):optional.add(target)
     for key in ids:add(key)
     loaded_paths={nodes[k].get("path") for k in loaded if k in nodes}
     pending=[key for key in ordered if key not in loaded and nodes[key]["path"] not in loaded_paths]
-    describe=lambda key:{"id":key,"type":nodes[key]["type"],"path":nodes[key]["path"],"maturity":nodes[key]["maturity"]}
-    return {"read_now":[describe(k) for k in pending[:budget]],"pending":[describe(k) for k in pending[budget:]],"related_lookup":{key:nodes[key].get("relations",{}).get("related_to",[]) for key in seen if nodes[key].get("relations",{}).get("related_to")}}
+    describe=lambda key:{"id":key,"type":nodes[key]["type"],"title":nodes[key]["title"],"path":nodes[key].get("path"),"maturity":nodes[key]["maturity"],"source_files":nodes[key].get("source_files",[])}
+    return {"read_now":[describe(k) for k in pending[:budget]],"pending":[describe(k) for k in pending[budget:]],"optional_resources":[describe(k) for k in sorted(optional-seen)],"related_lookup":{key:nodes[key].get("relations",{}).get("related_to",[]) for key in seen if nodes[key].get("relations",{}).get("related_to")}}
 
 
 def find_resources(graph,query,task,limit=8):
@@ -215,4 +217,20 @@ def find_resources(graph,query,task,limit=8):
         score=max([100 if q==x.casefold() else 10+len(x) if match(q,x) else 0 for x in labels],default=0)
         if score:
             hits.append({"id":key,"title":n["title"],"type":n["type"],"path":n["path"],"maturity":n["maturity"],"compatible":compatible(n,task),"permission":n.get("permission"),"source_files":n.get("source_files",[]),"score":score,"selection_required":True})
+    return sorted(hits,key=lambda n:(not n["compatible"],-n["score"],n["id"]))[:limit]
+
+
+def lookup_knowledge(graph,query,task,limit=12):
+    """Rank metadata candidates; compatibility is not authorization to adopt."""
+    q=query.casefold().strip()
+    if not q:raise ValueError("Query required")
+    hits=[]
+    for key,n in graph["nodes"].items():
+        labels=[key,n["title"],*n.get("aliases",[]),*n.get("facets",[])]
+        score=max([100 if q==x.casefold() else 10+len(x) if match(q,x) else 0 for x in labels],default=0)
+        for section in graph["sections"].get(key,[]):
+            title=section["title"].casefold()
+            if q in title:score=max(score,30+len(q))
+        if score:
+            hits.append({"id":key,"type":n["type"],"title":n["title"],"path":n.get("path"),"maturity":n["maturity"],"score":score,"compatible":compatible(n,task),"permission":n.get("permission")})
     return sorted(hits,key=lambda n:(not n["compatible"],-n["score"],n["id"]))[:limit]

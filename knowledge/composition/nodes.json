@@ -286,6 +286,10 @@
           "resource.scripts.audit-regional-composition",
           "resource.scripts.audit-page-design",
           "resource.scripts.validate-page-design-review"
+        ],
+        "demonstrated_by": [
+          "study.usage",
+          "study.analysis"
         ]
       },
       "maturity": "legacy-unreviewed",

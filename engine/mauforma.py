@@ -4,7 +4,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from graph import compile_graph, read, retrieve, find_resources, ROOT
+from graph import compile_graph, read, retrieve, find_resources, lookup_knowledge, ROOT
 from workflow import task_search, replan, make_plan, initial_state, next_step, advance, rewind, mark_read, validate_catalogs
 
 def main():
@@ -15,7 +15,8 @@ def main():
     sub.add_parser("validate")
     n=sub.add_parser("node");n.add_argument("id")
     m=sub.add_parser("map");m.add_argument("domain")
-    resource=sub.add_parser("resource");resource.add_argument("query");resource.add_argument("--framework");resource.add_argument("--mode");resource.add_argument("--allow",action="append",default=[]);resource.add_argument("--media",action="append",default=[]);resource.add_argument("--gpu",action="store_true")
+    for cmd in ("resource","lookup"):
+        resource=sub.add_parser(cmd);resource.add_argument("query");resource.add_argument("--framework");resource.add_argument("--mode");resource.add_argument("--allow",action="append",default=[]);resource.add_argument("--media",action="append",default=[]);resource.add_argument("--gpu",action="store_true")
     sec=sub.add_parser("sections");sec.add_argument("id")
     excerpt=sub.add_parser("excerpt");excerpt.add_argument("id");excerpt.add_argument("section")
     for cmd in ("search","plan"):
@@ -35,10 +36,11 @@ def main():
         elif a.cmd=="index":result=graph
         elif a.cmd=="legacy-index":result=graph["legacy_projection"]
         elif a.cmd=="node":result={"node":graph["nodes"][a.id],"backlinks":graph["backlinks"][a.id]}
-        elif a.cmd=="resource":
+        elif a.cmd in {"resource","lookup"}:
             cfg=read(ROOT/"core/architecture.json")
             if set(a.allow)-set(cfg["permissions"]) or a.framework and a.framework not in cfg["frameworks"] or a.mode and a.mode not in cfg["modes"]:raise ValueError("Unknown resource constraint")
-            result=find_resources(graph,a.query,{"framework":a.framework,"mode":a.mode,"permissions":a.allow,"media":a.media,"gpu":a.gpu})
+            finder=find_resources if a.cmd=="resource" else lookup_knowledge
+            result=finder(graph,a.query,{"framework":a.framework,"mode":a.mode,"permissions":a.allow,"media":a.media,"gpu":a.gpu})
         elif a.cmd=="sections":result=graph["sections"][a.id]
         elif a.cmd=="excerpt":
             h=next((h for h in graph["sections"][a.id] if h["id"]==a.section),None)

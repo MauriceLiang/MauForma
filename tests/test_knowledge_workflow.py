@@ -40,6 +40,15 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         denied=find_resources(self.graph,"分段选择器",{"framework":"vue","permissions":["optics"],"mode":"Operate"})
         self.assertFalse(denied[0]["compatible"])
 
+    def test_studies_and_implementations_are_optional(self):
+        p=self.plan(signals=["optics"],permissions=["optics"],selected=["capability.optics"])
+        result=node_resources(self.graph,p["task"],["capability.optics"],budget=100)
+        self.assertIn("implementation.glisse",[x["id"] for x in result["optional_resources"]])
+        self.assertNotIn("implementation.glisse",[x["id"] for x in result["read_now"]])
+        craft=node_resources(self.graph,p["task"],["topic.craft"],budget=100)
+        self.assertIn("study.usage",[x["id"] for x in craft["optional_resources"]])
+        self.assertFalse(any(x["type"]=="study" for x in craft["read_now"]))
+
     def test_complete_migration_and_backlinks(self):
         self.assertTrue(validate_catalogs(self.graph))
         nodes=self.graph["nodes"]
@@ -79,7 +88,7 @@ class KnowledgeWorkflowTests(unittest.TestCase):
             self.plan(signals=["optics"],selected=["capability.optics"])
         p=self.plan(signals=["optics"],permissions=["optics"],selected=["capability.optics"],framework="vue")
         result=node_resources(self.graph,p["task"],["capability.optics"],budget=100)
-        ids=[x["id"] for x in result["read_now"]]
+        ids=[x["id"] for x in result["optional_resources"]]
         self.assertNotIn("implementation.glisse",ids)
         self.assertIn("implementation.glisse-optics",ids)
 

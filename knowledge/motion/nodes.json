@@ -554,6 +554,9 @@
         "verified_by": [
           "guide.motion-consent-experience-gate",
           "resource.scripts.motion-rehearsal"
+        ],
+        "demonstrated_by": [
+          "study.continuity"
         ]
       },
       "maturity": "legacy-unreviewed",
@@ -600,6 +603,10 @@
           "resource.scripts.audit-scroll-performance",
           "resource.scripts.generate-creative-media",
           "resource.assets.measured-design-heuristics"
+        ],
+        "demonstrated_by": [
+          "study.cinematic-product",
+          "study.layered-storytelling"
         ]
       },
       "maturity": "legacy-unreviewed",

@@ -175,6 +175,9 @@
           "guide.settings-form-layout-gate",
           "resource.scripts.audit-form-controls",
           "resource.scripts.validate-form-control-review"
+        ],
+        "demonstrated_by": [
+          "study.settings"
         ]
       },
       "maturity": "legacy-unreviewed",

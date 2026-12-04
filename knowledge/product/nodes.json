@@ -328,6 +328,10 @@
           "guide.workspace-component-refinement",
           "guide.product-experience-routing-gate",
           "resource.scripts.audit-control-consistency"
+        ],
+        "demonstrated_by": [
+          "study.analysis",
+          "study.graph"
         ]
       },
       "maturity": "legacy-unreviewed",

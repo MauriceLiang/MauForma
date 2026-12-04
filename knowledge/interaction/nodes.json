@@ -114,6 +114,11 @@
           "guide.product-experience-integration",
           "guide.workspace-component-refinement",
           "resource.assets.component-contracts"
+        ],
+        "demonstrated_by": [
+          "study.process",
+          "study.graph",
+          "study.continuity"
         ]
       },
       "maturity": "legacy-unreviewed",

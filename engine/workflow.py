@@ -161,6 +161,14 @@ def validate_state(plan,state):
 def check_evidence(step,evidence,plan):
     outputs=evidence.get("outputs",{})
     if set(outputs)!=set(step["produces"]) or any(not isinstance(v,str) or not v.strip() for v in outputs.values()):raise ValueError("Missing or invalid step outputs: "+step["id"])
+    if step["id"]=="resources" and plan["retrieval"]["selected"]:
+        decisions=evidence.get("capability_resources",{})
+        if set(decisions)!=set(plan["retrieval"]["selected"]):raise ValueError("Resolve each selected capability's resource decision")
+        for cap,decision in decisions.items():
+            if decision.get("mode") not in {"adopt","adapt","original"} or not isinstance(decision.get("reason"),str) or not decision["reason"].strip():raise ValueError("Resource decision needs mode and reason: "+cap)
+            ids=decision.get("ids",[])
+            if not isinstance(ids,list) or not all(isinstance(k,str) for k in ids):raise ValueError("Resource IDs must be a list")
+            if decision["mode"]!="original" and not ids:raise ValueError("Adopt/adapt needs actual resource IDs")
     if step["kind"]=="verification":
         records=evidence.get("checks",{})
         if set(records)!=set(step["obligations"]):raise ValueError("Resolve all applicable verification obligations")
@@ -184,13 +192,24 @@ def next_step(plan,state,graph):
     if step["kind"]=="delivery" and any(v.get("assessment")!="accepted" for k,v in complete.items() if k in {"verify","refine"}):
         delivery="INCOMPLETE"
     else:delivery="REPORTED"
-    return {"status":"ready","step":step,"active_rules":plan["retrieval"]["rule_details"],"inputs":{k:complete[k]["outputs"] for k in step["depends_on"]},"resources":node_resources(graph,plan["task"],step["knowledge"],state["loaded"]),"delivery_status":delivery,"automatic_verification":False}
+    knowledge=list(step["knowledge"])
+    if step["id"]=="implement" and "resources" in complete:
+        for decision in complete["resources"].get("capability_resources",{}).values():
+            knowledge.extend(decision.get("ids",[]))
+    return {"status":"ready","step":step,"active_rules":plan["retrieval"]["rule_details"],"inputs":{k:complete[k]["outputs"] for k in step["depends_on"]},"resources":node_resources(graph,plan["task"],knowledge,state["loaded"]),"delivery_status":delivery,"automatic_verification":False}
 
 def advance(plan,state,graph,step_id,evidence):
     item=next_step(plan,state,graph)
     if item.get("status")!="ready" or item["step"]["id"]!=step_id:raise ValueError("Cannot skip prerequisites or complete a different step")
     step=item["step"]
     check_evidence(step,evidence,plan)
+    if step_id=="resources":
+        from graph import compatible
+        for cap,decision in evidence.get("capability_resources",{}).items():
+            for key in decision.get("ids",[]):
+                n=graph["nodes"].get(key)
+                if not n or n["type"] not in {"implementation","study","reference","template","catalog"} or not compatible(n,plan["task"]):raise ValueError("Incompatible selected implementation resource: "+key)
+                if decision["mode"]=="adopt" and n["type"]!="implementation":raise ValueError("A study/catalog/reference cannot be directly adopted as an implementation")
     unread=[x["id"] for x in item["resources"]["read_now"]+item["resources"]["pending"] if x["type"]=="guide"]
     if unread:raise ValueError("Read required guides before completing step: "+", ".join(unread))
     if step["kind"]=="delivery" and evidence["status"]!=item["delivery_status"]:raise ValueError("Delivery must disclose incomplete verification")
