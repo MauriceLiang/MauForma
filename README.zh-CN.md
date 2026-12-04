@@ -50,9 +50,9 @@ git clone https://github.com/MauriceLiang/MauForma.git mauforma
 
 ## 工作方式
 
-**理解需求 → 确立设计 → 建立组件体系 → 工程实现 → 渲染与精修**
+**理解任务 → 知识检索 → 工作流规划 → 执行 → 验收与精修**
 
-先理解真实内容与产品约束，再选择构图、视觉语言和交互方式。建立一致的设计系统，在现有架构中实现，再依据实际渲染结果精修与验证。既支持从零设计，也支持既有产品的改造与审查；仅审查不自动授权修改。
+先理解真实内容与产品约束，检索适用知识与候选能力，创建任务专属工作流。按节点选择设计、组件与实现资源，只有已选能力才激活专项规范，再依据实际渲染结果精修与验证。既支持从零设计，也支持既有产品的改造与审查；仅审查不自动授权修改。
 
 ## 探索资源
 
@@ -63,6 +63,7 @@ git clone https://github.com/MauriceLiang/MauForma.git mauforma
 | [动效工艺](references/motion-craft-and-continuity.md) · [空间连续性](references/spatial-motion-continuity.md) · [动效词汇](references/expressive-motion-vocabulary.md) | 交互与转场编排 |
 | [原创设计研究](examples/design-studies/README.md) · [创意场景](examples/creative-scenes/README.md) | 可运行参考作品 |
 | [动效实验室](assets/motion-continuity-lab.html) · [液态玻璃](references/liquid-glass-optics.md) | 按需探索专项技术 |
+| [知识地图](maps/README.md) · [工作流](core/WORKFLOW.md) · [统一实验室](laboratory/README.md) | 知识、任务规划及可运行实验 |
 | [参考索引](references/reference-routing.md) · [执行手册](references/execution-handbook.en.md) · [工具](references/skill-gap-workflows.md) | 专项资料与工作流 |
 
 ## 质量保障

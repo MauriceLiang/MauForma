@@ -1,6 +1,6 @@
-# Contextual reference routing
+# Contextual reference routing — compatibility and manual lookup
 
-The router is a dependency-free index, not an autonomous decision maker. Use the actual task, source and rendered evidence first. The single authority remains SKILL.md, including mandatory acceptance gates. The static table remains a fallback when Python is unavailable.
+The current runtime is `core/WORKFLOW.md` and `engine/mauforma.py`. This page preserves the legacy command and manual lookup for existing integrations. The legacy JSON catalog is generated from the canonical graph, not edited independently. Neither router is an autonomous decision maker. Use the actual task, source and rendered evidence first. The single authority remains SKILL.md, including mandatory acceptance gates. The static table remains a fallback when Python is unavailable.
 
 ## Select, read, re-evaluate
 

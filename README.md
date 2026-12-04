@@ -50,9 +50,9 @@ For example:
 
 ## How it works
 
-**Discover → Design → Establish components → Implement → Refine**
+**Understand → Retrieve → Plan → Execute → Verify → Refine**
 
-Understand the actual product and its constraints. Establish a visual direction and interaction strategy. Establish a coherent design system, build within the existing architecture, then render, critique and verify the result.
+Inspect the actual product, retrieve applicable knowledge and candidate capabilities, create a task-specific workflow, then execute its steps. Selected capabilities bring their own implementation resources and verification requirements. Refine actual rendered results.
 
 The workflow applies to both new designs and existing products; a review does not automatically authorize implementation.
 
@@ -65,6 +65,7 @@ The workflow applies to both new designs and existing products; a review does no
 | [Motion craft](references/motion-craft-and-continuity.md) · [Spatial continuity](references/spatial-motion-continuity.md) · [Motion vocabulary](references/expressive-motion-vocabulary.md) | Interaction and choreography |
 | [Design studies](examples/design-studies/README.md) · [Creative scenes](examples/creative-scenes/README.md) | Original runnable references |
 | [Motion Continuity Lab](assets/motion-continuity-lab.html) · [Liquid Glass](references/liquid-glass-optics.md) | Optional specialist exploration |
+| [Knowledge maps](maps/README.md) · [Workflow](core/WORKFLOW.md) · [Laboratory](laboratory/README.md) | Knowledge, task planning and runnable experiments |
 | [Reference routing](references/reference-routing.md) · [Execution handbook](references/execution-handbook.en.md) · [Tools](references/skill-gap-workflows.md) | Task-specific resources |
 
 ## Quality assurance

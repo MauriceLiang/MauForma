@@ -47,8 +47,8 @@ def validate_entrypoint(name: str, content: str) -> list[str]:
     if name == "SKILL.md":
         if len(content.splitlines()) > 230:
             errors.append(f"{name}: too many lines for a routing entrypoint")
-        if len(content.encode("utf-8")) > 20000:
-            errors.append(f"{name}: entrypoint exceeds 20 KB; move details to references")
+        if len(content.encode("utf-8")) > 9000:
+            errors.append(f"{name}: entrypoint exceeds 9 KB; route details through the knowledge graph")
         if not content.startswith("---\nname: mauforma\n"):
             errors.append(f"{name}: missing Agent Skill frontmatter")
         for key in ("Scope, authority and language", "Efficient on-demand reference routing", "Execution process", "Acceptance and escalation"):
