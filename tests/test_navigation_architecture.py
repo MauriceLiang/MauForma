@@ -102,8 +102,8 @@ class NavigationArchitectureTests(unittest.TestCase):
         self.check(x, "breakpoints and evidence")
 
     def test_official_reference_source_is_not_theme_copy(self):
-        self.assertGreaterEqual(len(self.catalog["knowledge/guides"]), 6)
-        self.assertTrue(any("Atlassian" in x["title"] for x in self.catalog["knowledge/guides"]))
+        self.assertGreaterEqual(len(self.catalog["references"]), 6)
+        self.assertTrue(any("Atlassian" in x["title"] for x in self.catalog["references"]))
 
     def test_preview_preserves_responsive_labels(self):
         html = (ROOT / "resources/data/navigation-layout-lab.html").read_text("utf-8")

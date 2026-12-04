@@ -39,7 +39,7 @@ def rank_styles(query: str, mode: str | None = None, website_type: str = "",
                 "id": s["id"], "name": s["name"], "score": score, "evidence": why,
                 "first_screen": s["first_impression"], "layout": s["layout"],
                 "rationale": s["why"], "tradeoffs": s["tradeoffs"],
-                "required_assets": s["resources/data"], "dials": s["dials"],
+                "required_assets": s["assets"], "dials": s["dials"],
                 "source_urls": s["source_urls"],
                 "status": "recommendation_not_user_confirmed",
             })

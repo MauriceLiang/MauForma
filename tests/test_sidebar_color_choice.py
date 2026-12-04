@@ -109,7 +109,7 @@ class SidebarChoiceTests(unittest.TestCase):
         self.errors_contain(doc, "Browser PASS requires")
 
     def test_related_palette_reference_methods(self):
-        ids = {r["id"] for r in self.catalog["knowledge/guides"]}
+        ids = {r["id"] for r in self.catalog["references"]}
         self.assertTrue({"linear", "carbon", "primer", "shadcn", "atlassian"}.issubset(ids))
 
     def test_preview_shows_whole_workbench(self):

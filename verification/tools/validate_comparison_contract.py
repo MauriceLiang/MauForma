@@ -36,7 +36,7 @@ def validate_catalog(data=None):
         try:data=json.loads(CATALOG.read_text("utf-8"))
         except (OSError,ValueError) as e:return [f"Catalog unreadable: {e}"]
     patterns=data.get("patterns",[])
-    refs=data.get("knowledge/guides",[])
+    refs=data.get("references",[])
     ids=[x.get("id") for x in refs if isinstance(x,dict)]
     pids=[x.get("id") for x in patterns if isinstance(x,dict)]
     if len(refs)<5 or len(ids)!=len(refs) or len(set(ids))!=len(ids):errors.append("Need distinct comparison references")

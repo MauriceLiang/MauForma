@@ -62,7 +62,7 @@ NEEDED = [
 ]
 REQUIRED_FIELDS = {
     "id", "name", "modes", "sites", "keywords", "first_impression",
-    "layout", "typography", "palette", "motion", "dials", "resources/data",
+    "layout", "typography", "palette", "motion", "dials", "assets",
     "why", "tradeoffs", "good_case", "bad_case", "source_urls", "origin",
 }
 

@@ -7,7 +7,7 @@ description: Framework-agnostic Web UI/UX design and frontend engineering. Make 
 
 ## 1. Scope, authority and language
 
-Design actual Web UI, not a fixed theme. Native SwiftUI/AppKit/Android implementation is outside scope. Explicit user requirements > confirmed design > working architecture/contracts > Skill guidance. Preserve product behavior, data, brand, accessibility, locale and scope. Use the user's requested language; English instructions do not authorize translating the UI. Test actual target languages; distinguish confirmed / inherited / delegated / proposed / unresolved. Keep project-specific evidence in its own workspace. Consult the relevant B-code in `knowledge/guides/semantic-boundaries.en.md` for ambiguities. No new dependencies outside delegated implementation scope; respect license, SSR and runtime cost. Review alone does not authorize edits.
+This is the single active Agent entrypoint. Design actual Web UI. Native SwiftUI/AppKit/Android implementation is outside scope. Explicit user requirements > confirmed design > working architecture/contracts > Skill guidance. Preserve product behavior, data, brand, accessibility, locale and scope. Use the user's requested language; English instructions do not authorize translating the UI. Test actual target languages; distinguish confirmed / inherited / delegated / proposed / unresolved. Keep project-specific evidence in its own workspace. Consult the relevant B-code in `knowledge/guides/semantic-boundaries.en.md` for ambiguities. No new dependencies outside delegated implementation scope; respect license, SSR and runtime cost. Review alone does not authorize edits.
 
 ## 2. Execution process — knowledge-first workflow
 
@@ -34,10 +34,10 @@ The production method is `knowledge/guides/design-first-production-workflow.md`.
 
 ## 4. Efficient on-demand reference routing
 
-Use `engine/mauforma.py` as the unified entry for search, plan, node, resource, sections, excerpt, next, read, complete, rewind and replan. The graph activates confirmed rules, resources and evidence obligations. Read one primary guide plus at most two supporting guides per batch; mandatory checks are independent of the loading budget. Read only applicable sections and actual selected source. Never read all related nodes or install all suggested libraries. Follow typed prerequisites and selected capability links; related references are optional.
+Use `engine/mauforma.py` as the unified entry for search, plan, node, resource, sections, excerpt, next, read, complete, rewind and replan. The graph activates confirmed rules, resources and evidence obligations. Read at most three guides per batch; mandatory checks are independent of reading budget. Read only applicable sections and actual selected source. Never read all related nodes or install all suggested libraries. Follow typed prerequisites and selected capability links; related references are optional.
 
-If Python is unavailable, apply the same workflow manually using `core/WORKFLOW.md`, `knowledge/guides/reference-routing.md` and the domain maps in maps/README.md. The generated legacy catalog is a compatibility view, not a separate execution policy. For detailed interpretation use `knowledge/guides/execution-handbook.en.md`. Credits: ACKNOWLEDGMENTS.md; Chinese: README.zh-CN.md.
+If Python is unavailable, apply the same workflow manually using `core/WORKFLOW.md`, `knowledge/guides/reference-routing.md` and the domain maps in maps/README.md. The generated legacy catalog is a compatibility view, not a separate execution policy. For detailed interpretation use `knowledge/guides/execution-handbook.en.md`. Source acknowledgements are in ACKNOWLEDGMENTS.md; Chinese: README.zh-CN.md.
 
 ### Opt-in tools
 
-Use the graph to locate task-specific design methods, source, catalogs, diagnostics and verification tools. Run actual project tests and `knowledge/guides/browser-qa-protocol.md` checks. No global installations, crawling or hooks. A study or reference is not an approved dependency, and no example establishes production quality by itself.
+Use the graph to locate task-specific design methods, source, catalogs, diagnostics and verification tools. Run actual project tests and `knowledge/guides/browser-qa-protocol.md` checks. No global installations, crawling or hooks. A study is not an approved dependency or proof of production quality.

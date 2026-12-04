@@ -34,7 +34,7 @@ def validate_catalog(data: dict | None = None) -> list[str]:
             data = json.loads(CATALOG.read_text("utf-8"))
         except (OSError, ValueError) as exc:
             return [f"Cannot read navigation patterns: {exc}"]
-    references = data.get("knowledge/guides", [])
+    references = data.get("references", [])
     patterns = data.get("patterns", [])
     ref_ids = [r.get("id") for r in references if isinstance(r, dict)]
     pids = [p.get("id") for p in patterns if isinstance(p, dict)]

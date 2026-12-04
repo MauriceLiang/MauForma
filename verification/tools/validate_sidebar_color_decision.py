@@ -81,7 +81,7 @@ def validate_catalog(data: dict | None = None) -> list[str]:
             data = json.loads(CATALOG.read_text("utf-8"))
         except (OSError, ValueError) as exc:
             return errors + [f"Cannot read catalog: {exc}"]
-    references = data.get("knowledge/guides", [])
+    references = data.get("references", [])
     palettes = data.get("palettes", [])
     if len(references) < 5 or len(palettes) < 4:
         errors.append("Provide diverse official references and more than 3 color options")

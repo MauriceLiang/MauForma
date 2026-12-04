@@ -44,7 +44,7 @@ def validate_catalog(data=None):
         if not isinstance(p,dict):errors.append("Invalid pattern");continue
         if not p.get("alignment") or not p.get("fit") or not p.get("requires") or not p.get("exception"):
             errors.append(f"Pattern {p.get('id')} lacks fit/rationale/exception")
-    refs=data.get("knowledge/guides",[])
+    refs=data.get("references",[])
     if len(refs)<3 or any(not str(r.get("url","")).startswith("https://") for r in refs):
         errors.append("Need cited official technical/design sources")
     gates=data.get("gates",{})

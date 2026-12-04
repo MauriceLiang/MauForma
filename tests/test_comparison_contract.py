@@ -22,8 +22,8 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(validate_contract(self.example),[])
         self.assertEqual(len(self.example["selected_entity_ids"]),3)
     def test_sources_credible(self):
-        self.assertGreaterEqual(len(self.catalog["knowledge/guides"]),6)
-        self.assertIn("https://www.nngroup.com/articles/comparison-tables/",[r["url"] for r in self.catalog["knowledge/guides"]])
+        self.assertGreaterEqual(len(self.catalog["references"]),6)
+        self.assertIn("https://www.nngroup.com/articles/comparison-tables/",[r["url"] for r in self.catalog["references"]])
     def test_missing_series_not_silently_dropped(self):
         d=copy.deepcopy(self.example);d["series"].pop()
         self.expect(d,"Selected entities must equal chart series")
