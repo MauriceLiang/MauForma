@@ -1,0 +1,156 @@
+"""Compile the local typed knowledge network. No external service or dependencies."""
+from __future__ import annotations
+import hashlib
+import json
+import re
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+TYPES={"guide","topic","policy","principle","rule","method","pattern","technique","capability","reference","implementation","study","verification","repository-check"}
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+def compile_graph(root=ROOT):
+    config=read(root/"core/architecture.json")
+    nodes={}
+    sources=sorted((root/"knowledge").glob("*/nodes.json"))
+    if not sources:
+        raise ValueError("No knowledge nodes")
+    for source in sources:
+        record=read(source)
+        if record.get("schema")!=1:
+            raise ValueError("Unknown node schema: "+str(source))
+        for n in record["nodes"]:
+            key=n["id"]
+            if not re.fullmatch(r"[a-z0-9]+(?:[.-][a-z0-9]+)+",key) or key in nodes:
+                raise ValueError("Invalid or duplicate node ID: "+key)
+            if n["type"] not in TYPES or n["domain"]!=source.parent.name or not n.get("title") or not n.get("maturity"):
+                raise ValueError("Invalid node metadata: "+key)
+            if n.get("permission") and n["permission"] not in config["permissions"]:
+                raise ValueError("Unknown permission: "+key)
+            if set(n.get("frameworks",[]))-set(config["frameworks"]):
+                raise ValueError("Unknown framework: "+key)
+            if n["type"] in {"guide","reference","implementation","study","verification","repository-check"} and not n.get("path"):
+                raise ValueError("Missing resource path: "+key)
+            if n.get("path"):
+                p=root/n["path"]
+                if not p.resolve().is_relative_to(root.resolve()) or not p.is_file():
+                    raise ValueError("Missing/unsafe resource: "+n["path"])
+            if n["type"] in {"policy","principle","rule"} and n.get("scope") not in {"global","ui","broad","conditional","capability"}:
+                raise ValueError("Invalid activation scope: "+key)
+            nodes[key]=n
+    edges=[]
+    backlinks={key:[] for key in nodes}
+    allowed=set(config["relationTypes"])
+    for key,n in nodes.items():
+        for rel,targets in n.get("relations",{}).items():
+            if rel not in allowed or not isinstance(targets,list) or len(set(targets))!=len(targets):
+                raise ValueError("Invalid relation: "+key+" "+rel)
+            for target in targets:
+                if target not in nodes or target==key:
+                    raise ValueError("Broken/self link: "+key+" -> "+target)
+                kind=nodes[target]["type"]
+                expected={"primary":{"guide"},"implemented_by":{"implementation"},"demonstrated_by":{"study"},"verified_by":{"verification","repository-check","guide"},"applies_to":{"rule","principle","policy"}}.get(rel)
+                if expected and kind not in expected:
+                    raise ValueError("Wrong target type: "+key+" "+rel+" "+target)
+                e={"source":key,"relation":rel,"target":target}
+                edges.append(e);backlinks[target].append(e)
+        if n["type"]=="topic" and len(n.get("relations",{}).get("primary",[]))!=1:
+            raise ValueError("Topic requires one primary guide: "+key)
+        if n["type"] in {"policy","principle","rule"}:
+            for cap in n.get("capabilities",[]):
+                if cap not in nodes or nodes[cap]["type"]!="capability":
+                    raise ValueError("Unknown activation capability: "+key)
+            if any("topic."+s not in nodes for s in n.get("signals",[])):
+                raise ValueError("Unknown activation signal: "+key)
+    visiting=set();done=set()
+    def visit(key):
+        if key in visiting:
+            raise ValueError("Cyclic prerequisites: "+key)
+        if key in done:return
+        visiting.add(key)
+        for rel in ("requires","specializes"):
+            for target in nodes[key].get("relations",{}).get(rel,[]):visit(target)
+        visiting.remove(key);done.add(key)
+    for key in nodes:visit(key)
+    actual={p.relative_to(root).as_posix() for p in (root/"references").rglob("*.md")}
+    linked={n["path"] for n in nodes.values() if n["type"]=="guide"}
+    if actual!=linked:
+        raise ValueError("Guide coverage differs: "+str(sorted(actual^linked)))
+    # One source per migrated guide; preserve old router coverage during transition.
+    legacy=read(root/config["legacyCatalog"])
+    for route in legacy["routes"]:
+        n=nodes["topic."+route["id"]]
+        paths=lambda ids:[nodes[i]["path"] for i in ids]
+        if paths(n["relations"]["primary"])!=[route["primary"]] or paths(n["relations"]["related_to"][:len(route["related"])])!=route["related"] or n.get("permission")!=route.get("permission") or n["aliases"]!=route["aliases"] or n["stages"]!=route["stages"]:
+            raise ValueError("Legacy topic parity drift: "+route["id"])
+        if paths(n["relations"].get("verified_by",[]))!=route.get("checks",[]):
+            raise ValueError("Legacy check parity drift: "+route["id"])
+    payload={"schema":1,"nodes":nodes,"relations":edges,"backlinks":backlinks}
+    payload["revision"]=hashlib.sha256(json.dumps(payload,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+    return payload
+
+def compatible(node,task):
+    if node.get("permission") and node["permission"] not in task["permissions"]:
+        return False
+    if node.get("frameworks") and task.get("framework") not in node["frameworks"]:
+        return False
+    if node.get("modes") and task.get("mode") not in node["modes"]:
+        return False
+    if node.get("requiresGpu") and not task.get("gpu",False):
+        return False
+    if set(node.get("requiresMedia",[]))-set(task.get("media",[])):
+        return False
+    return node.get("maturity")!="deprecated"
+
+def match(text,alias):
+    a=alias.casefold()
+    return bool(re.search(r"(?<![a-z0-9])"+re.escape(a)+r"(?![a-z0-9])",text)) if a.isascii() else a in text
+
+def retrieve(graph,task):
+    """Metadata only: hints never confirm scope, permission or selection."""
+    nodes=graph["nodes"]
+    signals=set(task["signals"]);excluded=set(task["excluded"])
+    active=[];candidates=[];blocked=[];hints=[]
+    for key,n in nodes.items():
+        if n["type"]=="topic" and key[6:] not in signals|excluded:
+            hits=[a for a in n.get("aliases",[]) if match(task["query"].casefold(),a)]
+            if hits:hints.append({"id":key,"matches":hits})
+        if n["type"]=="capability" and signals.intersection(n.get("signals",[])):
+            (candidates if compatible(n,task) else blocked).append(key)
+        if n["type"] not in {"policy","principle","rule"}:continue
+        scope=n["scope"]
+        if (scope=="global" or scope=="ui" and task["ui"] or scope=="broad" and task["broad"] or scope=="conditional" and signals.intersection(n.get("signals",[])) or scope=="capability" and set(task["selected"]).intersection(n.get("capabilities",[]))):
+            active.append(key)
+    selected=task["selected"]
+    for key in selected:
+        if key not in candidates:
+            raise ValueError("Capability must be compatible, authorized and confirmed: "+key)
+    topics=[]
+    for signal in task["signals"]:
+        n=nodes["topic."+signal]
+        if compatible(n,task):topics.append(n["id"])
+        else:blocked.append(n["id"])
+    obligations=[]
+    repo_checks=[]
+    for key in [*active,*topics,*selected]:
+        for target in nodes[key].get("relations",{}).get("verified_by",[]):
+            dest=repo_checks if nodes[target]["type"]=="repository-check" else obligations
+            if target not in dest:dest.append(target)
+    return {"active_rules":active,"topics":topics,"candidates":candidates,"blocked":blocked,"hints":hints,"selected":selected,"verification":obligations,"repository_checks":repo_checks}
+
+def node_resources(graph,task,ids,loaded=(),budget=3):
+    nodes=graph["nodes"];seen=set();ordered=[]
+    def add(key):
+        if key in seen:return
+        seen.add(key);n=nodes[key]
+        if not compatible(n,task):return
+        for target in n.get("relations",{}).get("requires",[]):add(target)
+        if n.get("path") and n["type"]!="repository-check":ordered.append(key)
+        for rel in ("primary","implemented_by","demonstrated_by"):
+            for target in n.get("relations",{}).get(rel,[]):add(target)
+    for key in ids:add(key)
+    pending=[key for key in ordered if key not in loaded]
+    describe=lambda key:{"id":key,"type":nodes[key]["type"],"path":nodes[key]["path"],"maturity":nodes[key]["maturity"]}
+    return {"read_now":[describe(k) for k in pending[:budget]],"pending":[describe(k) for k in pending[budget:]],"related_lookup":{key:nodes[key].get("relations",{}).get("related_to",[]) for key in seen if nodes[key].get("relations",{}).get("related_to")}}

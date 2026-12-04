@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "templates": {
+    "product-creation": {
+      "steps": [
+        "investigate",
+        "design",
+        "resources",
+        "implement",
+        "verify",
+        "refine",
+        "report"
+      ],
+      "broad": true,
+      "ui": true,
+      "edit": true
+    },
+    "page-creation": {
+      "steps": [
+        "investigate",
+        "design",
+        "resources",
+        "implement",
+        "verify",
+        "refine",
+        "report"
+      ],
+      "broad": true,
+      "ui": true,
+      "edit": true
+    },
+    "product-redesign": {
+      "steps": [
+        "investigate",
+        "locate",
+        "design",
+        "resources",
+        "implement",
+        "verify",
+        "refine",
+        "report"
+      ],
+      "broad": true,
+      "ui": true,
+      "edit": true
+    },
+    "page-refinement": {
+      "steps": [
+        "investigate",
+        "locate",
+        "design",
+        "resources",
+        "implement",
+        "verify",
+        "refine",
+        "report"
+      ],
+      "broad": true,
+      "ui": true,
+      "edit": true
+    },
+    "component-engineering": {
+      "steps": [
+        "investigate",
+        "locate",
+        "resources",
+        "implement",
+        "verify",
+        "report"
+      ],
+      "broad": false,
+      "ui": true,
+      "edit": true
+    },
+    "motion-engineering": {
+      "steps": [
+        "investigate",
+        "locate",
+        "motion-design",
+        "resources",
+        "implement",
+        "verify",
+        "report"
+      ],
+      "broad": false,
+      "ui": true,
+      "edit": true
+    },
+    "visual-engineering": {
+      "steps": [
+        "investigate",
+        "locate",
+        "design",
+        "resources",
+        "implement",
+        "verify",
+        "report"
+      ],
+      "broad": false,
+      "ui": true,
+      "edit": true
+    },
+    "design-audit": {
+      "steps": [
+        "investigate",
+        "locate",
+        "verify",
+        "report"
+      ],
+      "broad": true,
+      "ui": true,
+      "edit": false
+    },
+    "localized-fix": {
+      "steps": [
+        "investigate",
+        "locate",
+        "implement",
+        "verify",
+        "report"
+      ],
+      "broad": false,
+      "ui": true,
+      "edit": true
+    },
+    "reference-fidelity": {
+      "steps": [
+        "investigate",
+        "reference",
+        "design",
+        "resources",
+        "implement",
+        "verify",
+        "refine",
+        "report"
+      ],
+      "broad": true,
+      "ui": true,
+      "edit": true
+    }
+  }
+}
