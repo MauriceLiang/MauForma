@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from route_references import plan, validate_catalog, load_catalog
+from route_references import plan, validate_catalog, load_catalog, lookup
 
 
 class RoutingTests(unittest.TestCase):
@@ -58,6 +58,12 @@ class RoutingTests(unittest.TestCase):
         for kw in ({"signals": ["made-up"]}, {"signals": ["layout"], "exclude": ["layout"]}, {"loaded": ["../../foo"]}):
             with self.assertRaises(ValueError):
                 self.route(**kw)
+
+    def test_lookup_specialist_and_no_match(self):
+        self.assertEqual(lookup("scroll performance")[0]["path"], "references/scroll-performance-evidence.md")
+        self.assertEqual(lookup("对话")[0]["route"], "workspace")
+        self.assertEqual(lookup("liquid glass")[0]["permission"], "optics")
+        self.assertEqual(lookup("unrelatedzz"), [])
 
     def test_catalog_missing_reference_detected(self):
         db = load_catalog()

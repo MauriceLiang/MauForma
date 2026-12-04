@@ -28,6 +28,44 @@ def matched(text, alias):
     return alias in text
 
 
+def lookup(query, *, stage=None, limit=8, catalog=None):
+    """Search a specific reference without dumping the entire index."""
+    db = catalog if catalog is not None else load_catalog()
+    q = query.casefold().strip()
+    if not q:
+        return []
+    terms = re.findall(r"[a-z0-9]+|[\u3400-\u9fff]+", q)
+    candidates = []
+    for r in db["routes"]:
+        hits = [a for a in r["aliases"] if matched(q, a.casefold())]
+        for path in [r["primary"], *r["related"]]:
+            name = path.removeprefix("references/").removesuffix(".md").replace("-", " ").replace("/", " ")
+            exact = q == name or q == path.casefold() or q == r["id"]
+            name_hits = [t for t in terms if matched(name, t)]
+            score = (20 if exact else 0) + 4 * len(name_hits)
+            if path == r["primary"]:
+                score += 3 * len(hits)
+            if score:
+                candidates.append({"path": path, "route": r["id"], "score": score,
+                                   "stage_fit": stage is None or stage in r["stages"],
+                                   "permission": r.get("permission"), "matches": unique(hits + name_hits)})
+    for path in db["lookup_only"]:
+        name = path.removeprefix("references/").removesuffix(".md").replace("-", " ")
+        hits = [t for t in terms if matched(name, t)]
+        if hits or q == path.casefold():
+            candidates.append({"path": path, "route": "lookup-only", "score": 4 * len(hits) + (20 if q == path.casefold() else 0),
+                               "stage_fit": True, "permission": None, "matches": hits})
+    candidates.sort(key=lambda x: (-x["score"], not x["stage_fit"], x["path"], x["route"]))
+    results, seen = [], set()
+    for item in candidates:
+        if item["path"] not in seen:
+            results.append(item)
+            seen.add(item["path"])
+        if len(results) >= limit:
+            break
+    return results
+
+
 def plan(*, stage, intent, mode=None, framework=None, signals=(), exclude=(),
          allowed=(), loaded=(), query="", broad=False, catalog=None):
     db = catalog if catalog is not None else load_catalog()
@@ -152,6 +190,7 @@ def main():
     p.add_argument("--query", default="")
     p.add_argument("--broad", action="store_true")
     p.add_argument("--list", action="store_true")
+    p.add_argument("--lookup", help="Search specific reference titles or bilingual task aliases")
     p.add_argument("--validate", action="store_true")
     a = p.parse_args()
     if a.validate:
@@ -159,7 +198,10 @@ def main():
         print(json.dumps({"errors": errors}, ensure_ascii=False, indent=2))
         return int(bool(errors))
     if a.list:
-        print(json.dumps(load_catalog(), ensure_ascii=False, indent=2))
+        print(json.dumps([{"id": r["id"], "stages": r["stages"], "primary": r["primary"], "permission": r.get("permission")} for r in load_catalog()["routes"]], ensure_ascii=False, indent=2))
+        return 0
+    if a.lookup is not None:
+        print(json.dumps(lookup(a.lookup, stage=a.stage), ensure_ascii=False, indent=2))
         return 0
     if not a.stage:
         p.error("--stage is required for routing")
