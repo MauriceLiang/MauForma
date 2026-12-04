@@ -4,6 +4,7 @@
 Checks structure and evidence declarations only. It cannot evaluate visual taste.
 """
 from __future__ import annotations
+from graph_discovery import discoverable
 
 import argparse
 import json
@@ -110,7 +111,7 @@ def validate_repository(root: Path = ROOT) -> list[str]:
         return errors
     for file in ("SKILL.md", "README.md", "references/visual-qa.md"):
         for guide in ("references/design-craft-loop.md", "references/figma-fidelity-workflow.md"):
-            if guide not in text[file]:
+            if (file == "SKILL.md" and not discoverable(guide, root)) or (file != "SKILL.md" and guide not in text[file]):
                 errors.append(f"{file}: missing task routing to {guide}")
     craft = text["references/design-craft-loop.md"]
     for mode in MODES:

@@ -5,6 +5,7 @@ Detects selected-vs-series-vs-table mismatch, time and unit incompatibility,
 missing-as-zero mistakes and unsupported claims. NOT a visual/Canvas validator.
 """
 from __future__ import annotations
+from graph_discovery import discoverable
 import argparse
 import json
 from datetime import date
@@ -178,7 +179,7 @@ def validate_repository():
     skill=(ROOT/"SKILL.md").read_text("utf-8")
     for label in ("comparison-page-design.md","chart-interior-alignment.md",
                   "validate_comparison_contract.py","audit_comparison_ui.mjs"):
-        if label not in skill:errors.append("SKILL.md lacks comparison routing: "+label)
+        if not discoverable(label, ROOT):errors.append("SKILL.md lacks comparison routing: "+label)
     return errors
 
 

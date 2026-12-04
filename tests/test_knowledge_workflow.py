@@ -1,0 +1,184 @@
+"""Knowledge-first architecture regression; not actual Agent compliance evidence."""
+import copy
+import sys
+import unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"engine"))
+from graph import compile_graph,retrieve,node_resources
+from workflow import task_search,replan,normalize,make_plan,initial_state,next_step,mark_read,advance,rewind,validate_catalogs
+
+class KnowledgeWorkflowTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.graph=compile_graph()
+
+    def plan(self,**changes):
+        task={"template":"page-refinement","query":"Improve layout and liquid glass","signals":["layout"],"framework":"react","mode":"Operate"}
+        task.update(changes)
+        return make_plan(task,self.graph)
+
+    def test_search_before_template_and_design_join(self):
+        result=task_search({"intent":"refine","scope":"page","query":"layout","signals":["layout"]},self.graph)
+        self.assertEqual(result["suggested_templates"],["page-refinement"])
+        self.assertFalse(result["template_confirmed"])
+        p=self.plan(signals=["layout","optics","continuity"],permissions=["optics"],selected=["capability.optics","capability.continuity"])
+        steps={s["id"]:s for s in p["steps"]}
+        self.assertEqual(set(steps["design"]["depends_on"]),{"composition-design","interaction-design","art-direction"})
+        self.assertEqual(set(steps["resources"]["depends_on"]),{"optics-design","motion-design"})
+        self.assertEqual(steps["optics-design"]["depends_on"],steps["motion-design"]["depends_on"])
+
+    def test_generated_sections_and_compatibility(self):
+        self.assertGreater(len(self.graph["sections"]["guide.visual-qa"]),20)
+        self.assertTrue(self.graph["document_links"])
+        self.assertEqual(self.graph["legacy_projection"],__import__("json").loads((ROOT/"assets/reference-routing.json").read_text("utf-8")))
+        from graph import find_resources
+        results=find_resources(self.graph,"分段选择器",{"framework":"react","permissions":["optics"],"mode":"Operate"})
+        self.assertEqual(results[0]["id"],"implementation.glisse.segmented-control")
+        self.assertTrue(results[0]["compatible"])
+        self.assertIn("vendor/glisse/src/internal/segments.tsx",results[0]["source_files"])
+        denied=find_resources(self.graph,"分段选择器",{"framework":"vue","permissions":["optics"],"mode":"Operate"})
+        self.assertFalse(denied[0]["compatible"])
+
+    def test_studies_and_implementations_are_optional(self):
+        p=self.plan(signals=["optics"],permissions=["optics"],selected=["capability.optics"])
+        result=node_resources(self.graph,p["task"],["capability.optics"],budget=100)
+        self.assertIn("implementation.glisse",[x["id"] for x in result["optional_resources"]])
+        self.assertNotIn("implementation.glisse",[x["id"] for x in result["read_now"]])
+        craft=node_resources(self.graph,p["task"],["topic.craft"],budget=100)
+        self.assertIn("study.usage",[x["id"] for x in craft["optional_resources"]])
+        self.assertFalse(any(x["type"]=="study" for x in craft["read_now"]))
+
+    def test_generated_index_bundle_and_audit(self):
+        from indexing import bundle,audit,render_map
+        import tempfile,json
+        with tempfile.TemporaryDirectory() as d:
+            manifest=bundle(self.graph,Path(d))
+            self.assertEqual(manifest["counts"]["nodes"],len(self.graph["nodes"]))
+            self.assertEqual(json.loads((Path(d)/"backlinks.json").read_text("utf-8")),self.graph["backlinks"])
+            self.assertIn("guide_count",audit(self.graph))
+            self.assertIn("implementation.glisse.segmented-control",render_map(self.graph,"materials"))
+
+    def test_all_domain_maps_and_no_isolated_nodes(self):
+        from indexing import render_map,audit
+        for domain in {n["domain"] for n in self.graph["nodes"].values()}:
+            self.assertEqual((ROOT/"maps"/(domain+".md")).read_text("utf-8"),render_map(self.graph,domain))
+        self.assertEqual(audit(self.graph)["isolated_nodes"],[])
+
+    def test_candidate_decision_required_before_resources(self):
+        p=self.plan(signals=["layout","optics"],permissions=["optics"])
+        self.assertEqual(p["retrieval"]["unresolved_capabilities"],["capability.optics"])
+        state=initial_state(p)
+        for step in p["steps"]:
+            state=self.read_required(p,state)
+            if step["id"]=="resources":
+                with self.assertRaises(ValueError):advance(p,state,self.graph,step["id"],self.evidence(step))
+                break
+            state=advance(p,state,self.graph,step["id"],self.evidence(step))
+        p=self.plan(signals=["layout","optics"],permissions=["optics"],declined=["capability.optics"])
+        self.assertEqual(p["retrieval"]["unresolved_capabilities"],[])
+        self.assertNotIn("rule.optics",p["retrieval"]["active_rules"])
+
+    def test_complete_migration_and_backlinks(self):
+        self.assertTrue(validate_catalogs(self.graph))
+        nodes=self.graph["nodes"]
+        self.assertEqual(sum(n["type"]=="guide" for n in nodes.values()),len(list((ROOT/"references").rglob("*.md"))))
+        self.assertEqual(sum(n["type"]=="topic" for n in nodes.values()),30)
+        self.assertIn("implementation.glisse",nodes)
+        self.assertTrue(any(e["source"]=="capability.optics" for e in self.graph["backlinks"]["implementation.glisse"]))
+        self.assertEqual(self.graph["revision"],compile_graph()["revision"])
+
+    def test_hint_not_permission_or_selection(self):
+        p=self.plan()
+        self.assertTrue(any(x["id"]=="topic.optics" for x in p["retrieval"]["hints"]))
+        self.assertNotIn("capability.optics",p["retrieval"]["candidates"])
+        self.assertNotIn("rule.optics",p["retrieval"]["active_rules"])
+        self.assertNotIn("optics-design",[s["id"] for s in p["steps"]])
+
+    def test_authorized_candidate_is_not_active(self):
+        p=self.plan(signals=["layout","optics"],permissions=["optics"])
+        self.assertIn("capability.optics",p["retrieval"]["candidates"])
+        self.assertNotIn("rule.optics",p["retrieval"]["active_rules"])
+        self.assertNotIn("verification.optical-product",p["retrieval"]["verification"])
+        self.assertNotIn("optics-design",[s["id"] for s in p["steps"]])
+
+    def test_selected_capability_inserts_and_verifies(self):
+        p=self.plan(signals=["layout","optics","continuity"],permissions=["optics"],selected=["capability.optics","capability.continuity"])
+        ids=[s["id"] for s in p["steps"]]
+        self.assertLess(ids.index("optics-design"),ids.index("resources"))
+        self.assertLess(ids.index("motion-design"),ids.index("resources"))
+        self.assertIn("rule.optics",p["retrieval"]["active_rules"])
+        self.assertIn("verification.optical-product",p["retrieval"]["verification"])
+        self.assertIn("resource.scripts.validate-glisse-vendor",p["retrieval"]["repository_checks"])
+        self.assertNotIn("resource.scripts.validate-glisse-vendor",p["retrieval"]["verification"])
+        self.assertEqual(p,make_plan(p["task"],self.graph))
+
+    def test_permission_and_stack_boundaries(self):
+        with self.assertRaises(ValueError):
+            self.plan(signals=["optics"],selected=["capability.optics"])
+        p=self.plan(signals=["optics"],permissions=["optics"],selected=["capability.optics"],framework="vue")
+        result=node_resources(self.graph,p["task"],["capability.optics"],budget=100)
+        ids=[x["id"] for x in result["optional_resources"]]
+        self.assertNotIn("implementation.glisse",ids)
+        self.assertIn("implementation.glisse-optics",ids)
+
+    def test_review_and_narrow_scope(self):
+        p=self.plan(template="design-audit",signals=["optics"],permissions=["optics"],observed=["capability.optics"])
+        self.assertFalse(p["edit_authorized"])
+        self.assertIn("rule.optics",p["retrieval"]["active_rules"])
+        self.assertNotIn("implement",[s["id"] for s in p["steps"]])
+        self.assertNotIn("optics-design",[s["id"] for s in p["steps"]])
+        with self.assertRaises(ValueError):
+            self.plan(template="design-audit",signals=["optics"],permissions=["optics"],selected=["capability.optics"])
+        p=self.plan(template="localized-fix",signals=["spacing"],excluded=["edge","copy","overlap"])
+        self.assertNotIn("design",[s["id"] for s in p["steps"]])
+        self.assertTrue({"rule.edge","rule.copy","rule.overlap"}<=set(p["retrieval"]["active_rules"]))
+
+    def read_required(self,p,state):
+        while True:
+            n=next_step(p,state,self.graph)
+            ids=[x["id"] for x in n["resources"]["read_now"]]
+            if not ids:return state
+            self.assertLessEqual(len(ids),3)
+            state=mark_read(p,state,self.graph,ids)
+
+    def evidence(self,step,assessment="accepted"):
+        e={"outputs":{k:"concrete test fixture evidence" for k in step["produces"]}}
+        if step["kind"]=="verification":
+            e.update(assessment=assessment,blocker="fixture blocker" if assessment=="incomplete" else "",checks={k:{"status":"PASS" if assessment=="accepted" else "BLOCKED","evidence":"fixture review"} for k in step["obligations"]})
+        if step["kind"]=="delivery":e["status"]="REPORTED"
+        return e
+
+    def test_required_order_reads_and_rewind(self):
+        p=self.plan(template="localized-fix",signals=["spacing"])
+        state=initial_state(p)
+        first=p["steps"][0]
+        with self.assertRaises(ValueError):advance(p,state,self.graph,"implement",{})
+        with self.assertRaises(ValueError):advance(p,state,self.graph,first["id"],self.evidence(first))
+        with self.assertRaises(ValueError):mark_read(p,state,self.graph,["implementation.glisse"])
+        for s in p["steps"][:3]:
+            state=self.read_required(p,state)
+            state=advance(p,state,self.graph,s["id"],self.evidence(s))
+        step=next_step(p,state,self.graph)["step"]
+        self.assertEqual(step["id"],"verify")
+        state=self.read_required(p,state)
+        with self.assertRaises(ValueError):
+            advance(p,state,self.graph,"verify",self.evidence(step,"failed"))
+        state=rewind(p,state,"locate")
+        self.assertEqual(list(state["completed"]),["investigate"])
+        self.assertEqual(next_step(p,state,self.graph)["step"]["id"],"locate")
+
+    def test_incomplete_delivery_not_verified(self):
+        p=self.plan(template="localized-fix",signals=["spacing"])
+        state=initial_state(p)
+        for s in p["steps"][:-1]:
+            state=self.read_required(p,state)
+            state=advance(p,state,self.graph,s["id"],self.evidence(s,"incomplete" if s["id"]=="verify" else "accepted"))
+        state=self.read_required(p,state)
+        item=next_step(p,state,self.graph)
+        self.assertEqual(item["delivery_status"],"INCOMPLETE")
+        e=self.evidence(item["step"])
+        with self.assertRaises(ValueError):advance(p,state,self.graph,"report",e)
+        e["status"]="INCOMPLETE"
+        state=advance(p,state,self.graph,"report",e)
+        self.assertFalse(next_step(p,state,self.graph)["automatic_verification"])

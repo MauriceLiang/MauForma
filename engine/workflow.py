@@ -1,0 +1,251 @@
+"""Deterministic workflow planning and evidence-aware state transitions.
+The external Agent performs design and tool actions; this module cannot certify them.
+"""
+from __future__ import annotations
+import hashlib
+import json
+from graph import ROOT, read, retrieve, node_resources
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+
+def catalogs(root=ROOT):
+    return tuple(read(root/p)[key] for p,key in (
+        ("workflows/templates/catalog.json","templates"),
+        ("workflows/steps/catalog.json","steps"),
+        ("workflows/modules/catalog.json","modules")))
+
+def suggest_templates(raw):
+    """Explicit context classification, never infer execution permission from free text."""
+    intent=raw.get("intent")
+    scope=raw.get("scope")
+    if intent not in {"create","redesign","refine","fix","component","motion","visual","review","fidelity"}:
+        raise ValueError("Before template selection, provide confirmed intent")
+    if scope not in {"product","page","local"}:raise ValueError("Confirm product, page or local scope")
+    chosen={"create":"product-creation" if scope=="product" else "page-creation",
+            "redesign":"product-redesign" if scope=="product" else "page-refinement",
+            "refine":"page-refinement" if scope!="local" else "localized-fix",
+            "fix":"localized-fix","component":"component-engineering","motion":"motion-engineering",
+            "visual":"visual-engineering","review":"design-audit","fidelity":"reference-fidelity"}[intent]
+    return [chosen]
+
+def task_search(raw,graph,root=ROOT):
+    raw=dict(raw)
+    confirmed="template" in raw
+    choices=[raw["template"]] if "template" in raw else suggest_templates(raw)
+    raw["template"]=choices[0]
+    task=normalize(raw,graph,root)
+    return {**retrieve(graph,task),"suggested_templates":choices,"template_confirmed": confirmed,
+            "requires_agent_review":True}
+
+def normalize(raw,graph,root=ROOT):
+    templates,_,_=catalogs(root);config=read(root/"core/architecture.json")
+    allowed={"intent","scope","template","query","signals","excluded","permissions","selected","observed","declined","framework","mode","gpu","media","broad","ui"}
+    if set(raw)-allowed:raise ValueError("Unknown task fields: "+str(sorted(set(raw)-allowed)))
+    template=raw.get("template")
+    if "intent" in raw or "scope" in raw:
+        if template not in suggest_templates(raw):raise ValueError("Template conflicts with confirmed intent/scope")
+    if template not in templates:raise ValueError("Choose an explicit workflow template")
+    t=templates[template]
+    query=raw.get("query","")
+    if not isinstance(query,str) or not query.strip():raise ValueError("Task query is required")
+    result={"template":template,"query":query,"framework":raw.get("framework"),"mode":raw.get("mode"),
+            "broad":t["broad"],"ui":t["ui"],"gpu":raw.get("gpu",False)}
+    if result["framework"] is not None and result["framework"] not in config["frameworks"]:raise ValueError("Unknown framework")
+    if result["mode"] is not None and result["mode"] not in config["modes"]:raise ValueError("Unknown product mode")
+    if not isinstance(result["gpu"],bool):raise ValueError("gpu must be boolean")
+    for field in ("signals","excluded","permissions","selected","observed","declined","media"):
+        value=raw.get(field,[])
+        if not isinstance(value,list) or not all(isinstance(x,str) for x in value):raise ValueError("Expected string array: "+field)
+        result[field]=list(dict.fromkeys(value))
+    topics={k[6:] for k,n in graph["nodes"].items() if n["type"]=="topic"}
+    if (set(result["signals"])|set(result["excluded"]))-topics:raise ValueError("Unknown topic")
+    if set(result["signals"])&set(result["excluded"]):raise ValueError("Conflicting signals")
+    if set(result["permissions"])-set(config["permissions"]):raise ValueError("Unknown permission")
+    if set(result["selected"])&set(result["observed"]):raise ValueError("Distinguish newly selected and existing observed capabilities")
+    if raw.get("broad",t["broad"])!=t["broad"] or raw.get("ui",t["ui"])!=t["ui"]:raise ValueError("Cannot override template scope")
+    if result["selected"] and not t["edit"]:raise ValueError("Review cannot activate implementation modules; inspect existing capabilities via confirmed signals")
+    if template=="reference-fidelity":
+        if "fidelity" in result["excluded"]:raise ValueError("Fidelity task cannot exclude its required source mapping")
+        for signal in ("fidelity","reference"):
+            if signal not in result["signals"]:result["signals"].append(signal)
+    if template=="motion-engineering" and "motion" not in result["excluded"] and "motion" not in result["signals"]:result["signals"].append("motion")
+    if template=="component-engineering" and "components" not in result["excluded"] and "components" not in result["signals"]:result["signals"].append("components")
+    return result
+
+def validate_catalogs(graph,root=ROOT):
+    templates,steps,modules=catalogs(root)
+    for key,s in steps.items():
+        if not s.get("actions") or not s.get("completion"):raise ValueError("Step must explain execution and completion: "+key)
+        if not s["produces"] or len(set(s["produces"]))!=len(s["produces"]):raise ValueError("Missing/duplicate outputs: "+key)
+        if any("topic."+t not in graph["nodes"] for t in s["topics"]):raise ValueError("Unknown step topic: "+key)
+    for name,t in templates.items():
+        seq=t["steps"]
+        if not seq or len(seq)!=len(set(seq)) or set(seq)-steps.keys() or seq[0]!="investigate" or seq[-1]!="report" or "verify" not in seq:raise ValueError("Invalid workflow: "+name)
+        if t["edit"]!=("implement" in seq):raise ValueError("Edit scope mismatch: "+name)
+        if t["edit"] and seq.index("implement")>seq.index("verify"):raise ValueError("Implementation after verification")
+    for cap,m in modules.items():
+        if cap not in graph["nodes"] or graph["nodes"][cap]["type"]!="capability" or set(m["steps"])-steps.keys() or m["before"] not in steps:raise ValueError("Invalid module: "+cap)
+    return True
+
+def make_plan(raw,graph,root=ROOT):
+    task=normalize(raw,graph,root)
+    validate_catalogs(graph,root)
+    retrieval=retrieve(graph,task)
+    templates,steps,modules=catalogs(root)
+    t=templates[task["template"]]
+    seq=list(t["steps"])
+    # Broad design branches share investigation and converge on one actual design decision.
+    branches=["composition-design","interaction-design","art-direction"]
+    if task["broad"] and "design" in seq:
+        at=seq.index("design");seq[at:at]=branches
+    for cap in retrieval["selected"]:
+        if cap not in modules:continue
+        m=modules[cap]
+        anchor=m["before"]
+        if anchor not in seq:
+            # A narrow fix can grow only when an explicitly selected capability requires it.
+            seq.insert(seq.index("implement"),anchor)
+        pos=seq.index(anchor)
+        for name in m["steps"]:
+            if name not in seq:seq.insert(pos,name);pos+=1
+    plan=[]
+    specialist_steps={name for m in modules.values() for name in m["steps"]}
+    for i,key in enumerate(seq):
+        step=steps[key]
+        ids=[]
+        if key=="investigate":ids=["policy.authority","policy.evidence","topic.overview"]
+        elif step["kind"]=="verification":ids=retrieval["active_rules"]+retrieval["verification"]
+        elif key=="report":ids=["policy.evidence"]
+        elif key in {"locate","design","resources","implement","reference"}:ids=retrieval["active_rules"]+retrieval["topics"]
+        else:ids=[k for k in retrieval["topics"] if k[6:] in step["topics"]]
+        # Default topics are step-specific; no implicit permission expansion.
+        ids+=["topic."+x for x in step["topics"] if x not in task["excluded"] and "topic."+x not in retrieval["blocked"]]
+        if key=="resources":ids+=retrieval["selected"]+retrieval["observed"]
+        if key=="implement":ids+=retrieval["selected"]+retrieval["observed"]
+        deps=[seq[i-1]] if i else []
+        if key in branches:
+            deps=[seq[seq.index(branches[0])-1]]
+        elif key=="design" and all(x in seq for x in branches):deps=branches[:]
+        elif key in specialist_steps and i and seq[i-1] in specialist_steps:
+            j=i-1
+            while j>=0 and seq[j] in specialist_steps:j-=1
+            deps=[seq[j]] if j>=0 else []
+        elif key=="resources" and i and seq[i-1] in specialist_steps:
+            j=i-1
+            while j>=0 and seq[j] in specialist_steps:j-=1
+            deps=seq[j+1:i]
+        plan.append({"id":key,"title":step["title"],"depends_on":deps,"produces":step["produces"],
+                     "actions":step["actions"],"completion":step["completion"],"kind":step["kind"],"knowledge":list(dict.fromkeys(ids)),
+                     "obligations":retrieval["verification"] if step["kind"]=="verification" and key=="verify" else []})
+    result={"schema":1,"graph_revision":graph["revision"],"task":task,"retrieval":retrieval,"steps":plan,"edit_authorized":t["edit"]}
+    result["plan_id"]=digest(result)
+    return result
+
+def initial_state(plan):
+    return {"schema":1,"plan_id":plan["plan_id"],"completed":{},"loaded":[]}
+
+def validate_state(plan,state):
+    if state.get("schema")!=1 or state.get("plan_id")!=plan["plan_id"]:raise ValueError("State belongs to a different plan; replan explicitly")
+    complete=state.get("completed",{})
+    steps={s["id"]:s for s in plan["steps"]}
+    if set(complete)-steps.keys():raise ValueError("Unknown completed step")
+    if not isinstance(state.get("loaded"),list) or not all(isinstance(k,str) for k in state["loaded"]):raise ValueError("Invalid loaded state")
+    for key,evidence in complete.items():
+        s=steps[key]
+        if set(s["depends_on"])-complete.keys():raise ValueError("Completed step lacks prerequisites: "+key)
+        check_evidence(s,evidence,plan)
+        if s["kind"]=="verification" and evidence["assessment"]=="failed":raise ValueError("Failed verification cannot be completed")
+    return True
+
+def check_evidence(step,evidence,plan):
+    outputs=evidence.get("outputs",{})
+    if set(outputs)!=set(step["produces"]) or any(not isinstance(v,str) or not v.strip() for v in outputs.values()):raise ValueError("Missing or invalid step outputs: "+step["id"])
+    if step["id"]=="resources" and plan["retrieval"]["selected"]:
+        decisions=evidence.get("capability_resources",{})
+        if set(decisions)!=set(plan["retrieval"]["selected"]):raise ValueError("Resolve each selected capability's resource decision")
+        for cap,decision in decisions.items():
+            if decision.get("mode") not in {"adopt","adapt","original"} or not isinstance(decision.get("reason"),str) or not decision["reason"].strip():raise ValueError("Resource decision needs mode and reason: "+cap)
+            ids=decision.get("ids",[])
+            if not isinstance(ids,list) or not all(isinstance(k,str) for k in ids):raise ValueError("Resource IDs must be a list")
+            if decision["mode"]!="original" and not ids:raise ValueError("Adopt/adapt needs actual resource IDs")
+            if decision["mode"]=="original" and ids:raise ValueError("Original implementation cannot claim adopted resource IDs")
+    if step["kind"]=="verification":
+        records=evidence.get("checks",{})
+        if set(records)!=set(step["obligations"]):raise ValueError("Resolve all applicable verification obligations")
+        for k,v in records.items():
+            if v.get("status") not in {"PASS","FAIL","NOT_TESTED","BLOCKED","NOT_APPLICABLE"} or not isinstance(v.get("evidence"),str) or not v["evidence"].strip():raise ValueError("Missing review evidence: "+k)
+        if evidence.get("assessment") not in {"accepted","incomplete","failed"}:raise ValueError("Explicit assessment required")
+        if evidence["assessment"]=="accepted" and any(v["status"] not in {"PASS","NOT_APPLICABLE"} for v in records.values()):raise ValueError("Accepted verification cannot have unresolved checks")
+        if evidence["assessment"]=="incomplete" and not isinstance(evidence.get("blocker"),str):raise ValueError("Incomplete verification must state its blocker")
+        if evidence["assessment"]=="incomplete" and not evidence["blocker"].strip():raise ValueError("Incomplete verification must state its blocker")
+    if step["kind"]=="delivery":
+        if evidence.get("status") not in {"REPORTED","INCOMPLETE"}:raise ValueError("Delivery reports evidence; no automatic VERIFIED claim")
+
+def next_step(plan,state,graph):
+    validate_state(plan,state)
+    if graph["revision"]!=plan["graph_revision"]:raise ValueError("Knowledge graph changed; replan")
+    complete=state["completed"]
+    step=next((s for s in plan["steps"] if s["id"] not in complete and set(s["depends_on"])<=complete.keys()),None)
+    if not step:
+        if len(complete)!=len(plan["steps"]):raise ValueError("No executable step; check dependencies")
+        return {"status":"finished-recording","automatic_verification":False}
+    if step["kind"]=="delivery" and any(v.get("assessment")!="accepted" for k,v in complete.items() if k in {"verify","refine"}):
+        delivery="INCOMPLETE"
+    else:delivery="REPORTED"
+    knowledge=list(step["knowledge"])
+    if step["id"]=="implement" and "resources" in complete:
+        for decision in complete["resources"].get("capability_resources",{}).values():
+            knowledge.extend(decision.get("ids",[]))
+    return {"status":"ready","step":step,"active_rules":plan["retrieval"]["rule_details"],"inputs":{k:complete[k]["outputs"] for k in step["depends_on"]},"resources":node_resources(graph,plan["task"],knowledge,state["loaded"]),"delivery_status":delivery,"automatic_verification":False}
+
+def advance(plan,state,graph,step_id,evidence):
+    item=next_step(plan,state,graph)
+    if item.get("status")!="ready" or item["step"]["id"]!=step_id:raise ValueError("Cannot skip prerequisites or complete a different step")
+    step=item["step"]
+    check_evidence(step,evidence,plan)
+    if step_id in {"resources","implement"} and plan["retrieval"]["unresolved_capabilities"]:
+        raise ValueError("Resolve candidate capabilities before implementation: "+", ".join(plan["retrieval"]["unresolved_capabilities"]))
+    if step_id=="resources":
+        from graph import compatible
+        for cap,decision in evidence.get("capability_resources",{}).items():
+            for key in decision.get("ids",[]):
+                n=graph["nodes"].get(key)
+                if not n or n["type"] not in {"implementation","study","reference","template","catalog"} or not compatible(n,plan["task"]):raise ValueError("Incompatible selected implementation resource: "+key)
+                if decision["mode"]=="adopt" and (n["type"]!="implementation" or n.get("usage")=="mechanism-reference-only"):raise ValueError("A study or mechanism reference cannot be directly adopted as an implementation")
+    unread=[x["id"] for x in item["resources"]["read_now"]+item["resources"]["pending"] if x["type"]=="guide"]
+    if unread:raise ValueError("Read required guides before completing step: "+", ".join(unread))
+    if step_id=="implement":
+        chosen={k for decision in state["completed"].get("resources",{}).get("capability_resources",{}).values() for k in decision.get("ids",[])}
+        if chosen-set(state["loaded"]):raise ValueError("Inspect selected implementation sources before completing implementation")
+    if step["kind"]=="delivery" and evidence["status"]!=item["delivery_status"]:raise ValueError("Delivery must disclose incomplete verification")
+    if step["kind"]=="verification" and evidence["assessment"]=="failed":raise ValueError("Failed verification: repair or rewind; record incomplete if blocked")
+    state={**state,"completed":{**state["completed"],step_id:evidence}}
+    return state
+
+def rewind(plan,state,step_id):
+    validate_state(plan,state)
+    ids=[s["id"] for s in plan["steps"]]
+    if step_id not in ids:raise ValueError("Unknown rewind target")
+    keep=set(ids[:ids.index(step_id)])
+    return {**state,"completed":{k:v for k,v in state["completed"].items() if k in keep}}
+
+def mark_read(plan,state,graph,ids):
+    validate_state(plan,state)
+    if graph["revision"]!=plan["graph_revision"]:raise ValueError("Knowledge graph changed; replan")
+    available=next_step(plan,state,graph).get("resources",{})
+    allowed={x["id"] for x in available.get("read_now",[])}
+    if not ids or set(ids)-allowed:raise ValueError("Mark only current reading batch after actually reading")
+    return {**state,"loaded":list(dict.fromkeys([*state["loaded"],*ids]))}
+
+
+def replan(old,state,raw,graph,root=ROOT):
+    validate_state(old,state)
+    fresh=make_plan(raw,graph,root)
+    a=dict(old["task"]);b=dict(fresh["task"])
+    for item in (a,b):item.pop("selected",None);item.pop("observed",None);item.pop("declined",None)
+    new=initial_state(fresh)
+    if old["graph_revision"]==fresh["graph_revision"] and a==b:
+        new["loaded"]=state["loaded"][:]
+        if "investigate" in state["completed"]:new["completed"]["investigate"]=state["completed"]["investigate"]
+    return {"plan":fresh,"state":new,"invalidated":[k for k in state["completed"] if k not in new["completed"]]}

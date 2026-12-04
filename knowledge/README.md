@@ -1,0 +1,3 @@
+# Knowledge network
+
+Canonical metadata lives in domain nodes.json files. Stable IDs target actual sources, typed semantic links express decisions, and ordinary Markdown links are indexed separately. Generated backlinks, section ranges and resource hashes are not hand-maintained. Use `sections ID` and `excerpt ID section-N` through engine/mauforma.py to inspect relevant sections. Section IDs are revision-local. Existing guide bodies remain intact during compatibility migration; role metadata distinguishes overlapping responsibilities, not a claim that every guide has been editorially deduplicated. Do not equate a citation with a required dependency or authorization.

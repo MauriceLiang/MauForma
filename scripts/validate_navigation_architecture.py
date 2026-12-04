@@ -5,6 +5,7 @@ Static checks verify source provenance, known navigation patterns, route-ID
 preservation and responsive decisions. They cannot prove usability or browser QA.
 """
 from __future__ import annotations
+from graph_discovery import discoverable
 import argparse
 import json
 from pathlib import Path
@@ -169,7 +170,7 @@ def validate_repository() -> list[str]:
     skill = (ROOT / "SKILL.md").read_text("utf-8")
     for required in ("navigation-architecture.md", "navigation-pattern-catalog.json",
                      "validate_navigation_architecture.py"):
-        if required not in skill:
+        if not discoverable(required, ROOT):
             errors.append("SKILL routing missing " + required)
     return errors
 

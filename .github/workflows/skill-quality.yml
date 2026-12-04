@@ -106,6 +106,10 @@ jobs:
           python3 scripts/feature_design_flow.py --help
           python3 scripts/preview_design_variants.py --help
           python3 scripts/plan_ui_hardening.py --help
+          python3 engine/mauforma.py validate
+          python3 engine/mauforma.py audit-knowledge > /tmp/mauforma-knowledge-audit.json
+          python3 -c 'import json; d=json.load(open("/tmp/mauforma-knowledge-audit.json")); print(json.dumps(d, ensure_ascii=False))'
+          python3 engine/mauforma.py build-index /tmp/mauforma-index
           python3 -m unittest discover -s tests -v
       - name: Syntax check browser QA script
         run: |
@@ -177,6 +181,12 @@ jobs:
         run: |
           npm --prefix examples/glisse-showcase install --ignore-scripts --no-audit --no-fund
           npm --prefix examples/glisse-showcase run build
+      - name: Validate analytic spring state continuity
+        run: node tests/spring_model_test.mjs
+      - name: Validate continuous spring interactions in Chromium
+        run: node tests/spring_browser_smoke.mjs
+      - name: Validate unified laboratory navigation and filters
+        run: node tests/laboratory_browser_smoke.mjs
       - name: Validate real Glisse showcase rendering and local interactions
         run: node tests/glisse_showcase_browser_smoke.mjs
       - name: Validate synthetic reference-learning demo in Chromium

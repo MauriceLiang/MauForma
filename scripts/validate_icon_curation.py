@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate Icon Art Direction decisions; static intent, not aesthetic score or upstream freshness proof."""
 from __future__ import annotations
+from graph_discovery import discoverable
 import argparse,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -66,7 +67,7 @@ def validate_repository()->list[str]:
  if errors:return errors
  skill=(ROOT/"SKILL.md").read_text("utf-8")
  for s in ("icon-art-direction-gate.md","validate_icon_curation.py","audit_icon_consistency.mjs"):
-  if s not in skill:errors.append("Missing mandatory icon route: "+s)
+  if not discoverable(s, ROOT):errors.append("Missing mandatory icon route: "+s)
  try:errors.extend(validate_plan(json.loads(SAMPLE.read_text("utf8")),require_modes=True))
  except (OSError,ValueError) as e:errors.append(str(e))
  return errors

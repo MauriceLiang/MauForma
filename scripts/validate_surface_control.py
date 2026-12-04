@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate generic surface decisions and atomic control contracts, not visual aesthetics."""
 from __future__ import annotations
+from graph_discovery import discoverable
 import argparse
 import json
 from pathlib import Path
@@ -93,7 +94,7 @@ def validate_repository() -> list[str]:
         return errors
     skill = (ROOT/"SKILL.md").read_text("utf-8")
     for route in ("surface-architecture-gate.md", "control-geometry-gate.md", "validate_surface_control.py"):
-        if route not in skill:
+        if not discoverable(route, ROOT):
             errors.append("SKILL.md missing mandatory route: " + route)
     try:
         errors.extend(validate_plan(json.loads(EXAMPLE.read_text("utf-8")), require_modes=True))

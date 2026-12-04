@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate synthetic settings/form layout routing contracts; not a visual UX score."""
 from __future__ import annotations
+from graph_discovery import discoverable
 
 import json
 import sys
@@ -91,7 +92,7 @@ def validate_repo() -> list[str]:
     errors.extend(validate(data))
     for required in ("SKILL.md", "references/product-experience-routing-gate.md", "references/progressive-visual-refinement-gate.md"):
         content = (ROOT / required).read_text(encoding="utf-8")
-        if "settings-form-layout-gate.md" not in content:
+        if (required == "SKILL.md" and not discoverable("settings-form-layout-gate.md", ROOT)) or (required != "SKILL.md" and "settings-form-layout-gate.md" not in content):
             errors.append(f"{required}: missing scenario gate link")
     demo = (ROOT / paths[2]).read_text(encoding="utf-8")
     for token in ("data-mf-settings-row", "data-mf-field", "data-mf-danger", "aria-describedby", "data-mf-status"):

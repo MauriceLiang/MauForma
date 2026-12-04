@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "steps": {
+    "investigate": {
+      "title": "Inspect actual source, product and baseline",
+      "produces": [
+        "context",
+        "baseline"
+      ],
+      "topics": [
+        "overview"
+      ],
+      "kind": "work",
+      "actions": [
+        "Read actual code, routes, dependencies, constraints and supported environment.",
+        "Capture actual affected states or disclose missing browser access.",
+        "Confirm task scope and identify approved/inherited design."
+      ],
+      "completion": [
+        "Context and baseline evidence identify actual product and limitations."
+      ]
+    },
+    "design": {
+      "title": "Decide content, layout, interaction and art direction",
+      "produces": [
+        "design-decision"
+      ],
+      "topics": [
+        "design",
+        "layout",
+        "visual",
+        "interaction",
+        "craft"
+      ],
+      "kind": "work",
+      "actions": [
+        "Integrate layout, interaction and art direction; resolve conflicts before implementation.",
+        "Record selected, declined and inherited optional capabilities; replan if changed."
+      ],
+      "completion": [
+        "Design decision is coherent and approved or delegated; optional features have explicit selection."
+      ]
+    },
+    "resources": {
+      "title": "Choose compatible components and implementation resources",
+      "produces": [
+        "resource-decision"
+      ],
+      "topics": [
+        "components",
+        "framework"
+      ],
+      "kind": "work",
+      "actions": [
+        "Inventory actual component stack and reuse mature accessible implementations.",
+        "Compare compatible implementation and study resources; select only what the design needs.",
+        "Resolve dependency, license and fallback boundaries."
+      ],
+      "completion": [
+        "Resource decision identifies actual source paths, stack and alternatives."
+      ]
+    },
+    "implement": {
+      "title": "Implement actual authorized change",
+      "produces": [
+        "source-change"
+      ],
+      "topics": [],
+      "kind": "work",
+      "actions": [
+        "Edit real target source only within scope, preserving existing contracts.",
+        "Implement selected design, shared tokens, states and actual components; build and test."
+      ],
+      "completion": [
+        "Source change is traceable to design and actual behavior."
+      ]
+    },
+    "locate": {
+      "title": "Locate actual defect and smallest affected scope",
+      "produces": [
+        "defect"
+      ],
+      "topics": [],
+      "kind": "work",
+      "actions": [
+        "Identify actual defects from source and rendered evidence; preserve unaffected regions."
+      ],
+      "completion": [
+        "Defect evidence names cause, affected scope and expected behavior."
+      ]
+    },
+    "reference": {
+      "title": "Inspect authorized reference and map it to target",
+      "produces": [
+        "reference-mapping"
+      ],
+      "topics": [
+        "reference",
+        "fidelity"
+      ],
+      "kind": "work",
+      "actions": [
+        "Verify authorized source and distinguish observed from inferred.",
+        "Map source properties to actual target and preserve approved identity."
+      ],
+      "completion": [
+        "Reference mapping includes source and evidence limitations."
+      ]
+    },
+    "motion-design": {
+      "title": "Map states, identity, motion intent and interruptions",
+      "produces": [
+        "motion-plan"
+      ],
+      "topics": [
+        "motion",
+        "continuity"
+      ],
+      "kind": "work",
+      "actions": [
+        "Map identities and state handoff; choose motion, interruption and reduced-motion behavior.",
+        "Specify actual trigger, intermediate state, payoff and reversal."
+      ],
+      "completion": [
+        "Motion plan describes actual state ownership and measurable continuity."
+      ]
+    },
+    "optics-design": {
+      "title": "Choose material roles, readable media and fallback",
+      "produces": [
+        "optics-plan"
+      ],
+      "topics": [
+        "optics"
+      ],
+      "kind": "work",
+      "actions": [
+        "Select appropriate surface and readable sampleable backdrop.",
+        "Use actual optical mechanism, not decorative imitation; choose compatible fallback."
+      ],
+      "completion": [
+        "Material plan records rendering path and target browser checks."
+      ]
+    },
+    "creative-design": {
+      "title": "Choose scene expression, media budget and fallback",
+      "produces": [
+        "creative-plan"
+      ],
+      "topics": [
+        "creative"
+      ],
+      "kind": "work",
+      "actions": [
+        "Choose subject, interaction and media based on actual user task.",
+        "Budget resources, fallback and source licensing."
+      ],
+      "completion": [
+        "Scene plan identifies purpose, assets and constraints."
+      ]
+    },
+    "scroll-design": {
+      "title": "Define shared scroll progress and reversible states",
+      "produces": [
+        "scroll-plan"
+      ],
+      "topics": [
+        "scroll"
+      ],
+      "kind": "work",
+      "actions": [
+        "Map native scroll progress to reversible narrative and checkpoints."
+      ],
+      "completion": [
+        "Scroll plan defines progress, media, interruption and fallback."
+      ]
+    },
+    "expressive-design": {
+      "title": "Choose purposeful expressive motion and reduced-motion behavior",
+      "produces": [
+        "expressive-plan"
+      ],
+      "topics": [
+        "effects",
+        "motion"
+      ],
+      "kind": "work",
+      "actions": [
+        "Propose subject-specific signature effects, compare with quieter option."
+      ],
+      "completion": [
+        "Expressive plan justifies effect and reduced-motion alternative."
+      ]
+    },
+    "verify": {
+      "title": "Verify applicable rules and actual product behavior",
+      "produces": [
+        "verification-evidence"
+      ],
+      "topics": [
+        "audit"
+      ],
+      "kind": "verification",
+      "actions": [
+        "Execute applicable target-project build, interaction and visual checks.",
+        "Resolve each obligation with actual evidence; repair or name blocker."
+      ],
+      "completion": [
+        "No unresolved check is marked accepted."
+      ]
+    },
+    "refine": {
+      "title": "Critique whole result, repair and recapture or report blockers",
+      "produces": [
+        "review-evidence"
+      ],
+      "topics": [
+        "audit"
+      ],
+      "kind": "verification",
+      "actions": [
+        "Independently critique matched whole-page and local captures.",
+        "Repair weak composition/interaction and recapture; rewind when necessary."
+      ],
+      "completion": [
+        "Final review records actual improvements and limitations."
+      ]
+    },
+    "report": {
+      "title": "Deliver changes, evidence and unresolved limitations",
+      "produces": [
+        "delivery"
+      ],
+      "topics": [],
+      "kind": "delivery",
+      "actions": [
+        "Report actual changes, tests and incomplete checks without overstating quality."
+      ],
+      "completion": [
+        "Delivery reflects actual verification status."
+      ]
+    },
+    "composition-design": {
+      "title": "Map actual content and compare compositions",
+      "produces": [
+        "composition-plan"
+      ],
+      "topics": [
+        "layout",
+        "spacing",
+        "craft"
+      ],
+      "kind": "work",
+      "actions": [
+        "Map content ownership, focal subject, scanning order and actual data.",
+        "Compare an open/weak-boundary alternative against a credible composition."
+      ],
+      "completion": [
+        "Composition uses actual content and explains the chosen alternative."
+      ]
+    },
+    "interaction-design": {
+      "title": "Design task paths, state and recovery",
+      "produces": [
+        "interaction-plan"
+      ],
+      "topics": [
+        "interaction",
+        "workspace",
+        "navigation"
+      ],
+      "kind": "work",
+      "actions": [
+        "Map task paths, state transitions, action ownership, frequency, risk and recovery."
+      ],
+      "completion": [
+        "Interaction plan covers actual operation and supported devices."
+      ]
+    },
+    "art-direction": {
+      "title": "Choose product-specific hierarchy, typography, palette and material",
+      "produces": [
+        "art-direction"
+      ],
+      "topics": [
+        "visual",
+        "craft"
+      ],
+      "kind": "work",
+      "actions": [
+        "Choose product-specific type, color, shape, spacing, material and expression.",
+        "Distinguish hard usability limits from discretionary visual choices."
+      ],
+      "completion": [
+        "Art direction is coherent with product, content and user authority."
+      ]
+    }
+  }
+}

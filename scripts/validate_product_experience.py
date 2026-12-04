@@ -4,6 +4,7 @@
 This validator checks the skill's authored contracts, not real UI quality.
 """
 from __future__ import annotations
+from graph_discovery import discoverable
 
 import json
 from pathlib import Path
@@ -90,7 +91,7 @@ def validate_repo() -> list[str]:
     errors.extend(validate(routes, stages))
     primary = (ROOT / "SKILL.md").read_text(encoding="utf-8")
     for required in expected[:2]:
-        if required not in primary:
+        if not discoverable(required, ROOT):
             errors.append(f"SKILL.md missing routing link: {required}")
     return errors
 

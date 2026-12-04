@@ -5,6 +5,7 @@ Does NOT select colors for users, rewrite an explicit HEX, or certify aesthetics
 An approved theme requires an actual user choice / explicit delegation / inheritance.
 """
 from __future__ import annotations
+from graph_discovery import discoverable
 import argparse
 import json
 import re
@@ -208,7 +209,7 @@ def validate_repository() -> list[str]:
     skill = (ROOT / "SKILL.md").read_text("utf-8") if (ROOT / "SKILL.md").is_file() else ""
     for term in ("sidebar-color-discovery.md", "sidebar-color-reference-cases.md",
                  "validate_sidebar_color_decision.py"):
-        if term not in skill:
+        if not discoverable(term, ROOT):
             errors.append("SKILL.md missing color-choice route: " + term)
     return errors
 

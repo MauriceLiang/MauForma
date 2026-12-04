@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "nodes": [
+    {
+      "id": "guide.interaction-archetype-selection",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "interaction archetype selection",
+      "path": "references/interaction-archetype-selection.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.navigation-architecture",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "navigation architecture",
+      "path": "references/navigation-architecture.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.sidebar-color-discovery",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "sidebar color discovery",
+      "path": "references/sidebar-color-discovery.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.sidebar-color-reference-cases",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "sidebar color reference cases",
+      "path": "references/sidebar-color-reference-cases.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.sidebar-navigation-design",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "sidebar navigation design",
+      "path": "references/sidebar-navigation-design.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.sidebar-selection-indicator-gate",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "sidebar selection indicator gate",
+      "path": "references/sidebar-selection-indicator-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.workspace-component-refinement",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "workspace component refinement",
+      "path": "references/workspace-component-refinement.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "topic.interaction",
+      "type": "topic",
+      "title": "interaction",
+      "domain": "interaction",
+      "aliases": [
+        "interaction",
+        "drawer",
+        "dialog",
+        "modal",
+        "交互",
+        "抽屉",
+        "弹窗",
+        "操作流程"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.interaction-archetype-selection"
+        ],
+        "related_to": [
+          "guide.product-experience-integration",
+          "guide.workspace-component-refinement",
+          "resource.assets.component-contracts"
+        ],
+        "demonstrated_by": [
+          "study.process",
+          "study.graph",
+          "study.continuity"
+        ]
+      },
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
+    },
+    {
+      "id": "topic.navigation",
+      "type": "topic",
+      "title": "navigation",
+      "domain": "interaction",
+      "aliases": [
+        "navigation",
+        "sidebar",
+        "breadcrumb",
+        "tabs",
+        "导航",
+        "侧栏",
+        "侧边栏",
+        "面包屑",
+        "标签页"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.navigation-architecture"
+        ],
+        "related_to": [
+          "guide.sidebar-navigation-design",
+          "guide.sidebar-selection-indicator-gate",
+          "guide.sidebar-color-discovery",
+          "guide.sidebar-color-reference-cases",
+          "resource.assets.navigation-pattern-catalog",
+          "resource.assets.navigation-decision.schema",
+          "resource.scripts.validate-navigation-architecture",
+          "resource.scripts.audit-sidebar-indicator",
+          "resource.scripts.validate-sidebar-color-decision",
+          "resource.assets.sidebar-color-decision.schema",
+          "resource.assets.sidebar-color-directions",
+          "resource.assets.sidebar-palette-examples",
+          "resource.assets.navigation-layout-lab",
+          "resource.assets.sidebar-color-preview",
+          "resource.assets.sidebar-refinement-gallery"
+        ]
+      },
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
+    },
+    {
+      "id": "resource.assets.component-contracts",
+      "type": "catalog",
+      "domain": "interaction",
+      "title": "component-contracts.json",
+      "path": "assets/component-contracts.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.navigation-pattern-catalog",
+      "type": "catalog",
+      "domain": "interaction",
+      "title": "navigation-pattern-catalog.json",
+      "path": "assets/navigation-pattern-catalog.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.navigation-decision.schema",
+      "type": "catalog",
+      "domain": "interaction",
+      "title": "navigation-decision.schema.json",
+      "path": "assets/navigation-decision.schema.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-navigation-architecture",
+      "type": "tool",
+      "domain": "interaction",
+      "title": "validate_navigation_architecture.py",
+      "path": "scripts/validate_navigation_architecture.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.audit-sidebar-indicator",
+      "type": "tool",
+      "domain": "interaction",
+      "title": "audit_sidebar_indicator.mjs",
+      "path": "scripts/audit_sidebar_indicator.mjs",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-sidebar-color-decision",
+      "type": "tool",
+      "domain": "interaction",
+      "title": "validate_sidebar_color_decision.py",
+      "path": "scripts/validate_sidebar_color_decision.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.sidebar-color-decision.schema",
+      "type": "catalog",
+      "domain": "interaction",
+      "title": "sidebar-color-decision.schema.json",
+      "path": "assets/sidebar-color-decision.schema.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.sidebar-color-directions",
+      "type": "catalog",
+      "domain": "interaction",
+      "title": "sidebar-color-directions.json",
+      "path": "assets/sidebar-color-directions.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.sidebar-palette-examples",
+      "type": "catalog",
+      "domain": "interaction",
+      "title": "sidebar-palette-examples.json",
+      "path": "assets/sidebar-palette-examples.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.navigation-layout-lab",
+      "type": "diagnostic",
+      "domain": "interaction",
+      "title": "navigation-layout-lab.html",
+      "path": "assets/navigation-layout-lab.html",
+      "maturity": "review-required",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.sidebar-color-preview",
+      "type": "diagnostic",
+      "domain": "interaction",
+      "title": "sidebar-color-preview.html",
+      "path": "assets/sidebar-color-preview.html",
+      "maturity": "review-required",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.sidebar-refinement-gallery",
+      "type": "diagnostic",
+      "domain": "interaction",
+      "title": "sidebar-refinement-gallery.html",
+      "path": "assets/sidebar-refinement-gallery.html",
+      "maturity": "review-required",
+      "authority": "optional-resource",
+      "relations": {}
+    }
+  ]
+}

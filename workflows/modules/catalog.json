@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "modules": {
+    "capability.optics": {
+      "steps": [
+        "optics-design"
+      ],
+      "before": "resources"
+    },
+    "capability.continuity": {
+      "steps": [
+        "motion-design"
+      ],
+      "before": "resources"
+    },
+    "capability.creative": {
+      "steps": [
+        "creative-design"
+      ],
+      "before": "resources"
+    },
+    "capability.scroll": {
+      "steps": [
+        "scroll-design"
+      ],
+      "before": "resources"
+    },
+    "capability.expressive-motion": {
+      "steps": [
+        "expressive-design"
+      ],
+      "before": "resources"
+    }
+  }
+}

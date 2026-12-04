@@ -6,6 +6,7 @@ of a WCAG failure. Font sizes in rem assume a 16px root for hints only.
 Never automatically delete text based on these results.
 """
 from __future__ import annotations
+from graph_discovery import discoverable
 
 import argparse
 import json
@@ -146,7 +147,7 @@ def validate_catalog(data: dict | None = None) -> list[str]:
             errors.append(f"Missing typography artifact: {doc}")
     skill = (ROOT / "SKILL.md").read_text("utf-8") if (ROOT / "SKILL.md").is_file() else ""
     for ref in ("semantic-copy-hygiene.md", "typography-hierarchy.md", "audit_readability.py"):
-        if ref not in skill:
+        if not discoverable(ref, ROOT):
             errors.append(f"SKILL lacks typography route: {ref}")
     return errors
 

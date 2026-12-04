@@ -5,6 +5,7 @@ This validates known color pairs and documentation contracts only. It is NOT a
 rendering test, not a full WCAG audit, and cannot label any real design "AI-made".
 """
 from __future__ import annotations
+from graph_discovery import discoverable
 import json
 import re
 from pathlib import Path
@@ -105,7 +106,7 @@ def validate(data: dict | None = None) -> list[str]:
     if (ROOT / "SKILL.md").is_file():
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
         for term in ("sidebar-navigation-design.md", "workspace-component-refinement.md"):
-            if term not in skill:
+            if not discoverable(term, ROOT):
                 issues.append("SKILL.md missing UI-pattern task route: " + term)
     return issues
 

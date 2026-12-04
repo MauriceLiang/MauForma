@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "id": "glisse",
+      "title": "Glisse · 液态玻璃与 23 类组件",
+      "path": "examples/glisse-showcase/README.md",
+      "kind": "implementation-showcase",
+      "category": "materials",
+      "status": "target-device-review-required",
+      "launch": "vite"
+    },
+    {
+      "id": "motion-velocity",
+      "title": "速度连续性 · 弹簧对照",
+      "path": "laboratory/motion/index.html",
+      "kind": "technique-study",
+      "category": "motion",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "assets.comparison-layout-lab",
+      "title": "comparison layout lab",
+      "path": "assets/comparison-layout-lab.html",
+      "kind": "diagnostic",
+      "category": "product",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "assets.component-motion-lab",
+      "title": "component motion lab",
+      "path": "assets/component-motion-lab.html",
+      "kind": "diagnostic",
+      "category": "motion",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "assets.composition-layout-lab",
+      "title": "composition layout lab",
+      "path": "assets/composition-layout-lab.html",
+      "kind": "diagnostic",
+      "category": "composition",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "assets.creative-effects-gallery",
+      "title": "creative effects gallery",
+      "path": "assets/creative-effects-gallery.html",
+      "kind": "diagnostic",
+      "category": "composition",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "assets.grid-and-viewport-lab",
+      "title": "grid and viewport lab",
+      "path": "assets/grid-and-viewport-lab.html",
+      "kind": "diagnostic",
+      "category": "composition",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "assets.icon-art-direction-lab",
+      "title": "icon art direction lab",
+      "path": "assets/icon-art-direction-lab.html",
+      "kind": "diagnostic",
+      "category": "visual",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "assets.motion-choice-layout-lab",
+      "title": "motion choice layout lab",
+      "path": "assets/motion-choice-layout-lab.html",
+      "kind": "diagnostic",
+      "category": "motion",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "assets.motion-continuity-lab",
+      "title": "motion continuity lab",
+      "path": "assets/motion-continuity-lab.html",
+      "kind": "diagnostic",
+      "category": "motion",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "assets.motion-gallery",
+      "title": "motion gallery",
+      "path": "assets/motion-gallery.html",
+      "kind": "diagnostic",
+      "category": "motion",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "assets.navigation-layout-lab",
+      "title": "navigation layout lab",
+      "path": "assets/navigation-layout-lab.html",
+      "kind": "diagnostic",
+      "category": "composition",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "assets.page-density-lab",
+      "title": "page density lab",
+      "path": "assets/page-density-lab.html",
+      "kind": "diagnostic",
+      "category": "composition",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "assets.page-header-antipattern-gallery",
+      "title": "page header antipattern gallery",
+      "path": "assets/page-header-antipattern-gallery.html",
+      "kind": "diagnostic",
+      "category": "composition",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "assets.preview",
+      "title": "preview",
+      "path": "assets/preview.html",
+      "kind": "diagnostic",
+      "category": "composition",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "assets.sidebar-color-preview",
+      "title": "sidebar color preview",
+      "path": "assets/sidebar-color-preview.html",
+      "kind": "diagnostic",
+      "category": "visual",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "assets.sidebar-refinement-gallery",
+      "title": "sidebar refinement gallery",
+      "path": "assets/sidebar-refinement-gallery.html",
+      "kind": "diagnostic",
+      "category": "composition",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "assets.spacing-rhythm-lab",
+      "title": "spacing rhythm lab",
+      "path": "assets/spacing-rhythm-lab.html",
+      "kind": "diagnostic",
+      "category": "composition",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "assets.surface-control-layout-lab",
+      "title": "surface control layout lab",
+      "path": "assets/surface-control-layout-lab.html",
+      "kind": "diagnostic",
+      "category": "composition",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "assets.task-center-layout-lab",
+      "title": "task center layout lab",
+      "path": "assets/task-center-layout-lab.html",
+      "kind": "diagnostic",
+      "category": "product",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "assets.typography-reading-lab",
+      "title": "typography reading lab",
+      "path": "assets/typography-reading-lab.html",
+      "kind": "diagnostic",
+      "category": "visual",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "examples.clean-enterprise-demo.index",
+      "title": "clean enterprise demo",
+      "path": "examples/clean-enterprise-demo/index.html",
+      "kind": "diagnostic",
+      "category": "composition",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "examples.creative-scenes.cinematic-product.index",
+      "title": "cinematic product",
+      "path": "examples/creative-scenes/cinematic-product/index.html",
+      "kind": "technique-study",
+      "category": "creative",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "examples.creative-scenes.cinematic-saas.index",
+      "title": "cinematic saas",
+      "path": "examples/creative-scenes/cinematic-saas/index.html",
+      "kind": "technique-study",
+      "category": "creative",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "examples.creative-scenes.creative-agency.index",
+      "title": "creative agency",
+      "path": "examples/creative-scenes/creative-agency/index.html",
+      "kind": "technique-study",
+      "category": "creative",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "examples.creative-scenes.editorial-exhibition.index",
+      "title": "editorial exhibition",
+      "path": "examples/creative-scenes/editorial-exhibition/index.html",
+      "kind": "technique-study",
+      "category": "creative",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "examples.creative-scenes.elastic-interaction.index",
+      "title": "elastic interaction",
+      "path": "examples/creative-scenes/elastic-interaction/index.html",
+      "kind": "technique-study",
+      "category": "motion",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "examples.creative-scenes.hardware-launch.index",
+      "title": "hardware launch",
+      "path": "examples/creative-scenes/hardware-launch/index.html",
+      "kind": "technique-study",
+      "category": "creative",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "examples.creative-scenes.layered-storytelling.index",
+      "title": "layered storytelling",
+      "path": "examples/creative-scenes/layered-storytelling/index.html",
+      "kind": "technique-study",
+      "category": "creative",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "examples.creative-scenes.light-enterprise.index",
+      "title": "light enterprise",
+      "path": "examples/creative-scenes/light-enterprise/index.html",
+      "kind": "technique-study",
+      "category": "creative",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "examples.creative-scenes.shader-contact.index",
+      "title": "shader contact",
+      "path": "examples/creative-scenes/shader-contact/index.html",
+      "kind": "technique-study",
+      "category": "creative",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "examples.design-studies.analysis.index",
+      "title": "analysis",
+      "path": "examples/design-studies/analysis/index.html",
+      "kind": "design-study",
+      "category": "product",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "examples.design-studies.continuity.index",
+      "title": "continuity",
+      "path": "examples/design-studies/continuity/index.html",
+      "kind": "design-study",
+      "category": "motion",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "examples.design-studies.editorial.index",
+      "title": "editorial",
+      "path": "examples/design-studies/editorial/index.html",
+      "kind": "design-study",
+      "category": "product",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "examples.design-studies.graph.index",
+      "title": "graph",
+      "path": "examples/design-studies/graph/index.html",
+      "kind": "design-study",
+      "category": "product",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "examples.design-studies.process.index",
+      "title": "process",
+      "path": "examples/design-studies/process/index.html",
+      "kind": "design-study",
+      "category": "product",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "examples.design-studies.settings.index",
+      "title": "settings",
+      "path": "examples/design-studies/settings/index.html",
+      "kind": "design-study",
+      "category": "product",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "examples.design-studies.usage.index",
+      "title": "usage",
+      "path": "examples/design-studies/usage/index.html",
+      "kind": "design-study",
+      "category": "product",
+      "status": "review-required",
+      "launch": "static"
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "nodes": [
+    {
+      "id": "guide.component-consistency-and-selection-gate",
+      "type": "guide",
+      "domain": "components",
+      "title": "component consistency and selection gate",
+      "path": "references/component-consistency-and-selection-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.component-craft-gate",
+      "type": "guide",
+      "domain": "components",
+      "title": "component craft gate",
+      "path": "references/component-craft-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.component-first",
+      "type": "guide",
+      "domain": "components",
+      "title": "component first",
+      "path": "references/component-first.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "guide.component-library-first-gate",
+          "guide.component-craft-gate",
+          "guide.control-geometry-gate"
+        ]
+      },
+      "role": "component-architecture",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.component-library-first-gate",
+      "type": "guide",
+      "domain": "components",
+      "title": "component library first gate",
+      "path": "references/component-library-first-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {},
+      "role": "component-selection-contract",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.control-geometry-gate",
+      "type": "guide",
+      "domain": "components",
+      "title": "control geometry gate",
+      "path": "references/control-geometry-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.enterprise-ui-library-guide",
+      "type": "guide",
+      "domain": "components",
+      "title": "enterprise ui library guide",
+      "path": "references/enterprise-ui-library-guide.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.settings-form-layout-gate",
+      "type": "guide",
+      "domain": "components",
+      "title": "settings form layout gate",
+      "path": "references/settings-form-layout-gate.md",
+      "maturity": "legacy-unreviewed",
+      "aliases": [],
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "topic.components",
+      "type": "topic",
+      "title": "components",
+      "domain": "components",
+      "aliases": [
+        "component library",
+        "native select",
+        "component",
+        "组件库",
+        "原生选择器",
+        "组件",
+        "控件"
+      ],
+      "stages": [
+        "implement",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.component-library-first-gate"
+        ],
+        "related_to": [
+          "guide.component-consistency-and-selection-gate",
+          "guide.enterprise-ui-library-guide",
+          "guide.component-first",
+          "guide.component-craft-gate",
+          "guide.control-geometry-gate",
+          "resource.scripts.validate-component-library-first",
+          "resource.scripts.init-design-system",
+          "resource.scripts.validate-design-system",
+          "resource.assets.components",
+          "resource.assets.web-tokens",
+          "resource.assets.desktop-tokens",
+          "resource.assets.component-contracts"
+        ],
+        "verified_by": [
+          "guide.component-consistency-and-selection-gate",
+          "guide.component-library-first-gate"
+        ]
+      },
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
+    },
+    {
+      "id": "topic.forms",
+      "type": "topic",
+      "title": "forms",
+      "domain": "components",
+      "aliases": [
+        "form",
+        "select",
+        "dropdown",
+        "settings",
+        "checkout",
+        "表单",
+        "下拉",
+        "选择器",
+        "设置页",
+        "输入框"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "permission": null,
+      "relations": {
+        "primary": [
+          "guide.settings-form-layout-gate"
+        ],
+        "related_to": [
+          "guide.component-library-first-gate",
+          "guide.control-geometry-gate",
+          "guide.component-craft-gate",
+          "guide.component-consistency-and-selection-gate",
+          "resource.scripts.validate-settings-form-layout",
+          "resource.assets.settings-form-layout-cases"
+        ],
+        "verified_by": [
+          "guide.settings-form-layout-gate",
+          "resource.scripts.audit-form-controls",
+          "resource.scripts.validate-form-control-review"
+        ],
+        "demonstrated_by": [
+          "study.settings"
+        ]
+      },
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
+    },
+    {
+      "id": "resource.scripts.validate-settings-form-layout",
+      "type": "tool",
+      "domain": "components",
+      "title": "validate_settings_form_layout.py",
+      "path": "scripts/validate_settings_form_layout.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.settings-form-layout-cases",
+      "type": "catalog",
+      "domain": "components",
+      "title": "settings-form-layout-cases.json",
+      "path": "assets/settings-form-layout-cases.json",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-component-library-first",
+      "type": "tool",
+      "domain": "components",
+      "title": "validate_component_library_first.py",
+      "path": "scripts/validate_component_library_first.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.init-design-system",
+      "type": "tool",
+      "domain": "components",
+      "title": "init_design_system.py",
+      "path": "scripts/init_design_system.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.scripts.validate-design-system",
+      "type": "tool",
+      "domain": "components",
+      "title": "validate_design_system.py",
+      "path": "scripts/validate_design_system.py",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.components",
+      "type": "template",
+      "domain": "components",
+      "title": "components.css",
+      "path": "assets/components.css",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.web-tokens",
+      "type": "template",
+      "domain": "components",
+      "title": "web-tokens.css",
+      "path": "assets/web-tokens.css",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    },
+    {
+      "id": "resource.assets.desktop-tokens",
+      "type": "template",
+      "domain": "components",
+      "title": "desktop-tokens.css",
+      "path": "assets/desktop-tokens.css",
+      "maturity": "engineering-reference",
+      "authority": "optional-resource",
+      "relations": {}
+    }
+  ]
+}

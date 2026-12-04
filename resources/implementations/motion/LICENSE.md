@@ -1,0 +1,3 @@
+# Motion spring adapter provenance
+
+The mathematical underdamped, critically damped and overdamped solution follows the pinned Glisse spring reference at vendor/glisse/src/internal/spring.ts. Copyright (c) 2026 Kelvin Zhang. The full upstream MIT license is preserved at [vendor/glisse/LICENSE](../../../vendor/glisse/LICENSE). The local adapter provides explicit snapshots, deterministic testable stepping, independent lifecycle and reduced-motion behavior. It is an experimental implementation until actual target-device and independent visual review are recorded; no claim of production or Apple-equivalent quality.
