@@ -8,6 +8,7 @@
     "media-composition",
     "open-collection",
     "pointer-feedback",
+    "reading-flow",
     "shared-metrics",
     "spatial-depth",
     "state-feedback",
@@ -186,6 +187,89 @@
         "examples/design-studies/README.md",
         "examples/design-studies/shared.css",
         "examples/design-studies/shared.js"
+      ]
+    },
+    {
+      "id": "editorial",
+      "modes": [
+        "Read",
+        "Persuade"
+      ],
+      "facets": [
+        "type-expression",
+        "media-composition",
+        "reading-flow"
+      ],
+      "aliases": [
+        "编辑式",
+        "专题阅读",
+        "排版艺术",
+        "editorial",
+        "reading flow"
+      ],
+      "task": "Understand an illustrated short article",
+      "contentShape": "Narrative sections with meaningful original diagram and notes",
+      "composition": "Asymmetric illustration and readable editorial flow",
+      "contraindications": "Dense repetitive operations or independent media gallery",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "permission": null,
+      "requiresGpu": false,
+      "requiresMedia": [],
+      "framework": "Native Web; use actual framework and accessible controls",
+      "availability": "local",
+      "level": "design-study",
+      "verification": "authored-unreviewed",
+      "license": "MIT; examples/design-studies/LICENSE",
+      "provenance": "Independently authored; see examples/design-studies/README.md",
+      "paths": [
+        "examples/design-studies/editorial/index.html",
+        "examples/design-studies/README.md"
+      ]
+    },
+    {
+      "id": "process",
+      "modes": [
+        "Read",
+        "Experience",
+        "Operate"
+      ],
+      "facets": [
+        "temporal-composition",
+        "spatial-depth",
+        "state-feedback"
+      ],
+      "aliases": [
+        "过程叙事",
+        "步骤可视化",
+        "进度联动",
+        "process story",
+        "timeline"
+      ],
+      "task": "Explore a meaningful process with direct and reversible controls",
+      "contentShape": "Ordered stages, context and progress",
+      "composition": "Shared path/progress plus contextual detail",
+      "contraindications": "Unordered records or tasks requiring immediate access to all unrelated data",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "permission": null,
+      "requiresGpu": false,
+      "requiresMedia": [],
+      "framework": "Native Web; use actual framework and accessible controls",
+      "availability": "local",
+      "level": "design-study",
+      "verification": "authored-unreviewed",
+      "license": "MIT; examples/design-studies/LICENSE",
+      "provenance": "Independently authored; see examples/design-studies/README.md",
+      "paths": [
+        "examples/design-studies/process/index.html",
+        "examples/design-studies/README.md"
       ]
     },
     {

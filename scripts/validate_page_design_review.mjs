@@ -42,6 +42,10 @@ export function validatePageDesignReview(before,after,review){
  for(const field of ['dataTaskEvidence','alternativeEvidence','surfaceStrategy','disclosureEvidence','implementationEvidence'])if(!useful(review?.layoutSelection?.[field]))issues.push('Missing layout selection '+field);
  for(const field of ['contentMapEvidence','focalHierarchyEvidence','openCompositionEvidence','matchedRenderEvidence','contentPreservationEvidence','sourceStructureEvidence'])if(!useful(review?.contentDrivenComposition?.[field]))issues.push('Missing content-driven composition '+field);
  for(const field of ['taskTrace','chosenPattern','alternativeEvidence','riskRecoveryEvidence','responsiveInteractionEvidence','actualBehaviorEvidence'])if(!useful(review?.interactionSelection?.[field]))issues.push('Missing interaction selection '+field);
+ const art=review?.artDirectionEvidence;
+ for(const field of ['intent','expression','alternativeTradeoff','referenceTransfer','stateContinuity','afterCritique'])if(!useful(art?.[field]))issues.push('Missing advanced craft evidence '+field);
+ if(!['applied','rejected','not-applicable'].includes(art?.referenceStatus))issues.push('Missing explicit study applicability');
+ if(art?.referenceStatus==='applied'&&(!useful(art?.referencePath)||!useful(art?.applicationEvidence)))issues.push('Applied study requires actual reference and source/render transfer evidence');
  for(const field of ['shapeEvidence','auxiliaryEvidence','typographyEvidence','colorMaterialEvidence','fallbackEvidence'])if(!useful(review?.visualLanguage?.[field]))issues.push('Missing contextual visual language '+field);
  for(const field of ['patternEvidence','capabilityScopeEvidence','workspaceEvidence','compositeEvidence','noticeTimingEvidence','outcomeEvidence'])if(!useful(review?.experienceIntegration?.[field]))issues.push('Missing product experience '+field);
  if(!Array.isArray(review?.decisions))issues.push('Missing composition decisions');

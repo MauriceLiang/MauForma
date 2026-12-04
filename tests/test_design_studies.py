@@ -8,7 +8,7 @@ from route_references import plan
 class StudyTests(unittest.TestCase):
     def test_catalog(self):
         self.assertEqual(validate(),[])
-        self.assertEqual(len(load()["studies"]),13)
+        self.assertEqual(len(load()["studies"]),15)
     def test_broad_craft_and_narrow(self):
         r=plan(stage="design",intent="polish",broad=True)
         self.assertIn("craft",[x["route"] for x in r["read_now"]+r["pending_reads"]])
@@ -22,6 +22,8 @@ class StudyTests(unittest.TestCase):
         r=select(mode="Operate",stage="design",facets=["shared-metrics"],query="用量")
         self.assertEqual(r["primary"]["id"],"usage")
         self.assertEqual(r["primary"]["level"],"design-study")
+        routed=plan(stage="design",intent="polish",mode="Operate",broad=True,craft_facets=["shared-metrics"])
+        self.assertEqual(routed["study_plan"]["primary"]["id"],"usage")
     def test_mode_and_permission(self):
         r=select(mode="Operate",stage="design",facets=["pointer-feedback"],query="webgl")
         self.assertEqual(r["primary"]["id"],"graph")

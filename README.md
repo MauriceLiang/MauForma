@@ -33,7 +33,7 @@ MauForma separates engineering component boundaries from visible surfaces. It ma
 
 ## Advanced design craft
 
-[Advanced design craft](references/advanced-design-craft.md) distills the nine source studies into independent composition, typography, art direction, media and interaction decisions. Use the local study selector for authored, runnable examples matched to content and task; technique studies remain explicitly distinguished from product references. No external Skill or commercial template is required. Automated tests do not establish independent design quality.
+[Advanced design craft](references/advanced-design-craft.md) distills the nine source studies into independent composition, typography, art direction, media and interaction decisions. Use the [six runnable design studies](examples/design-studies/README.md) for content-first dashboards, analysis, settings, graph workspaces, editorial reading and reversible process displays. Select by confirmed content and task with `python3 scripts/search_design_studies.py --list` or the router's `--craft-facet` option; technique studies remain explicitly distinguished from product references. No external Skill or commercial template is required. Automated tests do not establish independent design quality.
 
 ## Capabilities
 

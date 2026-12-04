@@ -67,7 +67,8 @@ def lookup(query, *, stage=None, limit=8, catalog=None):
 
 
 def plan(*, stage, intent, mode=None, framework=None, signals=(), exclude=(),
-         allowed=(), loaded=(), query="", broad=False, catalog=None):
+         allowed=(), loaded=(), query="", broad=False, catalog=None,
+         craft_facets=(), study_media=(), study_gpu=False):
     db = catalog if catalog is not None else load_catalog()
     routes = {r["id"]: r for r in db["routes"]}
     if stage not in db["stages"] or intent not in INTENTS:
@@ -145,7 +146,15 @@ def plan(*, stage, intent, mode=None, framework=None, signals=(), exclude=(),
     mandatory_ids = ["edge", "copy", "overlap", "audit"] if broad else []
     mandatory_ids += [r["id"] for r in selected if r.get("checks")]
     checks = unique(p for rid in unique(mandatory_ids) for p in routes[rid].get("checks", []))
+    study_plan = None
+    if craft_facets:
+        if stage == "discover" or not mode:
+            raise ValueError("confirmed study facets require actual mode and design/implement/verify stage")
+        from search_design_studies import select
+        study_plan = select(mode=mode, stage=stage, facets=craft_facets, query=query,
+                            allow=allowed, media=study_media, gpu=study_gpu)
     return {"stage": stage, "intent": intent, "mode": mode, "framework": framework,
+            "study_plan": study_plan,
             "status": "needs_context" if not selected and not reads else "plan_only",
             "read_now": reads, "pending_reads": pending, "already_read": loaded,
             "related_lookup": {r["id"]: r["related"] for r in selected},
@@ -193,6 +202,9 @@ def main():
     p.add_argument("--loaded", action="append", default=[])
     p.add_argument("--query", default="")
     p.add_argument("--broad", action="store_true")
+    p.add_argument("--craft-facet", action="append", default=[], help="Confirmed composition/interaction facet; see search_design_studies.py --list")
+    p.add_argument("--study-media", action="append", default=[])
+    p.add_argument("--study-gpu", action="store_true")
     p.add_argument("--list", action="store_true")
     p.add_argument("--lookup", help="Search specific reference titles or bilingual task aliases")
     p.add_argument("--validate", action="store_true")
@@ -212,7 +224,8 @@ def main():
     try:
         result = plan(stage=a.stage, intent=a.intent, mode=a.mode, framework=a.framework,
                       signals=a.signal, exclude=a.exclude, allowed=a.allow,
-                      loaded=a.loaded, query=a.query, broad=a.broad)
+                      loaded=a.loaded, query=a.query, broad=a.broad,
+                      craft_facets=a.craft_facet, study_media=a.study_media, study_gpu=a.study_gpu)
     except ValueError as e:
         p.error(str(e))
     print(json.dumps(result, ensure_ascii=False, indent=2))

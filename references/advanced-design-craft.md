@@ -61,7 +61,7 @@ Other observations are already available as hypotheses in measured-design-heuris
 
 ## 4. Select original references by content, not style labels
 
-Use the router's confirmed craft facets or run `python3 scripts/search_design_studies.py --mode Operate --stage design --facet shared-metrics --query "related quota"`. Inspect one relevant runnable study and its design notes; optionally choose a second only if it provides a different needed principle. Confirm actual task/geometry and reject incompatible scope or costs. The reference itself is not a design mandate. Techniques are not product references; design studies have authored intent and runnable behavior, but independent aesthetic review remains separate. No external skill, download or paid catalog is needed. For special effects use the separate existing creative route and permission checks.
+Use the router's confirmed `--craft-facet` values (with actual mode and stage) or run `python3 scripts/search_design_studies.py --mode Operate --stage design --facet shared-metrics --query "related quota"`. Inspect one relevant runnable study and its design notes; optionally choose a second only if it provides a different needed principle. Confirm actual task/geometry and reject incompatible scope or costs. The reference itself is not a design mandate. Techniques are not product references; design studies have authored intent and runnable behavior, but independent aesthetic review remains separate. No external skill, download or paid catalog is needed. For special effects use the separate existing creative route and permission checks.
 
 ## 5. Evidence and iteration
 
