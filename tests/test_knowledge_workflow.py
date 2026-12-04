@@ -49,6 +49,16 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         self.assertIn("study.usage",[x["id"] for x in craft["optional_resources"]])
         self.assertFalse(any(x["type"]=="study" for x in craft["read_now"]))
 
+    def test_generated_index_bundle_and_audit(self):
+        from indexing import bundle,audit,render_map
+        import tempfile,json
+        with tempfile.TemporaryDirectory() as d:
+            manifest=bundle(self.graph,Path(d))
+            self.assertEqual(manifest["counts"]["nodes"],len(self.graph["nodes"]))
+            self.assertEqual(json.loads((Path(d)/"backlinks.json").read_text("utf-8")),self.graph["backlinks"])
+            self.assertIn("guide_count",audit(self.graph))
+            self.assertIn("implementation.glisse.segmented-control",render_map(self.graph,"materials"))
+
     def test_complete_migration_and_backlinks(self):
         self.assertTrue(validate_catalogs(self.graph))
         nodes=self.graph["nodes"]

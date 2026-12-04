@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 from graph import compile_graph, read, retrieve, find_resources, lookup_knowledge, ROOT
+from indexing import bundle, audit, render_map
 from workflow import task_search, replan, make_plan, initial_state, next_step, advance, rewind, mark_read, validate_catalogs
 
 def main():
@@ -12,6 +13,8 @@ def main():
     sub=p.add_subparsers(dest="cmd",required=True)
     sub.add_parser("index")
     sub.add_parser("legacy-index")
+    sub.add_parser("audit-knowledge")
+    build=sub.add_parser("build-index");build.add_argument("out",type=Path)
     sub.add_parser("validate")
     n=sub.add_parser("node");n.add_argument("id")
     m=sub.add_parser("map");m.add_argument("domain")
@@ -35,6 +38,8 @@ def main():
             validate_catalogs(graph);result={"nodes":len(graph["nodes"]),"relations":len(graph["relations"]),"status":"PASS","scope":"graph and workflow contracts only"}
         elif a.cmd=="index":result=graph
         elif a.cmd=="legacy-index":result=graph["legacy_projection"]
+        elif a.cmd=="build-index":result=bundle(graph,a.out)
+        elif a.cmd=="audit-knowledge":result=audit(graph)
         elif a.cmd=="node":result={"node":graph["nodes"][a.id],"backlinks":graph["backlinks"][a.id]}
         elif a.cmd in {"resource","lookup"}:
             cfg=read(ROOT/"core/architecture.json")
@@ -49,25 +54,17 @@ def main():
             print("\n".join(lines[h["start"]-1:h["end"]]))
             return 0
         elif a.cmd=="map":
-            nodes=graph["nodes"]
-            chosen=[n for n in nodes.values() if n["domain"]==a.domain]
-            if not chosen:raise ValueError("Unknown domain")
-            def label(key):
-                n=nodes[key]
-                return f"[{key}](../{n['path']})" if n.get("path") else f"[{key}](../knowledge/{n['domain']}/nodes.json)"
-            print("# "+a.domain+" knowledge map\n")
-            for n in sorted(chosen,key=lambda n:(n["type"],n["id"])):
-                print("## "+n["title"]+"\n\n"+label(n["id"])+" · "+n["type"]+" · "+n["maturity"]+"\n")
-                for relation,targets in n.get("relations",{}).items():
-                    if targets:print("- "+relation+": "+", ".join(label(k) for k in targets))
-                print()
+            print(render_map(graph,a.domain),end="")
             return 0
         elif a.cmd=="search":result=task_search(read(a.task),graph)
         elif a.cmd=="plan":result=make_plan(read(a.task),graph)
         else:
             plan=read(a.plan)
             # Rebuild canonical plan to reject edited dependencies or omitted obligations.
-            if plan!=make_plan(plan["task"],graph):raise ValueError("Plan is stale or modified; rebuild from task")
+            if a.cmd=="replan" and plan.get("graph_revision")!=graph["revision"]:
+                from workflow import digest
+                if plan.get("plan_id")!=digest({k:v for k,v in plan.items() if k!="plan_id"}):raise ValueError("Modified old plan")
+            elif plan!=make_plan(plan["task"],graph):raise ValueError("Plan is stale or modified; rebuild from task")
             if a.cmd=="init":result=initial_state(plan)
             else:
                 state=read(a.state)

@@ -212,6 +212,9 @@ def advance(plan,state,graph,step_id,evidence):
                 if decision["mode"]=="adopt" and n["type"]!="implementation":raise ValueError("A study/catalog/reference cannot be directly adopted as an implementation")
     unread=[x["id"] for x in item["resources"]["read_now"]+item["resources"]["pending"] if x["type"]=="guide"]
     if unread:raise ValueError("Read required guides before completing step: "+", ".join(unread))
+    if step_id=="implement":
+        chosen={k for decision in state["completed"].get("resources",{}).get("capability_resources",{}).values() for k in decision.get("ids",[])}
+        if chosen-set(state["loaded"]):raise ValueError("Inspect selected implementation sources before completing implementation")
     if step["kind"]=="delivery" and evidence["status"]!=item["delivery_status"]:raise ValueError("Delivery must disclose incomplete verification")
     if step["kind"]=="verification" and evidence["assessment"]=="failed":raise ValueError("Failed verification: repair or rewind; record incomplete if blocked")
     state={**state,"completed":{**state["completed"],step_id:evidence}}

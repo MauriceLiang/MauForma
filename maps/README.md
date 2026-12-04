@@ -15,4 +15,4 @@ This is a human navigation entrypoint; the Agent uses the generated graph and ta
 | Engineering | [nodes](../knowledge/engineering/nodes.json) | [Frameworks](../references/framework-support-matrix.md) |
 | Quality | [nodes](../knowledge/quality/nodes.json) | [Visual QA](../references/visual-qa.md) |
 
-Generate a linked domain map from the canonical nodes with `python3 engine/mauforma.py map motion`. Save output under this directory if desired; the map uses relative links from maps/. Reverse relations and exact resources are available through `node ID`; all graph data through `index`. Do not edit generated indexes as knowledge sources.
+Generate a linked domain map from the canonical nodes with `python3 engine/mauforma.py map motion`. Save output under this directory if desired; the map uses relative links from maps/. Generate all indexes using `python3 engine/mauforma.py build-index /path/to/output`. Reverse relations and exact resources are available through `node ID`; all graph data through `index`. Do not edit generated indexes as knowledge sources.
