@@ -49,7 +49,7 @@ RUNTIME = {
 }
 # Links in Markdown URLs to upstream sources are not local repository files.
 LOCAL_REF = re.compile(
-    r"(?<![A-Za-z0-9/_])((?:knowledge/guides|laboratory/examples|resources/data|resources/schemas|resources/styles|resources/templates|resources/references|laboratory/fixtures|verification/tools|tests)/"
+    r"(?<![A-Za-z0-9/_])((?:knowledge/guides|laboratory/examples|resources/data|resources/schemas|resources/styles|resources/templates|resources/references|laboratory/fixtures|resources/schemas|resources/styles|resources/templates|resources/references|laboratory/fixtures|verification/tools|tests)/"
     r"[A-Za-z0-9._/*-]+)"
 )
 

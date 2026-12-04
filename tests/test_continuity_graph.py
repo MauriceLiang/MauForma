@@ -10,7 +10,7 @@ from route_references import plan
 
 class ContinuityGraphTests(unittest.TestCase):
     def setUp(self):
-        self.graph=json.loads((ROOT/"resources/data/continuity-graph.example.json").read_text("utf-8"))
+        self.graph=json.loads((ROOT/"laboratory/fixtures/continuity-graph.example.json").read_text("utf-8"))
     def test_example(self):
         self.assertEqual(validate(self.graph),[])
     def test_different_scope_is_not_shared(self):

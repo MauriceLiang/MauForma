@@ -94,6 +94,7 @@
     "sidebar-color-decision.schema.json": "resources/schemas/sidebar-color-decision.schema.json",
     "task-center-run.schema.json": "resources/schemas/task-center-run.schema.json",
     "themes.css": "resources/styles/themes.css",
-    "web-tokens.css": "resources/styles/web-tokens.css"
+    "web-tokens.css": "resources/styles/web-tokens.css",
+    "continuity-graph.example.json": "laboratory/fixtures/continuity-graph.example.json"
   }
 }

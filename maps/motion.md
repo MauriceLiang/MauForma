@@ -39,7 +39,7 @@ Source: [resource.assets.component-motion-patterns](../resources/data/component-
 
 resource.assets.continuity-graph.example · continuity-graph.example.json · catalog · engineering-reference
 
-Source: [resource.assets.continuity-graph.example](../resources/data/continuity-graph.example.json)
+Source: [resource.assets.continuity-graph.example](../laboratory/fixtures/continuity-graph.example.json)
 
 
 ## resource-assets-measured-design-heuristics
@@ -373,7 +373,7 @@ Source: [resource.scripts.validate-motion-decision](../verification/tools/valida
 topic.continuity · continuity · topic · legacy-unreviewed
 
 - primary: [guide.spatial-motion-continuity](../knowledge/guides/spatial-motion-continuity.md)
-- related_to: [guide.motion-craft-and-continuity](../knowledge/guides/motion-craft-and-continuity.md), [guide.motion-consent-experience-gate](../knowledge/guides/motion-consent-experience-gate.md), [guide.motion-rehearsal-and-evidence](../knowledge/guides/motion-rehearsal-and-evidence.md), [guide.animation-engine-selection](../knowledge/guides/animation-engine-selection.md), [resource.assets.continuity-graph.example](../resources/data/continuity-graph.example.json), [resource.assets.motion-continuity-lab](../laboratory/diagnostics/motion-continuity-lab.html), [resource.assets.motion-continuity-lab.scenario](../laboratory/diagnostics/motion-continuity-lab.scenario.json)
+- related_to: [guide.motion-craft-and-continuity](../knowledge/guides/motion-craft-and-continuity.md), [guide.motion-consent-experience-gate](../knowledge/guides/motion-consent-experience-gate.md), [guide.motion-rehearsal-and-evidence](../knowledge/guides/motion-rehearsal-and-evidence.md), [guide.animation-engine-selection](../knowledge/guides/animation-engine-selection.md), [resource.assets.continuity-graph.example](../laboratory/fixtures/continuity-graph.example.json), [resource.assets.motion-continuity-lab](../laboratory/diagnostics/motion-continuity-lab.html), [resource.assets.motion-continuity-lab.scenario](../laboratory/diagnostics/motion-continuity-lab.scenario.json)
 - verified_by: [resource.scripts.validate-continuity-graph](../verification/tools/validate_continuity_graph.py), [resource.scripts.motion-rehearsal](../verification/tools/motion_rehearsal.mjs)
 
 ## topic-effects

@@ -701,7 +701,7 @@
       "type": "catalog",
       "domain": "motion",
       "title": "continuity-graph.example.json",
-      "path": "resources/data/continuity-graph.example.json",
+      "path": "laboratory/fixtures/continuity-graph.example.json",
       "maturity": "engineering-reference",
       "authority": "optional-resource",
       "relations": {}
