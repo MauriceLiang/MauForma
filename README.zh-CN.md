@@ -34,6 +34,10 @@ MauForma 帮助 Agent 在设计和开发网页时先理解真实用户任务，�
 
 先理解真实内容、业务对象、信息关系、视觉焦点和对齐关系，再决定是否需要独立背景、边框或卡片。组件封装不等于视觉容器。对过度容器化的页面实际渲染开放式或弱容器对照方案，保留合理的独立表面，并核查数据精度、说明、操作、可访问性和响应式表现。全局视觉表面覆盖率与嵌套深度仅用于发现需审查的区域，不设置机械的卡片数量上限。参见[内容布局选择](references/layout-archetype-selection.md)与[整页验收规范](references/page-design-review-gate.md)。
 
+## 高级设计创作能力
+
+[高级设计方法](references/advanced-design-craft.md)将九个参考作品的通用设计思想提炼为自主构图、视觉主体、排版、材质、媒体与交互能力；新增[六个本地可运行原创设计研究](examples/design-studies/README.md)，涵盖用量、分析、设置、图谱、编辑式阅读和可逆过程。使用 `python3 scripts/search_design_studies.py --list` 或主路由 `--craft-facet` 按真实内容与任务检索，不强制风格、外部 Skill 或商业模板。技术实验与独立评审的产品参考分级，自动化测试不等于真实审美提升。
+
 ## 适用范围
 
 | 网站或产品 | 设计重点 |

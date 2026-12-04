@@ -25,6 +25,8 @@ jobs:
         run: |
           python3 scripts/validate_intelligence.py
           python3 scripts/route_references.py --validate
+          python3 scripts/search_design_studies.py --validate
+          node --check tests/design_studies_browser_smoke.mjs
           python3 scripts/validate_liquid_glass.py --repository
           python3 scripts/validate_ui_patterns.py
           python3 scripts/validate_component_library_first.py --repository
@@ -124,6 +126,8 @@ jobs:
           npx playwright install chromium
       - name: Validate scroll checkpoint capture and diagnostics
         run: node tests/scrollshot_browser_smoke.mjs
+      - name: Validate independent authored design studies and interaction
+        run: node tests/design_studies_browser_smoke.mjs
       - name: Validate original creative scenes, media and WebGL
         run: node tests/creative_scene_browser_smoke.mjs
       - name: Validate Design DNA capture and click-time rAF motion evidence
@@ -174,6 +178,7 @@ jobs:
         with:
           name: product-design-browser-screenshots
           path: |
+            design-study-browser-artifacts/
             creative-scene-browser-artifacts/
             comparison-browser-artifacts/
             task-center-browser-artifacts/

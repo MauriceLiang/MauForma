@@ -31,6 +31,10 @@ The [reference router](references/reference-routing.md) recommends stage-specifi
 
 MauForma separates engineering component boundaries from visible surfaces. It maps real content, focal hierarchy and alignment before painting containers, compares recomposed open/weak-shell alternatives for shell-dominated pages, and reviews major surfaces across different layout wrappers. Coverage and nesting metrics trigger review, never a universal card quota. Real values, scope, accessibility and actions must remain intact. See [layout archetype selection](references/layout-archetype-selection.md) and [page design review](references/page-design-review-gate.md).
 
+## Advanced design craft
+
+[Advanced design craft](references/advanced-design-craft.md) distills the nine source studies into independent composition, typography, art direction, media and interaction decisions. Use the [six runnable design studies](examples/design-studies/README.md) for content-first dashboards, analysis, settings, graph workspaces, editorial reading and reversible process displays. Select by confirmed content and task with `python3 scripts/search_design_studies.py --list` or the router's `--craft-facet` option; technique studies remain explicitly distinguished from product references. No external Skill or commercial template is required. Automated tests do not establish independent design quality.
+
 ## Capabilities
 
 | Area | What MauForma does |
