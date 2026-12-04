@@ -9,7 +9,9 @@
       "path": "references/browser-qa-protocol.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.good-vs-bad",
@@ -19,7 +21,9 @@
       "path": "references/good-vs-bad.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.page-design-review-gate",
@@ -29,7 +33,9 @@
       "path": "references/page-design-review-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.proactive-visual-defect-discovery-gate",
@@ -39,7 +45,9 @@
       "path": "references/proactive-visual-defect-discovery-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.quality-antipatterns-by-page-type",
@@ -49,7 +57,9 @@
       "path": "references/quality-antipatterns-by-page-type.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.real-project-benchmark",
@@ -59,7 +69,9 @@
       "path": "references/real-project-benchmark.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.surface-edge-accent-gate",
@@ -69,7 +81,9 @@
       "path": "references/surface-edge-accent-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.ui-review-rubric",
@@ -79,7 +93,9 @@
       "path": "references/ui-review-rubric.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.visual-overlap-and-legibility-gate",
@@ -89,7 +105,9 @@
       "path": "references/visual-overlap-and-legibility-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.visual-qa",
@@ -100,7 +118,8 @@
       "maturity": "legacy-unreviewed",
       "aliases": [],
       "relations": {},
-      "role": "specialist-checklist-collection"
+      "role": "specialist-checklist-collection",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "resource.scripts.audit-form-controls",
@@ -244,8 +263,16 @@
         "requires": [
           "guide.component-library-first-gate"
         ],
-        "verified_by": []
-      }
+        "verified_by": [
+          "verification.components"
+        ]
+      },
+      "authority": "required-when-applicable",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ]
     },
     {
       "id": "rule.content-first",
@@ -267,7 +294,13 @@
           "resource.scripts.audit-page-design",
           "resource.scripts.validate-page-design-review"
         ]
-      }
+      },
+      "authority": "required-when-applicable",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ]
     },
     {
       "id": "rule.copy",
@@ -286,7 +319,14 @@
           "resource.scripts.audit-title-prefixes",
           "resource.scripts.validate-title-prefix-review"
         ]
-      }
+      },
+      "authority": "required-when-applicable",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "scope_note": "affected UI only; do not expand an unrelated narrow fix"
     },
     {
       "id": "rule.edge",
@@ -304,7 +344,14 @@
         "verified_by": [
           "resource.scripts.audit-surface-edges"
         ]
-      }
+      },
+      "authority": "required-when-applicable",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "scope_note": "affected UI only; do not expand an unrelated narrow fix"
     },
     {
       "id": "rule.forms",
@@ -325,7 +372,13 @@
           "resource.scripts.audit-form-controls",
           "resource.scripts.validate-form-control-review"
         ]
-      }
+      },
+      "authority": "required-when-applicable",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ]
     },
     {
       "id": "rule.motion",
@@ -350,7 +403,13 @@
         "verified_by": [
           "resource.scripts.motion-rehearsal"
         ]
-      }
+      },
+      "authority": "required-when-applicable",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ]
     },
     {
       "id": "rule.optics",
@@ -367,8 +426,16 @@
         "requires": [
           "guide.liquid-glass-optics"
         ],
-        "verified_by": []
-      }
+        "verified_by": [
+          "verification.optical-product"
+        ]
+      },
+      "authority": "required-when-applicable",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ]
     },
     {
       "id": "rule.overlap",
@@ -387,7 +454,14 @@
           "resource.scripts.audit-label-collisions",
           "resource.scripts.audit-rendered-layout"
         ]
-      }
+      },
+      "authority": "required-when-applicable",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "scope_note": "affected UI only; do not expand an unrelated narrow fix"
     },
     {
       "id": "rule.product-review",
@@ -406,7 +480,13 @@
           "resource.scripts.audit-page-design",
           "resource.scripts.validate-page-design-review"
         ]
-      }
+      },
+      "authority": "required-when-applicable",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ]
     },
     {
       "id": "topic.audit",
@@ -446,7 +526,8 @@
           "resource.scripts.validate-page-design-review"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     },
     {
       "id": "topic.benchmark",
@@ -469,7 +550,8 @@
         ],
         "related_to": []
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     },
     {
       "id": "topic.edge",
@@ -502,7 +584,8 @@
           "resource.scripts.audit-surface-edges"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     },
     {
       "id": "topic.overlap",
@@ -537,7 +620,8 @@
           "resource.scripts.audit-rendered-layout"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     },
     {
       "id": "verification.optical-product",
@@ -558,9 +642,538 @@
       "type": "verification",
       "domain": "quality",
       "title": "Actual affected product behavior, keyboard, contrast and target environment",
-      "path": "references/visual-qa.md",
+      "path": "references/browser-qa-protocol.md",
       "maturity": "active-contract",
       "relations": {}
+    },
+    {
+      "id": "verification.spacing",
+      "type": "verification",
+      "title": "Inspect actual spatial rhythm and browser geometry",
+      "path": "references/semantic-spacing-rhythm-gate.md",
+      "maturity": "active-contract",
+      "usage": "actual-product-review",
+      "relations": {
+        "related_to": [
+          "guide.semantic-spacing-rhythm-gate"
+        ]
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "rule.spacing",
+      "type": "rule",
+      "title": "Map semantic spacing roles; fix inherited defects while preserving good peer gaps.",
+      "scope": "conditional",
+      "signals": [
+        "spacing",
+        "layout"
+      ],
+      "capabilities": [],
+      "maturity": "active-contract",
+      "authority": "required-when-applicable",
+      "relations": {
+        "requires": [
+          "guide.semantic-spacing-rhythm-gate"
+        ],
+        "verified_by": [
+          "verification.spacing"
+        ]
+      },
+      "domain": "quality",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ]
+    },
+    {
+      "id": "verification.navigation",
+      "type": "verification",
+      "title": "Verify real navigation, selection and responsive access",
+      "path": "references/navigation-architecture.md",
+      "maturity": "active-contract",
+      "usage": "actual-product-review",
+      "relations": {
+        "related_to": [
+          "guide.navigation-architecture"
+        ]
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "rule.navigation",
+      "type": "rule",
+      "title": "Separate destinations, local views, actions and context selectors; preserve navigation and state across supported widths.",
+      "scope": "conditional",
+      "signals": [
+        "navigation"
+      ],
+      "capabilities": [],
+      "maturity": "active-contract",
+      "authority": "required-when-applicable",
+      "relations": {
+        "requires": [
+          "guide.navigation-architecture"
+        ],
+        "verified_by": [
+          "verification.navigation"
+        ]
+      },
+      "domain": "quality",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ]
+    },
+    {
+      "id": "verification.charts",
+      "type": "verification",
+      "title": "Inspect actual chart interiors and data legibility",
+      "path": "references/chart-interior-alignment.md",
+      "maturity": "active-contract",
+      "usage": "actual-product-review",
+      "relations": {
+        "related_to": [
+          "guide.chart-interior-alignment"
+        ]
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "rule.charts",
+      "type": "rule",
+      "title": "Verify plot geometry, axes, legend and comparable scales; do not equalize unrelated charts merely by container height.",
+      "scope": "conditional",
+      "signals": [
+        "charts"
+      ],
+      "capabilities": [],
+      "maturity": "active-contract",
+      "authority": "required-when-applicable",
+      "relations": {
+        "requires": [
+          "guide.chart-interior-alignment"
+        ],
+        "verified_by": [
+          "verification.charts"
+        ]
+      },
+      "domain": "quality",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ]
+    },
+    {
+      "id": "verification.monitor",
+      "type": "verification",
+      "title": "Verify actual run status/action semantics",
+      "path": "references/task-center-run-monitor-design.md",
+      "maturity": "active-contract",
+      "usage": "actual-product-review",
+      "relations": {
+        "related_to": [
+          "guide.task-center-run-monitor-design"
+        ]
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "rule.monitor",
+      "type": "rule",
+      "title": "Model actual async run state, action ownership, retries and logs; avoid fake work outcomes.",
+      "scope": "conditional",
+      "signals": [
+        "monitor"
+      ],
+      "capabilities": [],
+      "maturity": "active-contract",
+      "authority": "required-when-applicable",
+      "relations": {
+        "requires": [
+          "guide.task-center-run-monitor-design"
+        ],
+        "verified_by": [
+          "verification.monitor"
+        ]
+      },
+      "domain": "quality",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ]
+    },
+    {
+      "id": "verification.icons",
+      "type": "verification",
+      "title": "Review actual icon family, roles and rendered labels",
+      "path": "references/icon-art-direction-gate.md",
+      "maturity": "active-contract",
+      "usage": "actual-product-review",
+      "relations": {
+        "related_to": [
+          "guide.icon-art-direction-gate"
+        ]
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "rule.icons",
+      "type": "rule",
+      "title": "Choose real icons by semantic role and coherent family; verify rendered optical weight and accessible label.",
+      "scope": "conditional",
+      "signals": [
+        "icons"
+      ],
+      "capabilities": [],
+      "maturity": "active-contract",
+      "authority": "required-when-applicable",
+      "relations": {
+        "requires": [
+          "guide.icon-art-direction-gate"
+        ],
+        "verified_by": [
+          "verification.icons"
+        ]
+      },
+      "domain": "quality",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ]
+    },
+    {
+      "id": "verification.reference",
+      "type": "verification",
+      "title": "Verify source authorization, transfer and real design result",
+      "path": "references/design-reference-learning-gate.md",
+      "maturity": "active-contract",
+      "usage": "actual-product-review",
+      "relations": {
+        "related_to": [
+          "guide.design-reference-learning-gate"
+        ]
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "rule.reference",
+      "type": "rule",
+      "title": "Verify provenance and authorized scope; distinguish observed from inferred; transfer principles rather than identifiable assets.",
+      "scope": "conditional",
+      "signals": [
+        "reference"
+      ],
+      "capabilities": [],
+      "maturity": "active-contract",
+      "authority": "required-when-applicable",
+      "relations": {
+        "requires": [
+          "guide.design-reference-learning-gate"
+        ],
+        "verified_by": [
+          "verification.reference"
+        ]
+      },
+      "domain": "quality",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ]
+    },
+    {
+      "id": "verification.fidelity",
+      "type": "verification",
+      "title": "Verify matched source and target states",
+      "path": "references/figma-fidelity-workflow.md",
+      "maturity": "active-contract",
+      "usage": "actual-product-review",
+      "relations": {
+        "related_to": [
+          "guide.figma-fidelity-workflow"
+        ]
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "rule.fidelity",
+      "type": "rule",
+      "title": "Use accessible actual source and approved design; compare matched conditions and disclose inaccessible states.",
+      "scope": "conditional",
+      "signals": [
+        "fidelity"
+      ],
+      "capabilities": [],
+      "maturity": "active-contract",
+      "authority": "required-when-applicable",
+      "relations": {
+        "requires": [
+          "guide.figma-fidelity-workflow"
+        ],
+        "verified_by": [
+          "verification.fidelity"
+        ]
+      },
+      "domain": "quality",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ]
+    },
+    {
+      "id": "verification.workspace",
+      "type": "verification",
+      "title": "Review real cross-region behavior and task completion",
+      "path": "references/product-experience-integration.md",
+      "maturity": "active-contract",
+      "usage": "actual-product-review",
+      "relations": {
+        "related_to": [
+          "guide.product-experience-integration"
+        ]
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "rule.workspace",
+      "type": "rule",
+      "title": "Map actual work object, integrated capability, action and recovery paths; keep notice timing and scope consistent.",
+      "scope": "conditional",
+      "signals": [
+        "workspace"
+      ],
+      "capabilities": [],
+      "maturity": "active-contract",
+      "authority": "required-when-applicable",
+      "relations": {
+        "requires": [
+          "guide.product-experience-integration"
+        ],
+        "verified_by": [
+          "verification.workspace"
+        ]
+      },
+      "domain": "quality",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ]
+    },
+    {
+      "id": "verification.scroll",
+      "type": "verification",
+      "title": "Verify actual scroll checkpoints, performance and fallback",
+      "path": "references/scroll-performance-evidence.md",
+      "maturity": "active-contract",
+      "usage": "actual-product-review",
+      "relations": {
+        "related_to": [
+          "guide.scroll-performance-evidence"
+        ]
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "rule.scroll",
+      "type": "rule",
+      "title": "Preserve native scrolling, reversible progress, media budget and accessible reduced-motion fallback.",
+      "scope": "capability",
+      "signals": [],
+      "capabilities": [
+        "capability.scroll"
+      ],
+      "maturity": "active-contract",
+      "authority": "required-when-applicable",
+      "relations": {
+        "requires": [
+          "guide.scroll-scene-design"
+        ],
+        "verified_by": [
+          "verification.scroll"
+        ],
+        "specializes": [
+          "rule.motion"
+        ]
+      },
+      "domain": "quality",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ]
+    },
+    {
+      "id": "verification.expressive",
+      "type": "verification",
+      "title": "Review actual motion causality, reversal and visual craft",
+      "path": "references/motion-craft-and-continuity.md",
+      "maturity": "active-contract",
+      "usage": "actual-product-review",
+      "relations": {
+        "related_to": [
+          "guide.motion-craft-and-continuity"
+        ]
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "rule.expressive",
+      "type": "rule",
+      "title": "Choose subject-specific expressive motion with meaningful payoff, budget and reduced-motion alternative.",
+      "scope": "capability",
+      "signals": [],
+      "capabilities": [
+        "capability.expressive-motion"
+      ],
+      "maturity": "active-contract",
+      "authority": "required-when-applicable",
+      "relations": {
+        "requires": [
+          "guide.expressive-motion-vocabulary"
+        ],
+        "verified_by": [
+          "verification.expressive"
+        ],
+        "specializes": [
+          "rule.motion"
+        ]
+      },
+      "domain": "quality",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ]
+    },
+    {
+      "id": "verification.creative",
+      "type": "verification",
+      "title": "Verify actual creative scene, compatibility and fallback",
+      "path": "references/creative-scene-selection.md",
+      "maturity": "active-contract",
+      "usage": "actual-product-review",
+      "relations": {
+        "related_to": [
+          "guide.creative-scene-selection"
+        ]
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "rule.creative",
+      "type": "rule",
+      "title": "Choose scene by actual interaction/media requirements; verify WebGL fallback and do not copy proprietary assets.",
+      "scope": "capability",
+      "signals": [],
+      "capabilities": [
+        "capability.creative"
+      ],
+      "maturity": "active-contract",
+      "authority": "required-when-applicable",
+      "relations": {
+        "requires": [
+          "guide.creative-scene-selection"
+        ],
+        "verified_by": [
+          "verification.creative"
+        ]
+      },
+      "domain": "quality",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ]
+    },
+    {
+      "id": "verification.component-motion",
+      "type": "verification",
+      "title": "Verify actual component state transitions",
+      "path": "references/component-motion-choreography-gate.md",
+      "maturity": "active-contract",
+      "usage": "actual-product-review",
+      "relations": {
+        "related_to": [
+          "guide.component-motion-choreography-gate"
+        ]
+      },
+      "domain": "quality"
+    },
+    {
+      "id": "rule.component-motion",
+      "type": "rule",
+      "title": "Inventory operated components; verify meaningful local feedback and interruption, not just route fades.",
+      "scope": "conditional",
+      "signals": [
+        "motion",
+        "continuity"
+      ],
+      "capabilities": [],
+      "maturity": "active-contract",
+      "authority": "required-when-applicable",
+      "relations": {
+        "requires": [
+          "guide.component-motion-choreography-gate"
+        ],
+        "verified_by": [
+          "verification.component-motion"
+        ],
+        "specializes": [
+          "rule.motion"
+        ]
+      },
+      "domain": "quality",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ]
+    },
+    {
+      "id": "rule.framework",
+      "type": "rule",
+      "title": "Preserve active stack, verify actual compatible APIs, SSR and dependency boundaries.",
+      "scope": "conditional",
+      "signals": [
+        "framework"
+      ],
+      "capabilities": [],
+      "maturity": "active-contract",
+      "authority": "required-when-applicable",
+      "relations": {
+        "requires": [
+          "guide.framework-support-matrix"
+        ],
+        "verified_by": []
+      },
+      "domain": "quality",
+      "applies_at": [
+        "design",
+        "implement",
+        "verify"
+      ]
+    },
+    {
+      "id": "verification.components",
+      "type": "verification",
+      "title": "Verify actual component ownership, accessible behavior and open states",
+      "path": "references/component-consistency-and-selection-gate.md",
+      "maturity": "active-contract",
+      "usage": "actual-product-review",
+      "relations": {
+        "related_to": [
+          "guide.component-consistency-and-selection-gate"
+        ]
+      },
+      "domain": "quality"
     }
   ]
 }

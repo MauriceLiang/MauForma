@@ -9,7 +9,9 @@
       "path": "references/interaction-archetype-selection.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.navigation-architecture",
@@ -19,7 +21,9 @@
       "path": "references/navigation-architecture.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.sidebar-color-discovery",
@@ -29,7 +33,9 @@
       "path": "references/sidebar-color-discovery.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.sidebar-color-reference-cases",
@@ -39,7 +45,9 @@
       "path": "references/sidebar-color-reference-cases.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.sidebar-navigation-design",
@@ -49,7 +57,9 @@
       "path": "references/sidebar-navigation-design.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.sidebar-selection-indicator-gate",
@@ -59,7 +69,9 @@
       "path": "references/sidebar-selection-indicator-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.workspace-component-refinement",
@@ -69,7 +81,9 @@
       "path": "references/workspace-component-refinement.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "topic.interaction",
@@ -101,7 +115,8 @@
           "guide.workspace-component-refinement"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     },
     {
       "id": "topic.navigation",
@@ -136,7 +151,8 @@
           "guide.sidebar-color-reference-cases"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     }
   ]
 }

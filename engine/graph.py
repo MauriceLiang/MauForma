@@ -165,6 +165,10 @@ def retrieve(graph,task):
         scope=n["scope"]
         if (scope=="global" or scope=="ui" and task["ui"] or scope=="broad" and task["broad"] or scope=="conditional" and (effective.intersection(n.get("signals",[])) or chosen.intersection(n.get("capabilities",[]))) or scope=="capability" and chosen.intersection(n.get("capabilities",[]))):
             active.append(key)
+    # A specialized requirement inherits its actual parent, never every related topic.
+    for key in active:
+        for target in nodes[key].get("relations",{}).get("specializes",[]):
+            if target not in active:active.append(target)
     selected=task["selected"]
     for key in chosen:
         if key not in candidates:
@@ -181,7 +185,8 @@ def retrieve(graph,task):
             dest=repo_checks if nodes[target]["type"]=="repository-check" else obligations
             if target not in dest:dest.append(target)
     details=[{"id":k,"title":nodes[k]["title"],"permission":nodes[k].get("permission"),"resources":[{"id":t,"type":nodes[t]["type"],"compatible":compatible(nodes[t],task)} for rel in ("implemented_by","demonstrated_by") for t in nodes[k].get("relations",{}).get(rel,[])]} for k in candidates]
-    return {"candidate_details":details,"active_rules":active,"topics":topics,"candidates":candidates,"blocked":blocked,"hints":hints,"selected":selected,"observed":task["observed"],"verification":obligations,"repository_checks":repo_checks}
+    rule_details=[{"id":k,"title":nodes[k]["title"],"scope":nodes[k]["scope"],"authority":nodes[k].get("authority"),"scope_note":nodes[k].get("scope_note"),"guides":nodes[k].get("relations",{}).get("requires",[])} for k in active]
+    return {"rule_details":rule_details,"candidate_details":details,"active_rules":active,"topics":topics,"candidates":candidates,"blocked":blocked,"hints":hints,"selected":selected,"observed":task["observed"],"verification":obligations,"repository_checks":repo_checks}
 
 def node_resources(graph,task,ids,loaded=(),budget=3):
     nodes=graph["nodes"];seen=set();ordered=[];by_path=set()

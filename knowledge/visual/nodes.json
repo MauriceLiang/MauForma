@@ -28,7 +28,9 @@
       "path": "references/advanced-design-craft.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.chart-interior-alignment",
@@ -38,7 +40,9 @@
       "path": "references/chart-interior-alignment.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.clean-enterprise-design",
@@ -48,7 +52,9 @@
       "path": "references/clean-enterprise-design.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.comparison-page-design",
@@ -58,7 +64,9 @@
       "path": "references/comparison-page-design.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.comparison-ux-case",
@@ -68,7 +76,9 @@
       "path": "references/comparison-ux-case.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.contextual-visual-language",
@@ -78,7 +88,9 @@
       "path": "references/contextual-visual-language.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.creative-scene-selection",
@@ -88,7 +100,9 @@
       "path": "references/creative-scene-selection.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.design-dna-protocol",
@@ -98,7 +112,9 @@
       "path": "references/design-dna-protocol.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.design-reference-learning-gate",
@@ -108,7 +124,9 @@
       "path": "references/design-reference-learning-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.design-system",
@@ -118,7 +136,9 @@
       "path": "references/design-system.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.external-design-case-library",
@@ -128,7 +148,9 @@
       "path": "references/external-design-case-library.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.icon-art-direction-gate",
@@ -138,7 +160,9 @@
       "path": "references/icon-art-direction-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.palette-art-direction",
@@ -148,7 +172,9 @@
       "path": "references/palette-art-direction.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.theme-design",
@@ -158,7 +184,9 @@
       "path": "references/theme-design.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "reference.external-design-cases",
@@ -167,7 +195,8 @@
       "title": "External case catalog",
       "path": "assets/external-design-cases.json",
       "maturity": "reference-catalog",
-      "relations": {}
+      "relations": {},
+      "authority": "optional-resource"
     },
     {
       "id": "reference.style-knowledge",
@@ -176,7 +205,8 @@
       "title": "Style knowledge catalog",
       "path": "assets/style-knowledge.json",
       "maturity": "reference-catalog",
-      "relations": {}
+      "relations": {},
+      "authority": "optional-resource"
     },
     {
       "id": "study.analysis",
@@ -204,7 +234,8 @@
         "investigation"
       ],
       "requiresGpu": false,
-      "requiresMedia": []
+      "requiresMedia": [],
+      "authority": "optional-resource"
     },
     {
       "id": "study.cinematic-product",
@@ -232,7 +263,8 @@
         "逐帧"
       ],
       "requiresGpu": false,
-      "requiresMedia": []
+      "requiresMedia": [],
+      "authority": "optional-resource"
     },
     {
       "id": "study.cinematic-saas",
@@ -260,7 +292,8 @@
       "requiresGpu": false,
       "requiresMedia": [
         "original-video"
-      ]
+      ],
+      "authority": "optional-resource"
     },
     {
       "id": "study.creative-agency",
@@ -288,7 +321,8 @@
       "requiresGpu": false,
       "requiresMedia": [
         "original-video"
-      ]
+      ],
+      "authority": "optional-resource"
     },
     {
       "id": "study.editorial",
@@ -316,7 +350,8 @@
         "reading flow"
       ],
       "requiresGpu": false,
-      "requiresMedia": []
+      "requiresMedia": [],
+      "authority": "optional-resource"
     },
     {
       "id": "study.editorial-exhibition",
@@ -344,7 +379,8 @@
       "requiresGpu": false,
       "requiresMedia": [
         "original-video"
-      ]
+      ],
+      "authority": "optional-resource"
     },
     {
       "id": "study.elastic-interaction",
@@ -372,7 +408,8 @@
         "拖拽"
       ],
       "requiresGpu": true,
-      "requiresMedia": []
+      "requiresMedia": [],
+      "authority": "optional-resource"
     },
     {
       "id": "study.graph",
@@ -400,7 +437,8 @@
         "graph drag"
       ],
       "requiresGpu": false,
-      "requiresMedia": []
+      "requiresMedia": [],
+      "authority": "optional-resource"
     },
     {
       "id": "study.hardware-launch",
@@ -429,7 +467,8 @@
       "requiresGpu": false,
       "requiresMedia": [
         "original-video"
-      ]
+      ],
+      "authority": "optional-resource"
     },
     {
       "id": "study.layered-storytelling",
@@ -457,7 +496,8 @@
         "叙事"
       ],
       "requiresGpu": false,
-      "requiresMedia": []
+      "requiresMedia": [],
+      "authority": "optional-resource"
     },
     {
       "id": "study.light-enterprise",
@@ -485,7 +525,8 @@
       "requiresGpu": false,
       "requiresMedia": [
         "original-video"
-      ]
+      ],
+      "authority": "optional-resource"
     },
     {
       "id": "study.process",
@@ -514,7 +555,8 @@
         "timeline"
       ],
       "requiresGpu": false,
-      "requiresMedia": []
+      "requiresMedia": [],
+      "authority": "optional-resource"
     },
     {
       "id": "study.settings",
@@ -541,7 +583,8 @@
         "form feedback"
       ],
       "requiresGpu": false,
-      "requiresMedia": []
+      "requiresMedia": [],
+      "authority": "optional-resource"
     },
     {
       "id": "study.shader-contact",
@@ -569,7 +612,8 @@
         "光影"
       ],
       "requiresGpu": true,
-      "requiresMedia": []
+      "requiresMedia": [],
+      "authority": "optional-resource"
     },
     {
       "id": "study.usage",
@@ -597,7 +641,8 @@
         "quota"
       ],
       "requiresGpu": false,
-      "requiresMedia": []
+      "requiresMedia": [],
+      "authority": "optional-resource"
     },
     {
       "id": "topic.charts",
@@ -629,7 +674,8 @@
           "guide.comparison-ux-case"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     },
     {
       "id": "topic.craft",
@@ -668,7 +714,8 @@
           "reference.external-design-cases"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     },
     {
       "id": "topic.creative",
@@ -700,7 +747,8 @@
           "guide.scroll-performance-evidence"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     },
     {
       "id": "topic.icons",
@@ -727,7 +775,8 @@
           "guide.component-craft-gate"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     },
     {
       "id": "topic.reference",
@@ -756,7 +805,8 @@
           "guide.external-design-case-library"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     },
     {
       "id": "topic.visual",
@@ -795,7 +845,8 @@
           "reference.style-knowledge"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     }
   ]
 }

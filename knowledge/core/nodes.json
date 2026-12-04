@@ -15,7 +15,13 @@
           "guide.semantic-boundaries.en"
         ],
         "verified_by": []
-      }
+      },
+      "authority": "global",
+      "applies_at": [
+        "investigate",
+        "verify",
+        "report"
+      ]
     },
     {
       "id": "policy.evidence",
@@ -28,12 +34,18 @@
       "maturity": "active-contract",
       "relations": {
         "requires": [
-          "guide.visual-qa"
+          "guide.semantic-boundaries.en"
         ],
         "verified_by": [
           "verification.product-behavior"
         ]
-      }
+      },
+      "authority": "global",
+      "applies_at": [
+        "investigate",
+        "verify",
+        "report"
+      ]
     }
   ]
 }

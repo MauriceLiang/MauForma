@@ -79,7 +79,9 @@
       "path": "references/animation-engine-extension.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.animation-engine-selection",
@@ -89,7 +91,9 @@
       "path": "references/animation-engine-selection.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.animation-integration-lifecycle",
@@ -99,7 +103,9 @@
       "path": "references/animation-integration-lifecycle.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.animejs-easing-complete",
@@ -109,7 +115,9 @@
       "path": "references/animejs-easing-complete.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.animejs-motion-recipes",
@@ -119,7 +127,9 @@
       "path": "references/animejs-motion-recipes.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.animejs-official-capabilities",
@@ -129,7 +139,9 @@
       "path": "references/animejs-official-capabilities.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.component-motion-choreography-gate",
@@ -139,7 +151,9 @@
       "path": "references/component-motion-choreography-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.creative-component-libraries",
@@ -149,7 +163,9 @@
       "path": "references/creative-component-libraries.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.expressive-motion-vocabulary",
@@ -159,7 +175,9 @@
       "path": "references/expressive-motion-vocabulary.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.measured-design-heuristics",
@@ -169,7 +187,9 @@
       "path": "references/measured-design-heuristics.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.motion-and-interaction",
@@ -186,7 +206,8 @@
           "guide.animejs-official-capabilities"
         ]
       },
-      "role": "navigation-and-context-reference"
+      "role": "navigation-and-context-reference",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.motion-consent-experience-gate",
@@ -196,7 +217,9 @@
       "path": "references/motion-consent-experience-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.motion-craft-and-continuity",
@@ -214,7 +237,8 @@
           "guide.spatial-motion-continuity"
         ]
       },
-      "role": "motion-quality-contract"
+      "role": "motion-quality-contract",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.motion-governance",
@@ -225,7 +249,8 @@
       "maturity": "legacy-unreviewed",
       "aliases": [],
       "relations": {},
-      "role": "motion-selection-and-performance"
+      "role": "motion-selection-and-performance",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.motion-rehearsal-and-evidence",
@@ -235,7 +260,9 @@
       "path": "references/motion-rehearsal-and-evidence.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.scroll-patterns.drawn",
@@ -245,7 +272,9 @@
       "path": "references/scroll-patterns/drawn.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.scroll-patterns.engine",
@@ -255,7 +284,9 @@
       "path": "references/scroll-patterns/engine.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.scroll-patterns.film",
@@ -265,7 +296,9 @@
       "path": "references/scroll-patterns/film.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.scroll-patterns.layers",
@@ -275,7 +308,9 @@
       "path": "references/scroll-patterns/layers.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.scroll-patterns.reel",
@@ -285,7 +320,9 @@
       "path": "references/scroll-patterns/reel.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.scroll-patterns.reveals",
@@ -295,7 +332,9 @@
       "path": "references/scroll-patterns/reveals.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.scroll-patterns.type",
@@ -305,7 +344,9 @@
       "path": "references/scroll-patterns/type.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.scroll-patterns.video-hero",
@@ -315,7 +356,9 @@
       "path": "references/scroll-patterns/video-hero.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.scroll-performance-evidence",
@@ -325,7 +368,9 @@
       "path": "references/scroll-performance-evidence.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.scroll-scene-design",
@@ -335,7 +380,9 @@
       "path": "references/scroll-scene-design.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.spatial-motion-continuity",
@@ -345,7 +392,9 @@
       "path": "references/spatial-motion-continuity.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "reference.motion-recipes",
@@ -354,7 +403,8 @@
       "title": "Motion recipe catalog",
       "path": "assets/motion-effects.json",
       "maturity": "recipe-catalog",
-      "relations": {}
+      "relations": {},
+      "authority": "optional-resource"
     },
     {
       "id": "study.continuity",
@@ -363,7 +413,8 @@
       "title": "Shared-subject route study",
       "path": "examples/design-studies/continuity/index.html",
       "maturity": "authored-unreviewed",
-      "relations": {}
+      "relations": {},
+      "authority": "optional-resource"
     },
     {
       "id": "topic.continuity",
@@ -410,7 +461,8 @@
           "resource.scripts.motion-rehearsal"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     },
     {
       "id": "topic.effects",
@@ -444,7 +496,8 @@
           "guide.creative-component-libraries"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     },
     {
       "id": "topic.motion",
@@ -489,7 +542,8 @@
           "resource.scripts.motion-rehearsal"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     },
     {
       "id": "topic.scroll",
@@ -530,7 +584,8 @@
           "guide.scroll-patterns.video-hero"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     }
   ]
 }

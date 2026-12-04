@@ -9,7 +9,9 @@
       "path": "references/component-consistency-and-selection-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.component-craft-gate",
@@ -19,7 +21,9 @@
       "path": "references/component-craft-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.component-first",
@@ -36,7 +40,8 @@
           "guide.control-geometry-gate"
         ]
       },
-      "role": "component-architecture"
+      "role": "component-architecture",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.component-library-first-gate",
@@ -47,7 +52,8 @@
       "maturity": "legacy-unreviewed",
       "aliases": [],
       "relations": {},
-      "role": "component-selection-contract"
+      "role": "component-selection-contract",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.control-geometry-gate",
@@ -57,7 +63,9 @@
       "path": "references/control-geometry-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.enterprise-ui-library-guide",
@@ -67,7 +75,9 @@
       "path": "references/enterprise-ui-library-guide.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.settings-form-layout-gate",
@@ -77,7 +87,9 @@
       "path": "references/settings-form-layout-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "topic.components",
@@ -114,7 +126,8 @@
           "guide.component-library-first-gate"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     },
     {
       "id": "topic.forms",
@@ -155,7 +168,8 @@
           "resource.scripts.validate-form-control-review"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     }
   ]
 }

@@ -9,7 +9,9 @@
       "path": "references/agent-team-handoff.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.ai-frontend-prompt-policy",
@@ -19,7 +21,9 @@
       "path": "references/ai-frontend-prompt-policy.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.execution-handbook.en",
@@ -33,7 +37,9 @@
         "related_to": [
           "topic.maintenance"
         ]
-      }
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.figma-fidelity-workflow",
@@ -43,7 +49,9 @@
       "path": "references/figma-fidelity-workflow.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.framework-other-web",
@@ -53,7 +61,9 @@
       "path": "references/framework-other-web.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.framework-react-next",
@@ -63,7 +73,9 @@
       "path": "references/framework-react-next.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.framework-support-matrix",
@@ -73,7 +85,9 @@
       "path": "references/framework-support-matrix.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.framework-vue-nuxt",
@@ -83,7 +97,9 @@
       "path": "references/framework-vue-nuxt.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.frontend-architecture-and-gates",
@@ -93,7 +109,9 @@
       "path": "references/frontend-architecture-and-gates.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.full-source-handoff",
@@ -103,7 +121,9 @@
       "path": "references/full-source-handoff.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.react-component-engineering",
@@ -113,7 +133,9 @@
       "path": "references/react-component-engineering.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.reference-routing",
@@ -127,7 +149,9 @@
         "related_to": [
           "topic.maintenance"
         ]
-      }
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.semantic-boundaries.en",
@@ -141,7 +165,9 @@
         "related_to": [
           "topic.maintenance"
         ]
-      }
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.semantic-boundaries.zh-CN",
@@ -155,7 +181,9 @@
         "related_to": [
           "topic.maintenance"
         ]
-      }
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.skill-gap-workflows",
@@ -165,7 +193,9 @@
       "path": "references/skill-gap-workflows.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.stack-guide-11-items",
@@ -175,7 +205,9 @@
       "path": "references/stack-guide-11-items.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.vue-component-engineering",
@@ -185,7 +217,9 @@
       "path": "references/vue-component-engineering.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.web-scope-and-app-types",
@@ -199,7 +233,9 @@
         "related_to": [
           "topic.maintenance"
         ]
-      }
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "topic.fidelity",
@@ -226,7 +262,8 @@
           "guide.component-library-first-gate"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     },
     {
       "id": "topic.framework",
@@ -257,7 +294,8 @@
           "guide.framework-other-web"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     },
     {
       "id": "topic.handoff",
@@ -284,7 +322,8 @@
           "guide.skill-gap-workflows"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     },
     {
       "id": "topic.maintenance",
@@ -310,7 +349,8 @@
           "guide.ai-frontend-prompt-policy"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     }
   ]
 }

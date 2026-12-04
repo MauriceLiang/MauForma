@@ -65,6 +65,10 @@ def normalize(raw,graph,root=ROOT):
     if set(result["selected"])&set(result["observed"]):raise ValueError("Distinguish newly selected and existing observed capabilities")
     if raw.get("broad",t["broad"])!=t["broad"] or raw.get("ui",t["ui"])!=t["ui"]:raise ValueError("Cannot override template scope")
     if result["selected"] and not t["edit"]:raise ValueError("Review cannot activate implementation modules; inspect existing capabilities via confirmed signals")
+    if template=="reference-fidelity":
+        if "fidelity" in result["excluded"]:raise ValueError("Fidelity task cannot exclude its required source mapping")
+        for signal in ("fidelity","reference"):
+            if signal not in result["signals"]:result["signals"].append(signal)
     if template=="motion-engineering" and "motion" not in result["excluded"] and "motion" not in result["signals"]:result["signals"].append("motion")
     if template=="component-engineering" and "components" not in result["excluded"] and "components" not in result["signals"]:result["signals"].append("components")
     return result
@@ -72,6 +76,7 @@ def normalize(raw,graph,root=ROOT):
 def validate_catalogs(graph,root=ROOT):
     templates,steps,modules=catalogs(root)
     for key,s in steps.items():
+        if not s.get("actions") or not s.get("completion"):raise ValueError("Step must explain execution and completion: "+key)
         if not s["produces"] or len(set(s["produces"]))!=len(s["produces"]):raise ValueError("Missing/duplicate outputs: "+key)
         if any("topic."+t not in graph["nodes"] for t in s["topics"]):raise ValueError("Unknown step topic: "+key)
     for name,t in templates.items():
@@ -131,7 +136,7 @@ def make_plan(raw,graph,root=ROOT):
             while j>=0 and seq[j] in specialist_steps:j-=1
             deps=seq[j+1:i]
         plan.append({"id":key,"title":step["title"],"depends_on":deps,"produces":step["produces"],
-                     "kind":step["kind"],"knowledge":list(dict.fromkeys(ids)),
+                     "actions":step["actions"],"completion":step["completion"],"kind":step["kind"],"knowledge":list(dict.fromkeys(ids)),
                      "obligations":retrieval["verification"] if step["kind"]=="verification" and key=="verify" else []})
     result={"schema":1,"graph_revision":graph["revision"],"task":task,"retrieval":retrieval,"steps":plan,"edit_authorized":t["edit"]}
     result["plan_id"]=digest(result)
@@ -179,7 +184,7 @@ def next_step(plan,state,graph):
     if step["kind"]=="delivery" and any(v.get("assessment")!="accepted" for k,v in complete.items() if k in {"verify","refine"}):
         delivery="INCOMPLETE"
     else:delivery="REPORTED"
-    return {"status":"ready","step":step,"resources":node_resources(graph,plan["task"],step["knowledge"],state["loaded"]),"delivery_status":delivery,"automatic_verification":False}
+    return {"status":"ready","step":step,"active_rules":plan["retrieval"]["rule_details"],"inputs":{k:complete[k]["outputs"] for k in step["depends_on"]},"resources":node_resources(graph,plan["task"],step["knowledge"],state["loaded"]),"delivery_status":delivery,"automatic_verification":False}
 
 def advance(plan,state,graph,step_id,evidence):
     item=next_step(plan,state,graph)

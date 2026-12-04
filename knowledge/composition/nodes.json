@@ -9,7 +9,9 @@
       "path": "references/grid-alignment-and-viewport-safety.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.grid-alignment-case",
@@ -19,7 +21,9 @@
       "path": "references/grid-alignment-case.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.layout-archetype-selection",
@@ -30,7 +34,8 @@
       "maturity": "legacy-unreviewed",
       "aliases": [],
       "relations": {},
-      "role": "layout-choice"
+      "role": "layout-choice",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.overview-density-case",
@@ -40,7 +45,9 @@
       "path": "references/overview-density-case.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.page-density-and-content-priority",
@@ -50,7 +57,9 @@
       "path": "references/page-density-and-content-priority.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.page-header-antipatterns",
@@ -60,7 +69,9 @@
       "path": "references/page-header-antipatterns.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.recursive-composition",
@@ -77,7 +88,8 @@
           "guide.product-experience-integration"
         ]
       },
-      "role": "local-and-global-content-composition"
+      "role": "local-and-global-content-composition",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.semantic-copy-hygiene",
@@ -87,7 +99,9 @@
       "path": "references/semantic-copy-hygiene.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.semantic-spacing-rhythm-gate",
@@ -97,7 +111,9 @@
       "path": "references/semantic-spacing-rhythm-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.spacing-regression-protection-gate",
@@ -107,7 +123,9 @@
       "path": "references/spacing-regression-protection-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.surface-architecture-gate",
@@ -117,7 +135,9 @@
       "path": "references/surface-architecture-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.title-prefix-role-gate",
@@ -127,7 +147,9 @@
       "path": "references/title-prefix-role-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.typography-hierarchy",
@@ -137,7 +159,9 @@
       "path": "references/typography-hierarchy.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "guide.whitespace-and-surface-composition",
@@ -154,7 +178,8 @@
           "guide.recursive-composition"
         ]
       },
-      "role": "spacing-and-boundary-specialist"
+      "role": "spacing-and-boundary-specialist",
+      "authority": "read-in-linked-context"
     },
     {
       "id": "topic.copy",
@@ -192,7 +217,8 @@
           "resource.scripts.validate-title-prefix-review"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     },
     {
       "id": "topic.layout",
@@ -246,7 +272,8 @@
           "resource.scripts.validate-page-design-review"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     },
     {
       "id": "topic.spacing",
@@ -278,7 +305,8 @@
           "guide.grid-alignment-case"
         ]
       },
-      "maturity": "legacy-unreviewed"
+      "maturity": "legacy-unreviewed",
+      "authority": "retrieval-only"
     }
   ]
 }
