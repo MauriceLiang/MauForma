@@ -1,0 +1,562 @@
+{
+  "schema": 1,
+  "facets": [
+    "control-craft",
+    "focal-hierarchy",
+    "local-material",
+    "master-detail",
+    "media-composition",
+    "open-collection",
+    "pointer-feedback",
+    "shared-metrics",
+    "spatial-depth",
+    "state-feedback",
+    "surface-selection",
+    "temporal-composition",
+    "type-expression",
+    "workspace-inspector"
+  ],
+  "studies": [
+    {
+      "id": "usage",
+      "modes": [
+        "Operate",
+        "Read"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "facets": [
+        "shared-metrics",
+        "focal-hierarchy",
+        "surface-selection"
+      ],
+      "aliases": [
+        "用量",
+        "相关指标",
+        "卡片太多",
+        "shared metrics",
+        "quota"
+      ],
+      "task": "Scan related allowance and activity",
+      "contentShape": "One shared account scope and precise numeric values",
+      "composition": "Dominant subject, shared strip, optional independent account shell",
+      "contraindications": "Independent movable or incompatible metric scopes",
+      "permission": null,
+      "requiresGpu": false,
+      "requiresMedia": [],
+      "framework": "Native Web HTML/CSS/ES modules; adapt to existing framework",
+      "availability": "local",
+      "level": "design-study",
+      "verification": "authored-unreviewed",
+      "license": "MIT; examples/design-studies/LICENSE",
+      "provenance": "Independently authored; see examples/design-studies/README.md",
+      "paths": [
+        "examples/design-studies/usage/index.html",
+        "examples/design-studies/README.md",
+        "examples/design-studies/shared.css",
+        "examples/design-studies/shared.js"
+      ]
+    },
+    {
+      "id": "analysis",
+      "modes": [
+        "Operate",
+        "Read"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "facets": [
+        "master-detail",
+        "focal-hierarchy",
+        "open-collection"
+      ],
+      "aliases": [
+        "分析工作台",
+        "筛选",
+        "数据表",
+        "analysis workspace",
+        "investigation"
+      ],
+      "task": "Investigate incident records",
+      "contentShape": "Comparable records with an aggregate trend",
+      "composition": "Open collection and contextual inspector",
+      "contraindications": "Heterogeneous visual previews or editing workflow",
+      "permission": null,
+      "requiresGpu": false,
+      "requiresMedia": [],
+      "framework": "Native Web HTML/CSS/ES modules; adapt to existing framework",
+      "availability": "local",
+      "level": "design-study",
+      "verification": "authored-unreviewed",
+      "license": "MIT; examples/design-studies/LICENSE",
+      "provenance": "Independently authored; see examples/design-studies/README.md",
+      "paths": [
+        "examples/design-studies/analysis/index.html",
+        "examples/design-studies/README.md",
+        "examples/design-studies/shared.css",
+        "examples/design-studies/shared.js"
+      ]
+    },
+    {
+      "id": "settings",
+      "modes": [
+        "Operate"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "facets": [
+        "state-feedback",
+        "control-craft",
+        "surface-selection"
+      ],
+      "aliases": [
+        "设置",
+        "保存失败",
+        "控件",
+        "settings",
+        "form feedback"
+      ],
+      "task": "Change and recover local preferences",
+      "contentShape": "Grouped fields, one draft, real save outcome",
+      "composition": "Open settings flow with separate live preview",
+      "contraindications": "Multi-object permission administration",
+      "permission": null,
+      "requiresGpu": false,
+      "requiresMedia": [],
+      "framework": "Native Web HTML/CSS/ES modules; adapt to existing framework",
+      "availability": "local",
+      "level": "design-study",
+      "verification": "authored-unreviewed",
+      "license": "MIT; examples/design-studies/LICENSE",
+      "provenance": "Independently authored; see examples/design-studies/README.md",
+      "paths": [
+        "examples/design-studies/settings/index.html",
+        "examples/design-studies/README.md",
+        "examples/design-studies/shared.css",
+        "examples/design-studies/shared.js"
+      ]
+    },
+    {
+      "id": "graph",
+      "modes": [
+        "Operate",
+        "Experience"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "facets": [
+        "workspace-inspector",
+        "spatial-depth",
+        "pointer-feedback"
+      ],
+      "aliases": [
+        "图谱",
+        "拖动",
+        "模型检视",
+        "dependency map",
+        "graph drag"
+      ],
+      "task": "Explore service relationships",
+      "contentShape": "Spatial nodes and selected-object details",
+      "composition": "Continuous SVG work object and inspector",
+      "contraindications": "Precise attribute comparison without spatial meaning",
+      "permission": null,
+      "requiresGpu": false,
+      "requiresMedia": [],
+      "framework": "Native Web HTML/CSS/ES modules; adapt to existing framework",
+      "availability": "local",
+      "level": "design-study",
+      "verification": "authored-unreviewed",
+      "license": "MIT; examples/design-studies/LICENSE",
+      "provenance": "Independently authored; see examples/design-studies/README.md",
+      "paths": [
+        "examples/design-studies/graph/index.html",
+        "examples/design-studies/README.md",
+        "examples/design-studies/shared.css",
+        "examples/design-studies/shared.js"
+      ]
+    },
+    {
+      "id": "cinematic-product",
+      "modes": [
+        "Persuade"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "facets": [
+        "temporal-composition",
+        "media-composition"
+      ],
+      "aliases": [
+        "product",
+        "luxury",
+        "watch",
+        "camera",
+        "scroll",
+        "产品",
+        "逐帧"
+      ],
+      "task": "Scroll should reveal physical detail in meaningful holds.",
+      "contentShape": "pinned-product-story",
+      "composition": "A timepiece study: overview, mechanism, dial, final specification.",
+      "contraindications": "Fast task-oriented buying or low memory budgets.",
+      "permission": "expressive-motion",
+      "requiresGpu": false,
+      "requiresMedia": [],
+      "framework": "Native Web; adapt existing lifecycle",
+      "availability": "local",
+      "level": "technique-study",
+      "verification": "synthetic-smoke-not-aesthetic-review",
+      "license": "Original repository study; verify reuse terms before redistribution",
+      "provenance": "Existing MauForma procedural implementation, no restricted upstream asset",
+      "paths": [
+        "examples/creative-scenes/cinematic-product/index.html",
+        "examples/creative-scenes/README.md"
+      ]
+    },
+    {
+      "id": "layered-storytelling",
+      "modes": [
+        "Experience"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "facets": [
+        "temporal-composition",
+        "spatial-depth"
+      ],
+      "aliases": [
+        "travel",
+        "expedition",
+        "nature",
+        "story",
+        "path",
+        "视差",
+        "叙事"
+      ],
+      "task": "Sequential information with spatial depth.",
+      "contentShape": "layered-narrative",
+      "composition": "An expedition through a stylized canyon, route and field observations.",
+      "contraindications": "Reference documents or unrelated imagery.",
+      "permission": "expressive-motion",
+      "requiresGpu": false,
+      "requiresMedia": [],
+      "framework": "Native Web; adapt existing lifecycle",
+      "availability": "local",
+      "level": "technique-study",
+      "verification": "synthetic-smoke-not-aesthetic-review",
+      "license": "Original repository study; verify reuse terms before redistribution",
+      "provenance": "Existing MauForma procedural implementation, no restricted upstream asset",
+      "paths": [
+        "examples/creative-scenes/layered-storytelling/index.html",
+        "examples/creative-scenes/README.md"
+      ]
+    },
+    {
+      "id": "elastic-interaction",
+      "modes": [
+        "Experience"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "facets": [
+        "pointer-feedback",
+        "spatial-depth"
+      ],
+      "aliases": [
+        "portfolio",
+        "character",
+        "physics",
+        "webgl",
+        "spring",
+        "弹性",
+        "拖拽"
+      ],
+      "task": "Playful brand with a tactile object.",
+      "contentShape": "interactive-object",
+      "composition": "A soft geometric sculpture that responds to drag and keyboard.",
+      "contraindications": "Required controls or data visualization.",
+      "permission": "creative-scene",
+      "requiresGpu": true,
+      "requiresMedia": [],
+      "framework": "Native Web; adapt existing lifecycle",
+      "availability": "local",
+      "level": "technique-study",
+      "verification": "synthetic-smoke-not-aesthetic-review",
+      "license": "Original repository study; verify reuse terms before redistribution",
+      "provenance": "Existing MauForma procedural implementation, no restricted upstream asset",
+      "paths": [
+        "examples/creative-scenes/elastic-interaction/index.html",
+        "examples/creative-scenes/README.md"
+      ]
+    },
+    {
+      "id": "hardware-launch",
+      "modes": [
+        "Persuade"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "facets": [
+        "media-composition",
+        "type-expression"
+      ],
+      "aliases": [
+        "hardware",
+        "device",
+        "launch",
+        "video",
+        "产品",
+        "发布"
+      ],
+      "task": "A hardware proposition supported by tangible form.",
+      "contentShape": "editorial-product-launch",
+      "composition": "A spatial audio device with three selectable feature panels.",
+      "contraindications": "Video before critical specifications on low bandwidth.",
+      "permission": "creative-scene",
+      "requiresGpu": false,
+      "requiresMedia": [
+        "original-video"
+      ],
+      "framework": "Native Web; adapt existing lifecycle",
+      "availability": "local",
+      "level": "technique-study",
+      "verification": "synthetic-smoke-not-aesthetic-review",
+      "license": "Original repository study; verify reuse terms before redistribution",
+      "provenance": "Existing MauForma procedural implementation, no restricted upstream asset",
+      "paths": [
+        "examples/creative-scenes/hardware-launch/index.html",
+        "examples/creative-scenes/README.md"
+      ]
+    },
+    {
+      "id": "creative-agency",
+      "modes": [
+        "Persuade"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "facets": [
+        "type-expression",
+        "media-composition"
+      ],
+      "aliases": [
+        "agency",
+        "studio",
+        "editorial",
+        "film",
+        "工作室"
+      ],
+      "task": "A recognizable editorial voice.",
+      "contentShape": "typographic-agency",
+      "composition": "An editorial studio page with moving abstract light and selected disciplines.",
+      "contraindications": "Motion that competes with the proposition.",
+      "permission": "creative-scene",
+      "requiresGpu": false,
+      "requiresMedia": [
+        "original-video"
+      ],
+      "framework": "Native Web; adapt existing lifecycle",
+      "availability": "local",
+      "level": "technique-study",
+      "verification": "synthetic-smoke-not-aesthetic-review",
+      "license": "Original repository study; verify reuse terms before redistribution",
+      "provenance": "Existing MauForma procedural implementation, no restricted upstream asset",
+      "paths": [
+        "examples/creative-scenes/creative-agency/index.html",
+        "examples/creative-scenes/README.md"
+      ]
+    },
+    {
+      "id": "cinematic-saas",
+      "modes": [
+        "Persuade"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "facets": [
+        "media-composition",
+        "local-material"
+      ],
+      "aliases": [
+        "saas",
+        "software",
+        "dark",
+        "hero",
+        "软件"
+      ],
+      "task": "Software value before decoration.",
+      "contentShape": "product-value-hero",
+      "composition": "A focused product introduction with a clear workflow explanation.",
+      "contraindications": "Invented metrics or trust claims.",
+      "permission": "creative-scene",
+      "requiresGpu": false,
+      "requiresMedia": [
+        "original-video"
+      ],
+      "framework": "Native Web; adapt existing lifecycle",
+      "availability": "local",
+      "level": "technique-study",
+      "verification": "synthetic-smoke-not-aesthetic-review",
+      "license": "Original repository study; verify reuse terms before redistribution",
+      "provenance": "Existing MauForma procedural implementation, no restricted upstream asset",
+      "paths": [
+        "examples/creative-scenes/cinematic-saas/index.html",
+        "examples/creative-scenes/README.md"
+      ]
+    },
+    {
+      "id": "light-enterprise",
+      "modes": [
+        "Persuade"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "facets": [
+        "media-composition",
+        "local-material"
+      ],
+      "aliases": [
+        "enterprise",
+        "b2b",
+        "light",
+        "operations",
+        "企业"
+      ],
+      "task": "Calm composition and readable information.",
+      "contentShape": "calm-business-hero",
+      "composition": "A quiet operational services page with a clear service list.",
+      "contraindications": "Excessive cinematic delay.",
+      "permission": "creative-scene",
+      "requiresGpu": false,
+      "requiresMedia": [
+        "original-video"
+      ],
+      "framework": "Native Web; adapt existing lifecycle",
+      "availability": "local",
+      "level": "technique-study",
+      "verification": "synthetic-smoke-not-aesthetic-review",
+      "license": "Original repository study; verify reuse terms before redistribution",
+      "provenance": "Existing MauForma procedural implementation, no restricted upstream asset",
+      "paths": [
+        "examples/creative-scenes/light-enterprise/index.html",
+        "examples/creative-scenes/README.md"
+      ]
+    },
+    {
+      "id": "editorial-exhibition",
+      "modes": [
+        "Experience"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "facets": [
+        "type-expression",
+        "media-composition"
+      ],
+      "aliases": [
+        "museum",
+        "art",
+        "exhibition",
+        "poster",
+        "展览"
+      ],
+      "task": "Display typography and a visual artifact.",
+      "contentShape": "exhibition-poster",
+      "composition": "An exhibition poster with collection and visitor information.",
+      "contraindications": "Unverifiable event details.",
+      "permission": "creative-scene",
+      "requiresGpu": false,
+      "requiresMedia": [
+        "original-video"
+      ],
+      "framework": "Native Web; adapt existing lifecycle",
+      "availability": "local",
+      "level": "technique-study",
+      "verification": "synthetic-smoke-not-aesthetic-review",
+      "license": "Original repository study; verify reuse terms before redistribution",
+      "provenance": "Existing MauForma procedural implementation, no restricted upstream asset",
+      "paths": [
+        "examples/creative-scenes/editorial-exhibition/index.html",
+        "examples/creative-scenes/README.md"
+      ]
+    },
+    {
+      "id": "shader-contact",
+      "modes": [
+        "Persuade"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "facets": [
+        "local-material",
+        "pointer-feedback"
+      ],
+      "aliases": [
+        "contact",
+        "footer",
+        "shader",
+        "webgl",
+        "gradient",
+        "联系",
+        "光影"
+      ],
+      "task": "A memorable closing moment without obscuring contact actions.",
+      "contentShape": "contact-section",
+      "composition": "A contact section with interactive light and a real mailto example.",
+      "contraindications": "Animation in a critical form.",
+      "permission": "creative-scene",
+      "requiresGpu": true,
+      "requiresMedia": [],
+      "framework": "Native Web; adapt existing lifecycle",
+      "availability": "local",
+      "level": "technique-study",
+      "verification": "synthetic-smoke-not-aesthetic-review",
+      "license": "Original repository study; verify reuse terms before redistribution",
+      "provenance": "Existing MauForma procedural implementation, no restricted upstream asset",
+      "paths": [
+        "examples/creative-scenes/shader-contact/index.html",
+        "examples/creative-scenes/README.md"
+      ]
+    }
+  ]
+}
