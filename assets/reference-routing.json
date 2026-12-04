@@ -732,6 +732,44 @@
         "动效编排",
         "交互表现力"
       ]
+    },
+    {
+      "id": "continuity",
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "primary": "references/spatial-motion-continuity.md",
+      "related": [
+        "references/motion-craft-and-continuity.md",
+        "references/motion-consent-experience-gate.md",
+        "references/motion-rehearsal-and-evidence.md",
+        "references/animation-engine-selection.md"
+      ],
+      "aliases": [
+        "shared element",
+        "shared element transition",
+        "route transition",
+        "page transition",
+        "container transform",
+        "visual continuity graph",
+        "layout morph",
+        "theme transition",
+        "subject handoff",
+        "跨页面转场",
+        "跨路由",
+        "页面切换",
+        "主体接续",
+        "共享元素",
+        "主题切换",
+        "转场",
+        "丝滑"
+      ],
+      "checks": [
+        "scripts/validate_continuity_graph.py",
+        "scripts/motion_rehearsal.mjs"
+      ]
     }
   ],
   "lookup_only": [

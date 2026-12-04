@@ -39,6 +39,8 @@ Only marketing demos, instructional narratives or animation stories normally req
 - **Handoff:** When a visual object moves between containers, previous and next instances must align in position/size at handoff. Avoid jumps, double exposure and double selected highlights.
 - **Stable chrome / local tracks:** Keep header, main container and action anchors stable while settings, prices and charts change. Move only actual changed regions on bounded paths. Masks manage local entry/exit, **not** full-page blur to conceal incorrect layout. Related data should hand over sensibly rather than replaying an entire screen entrance.
 
+For cross-route, subject and theme transitions map actual endpoint identities and persistent shell with [spatial motion continuity](spatial-motion-continuity.md). Test both directions and interrupt from visible geometry; a route fade or matching label is not identity.
+
 ## Gate MC3 — Timing, easing and layering have distinct roles
 
 Do not copy `transition: all 300ms ease` onto every node.

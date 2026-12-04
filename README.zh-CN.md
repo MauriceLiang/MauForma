@@ -36,7 +36,11 @@ MauForma 帮助 Agent 在设计和开发网页时先理解真实用户任务，�
 
 ## 高级设计创作能力
 
-[高级设计方法](references/advanced-design-craft.md)将九个参考作品的通用设计思想提炼为自主构图、视觉主体、排版、材质、媒体与交互能力；新增[六个本地可运行原创设计研究](examples/design-studies/README.md)，涵盖用量、分析、设置、图谱、编辑式阅读和可逆过程。使用 `python3 scripts/search_design_studies.py --list` 或主路由 `--craft-facet` 按真实内容与任务检索，不强制风格、外部 Skill 或商业模板。技术实验与独立评审的产品参考分级，自动化测试不等于真实审美提升。
+[高级设计方法](references/advanced-design-craft.md)将九个参考作品的通用设计思想提炼为自主构图、视觉主体、排版、材质、媒体与交互能力；新增[七个本地可运行原创设计研究](examples/design-studies/README.md)，涵盖用量、分析、设置、图谱、编辑式阅读、可逆过程和共享主体转场。使用 `python3 scripts/search_design_studies.py --list` 或主路由 `--craft-facet` 按真实内容与任务检索，不强制风格、外部 Skill 或商业模板。技术实验与独立评审的产品参考分级，自动化测试不等于真实审美提升。
+
+## 空间与转场连续性
+
+[空间与动效连续性](references/spatial-motion-continuity.md)在设计阶段分析路由、业务对象、公共结构和主题关系，按真实身份选择共享元素、容器变形、局部交接或静态更新。原创路由研究使用真实历史记录、几何测量和可中断转场；关联图验证与实际逐帧回放互补，不强制动效或新依赖。
 
 ## 适用范围
 

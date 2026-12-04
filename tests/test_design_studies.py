@@ -8,7 +8,7 @@ from route_references import plan
 class StudyTests(unittest.TestCase):
     def test_catalog(self):
         self.assertEqual(validate(),[])
-        self.assertEqual(len(load()["studies"]),15)
+        self.assertEqual(len(load()["studies"]),16)
     def test_broad_craft_and_narrow(self):
         r=plan(stage="design",intent="polish",broad=True)
         self.assertIn("craft",[x["route"] for x in r["read_now"]+r["pending_reads"]])
@@ -40,3 +40,11 @@ class StudyTests(unittest.TestCase):
         self.assertTrue(any("unsupported product reference" in e for e in validate(db)))
     def test_invalid_facet(self):
         with self.assertRaises(ValueError):select(mode="Operate",stage="design",facets=["bogus"])
+
+    def test_continuity_resource_match(self):
+        r=plan(stage="design",intent="polish",mode="Operate",signals=["continuity"],craft_facets=["shared-element","route-continuity"])
+        self.assertEqual(r["study_plan"]["primary"]["id"],"continuity")
+        self.assertIn("scripts/validate_continuity_graph.py",r["mandatory_acceptance_candidates"])
+        r=select(mode="Operate",stage="design",query="共享元素页面切换")
+        self.assertIsNone(r["primary"])
+        self.assertIn("continuity",[x["id"] for x in r["unconfirmedHints"]])
