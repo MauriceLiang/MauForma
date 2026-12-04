@@ -11,6 +11,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest="cmd",required=True)
     sub.add_parser("index")
+    sub.add_parser("legacy-index")
     sub.add_parser("validate")
     n=sub.add_parser("node");n.add_argument("id")
     m=sub.add_parser("map");m.add_argument("domain")
@@ -28,10 +29,11 @@ def main():
         if cmd=="read":s.add_argument("ids",nargs="+")
     a=p.parse_args()
     try:
-        graph=compile_graph()
+        graph=compile_graph(check_compatibility=a.cmd!="legacy-index")
         if a.cmd=="validate":
             validate_catalogs(graph);result={"nodes":len(graph["nodes"]),"relations":len(graph["relations"]),"status":"PASS","scope":"graph and workflow contracts only"}
         elif a.cmd=="index":result=graph
+        elif a.cmd=="legacy-index":result=graph["legacy_projection"]
         elif a.cmd=="node":result={"node":graph["nodes"][a.id],"backlinks":graph["backlinks"][a.id]}
         elif a.cmd=="resource":
             cfg=read(ROOT/"core/architecture.json")

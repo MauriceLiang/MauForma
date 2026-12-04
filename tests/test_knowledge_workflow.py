@@ -28,6 +28,18 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         self.assertEqual(set(steps["resources"]["depends_on"]),{"optics-design","motion-design"})
         self.assertEqual(steps["optics-design"]["depends_on"],steps["motion-design"]["depends_on"])
 
+    def test_generated_sections_and_compatibility(self):
+        self.assertGreater(len(self.graph["sections"]["guide.visual-qa"]),20)
+        self.assertTrue(self.graph["document_links"])
+        self.assertEqual(self.graph["legacy_projection"],__import__("json").loads((ROOT/"assets/reference-routing.json").read_text("utf-8")))
+        from graph import find_resources
+        results=find_resources(self.graph,"分段选择器",{"framework":"react","permissions":["optics"],"mode":"Operate"})
+        self.assertEqual(results[0]["id"],"implementation.glisse.segmented-control")
+        self.assertTrue(results[0]["compatible"])
+        self.assertIn("vendor/glisse/src/internal/segments.tsx",results[0]["source_files"])
+        denied=find_resources(self.graph,"分段选择器",{"framework":"vue","permissions":["optics"],"mode":"Operate"})
+        self.assertFalse(denied[0]["compatible"])
+
     def test_complete_migration_and_backlinks(self):
         self.assertTrue(validate_catalogs(self.graph))
         nodes=self.graph["nodes"]
@@ -94,7 +106,7 @@ class KnowledgeWorkflowTests(unittest.TestCase):
     def evidence(self,step,assessment="accepted"):
         e={"outputs":{k:"concrete test fixture evidence" for k in step["produces"]}}
         if step["kind"]=="verification":
-            e.update(assessment=assessment,checks={k:{"status":"PASS" if assessment=="accepted" else "BLOCKED","evidence":"fixture review"} for k in step["obligations"]})
+            e.update(assessment=assessment,blocker="fixture blocker" if assessment=="incomplete" else "",checks={k:{"status":"PASS" if assessment=="accepted" else "BLOCKED","evidence":"fixture review"} for k in step["obligations"]})
         if step["kind"]=="delivery":e["status"]="REPORTED"
         return e
 

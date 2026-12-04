@@ -31,10 +31,11 @@ def suggest_templates(raw):
 
 def task_search(raw,graph,root=ROOT):
     raw=dict(raw)
+    confirmed="template" in raw
     choices=[raw["template"]] if "template" in raw else suggest_templates(raw)
     raw["template"]=choices[0]
     task=normalize(raw,graph,root)
-    return {**retrieve(graph,task),"suggested_templates":choices,"template_confirmed": "intent" not in raw,
+    return {**retrieve(graph,task),"suggested_templates":choices,"template_confirmed": confirmed,
             "requires_agent_review":True}
 
 def normalize(raw,graph,root=ROOT):
@@ -62,6 +63,7 @@ def normalize(raw,graph,root=ROOT):
     if set(result["signals"])&set(result["excluded"]):raise ValueError("Conflicting signals")
     if set(result["permissions"])-set(config["permissions"]):raise ValueError("Unknown permission")
     if set(result["selected"])&set(result["observed"]):raise ValueError("Distinguish newly selected and existing observed capabilities")
+    if raw.get("broad",t["broad"])!=t["broad"] or raw.get("ui",t["ui"])!=t["ui"]:raise ValueError("Cannot override template scope")
     if result["selected"] and not t["edit"]:raise ValueError("Review cannot activate implementation modules; inspect existing capabilities via confirmed signals")
     if template=="motion-engineering" and "motion" not in result["excluded"] and "motion" not in result["signals"]:result["signals"].append("motion")
     if template=="component-engineering" and "components" not in result["excluded"] and "components" not in result["signals"]:result["signals"].append("components")
@@ -148,6 +150,7 @@ def validate_state(plan,state):
         s=steps[key]
         if set(s["depends_on"])-complete.keys():raise ValueError("Completed step lacks prerequisites: "+key)
         check_evidence(s,evidence,plan)
+        if s["kind"]=="verification" and evidence["assessment"]=="failed":raise ValueError("Failed verification cannot be completed")
     return True
 
 def check_evidence(step,evidence,plan):
@@ -160,6 +163,8 @@ def check_evidence(step,evidence,plan):
             if v.get("status") not in {"PASS","FAIL","NOT_TESTED","BLOCKED","NOT_APPLICABLE"} or not isinstance(v.get("evidence"),str) or not v["evidence"].strip():raise ValueError("Missing review evidence: "+k)
         if evidence.get("assessment") not in {"accepted","incomplete","failed"}:raise ValueError("Explicit assessment required")
         if evidence["assessment"]=="accepted" and any(v["status"] not in {"PASS","NOT_APPLICABLE"} for v in records.values()):raise ValueError("Accepted verification cannot have unresolved checks")
+        if evidence["assessment"]=="incomplete" and not isinstance(evidence.get("blocker"),str):raise ValueError("Incomplete verification must state its blocker")
+        if evidence["assessment"]=="incomplete" and not evidence["blocker"].strip():raise ValueError("Incomplete verification must state its blocker")
     if step["kind"]=="delivery":
         if evidence.get("status") not in {"REPORTED","INCOMPLETE"}:raise ValueError("Delivery reports evidence; no automatic VERIFIED claim")
 
@@ -169,6 +174,7 @@ def next_step(plan,state,graph):
     complete=state["completed"]
     step=next((s for s in plan["steps"] if s["id"] not in complete and set(s["depends_on"])<=complete.keys()),None)
     if not step:
+        if len(complete)!=len(plan["steps"]):raise ValueError("No executable step; check dependencies")
         return {"status":"finished-recording","automatic_verification":False}
     if step["kind"]=="delivery" and any(v.get("assessment")!="accepted" for k,v in complete.items() if k in {"verify","refine"}):
         delivery="INCOMPLETE"

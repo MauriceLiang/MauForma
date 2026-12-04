@@ -38,5 +38,71 @@
     "supersedes",
     "derived_from"
   ],
-  "legacyCatalog": "assets/reference-routing.json"
+  "legacyCatalog": "assets/reference-routing.json",
+  "compatibility": {
+    "version": 1,
+    "stages": [
+      "discover",
+      "design",
+      "implement",
+      "verify"
+    ],
+    "order": [
+      "overview",
+      "design",
+      "layout",
+      "copy",
+      "visual",
+      "interaction",
+      "workspace",
+      "navigation",
+      "forms",
+      "components",
+      "spacing",
+      "overlap",
+      "edge",
+      "icons",
+      "charts",
+      "monitor",
+      "motion",
+      "effects",
+      "scroll",
+      "optics",
+      "creative",
+      "reference",
+      "fidelity",
+      "framework",
+      "audit",
+      "benchmark",
+      "handoff",
+      "maintenance",
+      "craft",
+      "continuity"
+    ],
+    "lookup_only": [
+      "references/execution-handbook.en.md",
+      "references/semantic-boundaries.en.md",
+      "references/semantic-boundaries.zh-CN.md",
+      "references/web-scope-and-app-types.md",
+      "references/reference-routing.md"
+    ],
+    "frameworks": {
+      "vue": "framework-vue-nuxt",
+      "nuxt": "framework-vue-nuxt",
+      "react": "framework-react-next",
+      "next": "framework-react-next",
+      "svelte": "framework-other-web",
+      "sveltekit": "framework-other-web",
+      "angular": "framework-other-web",
+      "solid": "framework-other-web",
+      "astro": "framework-other-web",
+      "vanilla": "framework-other-web"
+    },
+    "stage_defaults": {
+      "discover": "overview",
+      "design": "design",
+      "implement": "components",
+      "verify": "audit"
+    }
+  }
 }

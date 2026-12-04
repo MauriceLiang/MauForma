@@ -11,7 +11,19 @@ TYPES={"guide","topic","policy","principle","rule","method","pattern","technique
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
-def compile_graph(root=ROOT):
+def legacy_projection(nodes,config):
+    c=config["compatibility"];routes=[]
+    for rid in c["order"]:
+        n=nodes["topic."+rid];rels=n["relations"]
+        route={"id":rid,"stages":n["stages"],"primary":nodes[rels["primary"][0]]["path"],
+               "related":[nodes[k]["path"] for k in rels.get("related_to",[]) if nodes[k]["type"]=="guide"],
+               "aliases":n["aliases"]}
+        if n.get("permission"):route["permission"]=n["permission"]
+        if rels.get("verified_by"):route["checks"]=[nodes[k]["path"] for k in rels["verified_by"]]
+        routes.append(route)
+    return {"version":c["version"],"stages":c["stages"],"routes":routes,"lookup_only":c["lookup_only"],"frameworks":c["frameworks"],"stage_defaults":c["stage_defaults"]}
+
+def compile_graph(root=ROOT,check_compatibility=True):
     config=read(root/"core/architecture.json")
     nodes={}
     sources=sorted((root/"knowledge").glob("*/nodes.json"))
@@ -81,15 +93,10 @@ def compile_graph(root=ROOT):
     linked={n["path"] for n in nodes.values() if n["type"]=="guide"}
     if actual!=linked:
         raise ValueError("Guide coverage differs: "+str(sorted(actual^linked)))
-    # One source per migrated guide; preserve old router coverage during transition.
-    legacy=read(root/config["legacyCatalog"])
-    for route in legacy["routes"]:
-        n=nodes["topic."+route["id"]]
-        paths=lambda ids:[nodes[i]["path"] for i in ids]
-        if paths(n["relations"]["primary"])!=[route["primary"]] or paths(n["relations"]["related_to"][:len(route["related"])])!=route["related"] or n.get("permission")!=route.get("permission") or n["aliases"]!=route["aliases"] or n["stages"]!=route["stages"]:
-            raise ValueError("Legacy topic parity drift: "+route["id"])
-        if paths(n["relations"].get("verified_by",[]))!=route.get("checks",[]):
-            raise ValueError("Legacy check parity drift: "+route["id"])
+    # The old catalog is a generated compatibility view, never a second authoring source.
+    projection=legacy_projection(nodes,config)
+    if check_compatibility and read(root/config["legacyCatalog"])!=projection:
+        raise ValueError("Legacy compatibility index stale; regenerate with legacy-index")
     # Extract actual headings and ordinary local links; citations do not imply authority.
     guides={n["path"]:key for key,n in nodes.items() if n["type"]=="guide"}
     sections={};document_links=[]
@@ -119,7 +126,7 @@ def compile_graph(root=ROOT):
         sections[key]=headings
     for e in document_links:backlinks[e["target"]].append(e)
     fingerprints={n["path"]:hashlib.sha256((root/n["path"]).read_bytes()).hexdigest() for n in nodes.values() if n.get("path")}
-    payload={"schema":1,"nodes":nodes,"relations":edges,"document_links":document_links,"sections":sections,"backlinks":backlinks,"resource_digests":fingerprints}
+    payload={"schema":1,"nodes":nodes,"relations":edges,"document_links":document_links,"sections":sections,"backlinks":backlinks,"resource_digests":fingerprints,"legacy_projection":projection}
     payload["revision"]=hashlib.sha256(json.dumps(payload,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     return payload
 
@@ -173,7 +180,8 @@ def retrieve(graph,task):
         for target in nodes[key].get("relations",{}).get("verified_by",[]):
             dest=repo_checks if nodes[target]["type"]=="repository-check" else obligations
             if target not in dest:dest.append(target)
-    return {"active_rules":active,"topics":topics,"candidates":candidates,"blocked":blocked,"hints":hints,"selected":selected,"observed":task["observed"],"verification":obligations,"repository_checks":repo_checks}
+    details=[{"id":k,"title":nodes[k]["title"],"permission":nodes[k].get("permission"),"resources":[{"id":t,"type":nodes[t]["type"],"compatible":compatible(nodes[t],task)} for rel in ("implemented_by","demonstrated_by") for t in nodes[k].get("relations",{}).get(rel,[])]} for k in candidates]
+    return {"candidate_details":details,"active_rules":active,"topics":topics,"candidates":candidates,"blocked":blocked,"hints":hints,"selected":selected,"observed":task["observed"],"verification":obligations,"repository_checks":repo_checks}
 
 def node_resources(graph,task,ids,loaded=(),budget=3):
     nodes=graph["nodes"];seen=set();ordered=[];by_path=set()

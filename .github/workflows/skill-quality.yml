@@ -178,6 +178,8 @@ jobs:
         run: |
           npm --prefix examples/glisse-showcase install --ignore-scripts --no-audit --no-fund
           npm --prefix examples/glisse-showcase run build
+      - name: Validate unified laboratory navigation and filters
+        run: node tests/laboratory_browser_smoke.mjs
       - name: Validate real Glisse showcase rendering and local interactions
         run: node tests/glisse_showcase_browser_smoke.mjs
       - name: Validate synthetic reference-learning demo in Chromium
