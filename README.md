@@ -33,7 +33,11 @@ MauForma separates engineering component boundaries from visible surfaces. It ma
 
 ## Advanced design craft
 
-[Advanced design craft](references/advanced-design-craft.md) distills the nine source studies into independent composition, typography, art direction, media and interaction decisions. Use the [six runnable design studies](examples/design-studies/README.md) for content-first dashboards, analysis, settings, graph workspaces, editorial reading and reversible process displays. Select by confirmed content and task with `python3 scripts/search_design_studies.py --list` or the router's `--craft-facet` option; technique studies remain explicitly distinguished from product references. No external Skill or commercial template is required. Automated tests do not establish independent design quality.
+[Advanced design craft](references/advanced-design-craft.md) distills the nine source studies into independent composition, typography, art direction, media and interaction decisions. Use the [seven runnable design studies](examples/design-studies/README.md) for content-first dashboards, analysis, settings, graph workspaces, editorial reading, reversible process displays and shared-subject route transitions. Select by confirmed content and task with `python3 scripts/search_design_studies.py --list` or the router's `--craft-facet` option; technique studies remain explicitly distinguished from product references. No external Skill or commercial template is required. Automated tests do not establish independent design quality.
+
+## Spatial and motion continuity
+
+[Spatial motion continuity](references/spatial-motion-continuity.md) maps real route/object relationships before choosing persistent shell, shared identity, layout handoff or theme changes. The original route study demonstrates measured interruptible geometry and actual history; use the graph validator and motion rehearsal, not a generic route fade. No extra dependency or automatic expressive-motion authorization.
 
 ## Capabilities
 

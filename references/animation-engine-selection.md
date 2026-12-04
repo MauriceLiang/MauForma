@@ -16,6 +16,8 @@ Do not assume “a good-looking Web page must use Anime.js.” Choose an engine 
 | Animation export/story illustration | Lottie/Rive when actual assets exist | Composable scene tools | Asset licensing, runtime cost, missing-asset fallback |
 | Simple brand entrance | CSS or existing framework animation | Sequenced Anime.js if purposefully distinctive | Do not hide H1 until JS loads |
 
+For shared identity across routes or theme changes first map relationships with [spatial motion continuity](spatial-motion-continuity.md). Native View Transitions may suit supported navigation; persistent FLIP/WAAPI may better suit retargetable geometry; use existing spring engine for velocity inheritance. Verify support and fallback.
+
 ## Selection gate: seven steps
 
 1. **State the actual effect and object.** Identify the trigger (click, hover, route, scroll, data), its semantic outcome and whether it requires continuous progress, sequencing, gestures or simply opacity.

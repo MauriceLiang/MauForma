@@ -1,6 +1,6 @@
 # Original design studies — task-first product composition
 
-Six independently authored, dependency-free Web studies. They use fictional/illustrative datasets and actual local interactions, not live services. No external fonts, imagery, proprietary source or other Skill is needed. These are **design studies**, not independently reviewed product references. The original nine creative scenes remain **technique studies**. Do not interpret browser smoke tests as commercial-quality certification.
+Seven independently authored, dependency-free Web studies. They use fictional/illustrative datasets and actual local interactions, not live services. No external fonts, imagery, proprietary source or other Skill is needed. These are **design studies**, not independently reviewed product references. The original nine creative scenes remain **technique studies**. Do not interpret browser smoke tests as commercial-quality certification.
 
 Serve the directory from the Skill root:
 
@@ -8,7 +8,7 @@ Serve the directory from the Skill root:
 python3 -m http.server 8000 --directory examples/design-studies
 ```
 
-Open /usage/, /analysis/, /settings/ /graph/, /editorial/ or /process/. Inspect the actual rendering and source; adapt the principle, not the entire page. Their shared CSS is example-local and must not override target product tokens. Source and assets are independently authored for MauForma; no third-party materials. The included LICENSE covers these new studies.
+Open /usage/, /analysis/, /settings/ /graph/, /editorial/, /process/ or /continuity/. Inspect the actual rendering and source; adapt the principle, not the entire page. Their shared CSS is example-local and must not override target product tokens. Source and assets are independently authored for MauForma; no third-party materials. The included LICENSE covers these new studies.
 
 | Study | Design intention | Actual behavior | Reject when |
 |---|---|---|---|
@@ -17,8 +17,11 @@ Open /usage/, /analysis/, /settings/ /graph/, /editorial/ or /process/. Inspect 
 | Settings | Real label/control geometry and live preview; ordinary controls keep functional edges. | Change, local save, failed save/retry, discard, dialog restore, keyboard | User needs multi-object administration, not personal preferences |
 | Editorial | Reading rhythm, original vector figure and genuine article hierarchy | Contents navigation, text size, responsive figure | Dense operation workflow |
 | Process | A path, position, progress and explanation share the same reversible input | Scrub, jump, previous/next, keyboard slider | Unordered records or mandatory scroll storytelling |
+| Continuity | Same subject and persistent shell across real hash route states; distinct unrelated route; local theme | Shared media/title, navigation indicator, back/forward, retarget, reduced motion | Distinct identity or inaccessible source; do not force shared geometry |
 | Graph | Spatial subject with adjacent inspector; one selected state and consistent positions drive edges, list and details. | Pointer/keyboard move, select, zoom, center, reset; equivalent list | Precise tabular comparison; no fake physical simulation or heavy GPU |
 
 Transfer origins (not copied implementations): NAÏADE/SELENE inform object/context and shared progress; Otis informs precise input causality; Visor/Aurora inform geometry and foreground focus; Fluxora/Monsoon/Glacier/Drop a Line inform selective type, environmental role and state feedback. See the [independent synthesis](../../references/advanced-design-craft.md). All business content is illustrative. No third-party commercial templates, exact layouts, images or prompt text are bundled.
 
 Known boundaries: sample data is fixed; the settings sample writes browser local storage, not remote accounts. Graph uses SVG without animated spring or WebGL, deliberately a low-cost baseline. The appearance of these examples is not the default MauForma theme. Independent visual review and same-model Agent experiments remain required for quality claims.
+
+The continuity study uses independently authored vector artwork and measured, interruptible WAAPI FLIP. See [spatial motion continuity](../../references/spatial-motion-continuity.md) and the [example graph](../../assets/continuity-graph.example.json). It is a same-document reference, not a measured commercial product or proof of velocity continuity.

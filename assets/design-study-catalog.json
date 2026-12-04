@@ -3,21 +3,81 @@
   "facets": [
     "control-craft",
     "focal-hierarchy",
+    "interruptible-transition",
+    "layout-morph",
     "local-material",
     "master-detail",
     "media-composition",
     "open-collection",
+    "persistent-shell",
     "pointer-feedback",
     "reading-flow",
+    "route-continuity",
+    "shared-element",
     "shared-metrics",
     "spatial-depth",
     "state-feedback",
     "surface-selection",
     "temporal-composition",
+    "theme-continuity",
     "type-expression",
     "workspace-inspector"
   ],
   "studies": [
+    {
+      "id": "continuity",
+      "modes": [
+        "Operate",
+        "Read",
+        "Persuade",
+        "Experience"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "verify"
+      ],
+      "facets": [
+        "shared-element",
+        "route-continuity",
+        "theme-continuity",
+        "persistent-shell",
+        "layout-morph",
+        "interruptible-transition"
+      ],
+      "aliases": [
+        "共享元素",
+        "页面转场",
+        "页面切换",
+        "主体接续",
+        "主题切换",
+        "连续性动效",
+        "shared element",
+        "route continuity",
+        "theme transition",
+        "layout morph"
+      ],
+      "task": "Preserve an actual subject and navigation across related views; avoid false matching unrelated routes",
+      "contentShape": "Stable entity, distinct overview/detail states and persistent shell",
+      "composition": "Persistent optical subject and title across route layouts; measured FLIP and local context handoff",
+      "contraindications": "Different object identity/scope, absent source, heavy fullscreen spectacle or unresolved motion choice; use local/instant fallback",
+      "permission": null,
+      "requiresGpu": false,
+      "requiresMedia": [],
+      "framework": "Native Web WAAPI + hash history; adapt to actual router/render boundary",
+      "availability": "local",
+      "level": "design-study",
+      "verification": "authored-unreviewed",
+      "license": "MIT; examples/design-studies/LICENSE",
+      "provenance": "Independent vector illustration and source, no restricted upstream assets",
+      "paths": [
+        "examples/design-studies/continuity/index.html",
+        "examples/design-studies/continuity/style.css",
+        "examples/design-studies/continuity/app.js",
+        "assets/continuity-graph.example.json",
+        "references/spatial-motion-continuity.md"
+      ]
+    },
     {
       "id": "usage",
       "modes": [

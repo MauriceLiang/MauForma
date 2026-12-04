@@ -94,3 +94,5 @@ Minimum delivery summary:
 **An automated "no anomalies found" is not aesthetic approval, and random screenshots cannot prove fluidity.** Prefer measuring real-device FPS/long tasks, layout shifts, GPU/memory cost; never claim unmeasured metrics are within budget.
 
 This tool/report targets real products across frameworks. Promotional demo choreography must not be passed off as verified business interactions. Open-source credits and upstream references remain in repository README.
+
+For material route/subject/theme transitions use [spatial motion continuity](spatial-motion-continuity.md). Capture actual endpoints, history return, rapid A→B→C→A, preference/resize interruption and absent-source fallback. Position continuity is not proof of velocity continuity; inspect actual normal-speed playback.
