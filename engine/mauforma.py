@@ -14,6 +14,8 @@ def main():
     sub.add_parser("validate")
     n=sub.add_parser("node");n.add_argument("id")
     m=sub.add_parser("map");m.add_argument("domain")
+    sec=sub.add_parser("sections");sec.add_argument("id")
+    excerpt=sub.add_parser("excerpt");excerpt.add_argument("id");excerpt.add_argument("section")
     for cmd in ("search","plan"):
         pl=sub.add_parser(cmd);pl.add_argument("task",type=Path)
     st=sub.add_parser("init");st.add_argument("plan",type=Path)
@@ -30,6 +32,14 @@ def main():
             validate_catalogs(graph);result={"nodes":len(graph["nodes"]),"relations":len(graph["relations"]),"status":"PASS","scope":"graph and workflow contracts only"}
         elif a.cmd=="index":result=graph
         elif a.cmd=="node":result={"node":graph["nodes"][a.id],"backlinks":graph["backlinks"][a.id]}
+        elif a.cmd=="sections":result=graph["sections"][a.id]
+        elif a.cmd=="excerpt":
+            h=next((h for h in graph["sections"][a.id] if h["id"]==a.section),None)
+            if not h:raise ValueError("Unknown section")
+            from graph import ROOT
+            lines=(ROOT/graph["nodes"][a.id]["path"]).read_text(encoding="utf-8").splitlines()
+            print("\n".join(lines[h["start"]-1:h["end"]]))
+            return 0
         elif a.cmd=="map":
             nodes=graph["nodes"]
             chosen=[n for n in nodes.values() if n["domain"]==a.domain]

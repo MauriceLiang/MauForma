@@ -99,7 +99,8 @@
       "path": "references/visual-qa.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "specialist-checklist-collection"
     },
     {
       "id": "resource.scripts.audit-form-controls",

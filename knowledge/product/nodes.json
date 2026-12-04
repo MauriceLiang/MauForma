@@ -29,7 +29,14 @@
       "path": "references/composition-first-design.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {
+        "related_to": [
+          "guide.recursive-composition",
+          "guide.layout-archetype-selection",
+          "guide.perceptual-hierarchy-gate"
+        ]
+      },
+      "role": "broad-composition-method"
     },
     {
       "id": "guide.design-craft-loop",

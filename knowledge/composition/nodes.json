@@ -29,7 +29,8 @@
       "path": "references/layout-archetype-selection.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "layout-choice"
     },
     {
       "id": "guide.overview-density-case",
@@ -69,7 +70,14 @@
       "path": "references/recursive-composition.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {
+        "related_to": [
+          "guide.layout-archetype-selection",
+          "guide.semantic-spacing-rhythm-gate",
+          "guide.product-experience-integration"
+        ]
+      },
+      "role": "local-and-global-content-composition"
     },
     {
       "id": "guide.semantic-copy-hygiene",
@@ -139,7 +147,14 @@
       "path": "references/whitespace-and-surface-composition.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {
+        "related_to": [
+          "guide.spacing-regression-protection-gate",
+          "guide.semantic-spacing-rhythm-gate",
+          "guide.recursive-composition"
+        ]
+      },
+      "role": "spacing-and-boundary-specialist"
     },
     {
       "id": "topic.copy",

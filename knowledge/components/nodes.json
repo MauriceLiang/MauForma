@@ -29,7 +29,14 @@
       "path": "references/component-first.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {
+        "related_to": [
+          "guide.component-library-first-gate",
+          "guide.component-craft-gate",
+          "guide.control-geometry-gate"
+        ]
+      },
+      "role": "component-architecture"
     },
     {
       "id": "guide.component-library-first-gate",
@@ -39,7 +46,8 @@
       "path": "references/component-library-first-gate.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "component-selection-contract"
     },
     {
       "id": "guide.control-geometry-gate",

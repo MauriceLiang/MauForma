@@ -48,7 +48,14 @@
       "path": "references/liquid-glass-optics.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {
+        "related_to": [
+          "guide.glisse-component-reference",
+          "guide.contextual-visual-language",
+          "implementation.glisse-optics"
+        ]
+      },
+      "role": "selected-material-contract"
     },
     {
       "id": "guide.visual-tech-selection-12",

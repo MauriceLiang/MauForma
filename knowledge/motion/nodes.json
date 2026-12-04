@@ -179,7 +179,14 @@
       "path": "references/motion-and-interaction.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {
+        "related_to": [
+          "guide.motion-governance",
+          "guide.motion-craft-and-continuity",
+          "guide.animejs-official-capabilities"
+        ]
+      },
+      "role": "navigation-and-context-reference"
     },
     {
       "id": "guide.motion-consent-experience-gate",
@@ -199,7 +206,15 @@
       "path": "references/motion-craft-and-continuity.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {
+        "related_to": [
+          "guide.motion-consent-experience-gate",
+          "guide.component-motion-choreography-gate",
+          "guide.motion-rehearsal-and-evidence",
+          "guide.spatial-motion-continuity"
+        ]
+      },
+      "role": "motion-quality-contract"
     },
     {
       "id": "guide.motion-governance",
@@ -209,7 +224,8 @@
       "path": "references/motion-governance.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
-      "relations": {}
+      "relations": {},
+      "role": "motion-selection-and-performance"
     },
     {
       "id": "guide.motion-rehearsal-and-evidence",

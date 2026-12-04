@@ -87,8 +87,36 @@ def compile_graph(root=ROOT):
             raise ValueError("Legacy topic parity drift: "+route["id"])
         if paths(n["relations"].get("verified_by",[]))!=route.get("checks",[]):
             raise ValueError("Legacy check parity drift: "+route["id"])
+    # Extract actual headings and ordinary local links; citations do not imply authority.
+    guides={n["path"]:key for key,n in nodes.items() if n["type"]=="guide"}
+    sections={};document_links=[]
+    for path,key in sorted(guides.items()):
+        lines=(root/path).read_text(encoding="utf-8").splitlines()
+        headings=[];fence=None
+        for i,line in enumerate(lines,1):
+            marker=re.match(r"^\s{0,3}(`{3,}|~{3,})",line)
+            if marker:
+                token=marker.group(1)
+                if fence is None:fence=token
+                elif token[0]==fence[0] and len(token)>=len(fence):fence=None
+                continue
+            if fence:continue
+            head=re.match(r"^(#{1,6})\s+(.+?)\s*$",line)
+            if head:headings.append({"id":"section-"+str(len(headings)+1),"title":head[2],"level":len(head[1]),"start":i})
+            for target in re.findall(r"\]\(([^)\s]+)\)",line):
+                target=target.split("#",1)[0]
+                if not target or "://" in target or target.startswith(("mailto:","/")):continue
+                p=(root/path).parent/target
+                if not p.resolve().is_relative_to(root.resolve()):continue
+                relative=p.resolve().relative_to(root.resolve()).as_posix()
+                if relative in guides and guides[relative]!=key:
+                    document_links.append({"source":key,"relation":"links_to","target":guides[relative],"line":i})
+        for j,h in enumerate(headings):
+            h["end"]=next((k["start"]-1 for k in headings[j+1:] if k["level"]<=h["level"]),len(lines))
+        sections[key]=headings
+    for e in document_links:backlinks[e["target"]].append(e)
     fingerprints={n["path"]:hashlib.sha256((root/n["path"]).read_bytes()).hexdigest() for n in nodes.values() if n.get("path")}
-    payload={"schema":1,"nodes":nodes,"relations":edges,"backlinks":backlinks,"resource_digests":fingerprints}
+    payload={"schema":1,"nodes":nodes,"relations":edges,"document_links":document_links,"sections":sections,"backlinks":backlinks,"resource_digests":fingerprints}
     payload["revision"]=hashlib.sha256(json.dumps(payload,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     return payload
 
@@ -145,16 +173,18 @@ def retrieve(graph,task):
     return {"active_rules":active,"topics":topics,"candidates":candidates,"blocked":blocked,"hints":hints,"selected":selected,"observed":task["observed"],"verification":obligations,"repository_checks":repo_checks}
 
 def node_resources(graph,task,ids,loaded=(),budget=3):
-    nodes=graph["nodes"];seen=set();ordered=[]
+    nodes=graph["nodes"];seen=set();ordered=[];by_path=set()
     def add(key):
         if key in seen:return
         seen.add(key);n=nodes[key]
         if not compatible(n,task):return
         for target in n.get("relations",{}).get("requires",[]):add(target)
-        if n.get("path") and n["type"]!="repository-check":ordered.append(key)
+        if n.get("path") and n["type"]!="repository-check" and n["path"] not in by_path:
+            by_path.add(n["path"]);ordered.append(key)
         for rel in ("primary","implemented_by","demonstrated_by"):
             for target in n.get("relations",{}).get(rel,[]):add(target)
     for key in ids:add(key)
-    pending=[key for key in ordered if key not in loaded]
+    loaded_paths={nodes[k].get("path") for k in loaded if k in nodes}
+    pending=[key for key in ordered if key not in loaded and nodes[key]["path"] not in loaded_paths]
     describe=lambda key:{"id":key,"type":nodes[key]["type"],"path":nodes[key]["path"],"maturity":nodes[key]["maturity"]}
     return {"read_now":[describe(k) for k in pending[:budget]],"pending":[describe(k) for k in pending[budget:]],"related_lookup":{key:nodes[key].get("relations",{}).get("related_to",[]) for key in seen if nodes[key].get("relations",{}).get("related_to")}}
