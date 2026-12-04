@@ -40,6 +40,7 @@ import {
   ToolbarTitle,
 } from "glisse";
 import "./style.css";
+import OpticalCalibration from "./OpticalCalibration.jsx";
 
 const glyphPaths = {
   plus: "M9 3.5v11M3.5 9h11",
@@ -139,6 +140,8 @@ function App() {
   const [comments, setComments] = useState(true);
   const [view, setView] = useState("grid");
   const [noteCount, setNoteCount] = useState(24);
+  const [mailbox, setMailbox] = useState("inbox");
+  const [libraryQuery, setLibraryQuery] = useState("");
   const [notice, setNotice] = useState("交互示例仅在本地运行，不发送网络请求。");
 
   useEffect(() => {
@@ -147,6 +150,9 @@ function App() {
   }, [theme]);
 
   const tell = (message) => setNotice(message);
+  const mailboxLabel = {inbox:"收件箱",starred:"已加星标",archive:"归档"}[mailbox];
+  const mailboxCount = {inbox:24,starred:3,archive:12}[mailbox];
+  const photos = Array.from({length:4},(_,i)=>"照片 0"+(i+1)).filter(label=>label.includes(libraryQuery.trim()));
 
   return (
     <main className="research-page">
@@ -180,6 +186,7 @@ function App() {
       >
         <div className="component-grid">
           <ComponentCard number="01" title="Glass · 玻璃材质" description="每个表面都可以调整形状；下方对比三种材质外观。" className="wide-card">
+            <OpticalCalibration />
             <div className="glass-examples">
               <Glass variant="regular" interactive className="glass-swatch">
                 <strong>Regular</strong>
@@ -216,7 +223,7 @@ function App() {
 
           <ComponentCard number="03" title="Switch · 开关" description="受控的开关值；状态通过 Glisse 回调更新。">
             <div className="control-row">
-              <div><strong>无线网络</strong><span>已连接</span></div>
+              <div><strong>无线网络</strong><span>{wifi ? "已连接" : "未连接"}</span></div>
               <Switch aria-label="Wi-Fi" checked={wifi} onCheckedChange={setWifi} />
             </div>
           </ComponentCard>
@@ -267,7 +274,7 @@ function App() {
           </ComponentCard>
 
           <ComponentCard number="11" title="Radio Group · 单选组" description="从多个选项中选择一个，也可以用键盘方向键切换。">
-            <RadioGroup aria-label="外观" defaultValue="auto" items={appearanceItems} className="radio-example" />
+            <RadioGroup aria-label="单选外观示例" defaultValue="auto" items={appearanceItems} className="radio-example" />
           </ComponentCard>
 
           <ComponentCard number="12" title="Stepper · 步进器" description="使用加减按钮按整数步长调整数值。">
@@ -278,7 +285,7 @@ function App() {
           </ComponentCard>
 
           <ComponentCard number="13" title="Select · 下拉选择" description="原生 select 控件位于玻璃表面中；移动端会使用系统选择菜单。">
-            <Select aria-label="外观" value={appearance} onValueChange={setAppearance} items={appearanceItems} style={{ width: "100%" }} />
+            <Select aria-label="下拉外观示例" value={appearance} onValueChange={setAppearance} items={appearanceItems} style={{ width: "100%" }} />
           </ComponentCard>
 
           <ComponentCard number="14" title="Progress · 进度条" description="同时展示确定进度与等待进度两种状态。">
@@ -327,10 +334,10 @@ function App() {
                 { label: "查看信息", onSelect: () => tell("已选择查看信息。") },
                 { label: "重命名", onSelect: () => tell("已选择重命名。") },
                 "separator",
-                { label: "复制一份" },
+                { label: "复制一份", onSelect: () => tell("已选择复制一份。") },
                 { label: "共享…", disabled: true },
                 "separator",
-                { label: "移到废纸篓", destructive: true },
+                { label: "移到废纸篓", destructive: true, onSelect: () => setDeleteOpen(true) },
               ]}
             >
               <span>右键点击这张照片</span>
@@ -347,7 +354,7 @@ function App() {
           </ComponentCard>
 
           <ComponentCard number="20" title="Modal · 模态窗口" description="带标题栏、表单内容和底部操作按钮的窗口。">
-            <Button onClick={() => setProjectOpen(true)}>新建项目…</Button>
+            <Button onClick={() => {setProjectName("");setProjectOpen(true)}}>新建项目…</Button>
           </ComponentCard>
         </div>
       </Section>
@@ -360,8 +367,8 @@ function App() {
       >
         <div className="component-grid">
           <ComponentCard number="21" title="Sidebar · 侧边栏" description="由官方提供的侧边栏部件组合成的玻璃导航栏。" className="wide-card">
-            <SidebarProvider className="sidebar-demo" shortcut={false} breakpoint={0}>
-              <Sidebar aria-label="Mail" defaultValue="inbox" collapsible="icon" style={{ "--lg-sidebar-width": "216px" }}>
+            <SidebarProvider className="sidebar-demo" shortcut={false} breakpoint={600}>
+              <Sidebar aria-label="Mail" value={mailbox} onValueChange={setMailbox} collapsible="icon" style={{ "--lg-sidebar-width": "216px" }}>
                 <SidebarHeader>
                   <div className="sidebar-brand"><span>邮件</span><SidebarTrigger aria-label="切换侧边栏" /></div>
                 </SidebarHeader>
@@ -381,8 +388,8 @@ function App() {
                 <SidebarFooter><span className="sidebar-account">本地研究账户</span></SidebarFooter>
               </Sidebar>
               <SidebarInset className="sidebar-inset-demo">
-                <Toolbar aria-label="收件箱工具栏" items={[<ToolbarTitle title="收件箱" subtitle="24 封邮件" />, "spacer", [{ label: "写邮件", icon: <Glyph name="plus" />, onSelect: () => tell("已选择写邮件。") }]]} />
-                <div className="sidebar-message"><span>收件箱 / 24</span><strong>所有组件都在这里。</strong><p>选择侧边栏中的项目，观察选中状态如何变化。</p></div>
+                <Toolbar aria-label="邮件工具栏" items={[<ToolbarTitle title={mailboxLabel} subtitle={mailboxCount+" 封邮件"} />, "spacer", [{ label: "写邮件", icon: <Glyph name="plus" />, onSelect: () => tell("已选择写邮件。") }]]} />
+                <div className="sidebar-message"><span>{mailboxLabel} / {mailboxCount}</span><strong>所有组件都在这里。</strong><p>选择侧边栏中的项目，观察选中状态如何变化。</p></div>
               </SidebarInset>
             </SidebarProvider>
           </ComponentCard>
@@ -393,14 +400,15 @@ function App() {
                 aria-label="资料库"
                 items={[
                   [{ label: "后退", icon: <Glyph name="back" />, onSelect: () => tell("已选择后退。") }, { label: "前进", icon: <Glyph name="forward" />, disabled: true }],
-                  <ToolbarTitle title="资料库" subtitle="124 个项目" />,
+                  <ToolbarTitle title="资料库" subtitle={photos.length+" 个项目"} />,
                   "spacer",
-                  <SearchField aria-label="搜索资料库" placeholder="搜索" style={{ width: 180 }} />,
+                  <SearchField aria-label="搜索资料库" placeholder="搜索" value={libraryQuery} onValueChange={setLibraryQuery} style={{ width: 180 }} />,
                   [{ label: "网格", icon: <Glyph name="grid" />, pressed: view === "grid", onSelect: () => setView("grid") }, { label: "列表", icon: <Glyph name="list" />, pressed: view === "list", onSelect: () => setView("list") }],
                 ]}
               />
               <div className="toolbar-library">
-                {Array.from({ length: 4 }, (_, index) => <span key={index} className={view === "grid" ? "library-tile" : "library-row"}>{view === "grid" ? "照片 0" + (index + 1) : "照片 0" + (index + 1) + " — 现场记录"}</span>)}
+                {photos.length===0 && <p className="selection-readout">没有匹配的照片</p>}
+                {photos.map(label => <span key={label} className={view === "grid" ? "library-tile" : "library-row"}>{view === "grid" ? label : label + " — 现场记录"}</span>)}
               </div>
             </div>
           </ComponentCard>
@@ -435,16 +443,16 @@ function App() {
       <p className="live-notice" role="status" aria-live="polite">{notice}</p>
       <footer className="page-footer">
         <span>Glisse · 液态玻璃组件研究</span>
-        <span>本地交互样例 · 不发送网络请求</span>
+        <span>本地交互样例 · Glisse MIT · Kelvin Zhang</span>
       </footer>
 
       <Sheet aria-label="Share" open={shareOpen} onOpenChange={setShareOpen}>
         <h3 className="overlay-title">共享相簿</h3>
-        <p className="overlay-copy">拥有链接的任何人都可以查看这些照片。</p>
+        <p className="overlay-copy">本地分享控件演示，不会创建公开链接。</p>
         <label className="overlay-switch">允许评论 <Switch aria-label="允许评论" checked={comments} onCheckedChange={setComments} /></label>
         <div className="overlay-actions">
           <Button onClick={() => setShareOpen(false)}>取消</Button>
-          <Button variant="filled" onClick={() => { setShareOpen(false); tell("已点击示例复制链接操作。"); }}>复制链接</Button>
+          <Button variant="filled" onClick={() => { setShareOpen(false); tell("已触发本地复制示例（未写入剪贴板）。"); }}>模拟复制链接</Button>
         </div>
       </Sheet>
 
@@ -452,15 +460,15 @@ function App() {
         open={deleteOpen}
         onOpenChange={setDeleteOpen}
         title="删除“记录”？"
-        description="此项目将立即删除，且无法撤销。"
-        actions={<><Button onClick={() => setDeleteOpen(false)}>取消</Button><Button destructive onClick={() => { setDeleteOpen(false); tell("已点击示例删除操作。"); }}>删除</Button></>}
+        description="这是确认交互示例，不会删除真实记录。"
+        actions={<><Button onClick={() => setDeleteOpen(false)}>取消</Button><Button destructive onClick={() => { setDeleteOpen(false); tell("已确认本地删除示例（未删除真实记录）。"); }}>删除</Button></>}
       />
 
       <Modal
         open={projectOpen}
         onOpenChange={setProjectOpen}
         title="新建项目"
-        footer={<><Button onClick={() => setProjectOpen(false)}>取消</Button><Button variant="filled" onClick={() => { setProjectOpen(false); tell("已点击示例创建操作。"); }}>创建</Button></>}
+        footer={<><Button onClick={() => setProjectOpen(false)}>取消</Button><Button variant="filled" disabled={!projectName.trim()} onClick={() => { setProjectOpen(false); tell("已创建本地示例：" + projectName.trim()); }}>创建</Button></>}
       >
         <div className="modal-form">
           <Input aria-label="名称" placeholder="项目名称" value={projectName} onValueChange={setProjectName} />

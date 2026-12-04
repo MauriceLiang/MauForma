@@ -1,6 +1,6 @@
 # Glisse optical and component showcase
 
-This is MauForma's optional **React** reference using the locally pinned Glisse source (MIT, Kelvin Zhang), not a CSS imitation or Apple official library. All 23 public component families and their internal rendering code are in `../../vendor/glisse/src`; the curated gallery exercises representative controls and overlays. Three documented local fixes address stretched segmented controls and menus that exceed viewport bounds. Full Sidebar and other APIs are in the local component documentation. The two SVG backgrounds are original calibration fixtures. No upstream wallpaper or external service is needed.
+This is MauForma's optional **React** reference using the locally pinned Glisse source (MIT, Kelvin Zhang), not a CSS imitation or Apple official library. All 23 public component families and their internal rendering code are in `../../vendor/glisse/src`; the gallery presents all 23 component families, with an independent marked-media optical calibration area. Three documented local fixes address stretched segmented controls and menus that exceed viewport bounds. Full component APIs are in the local documentation. The catalog and calibration run locally; simulated share/delete actions are explicitly labeled. The two SVG backgrounds are original calibration fixtures. No upstream wallpaper or external service is needed.
 
 From the repository root:
 
