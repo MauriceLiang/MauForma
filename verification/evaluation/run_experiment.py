@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import random
+import shutil
 import subprocess
 import sys
 import time
@@ -48,6 +49,8 @@ def prepare(config_path,out):
     commands=cfg.get("commands",{})
     if set(commands)!=set(ARMS) or any(not isinstance(a,list) or not a or not all(isinstance(x,str) and x for x in a) for a in commands.values()):
         raise ValueError("Explicit executable argv required for each arm")
+    for arm,argv in commands.items():
+        if "{" in argv[0] or not shutil.which(argv[0]):raise ValueError("Agent adapter executable unavailable for "+arm)
     if not isinstance(cfg.get("seed",0),int):raise ValueError("Seed must be integer")
     baseline=revision(target,cfg["baseline_commit"])
     previous=revision(skill,cfg["previous_skill_revision"])

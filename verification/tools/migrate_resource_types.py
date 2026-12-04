@@ -16,7 +16,7 @@ def main():
         elif p.suffix==".css":dest="resources/styles"
         elif p.name=="preview.template.html":dest="resources/templates"
         elif p.suffix in {".md",".txt"}:dest="resources/references"
-        elif p.name.endswith(".example.json") and p.name!="continuity-graph.example.json":dest="laboratory/fixtures"
+        elif p.name.endswith(".example.json"):dest="laboratory/fixtures"
         else:continue
         destinations[p.name]=dest
     if not destinations:raise SystemExit("No resources to classify")
@@ -53,9 +53,10 @@ def main():
     policy=ROOT/"resources/layout-policy.json";record=json.loads(policy.read_text("utf-8"))
     record["ownership"][0]["role"]="machine-readable catalogs, reusable decision data and compatibility contracts"
     for path,role in [("resources/schemas","machine-readable schema definitions"),("resources/styles","reusable CSS tokens and component/theme styles"),("resources/templates","generation-only source templates"),("resources/references","provenance documents and licenses"),("laboratory/fixtures","non-production example input records")]:
-        record["ownership"].append({"path":path,"role":role})
+        if not any(item["path"]==path for item in record["ownership"]):
+            record["ownership"].append({"path":path,"role":role})
     record["migration"]["exception"]="No runnable HTML or generation template remains in resources/data"
-    record["typed_resources"]={name:dest+"/"+name for name,dest in destinations.items()}
+    record.setdefault("typed_resources",{}).update({name:dest+"/"+name for name,dest in destinations.items()})
     policy.write_text(json.dumps(record,indent=2)+"\n",encoding="utf-8")
     sys.path.insert(0,str(ROOT/"engine"))
     from graph import compile_graph

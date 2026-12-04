@@ -8,7 +8,7 @@ from graph import compile_graph, read, retrieve, find_resources, lookup_knowledg
 from indexing import bundle, audit, render_map
 from section_search import search_sections
 from editorial import governance
-from workflow import task_search, replan, make_plan, initial_state, next_step, advance, rewind, mark_read, validate_catalogs
+from workflow import task_search, replan, make_plan, initial_state, next_step, advance, rewind, mark_read, validate_catalogs, workflow_revision
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -68,7 +68,7 @@ def main():
         else:
             plan=read(a.plan)
             # Rebuild canonical plan to reject edited dependencies or omitted obligations.
-            if a.cmd=="replan" and plan.get("graph_revision")!=graph["revision"]:
+            if a.cmd=="replan" and (plan.get("graph_revision")!=graph["revision"] or plan.get("workflow_revision")!=workflow_revision()):
                 from workflow import digest
                 if plan.get("plan_id")!=digest({k:v for k,v in plan.items() if k!="plan_id"}):raise ValueError("Modified old plan")
             elif plan!=make_plan(plan["task"],graph):raise ValueError("Plan is stale or modified; rebuild from task")

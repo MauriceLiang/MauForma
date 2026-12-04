@@ -15,6 +15,9 @@ def catalogs(root=ROOT):
         ("workflows/steps/catalog.json","steps"),
         ("workflows/modules/catalog.json","modules")))
 
+def workflow_revision(root=ROOT):
+    return digest({"catalogs":catalogs(root),"composable":composable_modules(root)})
+
 def composable_modules(root=ROOT):
     return read(root/"workflows/modules/composable.json")["modules"]
 
@@ -210,7 +213,7 @@ def make_plan(raw,graph,root=ROOT):
         node=graph["nodes"][key]
         if node.get("scope") in {"global","ui"}:
             mandatory.update(node.get("relations",{}).get("verified_by",[]))
-    result={"schema":1,"graph_revision":graph["revision"],"task":task,"retrieval":retrieval,"steps":plan,"edit_authorized":t["edit"],"mandatory_obligations":sorted(mandatory&set(retrieval["verification"]))}
+    result={"schema":1,"graph_revision":graph["revision"],"workflow_revision":workflow_revision(root),"task":task,"retrieval":retrieval,"steps":plan,"edit_authorized":t["edit"],"mandatory_obligations":sorted(mandatory&set(retrieval["verification"]))}
     result["plan_id"]=digest(result)
     return result
 
@@ -242,15 +245,16 @@ def validate_state(plan,state,graph=None):
                 loaded_paths={graph["nodes"][k].get("path") for k in state["loaded"]}
                 if any(graph["nodes"][k].get("path") not in loaded_paths for k in chosen):
                     raise ValueError("Completed implementation lacks selected source inspection")
-        if key in {"resources","implement"} and plan["retrieval"]["unresolved_capabilities"]:raise ValueError("Completed step has unresolved capabilities")
+        if (key in {"resources","implement"} or s["kind"]=="verification") and plan["retrieval"]["unresolved_capabilities"]:raise ValueError("Completed step has unresolved capabilities")
         if s["kind"]=="delivery" and evidence["status"]!=delivery_status(plan,complete):raise ValueError("Delivery contradicts recorded checks")
     return True
 
 def check_evidence(step,evidence,plan):
     outputs=evidence.get("outputs",{})
     if set(outputs)!=set(step["produces"]) or any(not isinstance(v,str) or not v.strip() for v in outputs.values()):raise ValueError("Missing or invalid step outputs: "+step["id"])
-    if step["id"]=="resources" and plan["retrieval"]["selected"]:
+    if step["id"]=="resources":
         decisions=evidence.get("capability_resources",{})
+        if not isinstance(decisions,dict):raise ValueError("Capability resource decisions must be an object")
         if set(decisions)!=set(plan["retrieval"]["selected"]):raise ValueError("Resolve each selected capability's resource decision")
         for cap,decision in decisions.items():
             if decision.get("mode") not in {"adopt","adapt","original"} or not isinstance(decision.get("reason"),str) or not decision["reason"].strip():raise ValueError("Resource decision needs mode and reason: "+cap)
@@ -307,7 +311,7 @@ def advance(plan,state,graph,step_id,evidence):
     if item.get("status")!="ready" or item["step"]["id"]!=step_id:raise ValueError("Cannot skip prerequisites or complete a different step")
     step=item["step"]
     check_evidence(step,evidence,plan)
-    if step_id in {"resources","implement"} and plan["retrieval"]["unresolved_capabilities"]:
+    if (step_id in {"resources","implement"} or step["kind"]=="verification") and plan["retrieval"]["unresolved_capabilities"]:
         raise ValueError("Resolve candidate capabilities before implementation: "+", ".join(plan["retrieval"]["unresolved_capabilities"]))
     if step_id=="resources":validate_resource_decisions(plan,evidence,graph)
     if item["resources"]["blocked_required"]:raise ValueError("Required knowledge is incompatible: "+str(item["resources"]["blocked_required"]))
@@ -346,7 +350,7 @@ def replan(old,state,raw,graph,root=ROOT):
     a=dict(old["task"]);b=dict(fresh["task"])
     for item in (a,b):item.pop("selected",None);item.pop("observed",None);item.pop("declined",None)
     new=initial_state(fresh)
-    if old["graph_revision"]==fresh["graph_revision"]:
+    if old["graph_revision"]==fresh["graph_revision"] and old.get("workflow_revision")==fresh["workflow_revision"]:
         validate_state(old,state,graph)
         if a==b:
             new["loaded"]=state["loaded"][:]

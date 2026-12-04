@@ -32,7 +32,7 @@ jobs:
           python3 verification/tools/validate_intelligence.py || failed=1
           python3 verification/tools/route_references.py --validate || failed=1
           python3 verification/tools/search_design_studies.py --validate || failed=1
-          python3 verification/tools/validate_continuity_graph.py resources/data/continuity-graph.example.json || failed=1
+          python3 verification/tools/validate_continuity_graph.py laboratory/fixtures/continuity-graph.example.json || failed=1
           node --check tests/continuity_browser_smoke.mjs || failed=1
           node --input-type=module --check < laboratory/examples/design-studies/continuity/app.js || failed=1
           node --check tests/design_studies_browser_smoke.mjs || failed=1

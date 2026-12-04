@@ -26,6 +26,15 @@ jobs:
           python3 verification/tools/validate_design_system.py
           python3 verification/tools/validate_intelligence.py
           python3 -m unittest discover -s tests -v
+          python3 engine/mauforma.py audit-knowledge > /tmp/editorial-audit.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          data=json.loads(Path('/tmp/editorial-audit.json').read_text())
+          print("EDITORIAL_AUDIT_START")
+          print(json.dumps({"exact":data["duplicate_paragraphs"][:12],"near":data["editorial"]["candidates"][:24],"near_count":data["editorial"]["candidate_count"],"long":data["editorial"]["long_sections"][:15],"owner_count":len(data["governance"]["canonical_rule_owners"])},ensure_ascii=False))
+          print("EDITORIAL_AUDIT_END")
+          PY
       - name: Commit only validated migration to development branch
         run: |
           test "$GITHUB_REF_NAME" = 'feat/knowledge-governance-adaptive-workflows'
@@ -34,7 +43,7 @@ jobs:
           git diff --cached --stat
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'refactor: separate schemas, styles, templates, provenance and fixtures'
+          git commit -m 'refactor: finish fixture separation and inspect editorial candidates'
           git push origin HEAD:refs/heads/feat/knowledge-governance-adaptive-workflows
 
 # Retry after restoring the explicit semantic translation boundary.

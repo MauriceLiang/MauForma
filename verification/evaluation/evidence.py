@@ -20,7 +20,7 @@ def artifact_manifest(report,root):
             raw=row.get(key)
             if not isinstance(raw,str) or not raw:raise ValueError("Missing artifact: "+str(row.get("id"))+" "+key)
             p=(root/raw).resolve()
-            if not p.is_relative_to(root) or not p.is_file() or not p.stat().st_size:
+            if not p.is_relative_to(root) or not p.is_file() or (key!="source_diff" and not p.stat().st_size):
                 raise ValueError("Missing, empty or external artifact: "+key)
             records[key]={"path":p.relative_to(root).as_posix(),"sha256":hash_file(p),"bytes":p.stat().st_size}
         result[row["id"]]=records

@@ -72,6 +72,15 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         e["checks"][p["mandatory_obligations"][0]]["status"]="NOT_APPLICABLE"
         with self.assertRaises(ValueError):check_evidence(step,e,p)
 
+    def test_graph_and_workflow_revisions_and_extra_decisions(self):
+        from workflow import check_evidence,workflow_revision
+        p=self.plan()
+        self.assertEqual(p["workflow_revision"],workflow_revision())
+        step=next(s for s in p["steps"] if s["id"]=="resources")
+        e=self.evidence(step)
+        e["capability_resources"]={"capability.optics":{"mode":"original","reason":"unselected","ids":[]}}
+        with self.assertRaises(ValueError):check_evidence(step,e,p)
+
     def test_section_search(self):
         from section_search import search_sections
         results=search_sections(self.graph,"reduced motion",{"permissions":[],"framework":"react","mode":"Operate"})

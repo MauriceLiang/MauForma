@@ -171,7 +171,7 @@ def retrieve(graph,task):
         scope=n["scope"]
         if (scope=="global" or scope=="ui" and task["ui"] or scope=="broad" and task["broad"] or scope=="conditional" and (effective.intersection(n.get("signals",[])) or chosen.intersection(n.get("capabilities",[]))) or scope=="capability" and chosen.intersection(n.get("capabilities",[]))):
             active.append(key)
-    for key in chosen:
+    for key in sorted(chosen):
         if key in nodes:
             for target in nodes[key].get("relations",{}).get("applies_to",[]):
                 if target not in active:active.append(target)
@@ -185,7 +185,7 @@ def retrieve(graph,task):
     if declined-known_candidates:raise ValueError("Decline only confirmed candidate capabilities")
     if declined&chosen:raise ValueError("Cannot select/observe and decline the same capability")
     unresolved=sorted(known_candidates-chosen-declined)
-    for key in chosen:
+    for key in sorted(chosen):
         if key not in candidates:
             raise ValueError("Capability must be compatible, authorized and confirmed: "+key)
     topics=[]
