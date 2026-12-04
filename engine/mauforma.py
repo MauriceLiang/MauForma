@@ -31,6 +31,7 @@ def main():
         if cmd in {"complete","rewind"}:s.add_argument("step")
         if cmd=="complete":s.add_argument("evidence",type=Path)
         if cmd=="read":s.add_argument("ids",nargs="+")
+        if cmd in {"next","read"}:s.add_argument("--step",dest="ready_step")
     a=p.parse_args()
     try:
         graph=compile_graph(check_compatibility=a.cmd!="legacy-index")
@@ -71,11 +72,11 @@ def main():
             if a.cmd=="init":result=initial_state(plan)
             else:
                 state=read(a.state)
-                if a.cmd=="next":result=next_step(plan,state,graph)
+                if a.cmd=="next":result=next_step(plan,state,graph,a.ready_step)
                 elif a.cmd=="complete":result=advance(plan,state,graph,a.step,read(a.evidence))
                 elif a.cmd=="rewind":result=rewind(plan,state,a.step)
                 elif a.cmd=="replan":result=replan(plan,state,read(a.task),graph)
-                else:result=mark_read(plan,state,graph,a.ids)
+                else:result=mark_read(plan,state,graph,a.ids,a.ready_step)
         print(json.dumps(result,ensure_ascii=False,indent=2))
         return 0
     except (ValueError,KeyError,TypeError,OSError) as exc:

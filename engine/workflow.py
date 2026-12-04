@@ -15,6 +15,9 @@ def catalogs(root=ROOT):
         ("workflows/steps/catalog.json","steps"),
         ("workflows/modules/catalog.json","modules")))
 
+def composable_modules(root=ROOT):
+    return read(root/"workflows/modules/composable.json")["modules"]
+
 def suggest_templates(raw):
     """Explicit context classification, never infer execution permission from free text."""
     intent=raw.get("intent")
@@ -36,11 +39,13 @@ def task_search(raw,graph,root=ROOT):
     raw["template"]=choices[0]
     task=normalize(raw,graph,root)
     return {**retrieve(graph,task),"suggested_templates":choices,"template_confirmed": confirmed,
-            "requires_agent_review":True}
+            "requires_agent_review":True,
+            "work_module_candidates":[key for key,m in composable_modules(root).items()
+                if catalogs(root)[0][task["template"]]["edit"] and m["signal"] in task["signals"] and m["signal"] not in task["excluded"]]}
 
 def normalize(raw,graph,root=ROOT):
     templates,_,_=catalogs(root);config=read(root/"core/architecture.json")
-    allowed={"intent","scope","template","query","signals","excluded","permissions","selected","observed","declined","framework","mode","gpu","media","broad","ui"}
+    allowed={"intent","scope","template","query","signals","excluded","permissions","selected","observed","declined","framework","mode","gpu","media","broad","ui","work_modules"}
     if set(raw)-allowed:raise ValueError("Unknown task fields: "+str(sorted(set(raw)-allowed)))
     template=raw.get("template")
     if "intent" in raw or "scope" in raw:
@@ -54,7 +59,7 @@ def normalize(raw,graph,root=ROOT):
     if result["framework"] is not None and result["framework"] not in config["frameworks"]:raise ValueError("Unknown framework")
     if result["mode"] is not None and result["mode"] not in config["modes"]:raise ValueError("Unknown product mode")
     if not isinstance(result["gpu"],bool):raise ValueError("gpu must be boolean")
-    for field in ("signals","excluded","permissions","selected","observed","declined","media"):
+    for field in ("signals","excluded","permissions","selected","observed","declined","media","work_modules"):
         value=raw.get(field,[])
         if not isinstance(value,list) or not all(isinstance(x,str) for x in value):raise ValueError("Expected string array: "+field)
         result[field]=list(dict.fromkeys(value))
@@ -79,6 +84,15 @@ def normalize(raw,graph,root=ROOT):
     if template=="component-engineering" and "components" in result["excluded"]:raise ValueError("Component task cannot exclude components")
     if template=="motion-engineering" and "motion" not in result["excluded"] and "motion" not in result["signals"]:result["signals"].append("motion")
     if template=="component-engineering" and "components" not in result["excluded"] and "components" not in result["signals"]:result["signals"].append("components")
+    catalog=composable_modules(root)
+    for key in result["work_modules"]:
+        if key not in catalog:raise ValueError("Unknown work module: "+key)
+        if not t["edit"]:raise ValueError("Review cannot activate implementation work modules")
+        signal=catalog[key]["signal"]
+        if signal not in result["signals"] or signal in result["excluded"]:
+            raise ValueError("Work module requires a confirmed applicable signal: "+key)
+    # Canonical order independent of the Agent's JSON selection order.
+    result["work_modules"]=sorted(result["work_modules"])
     return result
 
 def validate_catalogs(graph,root=ROOT):
@@ -94,6 +108,13 @@ def validate_catalogs(graph,root=ROOT):
         if t["edit"] and seq.index("implement")>seq.index("verify"):raise ValueError("Implementation after verification")
     for cap,m in modules.items():
         if cap not in graph["nodes"] or graph["nodes"][cap]["type"]!="capability" or set(m["steps"])-steps.keys() or m["before"] not in steps:raise ValueError("Invalid module: "+cap)
+    for name,m in composable_modules(root).items():
+        if ("topic."+m["signal"] not in graph["nodes"] or m["step"] not in steps
+                or steps[m["step"]]["kind"]!="work" or m["before"]!="resources"
+                or m["signal"] not in steps[m["step"]]["topics"]):
+            raise ValueError("Invalid composable work module: "+name)
+        if graph["nodes"]["topic."+m["signal"]].get("permission"):
+            raise ValueError("Protected topics require capability modules: "+name)
     return True
 
 def make_plan(raw,graph,root=ROOT):
@@ -117,8 +138,13 @@ def make_plan(raw,graph,root=ROOT):
         pos=seq.index(anchor)
         for name in m["steps"]:
             if name not in seq:seq.insert(pos,name);pos+=1
+    extra=composable_modules(root)
+    for key in task["work_modules"]:
+        m=extra[key]
+        if m["before"] not in seq:seq.insert(seq.index("implement"),m["before"])
+        if m["step"] not in seq:seq.insert(seq.index(m["before"]),m["step"])
     plan=[]
-    specialist_steps={name for m in modules.values() for name in m["steps"]}
+    specialist_steps={name for m in modules.values() for name in m["steps"]}|{m["step"] for m in extra.values()}
     for i,key in enumerate(seq):
         step=steps[key]
         ids=[]
@@ -217,11 +243,14 @@ def validate_resource_decisions(plan,evidence,graph):
             if not n or n["type"] not in {"implementation","study","reference","template","catalog"} or not compatible(n,plan["task"]):raise ValueError("Incompatible selected implementation resource: "+key)
             if decision["mode"]=="adopt" and (n["type"]!="implementation" or n.get("usage")=="mechanism-reference-only"):raise ValueError("A study or mechanism reference cannot be directly adopted as an implementation")
 
-def next_step(plan,state,graph):
+def next_step(plan,state,graph,step_id=None):
     validate_state(plan,state,graph)
     if graph["revision"]!=plan["graph_revision"]:raise ValueError("Knowledge graph changed; replan")
     complete=state["completed"]
-    step=next((s for s in plan["steps"] if s["id"] not in complete and set(s["depends_on"])<=complete.keys()),None)
+    ready=[s for s in plan["steps"] if s["id"] not in complete and set(s["depends_on"])<=complete.keys()]
+    if step_id is not None and not any(s["id"]==step_id for s in ready):
+        raise ValueError("Requested step is not ready: "+step_id)
+    step=next((s for s in ready if step_id is None or s["id"]==step_id),None)
     if not step:
         if len(complete)!=len(plan["steps"]):raise ValueError("No executable step; check dependencies")
         return {"status":"finished-recording","automatic_verification":False}
@@ -230,10 +259,10 @@ def next_step(plan,state,graph):
     if step["id"]=="implement" and "resources" in complete:
         for decision in complete["resources"].get("capability_resources",{}).values():
             knowledge.extend(decision.get("ids",[]))
-    return {"status":"ready","step":step,"active_rules":plan["retrieval"]["rule_details"],"inputs":{k:complete[k]["outputs"] for k in step["depends_on"]},"resources":node_resources(graph,plan["task"],knowledge,state["loaded"]),"delivery_status":delivery,"automatic_verification":False}
+    return {"status":"ready","step":step,"ready_steps":[s["id"] for s in ready],"active_rules":plan["retrieval"]["rule_details"],"inputs":{k:complete[k]["outputs"] for k in step["depends_on"]},"resources":node_resources(graph,plan["task"],knowledge,state["loaded"]),"delivery_status":delivery,"automatic_verification":False}
 
 def advance(plan,state,graph,step_id,evidence):
-    item=next_step(plan,state,graph)
+    item=next_step(plan,state,graph,step_id)
     if item.get("status")!="ready" or item["step"]["id"]!=step_id:raise ValueError("Cannot skip prerequisites or complete a different step")
     step=item["step"]
     check_evidence(step,evidence,plan)
@@ -261,10 +290,10 @@ def rewind(plan,state,step_id):
         if set(s["depends_on"])&invalid:invalid.add(s["id"])
     return {**state,"completed":{k:v for k,v in state["completed"].items() if k not in invalid}}
 
-def mark_read(plan,state,graph,ids):
+def mark_read(plan,state,graph,ids,step_id=None):
     validate_state(plan,state)
     if graph["revision"]!=plan["graph_revision"]:raise ValueError("Knowledge graph changed; replan")
-    available=next_step(plan,state,graph).get("resources",{})
+    available=next_step(plan,state,graph,step_id).get("resources",{})
     allowed={x["id"] for x in available.get("read_now",[])}
     if not ids or set(ids)-allowed:raise ValueError("Mark only current reading batch after actually reading")
     return {**state,"loaded":list(dict.fromkeys([*state["loaded"],*ids]))}

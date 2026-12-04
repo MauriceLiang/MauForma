@@ -32,13 +32,11 @@ If one “Save” Button has radius 8px in settings, 12px in an edit dialog and 
 
 ## Primitive controls should reuse established libraries, not a new homemade Ui*
 
-Any page with complex controls must first follow `knowledge/guides/component-library-first-gate.md`: inventory installed packages and pick one compatible primary solution when needed, then **actually use it** for required Select, DropdownMenu, Button, Checkbox, Radio, Switch and Dialog. Showcases use real vendor components or mature headless primitives, **not** `div + click` to rebuild overlay, focus, ARIA, keyboard and selection logic.
-
-`UiButton`, `UiSelect` and `UiDialog` are business API/theme adapters, **not permission to reimplement accessible interaction engines**. Expressive visual character comes from tokens and shared components, not random page CSS. Native/custom specialist exceptions require a reason and real-route QA.
+The authoritative control-library selection, authority, reuse and native-exception requirements are in [Component Library First](component-library-first-gate.md). Apply them before designing the shared layer. This guide owns component architecture: `UiButton`, `UiSelect` and `UiDialog` expose stable business APIs and theme tokens without replacing mature interaction engines. Native/custom specialist exceptions remain subject to the canonical gate and real-route QA.
 
 ## Mandatory implementation gates
 
-1. **Inventory and choose a primary solution:** Enumerate required UI patterns, actual installed library/framework, and decide `reuse / wrap / implement / native-exception / defer`. If no mature solution exists, select and integrate one; do not handwrite first.
+1. **Consume the control implementation decision:** Apply the inventory, authority and selection procedure in [Component Library First](component-library-first-gate.md); carry its recorded strategy into component architecture.
 2. **Freeze tokens:** Establish typographic roles, semantic colors, density, radius, shadows and motion in one real shared token source.
 3. **Minimum needed set:** Build only required Button, Select, DropdownMenu, Input/Field, Checkbox, Dialog, Panel and Status with the chosen library/primitives. Stable props/events/slots API; no direct per-page `style` as the only variant control.
 4. **Gallery / QA:** Maintain a working component gallery/story for applicable normal, hover, focus, disabled, error and loading; use long Chinese/English, numbers and empty examples to test layout.

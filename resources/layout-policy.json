@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "ownership": [
+    {
+      "path": "resources/data",
+      "role": "machine-readable catalogs, schemas and reusable style tokens; preview template only"
+    },
+    {
+      "path": "resources/components",
+      "role": "component source indexes"
+    },
+    {
+      "path": "resources/implementations",
+      "role": "reusable authored implementation"
+    },
+    {
+      "path": "resources/vendor",
+      "role": "pinned third-party source"
+    },
+    {
+      "path": "laboratory/diagnostics",
+      "role": "runnable diagnostic HTML and local experiment assets"
+    },
+    {
+      "path": "laboratory/examples",
+      "role": "authored studies and runnable examples"
+    }
+  ],
+  "migration": {
+    "status": "PENDING_PATH_CONSUMER_REWRITE",
+    "source": "resources/data",
+    "target": "laboratory/diagnostics",
+    "exclude": [
+      "preview.template.html"
+    ],
+    "requirements": [
+      "preserve stable graph IDs",
+      "update relative imports and links",
+      "update graph metadata and generated maps",
+      "update all tests and CI",
+      "no duplicate executable source"
+    ]
+  }
+}

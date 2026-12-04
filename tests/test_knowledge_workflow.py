@@ -28,6 +28,29 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         self.assertEqual(set(steps["resources"]["depends_on"]),{"optics-design","motion-design"})
         self.assertEqual(steps["optics-design"]["depends_on"],steps["motion-design"]["depends_on"])
 
+    def test_composable_work_modules_and_ready_branch_selection(self):
+        p=self.plan(signals=["navigation","forms"],work_modules=["navigation-review","form-review"])
+        steps={s["id"]:s for s in p["steps"]}
+        self.assertEqual(set(steps["resources"]["depends_on"]),{"navigation-design","form-design"})
+        self.assertEqual(steps["navigation-design"]["depends_on"],steps["form-design"]["depends_on"])
+        state=initial_state(p)
+        while next_step(p,state,self.graph)["step"]["id"]!="form-design":
+            step=next_step(p,state,self.graph)["step"]
+            state=self.read_required(p,state)
+            state=advance(p,state,self.graph,step["id"],self.evidence(step))
+        self.assertIn("navigation-design",next_step(p,state,self.graph)["ready_steps"])
+        while True:
+            item=next_step(p,state,self.graph,"navigation-design")
+            ids=[x["id"] for x in item["resources"]["read_now"]]
+            if not ids:break
+            state=mark_read(p,state,self.graph,ids,"navigation-design")
+        state=advance(p,state,self.graph,"navigation-design",self.evidence(steps["navigation-design"]))
+        self.assertEqual(next_step(p,state,self.graph)["step"]["id"],"form-design")
+        with self.assertRaises(ValueError):next_step(p,state,self.graph,"resources")
+        with self.assertRaises(ValueError):self.plan(work_modules=["form-review"])
+        with self.assertRaises(ValueError):self.plan(template="design-audit",signals=["forms"],work_modules=["form-review"])
+        self.assertEqual(p,make_plan(p["task"],self.graph))
+
     def test_compound_retrieval_and_compatibility_reasons(self):
         from graph import find_resources,lookup_knowledge
         task={"framework":"react","mode":"Operate","permissions":["optics"]}

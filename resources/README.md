@@ -1,6 +1,6 @@
 # Resource library
 
-Resources are actual sources, references, or runnable studies; they are not mandatory design rules. The graph IDs in knowledge/ are the retrieval authority. Keep the pinned third-party files in resources/vendor/ and existing executable examples at their original paths until path consumers migrate. No duplicate implementation or source copy.
+Resources are actual sources, references, or runnable studies; they are not mandatory design rules. The graph IDs in knowledge/ are the retrieval authority. Keep pinned third-party files in resources/vendor/. See [layout policy](layout-policy.json) for ownership and the pending diagnostic migration; do not copy or delete executable examples until all path consumers and relative imports migrate together. No duplicate implementation or source copy.
 
 - [Glisse component source index](components/glisse.md): 23 React component families, source paths and upstream provenance; other frameworks use mechanisms, not React dependencies.
 - [Study catalog](data/design-study-catalog.json): seven design studies plus nine technique studies. None is automatically an independently curated production result.

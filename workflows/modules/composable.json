@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "modules": {
+    "navigation-review": {
+      "signal": "navigation",
+      "step": "navigation-design",
+      "before": "resources"
+    },
+    "form-review": {
+      "signal": "forms",
+      "step": "form-design",
+      "before": "resources"
+    },
+    "chart-review": {
+      "signal": "charts",
+      "step": "chart-design",
+      "before": "resources"
+    },
+    "copy-review": {
+      "signal": "copy",
+      "step": "copy-design",
+      "before": "resources"
+    },
+    "spacing-review": {
+      "signal": "spacing",
+      "step": "spacing-design",
+      "before": "resources"
+    }
+  }
+}
