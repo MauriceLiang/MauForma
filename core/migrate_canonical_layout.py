@@ -38,7 +38,7 @@ def rewrite(text,old,new):
         if value.startswith("."):
             absolute=normalize(posixpath.join(old_dir,value))
             if absolute in known:
-                target=posixpath.relpath(mapped(absolute),new_dir or ".")
+                target=posixpath.relpath(mapped(absolute) or ".",new_dir or ".")
                 if value.endswith("/") and not target.endswith("/"):target+="/"
                 if value.startswith("./") and not target.startswith("."):target="./"+target
                 return target
@@ -70,7 +70,7 @@ for old in paths:
     p=ROOT/old
     new=mapped(old)
     if p.is_symlink():raise RuntimeError("Unexpected symlink: "+old)
-    if not old.startswith("vendor/") and (p.suffix in extensions or old==".gitignore"):
+    if not old.startswith(("vendor/",".github/workflows/")) and (p.suffix in extensions or old==".gitignore"):
         raw=p.read_bytes()
         s=raw.decode("utf-8")
         updated=rewrite(s,old,new)
@@ -82,5 +82,6 @@ for old,new in ROOTS.items():
     target.parent.mkdir(parents=True,exist_ok=True)
     shutil.move(str(ROOT/old),str(target))
 (ROOT/"core/layout.json").write_text(json.dumps({"schema":1,"previous":ROOTS,"canonical":{"knowledge":"knowledge/guides","resources":"resources/data","examples":"laboratory/examples","vendor":"resources/vendor","tools":"verification/tools"},"note":"Stable knowledge IDs remain unchanged; former root paths are not runtime dependencies."},indent=2)+"\n")
-for p in TEMP:(ROOT/p).unlink()
+# Workflow definitions are updated separately with the normal repository connector.
+# Keep the one-time helper until the branch migration commit is verified.
 print(json.dumps({"moved":moved,"rewritten":rewritten,"vendor_blobs_preserved":len([p for p in paths if p.startswith("vendor/")]),"old_roots_remaining":[p for p in ROOTS if (ROOT/p).exists()]}))
