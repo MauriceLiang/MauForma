@@ -57,6 +57,7 @@
       "id": "layout",
       "stages": [
         "design",
+        "implement",
         "verify"
       ],
       "primary": "references/layout-archetype-selection.md",
@@ -78,7 +79,23 @@
         "布局",
         "容器",
         "嵌套",
-        "留白"
+        "留白",
+        "content-driven",
+        "content driven design",
+        "container dominated",
+        "painted shells",
+        "over-carded",
+        "内容驱动",
+        "大面积卡片",
+        "容器化",
+        "去容器化",
+        "卡片滥用",
+        "内容构图"
+      ],
+      "checks": [
+        "scripts/audit_regional_composition.mjs",
+        "scripts/audit_page_design.mjs",
+        "scripts/validate_page_design_review.mjs"
       ]
     },
     {

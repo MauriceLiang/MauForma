@@ -91,5 +91,30 @@ try{
   assert.equal(await page.locator('#inputNotice').isVisible(),true);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }
+ // Content-driven design: two large surfaces in different transparent wrappers.
+ // Same data/controls, two real structures; retained account card is legitimate.
+ for(const width of [1100,390]){
+  const page=await browser.newPage({viewport:{width,height:850}});
+  await page.setContent(`<style>*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#fff}main{padding:16px;min-height:750px}.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}.surface{padding:20px;border:1px solid #999;border-radius:14px;background:#eee;min-height:230px}.cost{min-height:200px;background:linear-gradient(100deg,#ddd,#eee)}h2{margin:0 0 16px}p{margin:10px 0}#activity{margin-top:16px}.open #quota,.open #cost,.open #activity{border:0;background:none;border-radius:0;padding:0;min-height:0}.open #quota strong{font-size:40px}.open #activity{margin-top:30px}@media(max-width:600px){.grid{grid-template-columns:1fr}}</style><main id="dashboard"><div class="grid"><div><section id="quota" class="surface"><h2>Quota</h2><strong>97%</strong><p>6 days until reset</p><p>16.9M / 2.6B / 14.3B tokens</p></section></div><div><section id="account" class="surface"><h2>Account</h2><p>Pro 5x</p><button id="switch">Switch account</button><p id="status" role="status">Current account</p></section></div></div><div><section id="cost" class="surface cost"><h2>Estimated cost</h2><p>US$1,300.68 — estimate, not a bill</p></section></div><div><section id="activity" class="surface"><h2>Activity</h2><p>Daily and weekly totals</p></section></div></main>`);
+  await page.locator('#switch').evaluate(e=>e.addEventListener('click',()=>document.querySelector('#status').textContent='Account switched'));
+  const initial=await auditRegionalComposition(page,{selector:'#dashboard'});
+  const code='CONTENT_SURFACE_DOMINANCE_REVIEW';
+  assert.ok(initial.candidates.some(x=>x.code===code&&x.paths.includes('#quota')),JSON.stringify(initial));
+  assert.ok(initial.candidates.some(x=>x.code===code&&x.paths.includes('#cost')),JSON.stringify(initial));
+  assert.equal(initial.coverage.cardCollections,0);
+  const originalText=await page.locator('#dashboard').innerText();
+  await page.locator('#dashboard').evaluate(e=>e.classList.add('open'));
+  const revised=await auditRegionalComposition(page,{selector:'#dashboard'});
+  assert.equal(revised.coverage.contentSurfaces.outerShellCount,1,JSON.stringify(revised));
+  assert.ok(revised.coverage.contentSurfaces.scopeCoverage<initial.coverage.contentSurfaces.scopeCoverage);
+  assert.ok(!revised.candidates.some(x=>x.code===code&&x.paths.includes('#quota')));
+  assert.ok(!revised.candidates.some(x=>x.code===code&&x.paths.includes('#cost')));
+  assert.equal(await page.locator('#dashboard').innerText(),originalText);
+  assert.ok(await page.locator('#account').evaluate(e=>getComputedStyle(e).borderTopWidth==='1px'));
+  await page.locator('#switch').click();
+  assert.equal(await page.locator('#status').innerText(),'Account switched');
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.close();
+ }
  console.log('Regional composition and integrated experience regression PASS');
 }finally{await browser.close()}

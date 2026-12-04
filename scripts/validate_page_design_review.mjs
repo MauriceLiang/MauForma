@@ -7,7 +7,7 @@ import {validateFormControlReview} from './validate_form_control_review.mjs';
 
 const key=c=>JSON.stringify([c.code,[...c.paths].sort()]);
 const informationCodes=new Set(['PAGE_IDENTITY_NECESSITY_REVIEW','NAV_HEADING_SEMANTIC_REVIEW','PAGE_INTRO_NECESSITY_REVIEW','NOTICE_PRESERVATION_REVIEW','DUPLICATE_NAV_ENTRY_REVIEW','REPEATED_TITLE_ROLE_REVIEW']);
-const boundaryCodes=new Set(['LOCAL_REDUNDANT_BOUNDARY_REVIEW','LOCAL_SEPARATOR_SATURATION_REVIEW','LOCAL_NESTED_FRAME_REVIEW','LOCAL_CARD_COLLECTION_REVIEW']);
+const boundaryCodes=new Set(['LOCAL_REDUNDANT_BOUNDARY_REVIEW','LOCAL_SEPARATOR_SATURATION_REVIEW','LOCAL_NESTED_FRAME_REVIEW','LOCAL_CARD_COLLECTION_REVIEW','CONTENT_SURFACE_DOMINANCE_REVIEW']);
 const groupingCodes=new Set(['LOCAL_REPEATED_FIELD_REVIEW','LOCAL_INFORMATION_OWNER_REVIEW']);
 const patterns=new Set(['open-flow','list','table','master-detail','canvas','gallery','dashboard','sequence-hierarchy','conversation-evidence','narrative','mixed','other']);
 const useful=s=>typeof s==='string'&&s.trim().length>=8&&!/^(looks good|looks fine|better ux|consistent|not a problem|正常|没问题|更美观|统一风格)$/i.test(s.trim());
@@ -19,6 +19,8 @@ export function validatePageDesignReview(before,after,review){
   if(!Number.isInteger(report.regionalComposition?.regions)||report.regionalComposition.regions<1)issues.push(label+': missing regional composition inventory');
   for(const field of ['cardCollections','cardShells'])if(!Number.isInteger(report.regionalComposition?.[field])||report.regionalComposition[field]<0)issues.push(label+': missing card inventory '+field);
   if(Number.isInteger(report.regionalComposition?.cardCollections)&&report.regionalComposition.cardCollections!==report.candidates.filter(c=>c?.code==='LOCAL_CARD_COLLECTION_REVIEW').length)issues.push(label+': card collection inventory mismatch');
+  const inventory=report.regionalComposition?.contentSurfaces;
+  if(!inventory||!Number.isInteger(inventory.shellCount)||!Number.isInteger(inventory.outerShellCount)||!Number.isInteger(inventory.maxDepth)||inventory.shellCount<0||inventory.outerShellCount<0||inventory.outerShellCount>inventory.shellCount||inventory.maxDepth<0||inventory.maxDepth>inventory.shellCount||!Array.isArray(inventory.shells)||inventory.shells.length!==inventory.outerShellCount||new Set(inventory.shells.map(s=>s?.path)).size!==inventory.outerShellCount||inventory.shells.some(s=>typeof s?.path!=='string'||!s.path||!Number.isInteger(s.nestedShells)||s.nestedShells<0||![s.scopeShare,s.viewportShare].every(n=>Number.isFinite(n)&&n>=0&&n<=1))||![inventory.scopeCoverage,inventory.viewportCoverage].every(n=>Number.isFinite(n)&&n>=0&&n<=1))issues.push(label+': missing or invalid content surface inventory');
   for(const field of ['gradientSurfaces','translucentSurfaces','backdropFilteredSurfaces'])if(!Number.isInteger(report.regionalComposition?.material?.[field])||report.regionalComposition.material[field]<0)issues.push(label+': missing material inventory '+field);
   if(!Number.isInteger(report.regionalComposition?.paintedBadges)||report.regionalComposition.paintedBadges<0)issues.push(label+': missing auxiliary inventory');
   for(const field of ['multilineEditors','explicitActionTargets','explicitNotices'])if(!Number.isInteger(report.regionalComposition?.experience?.[field])||report.regionalComposition.experience[field]<0)issues.push(label+': missing experience inventory '+field);
@@ -37,6 +39,7 @@ export function validatePageDesignReview(before,after,review){
  for(const field of ['ownershipEvidence','groupingEvidence','boundaryEvidence','rhythmEvidence','localVisualEvidence','componentStateEvidence'])if(!useful(review?.regionalComposition?.[field]))issues.push('Missing regional composition '+field);
  if(!patterns.has(review?.layoutSelection?.primaryPattern))issues.push('Missing or unknown primary layout archetype');
  for(const field of ['dataTaskEvidence','alternativeEvidence','surfaceStrategy','disclosureEvidence','implementationEvidence'])if(!useful(review?.layoutSelection?.[field]))issues.push('Missing layout selection '+field);
+ for(const field of ['contentMapEvidence','focalHierarchyEvidence','openCompositionEvidence','matchedRenderEvidence','contentPreservationEvidence','sourceStructureEvidence'])if(!useful(review?.contentDrivenComposition?.[field]))issues.push('Missing content-driven composition '+field);
  for(const field of ['taskTrace','chosenPattern','alternativeEvidence','riskRecoveryEvidence','responsiveInteractionEvidence','actualBehaviorEvidence'])if(!useful(review?.interactionSelection?.[field]))issues.push('Missing interaction selection '+field);
  for(const field of ['shapeEvidence','auxiliaryEvidence','typographyEvidence','colorMaterialEvidence','fallbackEvidence'])if(!useful(review?.visualLanguage?.[field]))issues.push('Missing contextual visual language '+field);
  for(const field of ['patternEvidence','capabilityScopeEvidence','workspaceEvidence','compositeEvidence','noticeTimingEvidence','outcomeEvidence'])if(!useful(review?.experienceIntegration?.[field]))issues.push('Missing product experience '+field);
@@ -55,6 +58,10 @@ export function validatePageDesignReview(before,after,review){
   else issues.push('INVALID_DECISION '+k);
   if(x.decision==='intentional'&&boundaryCodes.has(x.code)&&!useful(x.boundaryNecessity))issues.push('BOUNDARY_NECESSITY_EVIDENCE_REQUIRED '+k);
   if(x.decision==='intentional'&&x.code==='LOCAL_CARD_COLLECTION_REVIEW'&&!useful(x.alternativeEvidence))issues.push('CARD_LAYOUT_ALTERNATIVE_REQUIRED '+k);
+  if(x.code==='CONTENT_SURFACE_DOMINANCE_REVIEW'){
+   if(!useful(x.alternativeEvidence)||!useful(x.preservationEvidence)||!useful(x.sourceStructureEvidence))issues.push('CONTENT_SURFACE_COMPARISON_REQUIRED '+k);
+   if(x.decision==='intentional'&&!useful(x.independentObjectEvidence))issues.push('CONTENT_SURFACE_ROLE_REQUIRED '+k);
+  }
   if(x.code==='CROSS_REGION_ACTION_TARGET_REVIEW'&&!useful(x.scopeEvidence))issues.push('CROSS_REGION_ACTION_SCOPE_REQUIRED '+k);
   if(x.code==='CROSS_REGION_NOTICE_TIMING_REVIEW'&&(!useful(x.preservationEvidence)||!useful(x.timingEvidence)))issues.push('NOTICE_MEANING_AND_TIMING_REQUIRED '+k);
   if(x.code==='LOCAL_COMPOSITE_EDITOR_REVIEW'&&!useful(x.behaviorEvidence))issues.push('COMPOSITE_EDITOR_BEHAVIOR_REQUIRED '+k);
