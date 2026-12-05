@@ -9,7 +9,7 @@ from indexing import bundle, audit, render_map
 from section_search import search_intents, search_sections, suggest_intents
 from sections import excerpt_page, find_section, section_text
 from editorial import governance
-from workflow import budget_reading, reading_totals, remaining_reading, task_search, replan, make_plan, initial_state, next_step, advance, rewind, mark_read, validate_catalogs, workflow_revision
+from workflow import apply_reading_limits, receipt_context, remaining_reading, task_search, replan, make_plan, initial_state, next_step, advance, rewind, mark_read, validate_catalogs, workflow_revision
 
 
 def add_paging(parser):
@@ -18,13 +18,16 @@ def add_paging(parser):
     parser.add_argument("--cursor", help="resume a budgeted reading from its returned next_cursor")
 
 
-def print_reading(body, args):
+def print_reading(body, args, context=None):
     if args.token_budget is None:
         if args.cursor is not None:
             raise ValueError("--cursor requires --token-budget")
         print(body, end="")
     else:
-        print(json.dumps(excerpt_page(body, args.token_budget, args.cursor), ensure_ascii=False, indent=2))
+        page = excerpt_page(body, args.token_budget, args.cursor)
+        if context is not None:
+            page["receipt"]["context"] = context
+        print(json.dumps(page, ensure_ascii=False, indent=2))
     return 0
 
 def main():
@@ -116,15 +119,15 @@ def main():
             else:
                 state=read(a.state)
                 if a.cmd=="next":
-                    result=next_step(plan,state,graph,a.ready_step)
-                    if a.reading_budget is not None and "resources" in result:
-                        result["resources"] = budget_reading(result["resources"], a.reading_budget)
-                    if a.task_byte_target is not None:
-                        result["task_reading"] = reading_totals(state, target=a.task_byte_target)
+                    result=apply_reading_limits(next_step(plan,state,graph,a.ready_step), state,
+                                                batch_limit=a.reading_budget,target=a.task_byte_target)
                 elif a.cmd=="complete":result=advance(plan,state,graph,a.step,read(a.evidence))
                 elif a.cmd=="rewind":result=rewind(plan,state,a.step)
                 elif a.cmd=="replan":result=replan(plan,state,read(a.task),graph)
-                elif a.cmd=="remaining":return print_reading(remaining_reading(plan,state,graph,a.id,a.ready_step),a)
+                elif a.cmd=="remaining":
+                    body = remaining_reading(plan,state,graph,a.id,a.ready_step)
+                    step = next_step(plan,state,graph,a.ready_step)["step"]["id"]
+                    return print_reading(body,a,receipt_context(plan,step,a.id))
                 else:
                     receipts = read(a.pages) if a.pages else None
                     if a.pages and not isinstance(receipts, list):

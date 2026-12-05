@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "engine"))
 
 from graph import compile_graph
-from workflow import catalogs, initial_state, make_plan, step_resources
+from sections import excerpt_page
+from workflow import advance, catalogs, initial_state, make_plan, mark_read, next_step, remaining_reading, rewind, step_resources
 
 
 TASKS = {
@@ -25,6 +26,49 @@ TASKS = {
     "localized-fix": "Restore an action clipped by the settings panel",
     "reference-fidelity": "Implement a bounded reference with approved tokens and assets",
 }
+
+
+def replay(plan, graph, reverse=False):
+    """Run the declared contracts to report using explicit fixture evidence."""
+    state = initial_state(plan)
+    events = []
+    while (item := next_step(plan, state, graph))["status"] == "ready":
+        if reverse:
+            item = next_step(plan, state, graph, item["ready_steps"][-1])
+        step = item["step"]
+        phase = step["id"]
+        if set(item["inputs"]) != set(step["depends_on"]) or any(
+                not value for value in item["inputs"].values()):
+            raise ValueError(f"{phase} could not consume upstream fixture artifacts")
+        deliveries = []
+        while batch := item["resources"]["read_now"]:
+            row = batch[0]
+            key = row["id"]
+            sections = [section["id"] for section in row.get("required_sections", [])]
+            receipts = None
+            if row.get("reviewed_sections"):
+                text = remaining_reading(plan, state, graph, key, phase)
+                receipts = [excerpt_page(text, max(4, len(text.encode("utf-8"))))["receipt"]]
+            state = mark_read(plan, state, graph, [key], phase, sections,
+                              sources=row["source_files"], receipts=receipts)
+            deliveries.append({"guide": key, "kind": row["type"], **state["reading_log"][-1]})
+            item = next_step(plan, state, graph, phase)
+        evidence = {"outputs": {key: f"Contract replay fixture: {key}" for key in step["produces"]}}
+        if phase == "resources":
+            evidence["capability_resources"] = {key: {"mode": "original", "reason": "Contract replay fixture"}
+                                               for key in plan["retrieval"]["selected"]}
+        if step["kind"] == "verification":
+            evidence.update(assessment="incomplete", blocker="No product execution in contract replay",
+                            checks={key: {"status": "NOT_TESTED", "evidence": "Contract replay fixture"}
+                                    for key in step["obligations"]})
+        if step["kind"] == "delivery":
+            evidence["status"] = "INCOMPLETE"
+        state = advance(plan, state, graph, phase, evidence)
+        events.append({"step": phase, "inputs": list(item["inputs"]), "reads": deliveries, "fixture": evidence})
+    after_rewind = rewind(plan, state, "verify")
+    if {"verify", "report"} & after_rewind["completed"].keys() or "investigate" not in after_rewind["completed"]:
+        raise ValueError("Rewind did not invalidate the dependent outputs")
+    return events
 
 
 def main():
@@ -73,7 +117,7 @@ def main():
         verified = {key for step in rows_for_steps for key in step["obligations"]}
         if set(plan["mandatory_obligations"]) - verified:
             raise ValueError("Lost mandatory verification")
-        rows.append({"task": plan["task"], "steps": rows_for_steps})
+        rows.append({"task": plan["task"], "steps": rows_for_steps, "lifecycle": replay(plan, graph)})
     refused = []
     for task, expected in (
         ({**plans[-2], "permissions": []}, "authorized"),
@@ -89,11 +133,12 @@ def main():
             refused.append({"task": task, "reason": str(error)})
         else:
             raise ValueError("Unsafe matrix case unexpectedly accepted")
-    print(json.dumps({"scope":"planning and pre-read contracts", "revision":graph["revision"],
+    reversed_branches = replay(make_plan(plans[-4], graph), graph, reverse=True)
+    print(json.dumps({"scope":"CONTRACT REPLAY with fixture artifacts", "revision":graph["revision"],
                       "valid_cases":len(rows), "refused_cases":len(refused),
                       "planning_roots_by_domain":dict(sorted(root_domains.items())),
                       "required_items_by_domain":dict(sorted(domain_hits.items())),
-                      "plans":rows,"refusals":refused}, indent=2,ensure_ascii=False))
+                      "plans":rows,"refusals":refused,"alternate_ready_order":reversed_branches}, indent=2,ensure_ascii=False))
 
 
 if __name__ == "__main__":

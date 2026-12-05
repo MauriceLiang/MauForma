@@ -17,7 +17,7 @@ def catalogs(root=ROOT):
         ("workflows/modules/catalog.json","modules")))
 
 def workflow_revision(root=ROOT):
-    return digest({"catalogs":catalogs(root),"composable":composable_modules(root),"reading_protocol":2})
+    return digest({"catalogs":catalogs(root),"composable":composable_modules(root),"reading_protocol":3})
 
 def composable_modules(root=ROOT):
     return read(root/"workflows/modules/composable.json")["modules"]
@@ -195,16 +195,32 @@ def make_plan(raw,graph,root=ROOT):
     for key in seq:
         for guide, sections in steps[key].get("reading_sections", {}).items():
             design_reading.setdefault(guide, set()).update(sections)
+    discovery = task["template"] in {"product-creation", "page-creation", "product-redesign"} or "overview" in task["signals"]
+    design_topics = {f"topic.{topic}" for phase in branches if phase in seq for topic in steps[phase]["topics"]}
     for i,key in enumerate(seq):
         step=steps[key]
+        supplemental = []
         ids=[]
-        if key=="investigate":ids=["policy.authority","policy.evidence","topic.overview"]
+        if key=="investigate":ids=["policy.authority","policy.evidence"]
         elif step["kind"]=="verification":ids=retrieval["active_rules"]+retrieval["verification"]
         elif key=="report":ids=["policy.evidence"]
         elif key in {"locate","design","resources","implement","reference"}:ids=retrieval["active_rules"]+retrieval["topics"]
         else:ids=[k for k in retrieval["topics"] if k[6:] in step["topics"]]
         # Default topics are step-specific; no implicit permission expansion.
         ids+=["topic."+x for x in step["topics"] if x not in task["excluded"] and "topic."+x not in retrieval["blocked"] and (not graph["nodes"]["topic."+x].get("permission") or "topic."+x in retrieval["topics"])]
+        if key == "investigate" and not discovery:
+            ids = [node for node in ids if node != "topic.overview"]
+        if key in {"locate", "design"} and task["broad"]:
+            # Scheduled design branches supply these decisions to integration.
+            # Independently required rule sources are still listed by ID.
+            ids = [node for node in ids if node not in design_topics]
+        if key in branches and "rule.content-first" in retrieval["active_rules"] and key == "composition-design":
+            ids.append("rule.content-first")
+        focused_verification = bool(task["work_modules"]) or task["template"] in {"localized-fix", "motion-engineering"}
+        if (step["kind"] == "verification" and focused_verification and "audit" not in task["signals"]
+                and "topic.audit" in ids):
+            ids = [node for node in ids if node != "topic.audit"]
+            supplemental = graph["nodes"]["topic.audit"]["relations"]["primary"]
         if key=="resources":ids+=retrieval["selected"]+retrieval["observed"]
         if key=="implement":ids+=retrieval["selected"]+retrieval["observed"]
         deps=[seq[i-1]] if i else []
@@ -224,10 +240,12 @@ def make_plan(raw,graph,root=ROOT):
                      "actions":step["actions"],"completion":step["completion"],"kind":step["kind"],"knowledge":list(dict.fromkeys(ids)),
                      "obligations":retrieval["verification"] if step["kind"]=="verification" else []})
         sections = step.get("reading_sections")
-        if key in {"locate", "design"} and task["broad"]:
+        if key in {"design", "implement", "resources"} and task["broad"]:
             sections = {guide: sorted(ids) for guide, ids in design_reading.items()}
         if sections:
             plan[-1]["reading_sections"] = sections
+        if supplemental:
+            plan[-1]["supplemental_knowledge"] = supplemental
     # Validate the actual generated dependency graph, not just template lists.
     available=set()
     for s in plan:
@@ -255,8 +273,22 @@ def step_resources(plan, state, graph, step):
     task = plan["task"]
     knowledge = step["knowledge"]
     loaded = state["loaded"]
+    scoped = step.get("reading_sections", {})
+    pending = node_resources(graph, task, knowledge, loaded, budget=0) if step.get("kind") == "verification" else None
+    if pending is not None:
+        # Inspect guides and run the tool through its normal interface. Its
+        # source is available separately and isn't a mandatory prose read.
+        rows = pending["pending"]
+        executables = [row for row in rows if row["type"] == "tool"
+                       or row["path"].startswith("verification/tools/")]
+        prose = [row for row in rows if row not in executables]
+        optional = node_resources(graph, task, step.get("supplemental_knowledge", []), loaded, budget=0)["pending"]
+        offered = {row["id"] for row in rows + pending["optional_resources"]}
+        return {**pending, "read_now": prose[:3], "pending": prose[3:],
+                "verification_tools": executables,
+                "optional_resources": pending["optional_resources"] + [row for row in optional if row["id"] not in offered]}
     if step["id"] != "implement":
-        if scoped := step.get("reading_sections"):
+        if scoped:
             # A topic's curated sections cannot narrow an independent rule,
             # capability, verification obligation or explicit guide request.
             independent = [key for key in knowledge if graph["nodes"][key]["type"] != "topic"]
@@ -267,13 +299,15 @@ def step_resources(plan, state, graph, step):
 
     decisions = state["completed"].get("resources", {}).get("capability_resources", {})
     sources = {key for decision in decisions.values() for key in decision.get("ids", [])}
-    if not sources:
+    if not sources and not scoped:
         return node_resources(graph, task, knowledge, loaded)
     # A guide required independently by a rule, topic or unspecialized source
     # keeps its full reading contract even if a selected component has excerpts.
     baseline = node_resources(graph, task, knowledge, budget=0)
-    whole = {row["id"] for row in baseline["pending"]}
-    needed = {}
+    independent = [key for key in knowledge if graph["nodes"][key]["type"] != "topic"]
+    whole = {row["id"] for row in node_resources(graph, task, independent, budget=0)["pending"]}
+    whole.update(row["id"] for row in baseline["pending"] if row["id"] not in scoped)
+    needed = {guide: set(ids) for guide, ids in scoped.items()}
     for source in sorted(sources):
         required = node_resources(graph, task, [source], budget=0)
         for row in required["pending"]:
@@ -294,7 +328,14 @@ def scoped_resources(graph, task, knowledge, state, needed):
     outstanding = {}
     for guide in sorted(needed):
         records = state.get("section_reads", {}).get(guide, {})
-        remaining = [s for s in graph["sections"][guide] if s["id"] in needed[guide] and records.get(s["id"]) != s["fingerprint"]]
+        reviewed = [section for section in graph["sections"][guide]
+                    if records.get(section["id"]) == section["fingerprint"]]
+        remaining = []
+        for section in graph["sections"][guide]:
+            if section["id"] in needed[guide] and not any(
+                    parent["start"] <= section["start"] and parent["end"] >= section["end"]
+                    for parent in reviewed + remaining):
+                remaining.append(section)
         if remaining:
             outstanding[guide] = [{"id": s["id"], "title": s["title"], "start": s["start"], "end": s["end"]} for s in remaining]
         else:
@@ -454,6 +495,11 @@ def remaining_reading(plan, state, graph, guide, step_id=None, root=ROOT):
     raise ValueError("Choose an offered whole guide. For required sections use excerpt.")
 
 
+def receipt_context(plan, step, guide, section=None):
+    return {"plan_id": plan["plan_id"], "graph_revision": plan["graph_revision"],
+            "step": step, "guide": guide, "section": section}
+
+
 def budget_reading(resources, text_budget, root=ROOT):
     """Narrow the offered batch in order, keeping an oversized first item reachable."""
     if text_budget < 4:
@@ -496,6 +542,28 @@ def reading_totals(state, *, target=None):
             "target_bytes": target, "target_exceeded": target is not None and text + sources > target,
             "model_tokens": "UNAVAILABLE"}
 
+
+def apply_reading_limits(result, state, *, batch_limit=None, target=None):
+    """Keep required reading reachable when either requested limit is small."""
+    resources = result.get("resources")
+    if batch_limit is not None and batch_limit < 4:
+        raise ValueError("Use a reading budget of at least four UTF-8 bytes")
+    if target is not None:
+        totals = reading_totals(state, target=target)
+        remaining = max(0, target - totals["recorded_text_bytes"] - totals["recorded_source_bytes"])
+        totals["remaining_bytes"] = remaining
+        result["task_reading"] = totals
+        limit = max(4, remaining)
+        batch_limit = limit if batch_limit is None else min(batch_limit, limit)
+    if resources is not None and batch_limit is not None:
+        result["resources"] = budget_reading(resources, batch_limit)
+        if target is not None:
+            first = next(iter(result["resources"]["read_now"]), {})
+            next_bytes = first.get("text_bytes", 0) + first.get("source_bytes", 0)
+            totals["minimum_target_increase_bytes"] = max(0, next_bytes - remaining)
+            totals["next_batch_status"] = "MANDATORY_OVER_BUDGET" if first and next_bytes > remaining else "WITHIN_TARGET"
+    return result
+
 def advance(plan,state,graph,step_id,evidence):
     item=next_step(plan,state,graph,step_id)
     if item.get("status")!="ready" or item["step"]["id"]!=step_id:raise ValueError("Cannot skip prerequisites or complete a different step")
@@ -528,7 +596,8 @@ def rewind(plan,state,step_id):
 def mark_read(plan,state,graph,ids,step_id=None,sections=(), *, receipts=None, sources=(), root=ROOT):
     validate_state(plan,state)
     if graph["revision"]!=plan["graph_revision"]:raise ValueError("Knowledge graph changed; replan")
-    available=next_step(plan,state,graph,step_id).get("resources",{})
+    current = next_step(plan,state,graph,step_id)
+    available=current.get("resources",{})
     allowed={x["id"] for x in available.get("read_now",[])}
     if not ids or set(ids)-allowed:raise ValueError("Mark only current reading batch after actually reading")
     accompanying = {key: graph["nodes"][key]["source_files"] for key in ids if graph["nodes"][key].get("source_files")}
@@ -550,14 +619,19 @@ def mark_read(plan,state,graph,ids,step_id=None,sections=(), *, receipts=None, s
         guide = ids[0]
         body = section_bodies[0] if sections else remaining_reading(plan, state, graph, guide, step_id, root)
         proof = verify_page_coverage(body, receipts)
-        reading = {"graph_revision": graph["revision"], "guide": guide, "section": sections[0] if sections else None, **proof}
+        context = receipt_context(plan, current["step"]["id"], guide, sections[0] if sections else None)
+        bound = any("context" in receipt for receipt in receipts)
+        if bound and not all(receipt.get("context") == context for receipt in receipts):
+            raise ValueError("Page receipts are bound to a different reading context")
+        reading = {**context, "context_bound": bound, **proof}
         state = {**state, "page_reads": [*state.get("page_reads", []), reading]}
         text_bytes = proof["text_bytes"]
     elif sections:
         text_bytes = sum(len(body.encode("utf-8")) for body in section_bodies)
     else:
         text_bytes = sum((root / graph["nodes"][key]["path"]).stat().st_size for key in set(ids))
-    event = {"resources": list(ids), "sections": list(sections), "basis": "page-coverage" if receipts is not None else "host-declared",
+    event = {"step": current["step"]["id"], "resources": list(ids), "sections": list(sections),
+             "basis": "page-coverage" if receipts is not None else "host-declared",
              "text_bytes": text_bytes, "source_bytes": sum((root / path).stat().st_size for path in set(sources))}
     state = {**state, "reading_log": [*state.get("reading_log", []), event]}
     if sections:

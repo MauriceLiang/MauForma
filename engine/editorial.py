@@ -39,7 +39,9 @@ def review_inventory(graph, data, owners):
     full_reviews = set()
     for review in data.get("full_reviews", []):
         key = review["guide"]
-        if key not in rows or key in full_reviews or not review["scope"].strip() or not review["findings"].strip():
+        peers = review.get("peers", [])
+        if (key not in rows or key in full_reviews or not review["scope"].strip() or not review["findings"].strip()
+                or not isinstance(peers, list) or any(peer == key or peer not in rows for peer in peers)):
             raise ValueError("Invalid full-guide review: " + key)
         full_reviews.add(key)
         row = rows[key]

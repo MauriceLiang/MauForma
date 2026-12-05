@@ -150,13 +150,31 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_page_coverage(body, [direct])
 
+    def test_bound_receipt_refuses_reuse_in_a_different_plan(self):
+        from sections import excerpt_page
+        from workflow import receipt_context, remaining_reading
+        first = self.plan(query="Improve the sales page")
+        second = self.plan(query="Improve the activity page")
+        state = initial_state(second)
+        item = next_step(second, state, self.graph)
+        guide = item["resources"]["read_now"][0]["id"]
+        phase = item["step"]["id"]
+        body = remaining_reading(second, state, self.graph, guide)
+        receipt = excerpt_page(body, len(body.encode("utf-8")))["receipt"]
+        receipt["context"] = receipt_context(first, phase, guide)
+        with self.assertRaisesRegex(ValueError, "different reading context"):
+            mark_read(second, state, self.graph, [guide], receipts=[receipt])
+        receipt["context"] = receipt_context(second, phase, guide)
+        result = mark_read(second, state, self.graph, [guide], receipts=[receipt])
+        self.assertTrue(result["page_reads"][0]["context_bound"])
+
     def test_independent_rule_retains_full_guide_during_section_scoping(self):
         from workflow import step_resources
         plan = self.plan()
-        locate = next(s for s in plan["steps"] if s["id"] == "locate")
-        resources = step_resources(plan, initial_state(plan), self.graph, locate)
+        choice = next(s for s in plan["steps"] if s["id"] == "resources")
+        resources = step_resources(plan, initial_state(plan), self.graph, choice)
         batch = {r["id"]: r for r in resources["read_now"] + resources["pending"]}
-        self.assertIn("rule.components", locate["knowledge"])
+        self.assertIn("rule.components", choice["knowledge"])
         self.assertNotIn("required_sections", batch["guide.component-library-first-gate"])
         self.assertIn("required_sections", batch["guide.layout-archetype-selection"])
 
@@ -166,10 +184,11 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         step = next(s for s in plan["steps"] if s["id"] == "composition-design")
         guide, ids = next(iter(step["reading_sections"].items()))
         locate = next(s for s in plan["steps"] if s["id"] == "locate")
-        self.assertEqual(set(locate["reading_sections"][guide]), set(ids))
+        implement = next(s for s in plan["steps"] if s["id"] == "implement")
+        self.assertEqual(set(implement["reading_sections"][guide]), set(ids))
         state = initial_state(plan)
         early = step_resources(plan, state, self.graph, locate)
-        self.assertTrue(any(r["id"] == guide and r.get("required_sections") for r in early["read_now"] + early["pending"]))
+        self.assertNotIn(guide, [r["id"] for r in early["read_now"] + early["pending"]])
         rows = step_resources(plan, state, self.graph, step)
         offered = next(r for r in rows["read_now"] + rows["pending"] if r["id"] == guide)
         self.assertEqual({s["id"] for s in offered["required_sections"]}, set(ids))
@@ -178,6 +197,31 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         self.assertNotIn(guide, [r["id"] for r in rows["read_now"] + rows["pending"]])
         full = step_resources(plan, state, self.graph, {"id": "verify", "knowledge": [guide]})
         self.assertEqual(full["read_now"][0]["id"], guide)
+
+    def test_scoped_reading_reuses_parent_coverage_for_a_required_child(self):
+        from workflow import scoped_resources
+        graph = self.graph
+        guide = "guide.liquid-glass-optics"
+        headings = graph["sections"][guide]
+        parent = next(h for h in headings if h["title"].startswith("2. Implementation paths"))
+        child = next(h for h in headings if parent["start"] < h["start"] <= parent["end"])
+        task = {"permissions": ["optics"], "framework": "react", "mode": "Operate"}
+        state = {"loaded": [], "section_reads": {}}
+        both = scoped_resources(graph, task, [guide], state, {guide: [parent["id"], child["id"]]})
+        self.assertEqual([s["id"] for s in both["read_now"][0]["required_sections"]], [parent["id"]])
+        state["section_reads"] = {guide: {parent["id"]: parent["fingerprint"]}}
+        child_only = scoped_resources(graph, task, [guide], state, {guide: [child["id"]]})
+        self.assertEqual(child_only["read_now"], [])
+
+    def test_verification_tools_preserve_obligations_without_reading_their_source(self):
+        from workflow import step_resources
+        plan = self.plan()
+        verify = next(step for step in plan["steps"] if step["id"] == "verify")
+        resources = step_resources(plan, initial_state(plan), self.graph, verify)
+        tools = {row["id"] for row in resources["verification_tools"]}
+        self.assertIn("resource.scripts.audit-page-design", tools)
+        self.assertIn("resource.scripts.audit-page-design", verify["obligations"])
+        self.assertTrue(tools.isdisjoint(row["id"] for row in resources["read_now"] + resources["pending"]))
 
     def test_explicit_specialist_links_and_cycles(self):
         task=dict(signals=["navigation","forms"],work_modules=["navigation-review","form-review"])
@@ -236,7 +280,7 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         self.assertNotIn("capability.optics", plan["retrieval"]["selected"])
 
     def test_budget_narrows_batch_without_discarding_reading(self):
-        from workflow import budget_reading, reading_totals
+        from workflow import apply_reading_limits, budget_reading, reading_totals
         plan = self.plan()
         state = initial_state(plan)
         step = next_step(plan, state, self.graph)
@@ -253,6 +297,10 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         self.assertEqual(accounting["recorded_text_bytes"], sized["read_now"][0]["text_bytes"])
         self.assertEqual(accounting["model_tokens"], "UNAVAILABLE")
         self.assertTrue(accounting["target_exceeded"])
+        task_sized = apply_reading_limits(step, state, target=4)
+        self.assertEqual(task_sized["task_reading"]["next_batch_status"], "MANDATORY_OVER_BUDGET")
+        self.assertGreater(task_sized["task_reading"]["minimum_target_increase_bytes"], 0)
+        self.assertEqual(task_sized["resources"]["read_now"][0]["id"], sized["read_now"][0]["id"])
 
     def test_remaining_reading_preserves_unread_text_around_subtree(self):
         from sections import address_sections, unread_text

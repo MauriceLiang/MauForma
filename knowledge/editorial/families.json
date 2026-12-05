@@ -624,6 +624,86 @@
       "scope": "Scope, architecture, engineering and quality checks",
       "findings": "Keep this as a Vue application of the same library policy. Inherit the chosen primitives and make Props/Emits/Slots and SSR boundaries explicit. The Options API exception preserves existing applications.",
       "fingerprint": "8d85b5c8697f441bd273d9102eb3ecb4cd9ff89396941896b0e47d9ba868e424"
+    },
+    {
+      "guide": "guide.animation-engine-extension",
+      "scope": "Engine comparison, adoption handoff and specialist categories",
+      "findings": "Keep candidate evaluation separate from the runtime chooser. Verify fallback, ownership, version and licensing when a candidate becomes a dependency.",
+      "peers": [
+        "guide.animation-engine-selection",
+        "guide.animation-integration-lifecycle"
+      ],
+      "fingerprint": "8254b39722380f458e6f7ac0c3385ef0b9b8636dfbf3be6140c965791d8237ef"
+    },
+    {
+      "guide": "guide.motion-and-interaction",
+      "scope": "Reference routing, inherited examples, intensity table and focus/hover CSS",
+      "findings": "Keep the contextual intensity examples and tokenized focus treatment. Implementation authority remains with the existing purpose, cancellation and continuity rules.",
+      "peers": [
+        "guide.motion-governance",
+        "guide.motion-craft-and-continuity"
+      ],
+      "fingerprint": "2ecca2f4e8286763c1c914afcbd5dc35b8d3e214831f7dc7586965d076fcb4ab"
+    },
+    {
+      "guide": "guide.design-style-catalog",
+      "scope": "All eight profiles, interpreter and runnable search example",
+      "findings": "The profiles offer product-specific alternatives. User-approved direction and the real task take precedence, and teams can mix roles without handing design authority to ranking.",
+      "peers": [
+        "guide.aesthetic-authorship",
+        "guide.contextual-visual-language"
+      ],
+      "fingerprint": "eed7034dc8832356a416f4a8ad16ac6f564bcf4206a5889a2ee816c5d0061f0f"
+    },
+    {
+      "guide": "guide.agent-team-handoff",
+      "scope": "Role sequence, example split and review contract",
+      "findings": "Shared components remain under a foundation owner. Removed the arbitrary control count so a delegated workflow sizes inventory to the required interactions.",
+      "peers": [
+        "guide.component-first",
+        "guide.component-library-first-gate"
+      ],
+      "fingerprint": "bf115633ce8ab1acf41a1d4cb4fc38966b392518b983b5c4bd2f9f559483f340"
+    },
+    {
+      "guide": "guide.full-source-handoff",
+      "scope": "Source authority, selection, portable export and verification",
+      "findings": "Authorized source export applies to reproducible handoff. Real-project research methodology has one owner. Keep local-media attribution, exact entry paths and explicit dependency checks.",
+      "peers": [
+        "guide.real-project-benchmark",
+        "guide.design-reference-learning-gate"
+      ],
+      "fingerprint": "682685e1ab73efa2fa6cc0e013030d9614c394ff213361166d8f3e677a74c427"
+    },
+    {
+      "guide": "guide.real-project-benchmark",
+      "scope": "Project preparation, sampling, states, evidence classes and legacy reports",
+      "findings": "The current three-arm protocol governs an efficacy experiment. Maintain paired captures plus an independent rubric. Maintainer changes remain useful calibration evidence.",
+      "peers": [
+        "guide.ui-review-rubric",
+        "guide.browser-qa-protocol"
+      ],
+      "fingerprint": "54bd40a58aa924adf6c074f2c038808ed2bede24ef5f10cae57e9d3443f5b4b5"
+    },
+    {
+      "guide": "guide.chart-interior-alignment",
+      "scope": "Plot geometry, zero/missing semantics and DOM audit boundary",
+      "findings": "Own plot alignment and label overlap. Keep comparison coverage with the data contract. Preserve distinct units and rendered Canvas limits.",
+      "peers": [
+        "guide.comparison-page-design",
+        "guide.grid-alignment-and-viewport-safety"
+      ],
+      "fingerprint": "83d4d68cfee151481c9716afb00a54498e416609e12b69f70e0328b92dc8b194"
+    },
+    {
+      "guide": "guide.framework-other-web",
+      "scope": "Svelte, Angular, Solid, Astro and Vanilla stack ownership and acceptance",
+      "findings": "The guide describes plausible implementation paths. The framework matrix and existing dependency choices govern adoption. Preserve native controls, framework lifecycle and graceful degradation.",
+      "peers": [
+        "guide.framework-support-matrix",
+        "guide.component-library-first-gate"
+      ],
+      "fingerprint": "6cc48a8f3e7e8dba0741b399e00d7f4667f64edf822cd797323df53df1f59428"
     }
   ]
 }

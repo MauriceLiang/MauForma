@@ -34,7 +34,11 @@ When a later step requires the full guide, `next` lists previously read ranges u
 
 Use `--byte-budget` on `excerpt` and `remaining` for the byte cap. The older `--token-budget` spelling has the same byte semantics. To check paginated coverage, save each page's `receipt` in order in a JSON array outside the Skill. Pass `--pages RECEIPTS.json` to the corresponding `read` command. For a scoped read, include its single `--section SECTION_ID`. The engine checks the body fingerprint, UTF-8 offsets and complete coverage before recording it. A short `--direct` excerpt cannot credit a longer subtree. Ordinary `read` records the host's declaration. Receipt validation establishes text coverage from the supplied records. Host behavior and actual model usage require separate observation.
 
-Pass `--task-byte-target N` to `next` to compare the plan's recorded reading with a task-wide target. The totals show guide text, accompanying source and page-covered bytes. When the target is exceeded, keep the required reading for the ready step and use the batch cap or review optional resource choices.
+Paged `remaining` binds receipts to the plan, step, guide and graph revision. Keep standalone `excerpt` receipts with their section. The state distinguishes context-bound receipts from unbound coverage records.
+
+Use a discovery brief for a genuinely new design or a task explicitly asking for it. Scoped fixes and audits start with the applicable authority and evidence contracts. A broad planning step receives the outputs of its scheduled design branches. At verification, `verification_tools` lists executables to run as appropriate for the unchanged obligations. Open a tool's source when the work involves diagnosing or modifying that tool.
+
+Pass `--task-byte-target N` to `next` to size the next batch against a task-wide byte target. The totals show guide text, accompanying source and page-covered bytes. If the next required item exceeds the remaining target, the CLI returns `MANDATORY_OVER_BUDGET` and the minimum increase for that item. It still offers the required item for paged reading or a higher target.
 
 Each successful `read`, `complete` or `rewind` returns the **whole new state** on stdout. Use a new file and replace the previous state only on success. For example, after reading an offered guide:
 
