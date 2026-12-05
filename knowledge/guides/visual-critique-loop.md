@@ -58,7 +58,7 @@ A synthetic example may combine brand suffix, duplicated page-category eyebrow, 
 
 ## Diagnose palette as a connected page system
 
-If sidebar and main area conflict, **do not adjust one sidebar HEX alone and claim success**. Inventory color across **Sidebar/Topbar/Main/Card/Chart**, examining temperature, lightness and source of accents; read sidebar-color-reference-cases.md for transferable mechanisms. Compare **2–3 distinct whole-page schemes** for user selection.
+If sidebar and main area conflict, inspect **Sidebar/Topbar/Main/Card/Chart** together. Compare whole-page options only when the user still owns an unresolved palette choice. Follow [Sidebar Color Discovery](sidebar-color-discovery.md) to carry forward an approved palette or record a delegated decision.
 
 Preserve explicitly specified black/white/purple/green or **exact user HEX**. Build readable semantic tokens around them; do not revert to blue because of aesthetics. Adjust supporting colors or explain genuine contrast conflicts. Unconfirmed new suggestions remain **pending** and cannot overwrite approved themes. Compare screenshots including real sidebar/main boundaries; after approval, verify narrow layout and charts.
 

@@ -8,7 +8,7 @@
 - [ ] Do compact preferences put label/explanation left and control right, with tight item spacing and clearly larger group spacing? On narrow screens, do they reflow rather than crush controls?
 - [ ] For continuous forms, are labels above inputs, field columns a reasonable width, long error messages completely visible and associated with their fields? Are any multi-column layouts justified?
 - [ ] Have meaningless giant outer Cards been reduced while retaining real group boundaries, legitimate single-layer panels, separators and prior section gaps?
-- [ ] Are destructive Delete/Clear actions isolated, confirmed and supported by clear risk and permission text?
+- [ ] Are destructive Delete/Clear actions isolated and explained? Check prior confirmation for high-risk or irreversible actions and actual recovery where undo is offered, following `interaction-archetype-selection.md`.
 - [ ] Were **real** setting-save failures, validation errors/success, keyboard focus and last-item scrolling tested? If not, are they labeled NOT TESTED?
 - [ ] Is a synthetic browser demo PASS kept distinct from actual user-product verification? See knowledge/guides/settings-form-layout-gate.md.
 
@@ -42,7 +42,7 @@ Source: knowledge/guides/proactive-visual-defect-discovery-gate.md; synthetic sm
 - [ ] Without DOM markers, was verification/tools/audit_panel_spacing.mjs used for heuristic large-panel risks, and verification/tools/audit_spacing_rhythm.mjs used when an explicit relation contract exists? Were unframed/nested cases additionally inspected visually?
 - [ ] Did UNJUSTIFIED_PANEL_CONTACT or SPACING_REGRESSION trigger repair rather than blanket connected exemptions or disguising lack of gap with padding?
 - [ ] Did genuinely connected Tab/Panel or Table Head/Body preserve valid shared borders?
-- [ ] Do spatial relationships remain stable at desktop, **320/390 widths, 200% text**, final scroll position and interactive states?
+- [ ] Do spatial relationships remain stable at supported widths (for example **320/390 widths** on phones), **200% text**, final scroll position and interactive states?
 
 Reference: knowledge/guides/spacing-regression-protection-gate.md; synthetic regression: tests/panel_spacing_browser_smoke.mjs.
 
@@ -99,7 +99,7 @@ See knowledge/guides/motion-craft-and-continuity.md, knowledge/guides/motion-reh
 - [ ] Which important **actually existing** Button, Tabs/Filters, Accordion/Drawer, Toggle, List/Table, Chart/Media and notifications were inventoried? Is there a Motion Inventory including reasons for **motion / immediate feedback / deliberately static**?
 - [ ] If the user chose B/C motion, are there actual component-level transitions? A route crossfade, one Dialog Fade or global Button Hover alone is **not** sufficient.
 - [ ] Do mechanisms match behavior—indicator actually travels, disclosure has spatial origin, Toggle state morphs, list changes preserve positional continuity, feedback is immediate/readable? Not every element gets the same fade+offset; do not add effects for quantity.
-- [ ] Does the actual Component Showcase cover before/during/after, rapid reversal, touch/keyboard, narrow/zoom/long text? Decoration must not obscure focus/results or cause broken characters or clipped bottom content.
+- [ ] Does the rendered evidence cover before/during/after, rapid reversal, touch/keyboard, narrow/zoom/long text? When a Component Showcase is in scope, exercise these states there too. Decoration must not obscure focus/results or cause broken characters or clipped bottom content.
 - [ ] Does **none** and prefers-reduced-motion preserve all functionality? A failed motion dependency must not break business state or content.
 - [ ] Does the delivery report component, trigger, mechanism, purpose, tests and missing checks? animationDuration>0 and a Mock smoke do not prove target-product experience.
 
@@ -162,7 +162,7 @@ See knowledge/guides/component-consistency-and-selection-gate.md; verification/t
 - [ ] Were installed libraries inventoried and retain/wrap/add decisions made, rather than rewriting primitives for looks?
 - [ ] Are only business-needed Button, Field, Panel, Nav, Dialog and Status/Feedback shared components implemented?
 - [ ] Do component APIs define variants, sizes, props/slots/events, relevant states and ownership?
-- [ ] Is there a runnable showcase covering applicable normal/hover/focus/disabled/loading/error/empty?
+- [ ] When delivering a new UI layer or a substantial shared-component change, is there a runnable showcase covering applicable normal/hover/focus/disabled/loading/error/empty? For a scoped repair, use affected routes and existing state fixtures as set out in `component-first.md`.
 - [ ] Is there no second scattered theme or random radius; do per-page .button rules avoid overriding core shared component appearance?
 - [ ] Are Input text, keyboard focus, label relationships and explanatory errors legible and complete?
 
@@ -179,7 +179,7 @@ See knowledge/guides/component-consistency-and-selection-gate.md; verification/t
 ## Review procedure
 
 1. Run the target project's checks/build; when using MauForma's theme package, run verification/tools/validate_design_system.py.
-2. Open the component showcase (or temporary state fixture) for shared controls and states.
+2. Open the relevant component showcase or existing state fixture when it covers affected shared controls and states.
 3. Open real business routes at least in wide/narrow windows and critical states; inspect high DPI, zoom and long Chinese copy.
 4. Compare examples from knowledge/guides/good-vs-bad.md, reporting specific components/pages and repairs.
 5. Score per knowledge/guides/ui-review-rubric.md; **fix blockers before acceptance**.
@@ -265,7 +265,7 @@ verification/tools/validate_sidebar_color_decision.py --repository tests static 
 - [ ] In responsive Side→Bottom, are only appropriate high-frequency destinations visible, with others available through More/Drawer, preserving route IDs/order across breakpoints?
 - [ ] Across small/landscape/narrow, resize, back navigation and deep links, are current selection, filters and task context preserved?
 - [ ] Can fixed/sticky BottomBar, keyboard, safe area, overlay and Drawer mask occlude focus or primary content?
-- [ ] Do multiple nav elements have distinct accessible names; aria-current for actual current page, **aria-selected only for Tabs**, keyboard and Skip to main?
+- [ ] Do multiple nav elements have distinct accessible names, `aria-current="page"` for the current route and `aria-selected` for genuine Tabs? Verify keyboard access and Skip to main. In widgets such as Tab, listbox and grid, selection follows the widget's semantics.
 - [ ] Are confirmed navigation architecture/color inherited; no Agent suggestion treated as user approval?
 - [ ] Were actual desktop/mobile browser screenshots, menu opens and route changes exercised? Otherwise **NOT RUN**; laboratory/diagnostics/navigation-layout-lab.html is concept only.
 
@@ -329,7 +329,7 @@ See knowledge/guides/task-center-run-monitor-design.md, knowledge/guides/run-mon
 
 ## Foundational interactive controls — first-delivery QA
 
-- [ ] Were existing primary UI packages inventoried; did a new project **actually choose and use** a framework-compatible mature library/accessible primitive rather than merely propose one?
+- [ ] Were existing primary UI packages inventoried? Did a new project actually use the chosen framework-compatible mature library or accessible primitive for shared controls, or document and verify an eligible native exception under `component-library-first-gate.md`?
 - [ ] Do actual Select/Combobox/DropdownMenu/Checkbox/Radio/Switch/Tabs/Button/Dialog instances have known owners or approved native exceptions, without hand-made fake dropdowns?
 - [ ] Are applicable **default/open/selected/hover/focus/disabled/loading/error** and keyboard paths operable, overlays correctly positioned without clip/stacking bugs?
 - [ ] Do common themes align heights, padding, typography, radius, selected/focus/status colors, and keep long Chinese labels and narrow windows usable?

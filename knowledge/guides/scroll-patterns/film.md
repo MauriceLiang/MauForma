@@ -57,19 +57,18 @@ function loadOrder(count, priority) {
   return order;
 }
 
-function loadOne(src) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.decoding = 'async';
-    img.onerror = () => reject(new Error(`Failed to load ${src}`));
-    img.src = src;
-    img.decode().then(() => resolve(img), () => (img.complete ? resolve(img) : (img.onload = () => resolve(img))));
-  });
+async function loadOne(src) {
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = src;
+  await img.decode();
+  return img;
 }
 
 /** Streams the set coarse-to-fine. onFrame(i, img) fires as each lands. Returns cancel(). */
 export function loadFrames(set, count, priority, onFrame) {
   const queue = loadOrder(count, priority);
+  if (queue.length === 0) return () => {};
   let cancelled = false;
   const worker = async () => {
     while (!cancelled && queue.length) {
@@ -178,16 +177,20 @@ visitor scrolls from 0.25 to 0.39. That's where a product card or a line of copy
 ## 5. Wire it up
 
 ```html
-<section class="stage" id="film" style="height: 600svh">
+<section class="stage stage--film" id="film">
   <div class="stage__pin">
-    <canvas class="film" aria-hidden="true"></canvas>
+    <canvas class="film" aria-hidden="true" hidden></canvas>
     <!-- copy and cards that arrive on the holds -->
   </div>
 </section>
 ```
 
 ```css
+.stage--film { background: var(--ground, #171719) url('/media/film-poster.webp') center / cover no-repeat; }
+.stage--film:not(.has-film) .stage__pin { position: relative; height: auto; }
+.stage--film.has-film { height: 600svh; }
 .film { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+[hidden].film { display: none; }
 ```
 
 ```js
@@ -209,41 +212,58 @@ const BEATS = [
 ];
 const at = createRemap(BEATS);
 
-const stage = document.querySelector('#film');
-const canvas = stage.querySelector('.film');
-const ctx = canvas.getContext('2d');
-const set = innerWidth / innerHeight < 0.8 ? 'm' : 'd';
-const frames = new Array(COUNT);
-let lastIndex = -1;
+export function mountFilm(stage) {
+  const canvas = stage.querySelector('.film');
+  const ctx = canvas.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  canvas.hidden = true;
+  if (!ctx || reduced.matches) return () => {};
 
-const paint = (i) => {
-  const img = nearest(frames, i);
-  if (!img) return;
-  drawCover(ctx, img, canvas.width, canvas.height);
-};
-
-sizeCanvas(canvas);
-new ResizeObserver(() => {
-  sizeCanvas(canvas);
-  paint(Math.max(0, lastIndex));
-}).observe(canvas);
-
-loadFrames(set, COUNT, [0], (i, img) => {
-  frames[i] = img;
-  if (i === lastIndex || lastIndex === -1) paint(Math.max(0, lastIndex));
-});
-
-drive(stage, (p) => {
-  lastIndex = Math.min(COUNT - 1, Math.round(at(p) * FPS));
-  paint(lastIndex);
-});
+  const set = innerWidth / innerHeight < 0.8 ? 'm' : 'd';
+  const frames = new Array(COUNT);
+  let lastIndex = 0;
+  let ready = 0;
+  let stopDrive;
+  const paint = () => {
+    const img = nearest(frames, lastIndex);
+    if (img) drawCover(ctx, img, canvas.width, canvas.height);
+  };
+  const resize = () => { sizeCanvas(canvas); paint(); };
+  const observer = new ResizeObserver(resize);
+  const cancelFrames = loadFrames(set, COUNT, [0], (i, img) => {
+    frames[i] = img;
+    ready++;
+    if (!stopDrive && ready >= 3) {
+      if (stage.getBoundingClientRect().top < 0) { stop(); return; }
+      stage.classList.add('has-film');
+      canvas.hidden = false;
+      resize();
+      observer.observe(canvas);
+      stopDrive = drive(stage, (p) => {
+        lastIndex = Math.min(COUNT - 1, Math.round(at(p) * FPS));
+        paint();
+      });
+    } else if (stopDrive) {
+      paint();
+    }
+  });
+  const stop = () => {
+    cancelFrames();
+    stopDrive?.();
+    observer.disconnect();
+    reduced.removeEventListener('change', onPreference);
+    stage.classList.remove('has-film');
+    canvas.hidden = true;
+  };
+  const onPreference = () => { if (reduced.matches) stop(); };
+  reduced.addEventListener('change', onPreference);
+  return stop;
+}
 ```
 
-## 6. Hold the page until the film can scrub
+## 6. Start with an accessible poster
 
-Lift the preloader once a **spread** of frames has decoded (every 16th, say, so about 30 frames
-across the whole film), not the whole sequence, and give up after 6 seconds rather than hold a slow
-connection hostage. Keep the first frame painted behind the preloader so lifting it reveals a picture.
+Keep a static poster, readable content and real controls available while frames decode. Use a dedicated poster independent of the frame requests in production. Mount once when the route is ready and call the returned stop function on unmount. When a useful spread of frames has arrived and the scroll position still permits the enhancement, enable the pinned scene. If the frame budget times out, call stop to retain the poster and normal document flow. Keep only the frames needed by the current scroll neighborhood on constrained devices.
 
 ## Keep the subject in view
 
@@ -255,5 +275,5 @@ track steers the portrait crop. That is how the product-film example keeps the j
 
 - Scroll fast from top to bottom: no blank frames, no flashes of the wrong frame.
 - Scroll slowly through each hold: the film stops while the copy is up.
-- Throttle the network to Fast 3G: the preloader lifts within 6 seconds and the scrub still works.
+- Throttle the network: the poster and controls remain usable throughout; missing or late frames leave the ordinary page accessible.
 - On a phone, the `m` set loads, not `d`.

@@ -78,7 +78,7 @@
 
 Single token source for --color-bg/surface/surface-muted/text/text-muted/accent/on-accent/border/focus/success/warning/danger and --font-*, --space-*, --radius-*, --shadow-*, --motion-*. Replace unrelated per-page literals with semantic roles; light and dark each have correct contrast and hierarchy.
 
-**Gate A:** Provide at least **two preview screenshots or executable examples** showing component states + main page regions. Without a coherent theme, do not multiply page development.
+**Gate A:** Verify relevant component states and page regions together before repeating a new shared theme across routes. Use the existing runnable project or component fixture where available.
 
 ## Phase B — Build the component system
 

@@ -8,7 +8,7 @@
 
 Inspect brand assets, real colors across Main/Topbar/Sidebar/Panel, logo accents, existing design tokens, dark/light variants, **previously explicit user instructions**, and screenshots. Only when the choice genuinely remains unknown and materially affects work, ask **one** question: “What color would you like as the sidebar's primary color? A name or HEX is enough; if you're undecided, I can offer two or three complete whole-page directions.”
 
-- **Already specified** “black sidebar,” “white navigation,” “I like green,” or `#30414C`: adopt this **color requirement** immediately; do not force three options and demand reconfirmation, or silently restore blue/purple.
+- **Already specified for this sidebar**, such as “black sidebar,” “white navigation” or `#30414C`: apply the requirement within its stated scope. If the user chose a hue family, choose candidate tones within it. Record a fixed HEX exactly when provided.
 - **Only says color looks wrong** with no desired choice: inspect product type, main UI and brand. Present 2–3 **meaningfully different whole-page palettes**, concise reasons and tradeoffs; let user select or give another color. A recommendation is **not** approved.
 - **“You decide” explicitly delegates color direction:** choose a suitable scheme, record `delegated`. Delegating coding or layout alone does **not** authorize changing inherited colors. Explicitly provided colors outrank general autonomy.
 - **Approved brand/design:** Continue as `inherited` or `confirmed`, without re-running the vote. Scoped bugs/functional edits do not require a complete color interview.

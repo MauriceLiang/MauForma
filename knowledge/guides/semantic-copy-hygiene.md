@@ -47,7 +47,7 @@ Use `keep / merge / move / delete` with a short explanation where useful; do not
 
 ## Container-level content audit
 
-Each sentence may be meaningful yet the entire container may be out of place. First classify sections as `primary/supporting/conditional/deferred/removable` under `knowledge/guides/page-density-and-content-priority.md`. A first-use tutorial need not permanently occupy a familiar task overview; a repeated feature index must not displace core workflows. Maintain a discoverable route to relocated content. **Never discard important data limitations simply to increase whitespace.**
+Each sentence may be meaningful yet the entire container may be out of place. Record each section's placement as `primary`, `supporting`, `conditional`, `deferred` or `removed` using the [content plan](page-density-and-content-priority.md#gate-p0--inventory-genuine-page-content-first). A first-use tutorial can move to discoverable help after it serves its purpose. Preserve required data limitations and record what makes a removed block redundant.
 
 ## Verification
 

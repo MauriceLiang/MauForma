@@ -92,6 +92,5 @@ fastest, so the scene tilts away rather than sliding off as one sheet.
 - Units are `vh` so the motion scales with the screen. Keep each layer's travel under its own
   transparent margin, or its edge shows.
 - `will-change: transform` on the layers only, never on the section.
-- Reduced motion: keep the mapping (it's driven by the scrollbar) but skip any ambient drift, such as
-  dust or a slow float, that would run on its own.
+- Reduced motion: show a registered still composition and ordinary accessible content flow. Skip large parallax travel and ambient drift.
 - Decorative layers get `alt=""` and `aria-hidden="true"`; the section gets an `aria-label`.

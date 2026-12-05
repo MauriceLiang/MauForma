@@ -702,7 +702,7 @@
       "effect": "随机字符逐步变成原文",
       "good_for": "展示型数字科技标题",
       "avoid": "关键数值、敏感数据、可读性",
-      "animejs_mapping": "scrambleText innerHTML",
+      "animejs_mapping": "scrambleText on a text target",
       "tier": "C",
       "preview": "scramble",
       "classification": "组合动效配方（非官网预设名称）"

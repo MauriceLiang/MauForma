@@ -37,7 +37,7 @@ Establish `decision_question` (what user wants to learn), `entities`, `metrics`,
 ## Gate C1 — Optional multi-object comparison structure
 
 1. **Page header:** Use a clear heading when the page needs one. Place any distinct time window, coverage or decision context beside the filters or result it describes. Apply the [heading and copy tests](semantic-copy-hygiene.md) before adding a goal line.
-2. **Selected object strip:** 2–4 removable/replacable repository chips in the main content, stable order/colors matching the legend. With 7+ entities use search/Popover/Drawer instead of dedicating one-third of page to permanent selector.
+2. **Selected object strip:** Use removable or replaceable items in stable order, with labels and series identifiers that match the legend. For larger comparison sets, consider search or a disclosure to keep the primary result visible.
 3. **Compact differences:** Choose one primary comparative target and show only 2–3 **genuinely comparable** deltas. If insufficient sample, say “Not comparable/No data”—never fabricate leaders.
 4. **One main trend:** Shared X-axis window, aggregation and unit. Every selected object has a real series **or an explicit coverage/no-data state in legend**. For three selected and only one available series, identify the other two as missing, hidden or failed rather than implying all appeared.
 5. **Metric table:** Repositories as columns; rows include comparable measures (full weeks, Issue P50, PR P50, coverage). Highlight differences carefully; never rank data from incompatible windows or sample sizes. `null` displays dash/No data, **never 0**.

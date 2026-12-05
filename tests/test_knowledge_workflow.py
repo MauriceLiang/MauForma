@@ -427,26 +427,30 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         graph = copy.deepcopy(self.graph)
         rows = governance(graph)["guide_review"]
         guide = next(key for key, row in rows.items() if row["status"] == "full-reviewed")
-        deferred = next(key for key, row in rows.items() if row["status"] == "pending")
+        deferred = next(key for key, row in rows.items()
+                        if key != guide and not row["families"] and not row["decisions"])
+        ledger = json.loads((ROOT / "knowledge/editorial/families.json").read_text(encoding="utf-8"))
+        ledger["full_reviews"] = [record for record in ledger["full_reviews"] if record["guide"] != deferred]
+
+        def run_audit(flag, expected):
+            stdout, stderr = io.StringIO(), io.StringIO()
+            with (patch("mauforma.compile_graph", return_value=graph),
+                  patch("editorial.read", return_value=ledger),
+                  patch.object(sys, "argv", ["mauforma.py", "audit-knowledge", flag]),
+                  redirect_stdout(stdout), redirect_stderr(stderr)):
+                self.assertEqual(main(), expected)
+            return json.loads(stdout.getvalue())["governance"]["guide_review"], stderr.getvalue()
+
         for expected in (0, 1):
             if expected:
                 graph["resource_digests"][rows[guide]["path"]] = "changed"
-            stdout, stderr = io.StringIO(), io.StringIO()
-            with (patch("mauforma.compile_graph", return_value=graph),
-                  patch.object(sys, "argv", ["mauforma.py", "audit-knowledge", "--fail-on-stale-review"]),
-                  redirect_stdout(stdout), redirect_stderr(stderr)):
-                self.assertEqual(main(), expected)
-            reported = json.loads(stdout.getvalue())["governance"]["guide_review"]
+            reported, error = run_audit("--fail-on-stale-review", expected)
             self.assertEqual(reported[deferred]["status"], "pending")
             self.assertEqual(reported[guide]["status"], "needs-recheck" if expected else "full-reviewed")
-            self.assertEqual(guide in stderr.getvalue(), bool(expected))
-        stdout, stderr = io.StringIO(), io.StringIO()
-        with (patch("mauforma.compile_graph", return_value=graph),
-              patch.object(sys, "argv", ["mauforma.py", "audit-knowledge", "--require-full-review"]),
-              redirect_stdout(stdout), redirect_stderr(stderr)):
-            self.assertEqual(main(), 1)
-        self.assertIn("Current whole-guide review required", stderr.getvalue())
-        self.assertEqual(json.loads(stdout.getvalue())["governance"]["guide_review"][deferred]["status"], "pending")
+            self.assertEqual(guide in error, bool(expected))
+        reported, error = run_audit("--require-full-review", 1)
+        self.assertIn("Current whole-guide review required", error)
+        self.assertEqual(reported[deferred]["status"], "pending")
 
     def test_studies_and_implementations_are_optional(self):
         p=self.plan(signals=["optics"],permissions=["optics"],selected=["capability.optics"])
