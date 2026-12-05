@@ -8,7 +8,22 @@
       "title": "component consistency and selection gate",
       "path": "knowledge/guides/component-consistency-and-selection-gate.md",
       "maturity": "legacy-unreviewed",
-      "aliases": [],
+      "aliases": [
+        "control family",
+        "same family",
+        "inconsistent controls",
+        "mixed controls",
+        "控件不统一",
+        "组件一致性",
+        "控件统一",
+        "下拉框展开",
+        "弹层越界",
+        "keyboard dropdown",
+        "popup covers content",
+        "键盘展开选项",
+        "筛选下拉菜单",
+        "选项弹层"
+      ],
       "relations": {},
       "role": "specialist-guide",
       "authority": "read-in-linked-context"
@@ -62,7 +77,13 @@
       "title": "control geometry gate",
       "path": "knowledge/guides/control-geometry-gate.md",
       "maturity": "legacy-unreviewed",
-      "aliases": [],
+      "aliases": [
+        "vertical characters",
+        "crushed button labels",
+        "短标签竖排",
+        "行操作",
+        "按钮逐字换行"
+      ],
       "relations": {},
       "role": "specialist-guide",
       "authority": "read-in-linked-context"
@@ -86,7 +107,14 @@
       "title": "settings form layout gate",
       "path": "knowledge/guides/settings-form-layout-gate.md",
       "maturity": "legacy-unreviewed",
-      "aliases": [],
+      "aliases": [
+        "inline form row",
+        "settings form alignment",
+        "label and control alignment",
+        "设置表单布局",
+        "表单同一行",
+        "标签和控件对齐"
+      ],
       "relations": {},
       "role": "specialist-guide",
       "authority": "read-in-linked-context"

@@ -9,6 +9,14 @@ def load(name,path):
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
 
 class ExperimentContractTests(unittest.TestCase):
+    def test_workflow_and_rework_report_observed_denominators(self):
+        summary = load("evidence", "verification/evaluation/evidence.py").summarize
+        rows = [{"id":"one","arm":"current-skill","workflow_observations":{"a":"met","b":"missed"},"rework_cycles":0},
+                {"id":"two","arm":"current-skill","workflow_observations":{"a":"met","b":"unobserved"}}]
+        stats = summary({"runs":rows})["arms"]["current-skill"]
+        self.assertEqual(stats["workflow_adherence"], {"median":0.5,"observed":1,"total":2})
+        self.assertEqual(stats["rework_cycles"], {"median":0,"observed":1,"total":2})
+
     def test_metric_extraction_does_not_invent_usage(self):
         import tempfile
         module=load("runner","verification/evaluation/run_experiment.py")
@@ -33,6 +41,17 @@ class ExperimentContractTests(unittest.TestCase):
         cfg=json.loads((ROOT/"verification/evaluation/runner-config.template.json").read_text("utf-8"))
         self.assertEqual(set(cfg["commands"]),set(module.ARMS))
         self.assertGreaterEqual(cfg["repeats"],2)
+        self.assertEqual(len({tuple(command) for command in cfg["commands"].values()}), 1)
+        self.assertGreater(cfg["budget"]["timeout_seconds"], 0)
+
+    def test_current_experiment_requires_workflow_results_and_finite_metrics(self):
+        module=load("experiment","verification/evaluation/validate_experiment.py")
+        report={"schema":2,"status":"EVIDENCE_RECORDED","runs":[{"id":"one","arm":"current-skill",
+                                                               "elapsed_seconds":float("nan")}]}
+        errors=module.validate(report)
+        self.assertTrue(any("elapsed_seconds" in error for error in errors))
+        self.assertTrue(any("workflow check" in error for error in errors))
+        self.assertTrue(any("rework" in error for error in errors))
 
     def test_artifact_hashes_detect_changes(self):
         import tempfile
@@ -81,6 +100,21 @@ class ExperimentContractTests(unittest.TestCase):
             self.assertEqual(json.loads((out/"manifest.json").read_text("utf-8"))["status"],"INCOMPLETE")
             self.assertFalse((target/"new.txt").exists())
             with self.assertRaises(ValueError):module.run_trial(out,"no-skill-1")
+
+            if sys.platform != "win32":
+                # A timed-out adapter must not leave a child modifying the assessed worktree.
+                import time
+                child = "import time,pathlib;time.sleep(1.5);pathlib.Path('late.txt').touch()"
+                adapter = "import subprocess,sys;subprocess.run([sys.executable,'-c',sys.argv[1]])"
+                manifest = module.read_json(out/"manifest.json")
+                manifest["timeout_seconds"] = 1
+                manifest["commands"]["no-skill"] = [sys.executable,"-c",adapter,child]
+                module.write_json(out/"manifest.json",manifest)
+                timed_out = module.run_trial(out,"no-skill-2")
+                self.assertEqual(timed_out["execution_failure"], "TimeoutExpired")
+                self.assertEqual(timed_out["state"], "EXECUTION_FAILED")
+                time.sleep(1)
+                self.assertFalse((Path(timed_out["worktree"])/"late.txt").exists())
 
     def test_incomplete_template_never_certifies(self):
         module=load("experiment","verification/evaluation/validate_experiment.py")

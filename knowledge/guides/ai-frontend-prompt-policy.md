@@ -97,7 +97,7 @@ Act as a senior Web UI/UX and frontend engineer: produce a coherent, usable, res
 6. **Do not maximize effects:** Usually limit strong focal effects to **1–2 per page**; this is a heuristic, not a hard cap. More requires narrative reason and actual performance evidence.
 7. **Marketing site and console may differ:** Share brand colors, fonts, radii, icons and accessibility; density and animation richness can differ.
 
-See creative-component-libraries.md, enterprise-ui-library-guide.md and laboratory/examples/creative-library-recipes-react-vue.md.
+Use the [framework compatibility and component-layer table](framework-support-matrix.md#v5--additional-creative-and-enterprise-component-layers) to find the applicable library guide and React/Vue recipes before selecting an implementation.
 
 ## Desktop Web and admin workspace detail governance
 

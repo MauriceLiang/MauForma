@@ -173,5 +173,4 @@ drive(section, (p) => {
 - **Use `svh` for stage heights** (`440svh`), not `vh`, so mobile browser bars don't change the
   stage length mid-scroll. The pinned child uses `100svh`.
 - **Don't read layout inside a write.** Read every rect first, then write every style, within a frame.
-- **Reduced motion keeps the mapping.** The page still moves with the scrollbar (the visitor is
-  driving it), but without Lenis smoothing, and any ambient drift stops.
+- **Reduced motion keeps native scrolling and all content.** Use static layouts for large pinned travel and scrubbed scenes by default. The sample reads the preference at initialization. In a live app, handle media-query changes by stopping the driver, clearing effect transforms and activating the matching static layout. Resume an authorized enhancement only when the preference allows it.

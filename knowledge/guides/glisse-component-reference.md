@@ -18,7 +18,7 @@ For a sidebar, place `Sidebar` and `SidebarInset` inside `SidebarProvider`. Keep
 
 `Menu` supplies the “more” trigger and opens beside it. Supply `items` with `onSelect`. Choose logical alignment to suit the trigger. Keep the popup clear of clipping ancestors and open it near both viewport edges to check the final item and keyboard focus. `ContextMenu` attaches to the subject of a right-click or long press. Use `Dialog` for a question and `Modal` for an editing panel.
 
-For a bottom sheet, a regular `Button` opens the same state that `Sheet` updates when dismissed. Keep a named close path and return focus to the trigger. Hook the primary action to the real operation.
+For a bottom sheet, a regular `Button` opens the same state that `Sheet` updates when dismissed. Give the sheet a title or accessible name and provide a visible close action. After dismissal, verify focus returns to its trigger or a meaningful successor if that trigger was removed. Hook the primary action to the real operation.
 
 ```tsx
 const [open, setOpen] = useState(false);

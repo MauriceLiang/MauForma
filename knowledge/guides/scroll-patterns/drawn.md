@@ -49,6 +49,7 @@ const DISTANCE = 384400;
 
 const stage = document.querySelector('#route');
 const legs = [...stage.querySelectorAll('.legs path')];
+const lengths = legs.map(path => path.getTotalLength());
 const rider = stage.querySelector('.rider');
 const km = stage.querySelector('.km');
 const stepTitle = stage.querySelector('.step-title');
@@ -64,7 +65,7 @@ drive(stage, (p) => {
     path.style.strokeDashoffset = String(1 - k);
     if (i === active) {
       // getTotalLength() is the real length, whatever pathLength says.
-      const pt = path.getPointAtLength(path.getTotalLength() * k);
+      const pt = path.getPointAtLength(lengths[i] * k);
       rider.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
     }
   });
@@ -93,3 +94,4 @@ drive(stage, (p) => {
   much is left. Colour it with the page's one accent.
 - The same pattern draws a process timeline, a supply route, a signature or a floor plan: anything
   with a path and an order.
+- Keep a readable itinerary or step list available without the drawing effect. Recompute cached lengths if the actual path data changes.

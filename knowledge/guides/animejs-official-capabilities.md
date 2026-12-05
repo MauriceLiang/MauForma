@@ -4,7 +4,7 @@
 
 **Scope:** The following are official top-level capabilities, primary API entrypoints and their intended uses, **not names of preset CSS animation effects**. Official animations are compositions of properties and timing. There is no finite total number of all possible combinations. Distinguish official APIs from MauForma visual recipes in resources/data/motion-effects.json.
 
-The stable version referenced here is **Anime.js 4.5.0**. Do **not** use the v3 anime({targets:...}) syntax as if it were v4. For Web/Vue/React projects, npm install animejs@4.5.0 and import only what is needed, subject to project authorization. For non-Web contexts (such as SwiftUI), transfer only the motion intention, **not** embedded JavaScript.
+This snapshot describes **Anime.js 4.5.0**. Check the project's installed version before choosing an API. Do **not** use the v3 anime({targets:...}) syntax in v4. For authorized adoption, import only the capabilities the task needs. Non-Web implementations can transfer the motion intention through the target platform's APIs.
 
 | Official category | Main API | Purpose / possible outcome | Official documentation |
 | --- | --- | --- | --- |

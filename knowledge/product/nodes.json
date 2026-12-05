@@ -98,7 +98,18 @@
       "title": "perceptual hierarchy gate",
       "path": "knowledge/guides/perceptual-hierarchy-gate.md",
       "maturity": "legacy-unreviewed",
-      "aliases": [],
+      "aliases": [
+        "where to look first",
+        "everything looks equally important",
+        "visual priority",
+        "视觉优先级",
+        "不知道该先看哪里",
+        "都一样重要",
+        "一样重要",
+        "主次不分",
+        "reading path",
+        "information salience"
+      ],
       "relations": {},
       "role": "specialist-guide",
       "authority": "read-in-linked-context"

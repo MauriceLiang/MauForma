@@ -14,15 +14,22 @@ def hash_file(path):
 
 def artifact_manifest(report,root):
     root=root.resolve();result={}
+    keys = (*ARTIFACTS, "effective_config_evidence") if report.get("schema") == 2 else ARTIFACTS
+    transcripts = set()
     for row in report.get("runs",[]):
         records={}
-        for key in (*ARTIFACTS,):
+        for key in keys:
             raw=row.get(key)
             if not isinstance(raw,str) or not raw:raise ValueError("Missing artifact: "+str(row.get("id"))+" "+key)
             p=(root/raw).resolve()
             if not p.is_relative_to(root) or not p.is_file() or (key!="source_diff" and not p.stat().st_size):
                 raise ValueError("Missing, empty or external artifact: "+key)
             records[key]={"path":p.relative_to(root).as_posix(),"sha256":hash_file(p),"bytes":p.stat().st_size}
+        if report.get("schema") == 2:
+            transcript = records["transcript"]["sha256"]
+            if transcript in transcripts:
+                raise ValueError("Distinct session transcripts required")
+            transcripts.add(transcript)
         result[row["id"]]=records
     return result
 
@@ -40,9 +47,16 @@ def summarize(report):
     result={}
     for arm,rows in sorted(groups.items()):
         stats={"runs":len(rows),"functional_pass":sum(r.get("functional_status")=="PASS" and not r.get("hard_blockers") for r in rows)}
-        for key in ("elapsed_seconds","tokens","tool_calls"):
+        for key in ("elapsed_seconds","tokens","tool_calls","rework_cycles"):
             values=[r[key] for r in rows if type(r.get(key)) in (int,float)]
             stats[key]={"median":median(values) if values else None,"observed":len(values),"total":len(rows)}
+        rates = []
+        for r in rows:
+            observed = r.get("workflow_observations", {})
+            if observed and "unobserved" not in observed.values():
+                rates.append(sum(v == "met" for v in observed.values()) / len(observed))
+        stats["workflow_adherence"] = {"median": median(rates) if rates else None,
+                                       "observed": len(rates), "total": len(rows)}
         dimensions=defaultdict(list)
         for r in rows:
             for k,d in ratings.get(r["id"],{}).items():dimensions[k].append(d["score"])

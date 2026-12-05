@@ -1,12 +1,22 @@
-// Original local route study. No framework, remote data or third-party assets.
+// Original local route study with an analytic shared-subject spring.
+import { createRectTransition } from "../../../../resources/implementations/motion/rect-transition.mjs";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const shell=$('#shell'),nav=$('#nav'),indicator=$('#indicator'),work=$('#work'),subject=$('#subject'),title=$('#subject-title'),context=$('#context'),settings=$('#settings-panel'),status=$('#status');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),system=matchMedia('(prefers-color-scheme: dark)');
+const subjectMotion=createRectTransition(subject,{
+ onRetarget:detail=>subject.dispatchEvent(new CustomEvent('mf-subject-retarget',{detail})),
+});
 const routes=['overview','detail','settings'],animations=new Map();let current=null,epoch=0,returnScroll=0,returnFocus=null,themeChoice=null;
 try{themeChoice=localStorage.getItem('mf-continuity-theme');$('#disable-motion').checked=localStorage.getItem('mf-continuity-motion')==='off'}catch{}
 const motionAllowed=()=>!reduced.matches&&!$('#disable-motion').checked&&typeof subject.animate==='function';
 const applyMotionPolicy=()=>{document.documentElement.dataset.motion=motionAllowed()?'on':'off';if(!motionAllowed())settle()};
-const applyTheme=()=>{const value=themeChoice==='dark'||themeChoice==='light'?themeChoice:system.matches?'dark':'light';document.documentElement.dataset.theme=value;$('#theme').textContent=value==='dark'?'Light mode':'Dark mode';$('#theme').setAttribute('aria-pressed',String(value==='dark'))};
+function applyTheme(){
+ const value=themeChoice==='dark'||themeChoice==='light'?themeChoice:system.matches?'dark':'light';
+ const button=$('#theme');
+ document.documentElement.dataset.theme=value;
+ button.textContent=value==='dark'?'Light mode':'Dark mode';
+ button.setAttribute('aria-label',`Switch to ${button.textContent.toLowerCase()}`);
+}
 function save(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}
 function setTheme(v){themeChoice=v;save('mf-continuity-theme',v);applyTheme()}
 $('#theme').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
@@ -14,7 +24,7 @@ $('#system-theme').addEventListener('click',()=>setTheme(null));
 system.addEventListener('change',applyTheme);
 $('#disable-motion').addEventListener('change',()=>{save('mf-continuity-motion',$('#disable-motion').checked?'off':null);applyMotionPolicy()});
 function rect(el){if(el.hidden||!el.getClientRects().length)return null;const {x,y,width,height}=el.getBoundingClientRect();return width>0&&height>0?{x,y,width,height}:null}
-function cancelAll(){for(const a of animations.values())a.cancel();animations.clear();nav.classList.remove('is-moving')}
+function cancelAll(){subjectMotion.clear();for(const a of animations.values())a.cancel();animations.clear();nav.classList.remove('is-moving')}
 function setIndicator(route){const a=$('[data-route="'+route+'"]');if(!a)return;indicator.style.width=a.offsetWidth+'px';indicator.style.height=a.offsetHeight+'px';indicator.style.left=a.offsetLeft+'px';indicator.style.top=a.offsetTop+'px'}
 function settle(){++epoch;cancelAll();if(current)setIndicator(current)}
 function flip(el,before,after,kind,ms,owner){
@@ -36,7 +46,8 @@ function go(route,{historyMode='push',focus=false,origin=null}={}){
  if(!routes.includes(route))route='overview';
  if(current===route){if(historyMode==='push'&&location.hash!=='#'+route)history.pushState(null,'','#'+route);return}
  const old=current,shared=old&&old!=='settings'&&route!=='settings',prevIndicator=rect(indicator),prevSubject=shared?rect(subject):null,prevTitle=shared?rect(title):null;
- const owner=++epoch;cancelAll(); // sample visible geometry before cancellation
+ const inherited=shared?subjectMotion.velocity():{};
+ const owner=++epoch;cancelAll(); // sample visible geometry and velocity before cancellation
  if(old==='overview'&&route==='detail'){returnScroll=scrollY;returnFocus=origin?.id==='open-detail'?'#open-detail':null}
  if(historyMode==='push')history.pushState(null,'','#'+route);
  if(historyMode==='replace')history.replaceState(null,'','#'+route);
@@ -50,7 +61,7 @@ function go(route,{historyMode='push',focus=false,origin=null}={}){
  if(focus){if(route==='settings')$('#settings-title').focus({preventScroll:true});else if(route==='overview'&&old==='detail'&&returnFocus)$(returnFocus)?.focus({preventScroll:true});else{title.tabIndex=-1;title.focus({preventScroll:true})}}
  setIndicator(route);
  // The title changes font size at the commit boundary; only its position moves.
- if(shared){flip(subject,prevSubject,rect(subject),'scale',380,owner);flip(title,prevTitle,rect(title),'position',330,owner)}
+ if(shared&&motionAllowed()){subjectMotion.start(prevSubject,rect(subject),inherited);flip(title,prevTitle,rect(title),'position',330,owner)}
  const indicatorAnimation=flip(indicator,prevIndicator,rect(indicator),'scale',240,owner);
  if(indicatorAnimation)nav.classList.add('is-moving');
  if(old&&route!=='settings'&&motionAllowed()){

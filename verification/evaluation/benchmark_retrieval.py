@@ -1,8 +1,11 @@
 """Measure offline guide ranking and resource eligibility on fixed bilingual tasks."""
 import argparse
 import json
+import hashlib
 import sys
+from math import ceil
 from pathlib import Path
+from statistics import mean, median
 from time import perf_counter
 
 
@@ -10,36 +13,93 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skill-root", type=Path, default=Path(__file__).resolve().parents[2],
                         help="Checkout whose engine and guides should be evaluated")
+    parser.add_argument("--cases", type=Path, default=Path(__file__).with_name("retrieval-cases.json"))
+    parser.add_argument("--strict", action="store_true", help="fail if any labeled guide or resource expectation is missed")
+    parser.add_argument("--min-guide-hits-at-3", type=int, help="require the given number of guide hits and every resource expectation")
+    parser.add_argument("--diagnostic-depth", type=int, default=12, help="guide candidate range for diagnosing ranking and recall")
+    parser.add_argument("--lexical-only", action="store_true", help="disable concept and section-coverage ranking")
     args = parser.parse_args()
     root = args.skill_root.resolve()
     sys.path.insert(0, str(root / "engine"))
     from graph import compile_graph, find_resources
-    from section_search import search_sections
+    import section_search
 
+    start = perf_counter()
     graph = compile_graph(root)
-    cases = json.loads(Path(__file__).with_name("retrieval-cases.json").read_text(encoding="utf-8"))
+    compile_ms = (perf_counter() - start) * 1000
+    cases = json.loads(args.cases.read_text(encoding="utf-8"))
+    if not isinstance(cases, list) or not cases:
+        parser.error("case set must be a nonempty list")
+    if args.diagnostic_depth < 5:
+        parser.error("--diagnostic-depth must be at least 5")
+    index_ms = None
+    kwargs = {}
+    if hasattr(section_search, "build_section_index"):
+        start = perf_counter()
+        kwargs = {"index": section_search.build_section_index(graph, root), "lexical_only": args.lexical_only}
+        index_ms = round((perf_counter() - start) * 1000, 1)
+    elif args.lexical_only:
+        parser.error("the selected checkout does not expose this ablation")
     rows = []
-    for case in cases:
+    for number, case in enumerate(cases, 1):
         task = {"permissions": case.get("permissions", []), "framework": case.get("framework", "react"), "mode": "Operate"}
         start = perf_counter()
         if "guides" in case:
             # Several sections of one guide count as a single destination.
-            hits = search_sections(graph, case["query"], task, root=root)
+            hits = section_search.search_sections(graph, case["query"], task, root=root,
+                                                  limit=args.diagnostic_depth, **kwargs)
             ids = list(dict.fromkeys(hit["id"] for hit in hits if hit["compatible"]))
-            ranks = [ids.index(key) + 1 for key in case["guides"] if key in ids]
-            rank = min(ranks, default=None)
-            row = {"rank": rank, "top3": rank is not None and rank <= 3}
+            groups = [case["guides"], *case.get("also_requires", [])]
+            ranks = [min((ids.index(key) + 1 for key in group if key in ids), default=None) for group in groups]
+            rank = max(ranks) if None not in ranks else None
+            row = {"rank": rank, "top3": rank is not None and rank <= 3,
+                   "intent_ranks": ranks, "expected_intents": groups,
+                   "missing_intents": [i for i, v in enumerate(ranks, 1) if v is None],
+                   "returned_top3": ids[:3], "returned_guides": ids}
         else:
             hits = find_resources(graph, case["query"], task)
             hit = next((hit for hit in hits if hit["id"] == case["resource"]), None)
-            row = {"resource_correct": hit is not None and hit["compatible"] == case["compatible"]}
-        rows.append({"query": case["query"], **row, "milliseconds": round((perf_counter() - start) * 1000, 1)})
-    print(json.dumps({"revision": graph["revision"], "guide_queries": sum("rank" in r for r in rows),
-                      "guide_hits_at_3": sum(r.get("top3", False) for r in rows),
+            correct = hit is not None and hit["compatible"] == case["compatible"]
+            if correct and "reasons" in case:
+                correct = set(hit["blocked_reasons"]) == set(case["reasons"])
+            row = {"resource_correct": correct, "returned_reasons": hit["blocked_reasons"] if hit else None}
+        rows.append({"id": f"{args.cases.stem}-{number:03}", "kind": case.get("kind", "baseline"),
+                     "query": case["query"], **row, "milliseconds": round((perf_counter() - start) * 1000, 1)})
+    timings = {}
+    for kind, field in (("guide", "rank"), ("resource", "resource_correct")):
+        samples = sorted(r["milliseconds"] for r in rows if field in r)
+        if samples:
+            timings[kind] = {"n": len(samples), "median": round(median(samples), 2), "p95": samples[ceil(.95 * len(samples)) - 1]}
+    guide_ranks = [r["rank"] for r in rows if "rank" in r]
+    if args.min_guide_hits_at_3 is not None and not 0 <= args.min_guide_hits_at_3 <= len(guide_ranks):
+        parser.error("--min-guide-hits-at-3 must fit the guide case count")
+    failures = [r["query"] for r in rows if not r.get("top3", r.get("resource_correct", False))]
+    by_kind = {}
+    for row in rows:
+        counters = by_kind.setdefault(row["kind"], {"cases": 0, "pass": 0})
+        counters["cases"] += 1
+        counters["pass"] += row.get("top3", row.get("resource_correct", False))
+    print(json.dumps({"revision": graph["revision"], "case_sha256": hashlib.sha256(args.cases.read_bytes()).hexdigest(),
+                      "graph_compile_ms": round(compile_ms, 1), "index_build_ms": index_ms, "query_ms": timings,
+                      "candidate_depth": args.diagnostic_depth, "by_kind": by_kind,
+                      "guide_queries": len(guide_ranks),
+                      **{f"guide_hits_at_{k}": sum(r is not None and r <= k for r in guide_ranks) for k in (1, 3, 5)},
+                      "all_intent_mrr": round(mean(1 / r if r else 0 for r in guide_ranks), 4) if guide_ranks else None,
                       "resource_queries": sum("resource_correct" in r for r in rows),
                       "resource_matches": sum(r.get("resource_correct", False) for r in rows),
-                      "cases": rows}, ensure_ascii=False, indent=2))
+                      "failures": failures, "cases": rows}, ensure_ascii=False, indent=2))
+    if args.strict and failures:
+        print(f"{len(failures)} retrieval expectations failed in {args.cases.name}", file=sys.stderr)
+        return 1
+    if args.min_guide_hits_at_3 is not None:
+        hits = sum(r.get("top3", False) for r in rows)
+        denied = sum(r.get("resource_correct") is False for r in rows)
+        if hits < args.min_guide_hits_at_3 or denied:
+            print(f"Retrieval gate failed: {hits}/{args.min_guide_hits_at_3} required guide hits, {denied} resource misses",
+                  file=sys.stderr)
+            return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

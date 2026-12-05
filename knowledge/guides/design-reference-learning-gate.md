@@ -82,7 +82,7 @@ For each entry, separate a **transferable principle** from an expression that **
 
 ### RL3 — Task-scope decisions
 
-- If the user only expresses a preference for a visual feeling, report transferable insights first; when Skill optimization is explicitly requested, contribute general principles **and newly created synthetic examples**, never automatically save the screenshot.
+- If the user expresses a visual preference, report transferable insights first. When the task includes Skill maintenance, add generalized guidance where it changes future decisions. Use original synthetic content for an example if it is needed to demonstrate the principle.
 - Existing approved Design Tokens, product identity and UX decisions take priority. Clean Enterprise is an **optional profile**, never the mandatory default.
 - Transfer **particular** useful properties across different product types, not the entire workbench composition: readable type for reading; semantic CTA/color hierarchy for commerce; reduced noise for a portfolio; do not force a Sidebar or dense tables.
 - Similar visual principles do **not** require the same component library. Element Plus, Ant Design, MUI, shadcn/ui and native components can all implement them as justified by target stack and task.

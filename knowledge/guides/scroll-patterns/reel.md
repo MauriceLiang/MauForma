@@ -92,5 +92,5 @@ drive(stage, (p) => {
   340svh is the layered expedition example's pace.
 - The `scale(1.15)` on each picture gives it room to drift without showing an edge.
 - Real `alt` text on each still: these are content, not decoration.
-- Reduced motion: the slide stays (it's the scrollbar), the inner drift can go.
-- Keyboard and screen-reader users get a normal ordered list; nothing in the reel needs a pointer.
+- With reduced motion, show an ordinary ordered list or a user-controlled gallery. Remove the pinned travel and inner drift for this example.
+- If the reel contains links, ensure keyboard focus scrolls the active item fully into view. Use the ordinary list or a native scroll track when a transformed track would crop a focused target.

@@ -8,7 +8,18 @@
       "title": "grid alignment and viewport safety",
       "path": "knowledge/guides/grid-alignment-and-viewport-safety.md",
       "maturity": "legacy-unreviewed",
-      "aliases": [],
+      "aliases": [
+        "clipped by viewport",
+        "outside the viewport",
+        "viewport clipping",
+        "超出视口",
+        "横向溢出",
+        "视口裁切",
+        "scroll reachability",
+        "last row clipped",
+        "末尾内容",
+        "最后一行不可达"
+      ],
       "relations": {},
       "role": "specialist-guide",
       "authority": "read-in-linked-context"

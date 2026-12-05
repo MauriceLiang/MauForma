@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "status": "INCOMPLETE",
   "baseline_commit": "",
   "current_skill_revision": "",
@@ -7,11 +7,25 @@
   "task": "",
   "prompt_hash": "",
   "model_config": "",
-  "budget": "",
+  "budget": {
+    "timeout_seconds": 1800,
+    "usage_policy": "Measure observed usage from completed events. Apply the same declared stopping rule in every arm."
+  },
   "data_mode": "",
   "runs": [],
   "review": null,
   "blockers": [
     "Actual independent runs and physical-device reviews not yet collected"
+  ],
+  "execution_policy": {
+    "sandbox": "workspace-write",
+    "approval": "never",
+    "tools": "PIN_AND_CHECK_AVAILABLE_TOOLS",
+    "network": "PIN_AND_CHECK_NETWORK_SCOPE"
+  },
+  "workflow_checks": [
+    "inspected_actual_product",
+    "documented_design_decisions",
+    "validated_working_product"
   ]
 }

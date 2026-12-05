@@ -1,6 +1,6 @@
 # Full-source handoff and authorized external references
 
-When the user asks for a build prompt rather than implementation, offer a source-complete transfer from the original running implementation, not a screenshot description. If no authorized source exists, build an original reference first and test it before exporting. Never recreate or redistribute proprietary templates, unknown assets, private files or real customer data. Existing project source is exportable only within the user's authorization. Prefer a file attachment for long prompts.
+Use this procedure when the request includes a reproducible source handoff. Start from the authorized running implementation. If the user requests an original runnable reference, build and test that reference before exporting it. Limit the export to approved source and assets. Keep proprietary templates, unlicensed assets, private files and customer data outside the handoff. Use an attachment for a long export.
 
 ## Selection and outside catalogs
 
@@ -24,4 +24,4 @@ A builder using browser-only tools may need assets uploaded manually; a local co
 
 ## Evidence
 
-For independent quality comparison use the existing [real-project benchmark](real-project-benchmark.md), with the same task, model/configuration, source access, assets, budget, stack and viewport for both runs. For creative scenes add story comprehension, composition, originality, motion continuity, actual interaction and resource cost. Require real source and blinded reviewer evidence; a local demonstration or smoke test is not an independent comparison.
+For independent quality comparison follow the [real-project benchmark](real-project-benchmark.md). For creative scenes add story comprehension, composition, originality, motion continuity, actual interaction and resource cost to the review criteria.

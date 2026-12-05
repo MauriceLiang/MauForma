@@ -48,7 +48,6 @@ Applies to Web primary sidebars, settings navigation and other contexts **alread
   pointer-events: none;
 }
 .sidebar-row[data-current="true"] > .sidebar-indicator { opacity: 1; }
-.sidebar-item { border-inline-start: 0; box-shadow: none; }
 .sidebar-item[aria-current="page"] { background: var(--sidebar-selected); }
 .sidebar-item:focus-visible { outline: 2px solid var(--sidebar-focus); outline-offset: 2px; }
 ```

@@ -11,7 +11,7 @@
 ## Example frontend work split
 
 - **Task 1 / Foundation:** Inventory current buttons, forms, dialogs, navigation and cards. Produce a merge/adapt/new matrix and a single token source. Do not change business pages yet.
-- **Task 2 / Component kit:** Implement theme adapters and 6–10 *actually needed* shared components. Provide an accessible state gallery and pass Gate B.
+- **Task 2 / Component kit:** Implement the theme adapters and shared controls needed by the assigned routes. Demonstrate their relevant keyboard and interaction states and pass Gate B.
 - **Task 3 / Feature screens:** Replace repeated implementations screen by screen, preserving behavior and API contracts without introducing duplicate CSS.
 - **Task 4 / Quality:** Capture full-screen and state comparisons, repair visual anti-patterns, produce a rubric-based report, and spot-check performance and accessibility.
 

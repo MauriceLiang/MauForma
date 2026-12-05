@@ -7,10 +7,10 @@ Generated from canonical graph metadata; do not edit this index.
 capability.continuity · Spatial continuity · capability · available
 
 - requires: [topic.continuity](motion.md#topic-continuity)
-- demonstrated_by: [study.continuity](../laboratory/examples/design-studies/continuity/index.html), [study.motion-velocity](../laboratory/motion/index.html)
+- demonstrated_by: [study.continuity](../laboratory/examples/design-studies/continuity/index.html), [study.cross-document-continuity](../laboratory/examples/design-studies/continuity/documents/index.html), [study.motion-velocity](../laboratory/motion/index.html)
 - verified_by: [resource.scripts.motion-rehearsal](../verification/tools/motion_rehearsal.mjs)
 - applies_to: [rule.motion](quality.md#rule-motion)
-- implemented_by: [implementation.motion.spring](../resources/implementations/motion/spring.mjs)
+- implemented_by: [implementation.motion.spring](../resources/implementations/motion/spring.mjs), [implementation.motion.rect-transition](../resources/implementations/motion/rect-transition.mjs)
 
 ## capability-expressive-motion
 
@@ -296,6 +296,14 @@ guide.spatial-motion-continuity · spatial motion continuity · guide · legacy-
 Source: [guide.spatial-motion-continuity](../knowledge/guides/spatial-motion-continuity.md)
 
 
+## implementation-motion-rect-transition
+
+implementation.motion.rect-transition · Shared-element rectangle spring · implementation · experimental
+
+Source: [implementation.motion.rect-transition](../resources/implementations/motion/rect-transition.mjs)
+
+- related_to: [guide.spatial-motion-continuity](../knowledge/guides/spatial-motion-continuity.md)
+
 ## implementation-motion-spring
 
 implementation.motion.spring · Interruptible analytic spring with velocity state · implementation · experimental
@@ -316,6 +324,13 @@ Source: [reference.motion-recipes](../resources/data/motion-effects.json)
 study.continuity · Shared-subject route study · study · authored-unreviewed
 
 Source: [study.continuity](../laboratory/examples/design-studies/continuity/index.html)
+
+
+## study-cross-document-continuity
+
+study.cross-document-continuity · Native cross-document continuity study · study · authored-unreviewed
+
+Source: [study.cross-document-continuity](../laboratory/examples/design-studies/continuity/documents/index.html)
 
 
 ## study-motion-velocity

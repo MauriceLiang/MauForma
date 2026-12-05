@@ -79,7 +79,7 @@ Preserve object identity and spatial anchors. Coordinate neighboring layout and 
 
 Check fonts, wrapping, remount/re-entry, stale promises, listeners and cleanup. The reduced-motion path must keep the same semantics, business results, focus restoration and meaningful feedback.
 
-For high-impact motion capture real target-page before/action/during/settled states; begin evidence sampling before the click, review normal-speed playback plus a frame contact sheet, interrupt transitions and verify reverse/reduced paths. The motion recorder provides heuristic jump/anchor candidates, not an automated taste verdict. Only creative looping interfaces need loop-seam and hidden-tab checks.
+For high-impact motion capture real target-page before/action/during/settled states; begin evidence sampling before the click, review normal-speed playback plus a frame contact sheet, interrupt transitions and verify reverse/reduced paths. The motion recorder provides heuristic jump/anchor candidates, not an automated taste verdict. For authorized loops inspect the seam. For ongoing rendering, check that a hidden tab suspends work and restores a valid state on return.
 
 A synthetic mouse, device frame or marketing scene cannot count as production interaction testing.
 

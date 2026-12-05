@@ -66,14 +66,15 @@ drive(stage, (p) => {
 // Local time, once a minute
 const local = () => (timeEl.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Lisbon' }) + ' in Lisbon');
 local();
-setInterval(local, 60_000);
+const timeInterval = setInterval(local, 60_000);
+// On teardown, call clearInterval(timeInterval) and unsubscribe from scroll callbacks.
 ```
 
 ```css
 .hud { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; font-variant-numeric: tabular-nums; }
 ```
 
-Mark readouts that tick every frame `aria-hidden="true"`; they're texture, not content.
+Use `aria-hidden="true"` only for a redundant decorative readout. When the value conveys real content, provide an accessible stable value or restrained announcement that does not fire every frame.
 
 ## One nav colour over any background
 

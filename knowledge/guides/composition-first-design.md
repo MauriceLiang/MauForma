@@ -27,7 +27,7 @@ Do not invent hero images, KPI numbers, positive findings, sample sizes or user 
 ## Gate C1 — Region map before visual skin
 
 1. Make a **grayscale wireframe** of major regions. For each, specify real purpose, approximate relative visual area, alignment, reading order and primary/secondary action.
-2. Classify content `primary / supporting / conditional / deferred / removable` using `knowledge/guides/page-density-and-content-priority.md`. Remove redundant explanatory categories and decorative wrappers before allocating space.
+2. Classify content as `primary`, `supporting`, `conditional`, `deferred` or `removed` using the [content plan](page-density-and-content-priority.md). Resolve redundant explanatory categories and decorative wrappers before allocating space.
 3. Identify **one principal focal region** unless multiple coequal tasks have a real reason. A massive ornamental H1 can be less important than the object, filter, error or product photo; do not assume semantic HTML `h1` must be the biggest shape.
 4. Choose a layout grammar suited to content (see `layout-archetype-selection.md` for task/data mapping and card decisions): open editorial flow, full-bleed media, split stage, task-first workspace, aligned data grid, comparison matrix, object gallery, deliberate asymmetry or another justified form.
 5. Organize **actual relationships**: Inside, Peer, Section, Connected, Anchored or editorial variants from Semantic Spacing Rhythm. Do not treat a Card around every block as design.
