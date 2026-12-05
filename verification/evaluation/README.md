@@ -4,7 +4,7 @@ For a local retrieval comparison, run `python3 verification/evaluation/benchmark
 
 Use `--strict` to make a missed guide or resource expectation fail the command. Push and PR checks run the three fixed sets and attach the per-query JSON under the `retrieval-results` artifact, including misses when the gate fails. The MRR uses the rank of the last matched intent for compound tasks and zero reciprocal rank for a missing intent.
 
-The [expanded set](retrieval-expanded.json) adds 70 bilingual, multi-intent and compatibility queries. CI publishes its scores and missed cases to track broader retrieval. It has the same authorship and review limits as the other developer-authored sets. An independently authored and frozen holdout remains a separate assessment.
+The [expanded set](retrieval-expanded.json) adds 70 bilingual, multi-intent and compatibility queries. CI requires at least 50 of its 52 guide tasks to place all labeled intents in the top three. Every resource expectation must pass. Use `--lexical-only` for the prior scoring path and `--diagnostic-depth 80` to inspect targets beyond the normal candidate window. The reports separate graph compilation, lexical index build and reused-index query time. An independently authored and frozen holdout remains a separate assessment.
 
 Run `python3 verification/evaluation/workflow_matrix.py` to inspect mandatory full-guide and section-level requirements, optional resources, dependency outputs and verification obligations across the current workflow templates. The matrix checks planning and reading contracts using local cases.
 

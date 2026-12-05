@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from graph import compile_graph, read, retrieve, find_resources, lookup_knowledge, ROOT
 from indexing import bundle, audit, render_map
-from section_search import search_intents, search_sections
+from section_search import search_intents, search_sections, suggest_intents
 from sections import excerpt_page, find_section, section_text
 from editorial import governance
 from workflow import budget_reading, reading_totals, remaining_reading, task_search, replan, make_plan, initial_state, next_step, advance, rewind, mark_read, validate_catalogs, workflow_revision
@@ -41,6 +41,8 @@ def main():
         resource=sub.add_parser(cmd);resource.add_argument("query");resource.add_argument("--framework");resource.add_argument("--mode");resource.add_argument("--allow",action="append",default=[]);resource.add_argument("--media",action="append",default=[]);resource.add_argument("--gpu",action="store_true")
         if cmd=="search-sections":
             resource.add_argument("--intent", action="append", default=[], help="add a separately phrased issue to the compound retrieval")
+            resource.add_argument("--auto-intents", action="store_true", help="propose query clauses for review")
+            resource.add_argument("--explain", action="store_true", help="include ranking contributions")
     sec=sub.add_parser("sections");sec.add_argument("id")
     excerpt=sub.add_parser("excerpt");excerpt.add_argument("id");excerpt.add_argument("section")
     excerpt.add_argument("--direct", action="store_true", help="show the section's own text without subheadings")
@@ -84,8 +86,13 @@ def main():
             if set(a.allow)-set(cfg["permissions"]) or a.framework and a.framework not in cfg["frameworks"] or a.mode and a.mode not in cfg["modes"]:raise ValueError("Unknown resource constraint")
             finder={"resource":find_resources,"lookup":lookup_knowledge,"search-sections":search_sections}[a.cmd]
             task={"framework":a.framework,"mode":a.mode,"permissions":a.allow,"media":a.media,"gpu":a.gpu}
-            if a.cmd=="search-sections" and a.intent:
-                result=search_intents(graph,a.query,a.intent,task)
+            if a.cmd=="search-sections":
+                intents = a.intent or (suggest_intents(a.query) if a.auto_intents else [])
+                if intents:
+                    result=search_intents(graph,a.query,intents,task,explain=a.explain)
+                    result["intents_need_confirmation"] = not a.intent
+                else:
+                    result=search_sections(graph,a.query,task,explain=a.explain)
             else:
                 result=finder(graph,a.query,task)
         elif a.cmd=="sections":result=graph["sections"][a.id]

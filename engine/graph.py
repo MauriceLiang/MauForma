@@ -134,10 +134,28 @@ def compile_graph(root=ROOT,check_compatibility=True):
             by_id[section_id]["aliases"] = aliases
         sections[key]=headings
     validate_reading_sections(nodes, sections)
+    concepts_path = root / "core/retrieval-concepts.json"
+    concepts = {}
+    if concepts_path.is_file():
+        catalog = read(concepts_path)
+        if catalog.get("schema") != 1 or not isinstance(catalog.get("concepts"), dict):
+            raise ValueError("Invalid retrieval concept catalog")
+        concepts = catalog["concepts"]
+        for name, concept in concepts.items():
+            if not isinstance(concept, dict):
+                raise ValueError("Invalid retrieval concept: " + name)
+            targets = concept.get("guides")
+            cues = concept.get("cues")
+            if (not isinstance(targets, list) or not targets or not all(isinstance(k, str) for k in targets)
+                    or len(set(targets)) != len(targets) or set(targets) - sections.keys()
+                    or not isinstance(cues, list) or not cues
+                    or any(not isinstance(group, list) or not group
+                           or any(not isinstance(cue, str) or not cue.strip() for cue in group) for group in cues)):
+                raise ValueError("Invalid retrieval concept: " + name)
     for e in document_links:backlinks[e["target"]].append(e)
     source_paths={p for n in nodes.values() for p in ([n["path"]] if n.get("path") else [])+n.get("source_files",[])}
     fingerprints={p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in sorted(source_paths)}
-    payload={"schema":1,"nodes":nodes,"relations":edges,"document_links":document_links,"sections":sections,"backlinks":backlinks,"resource_digests":fingerprints,"legacy_projection":projection}
+    payload={"schema":1,"nodes":nodes,"relations":edges,"document_links":document_links,"sections":sections,"backlinks":backlinks,"resource_digests":fingerprints,"legacy_projection":projection,"retrieval_concepts":concepts}
     payload["revision"]=hashlib.sha256(json.dumps(payload,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     return payload
 

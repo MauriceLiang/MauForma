@@ -224,6 +224,17 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         self.assertIn("guide.settings-form-layout-gate", guides)
         self.assertIn("guide.component-consistency-and-selection-gate", guides)
 
+    def test_concept_search_explains_cues_without_enabling_capabilities(self):
+        from section_search import search_sections, suggest_intents
+        query = "Keep keyboard focus visible but do not add optical effects."
+        self.assertTrue(any("do not add" in clause for clause in suggest_intents(query)))
+        task = {"permissions": [], "framework": "vue", "mode": "Operate"}
+        hits = search_sections(self.graph, "后台异步失败需要一个可信的重试入口", task, explain=True)
+        self.assertEqual(hits[0]["id"], "guide.task-center-run-monitor-design")
+        self.assertIn("run-state", {c["id"] for c in hits[0]["ranking"]["concepts"]})
+        plan = self.plan(query=query)
+        self.assertNotIn("capability.optics", plan["retrieval"]["selected"])
+
     def test_budget_narrows_batch_without_discarding_reading(self):
         from workflow import budget_reading, reading_totals
         plan = self.plan()

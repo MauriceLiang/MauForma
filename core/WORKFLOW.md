@@ -63,6 +63,8 @@ Use `node ID` for a node and its incoming links, `map DOMAIN` for a [domain map]
 
 For a compound request, use `search-sections QUERY --intent "short labels wrap vertically" --intent "the last row is unreachable"`. Each intent gets its own candidates and the combined list brings distinct guides together. Preserve the original request, conditions and authorizations when phrasing the issues.
 
+Use `--auto-intents` to propose clauses when the request contains distinct issues. The result retains the original query and marks the clauses for confirmation. Use `--explain` to see which heading, body coverage and design concepts contributed to a section's rank. The concept catalog in `core/retrieval-concepts.json` links recurring bilingual design cues to guide IDs. These results feed knowledge discovery. Rule activation and capability adoption still use the confirmed task and its permissions.
+
 For maintainers, `validate` checks the graph, ownership, maps and workflow contracts. `audit-knowledge` lists editorial coverage and duplicate candidates. `build-index OUT` generates disposable indexes outside canonical sources. The [legacy router](../knowledge/guides/reference-routing.md) remains available to older integrations.
 
 For a phrase that should lead to a particular chapter, maintain its bilingual search terms under the guide's `section_aliases` in the domain's `nodes.json`. Key the list by the stable section ID from `sections GUIDE_ID`. These phrases affect search ranking. Plans still derive permissions and required reading from graph rules and user decisions.

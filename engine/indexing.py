@@ -35,6 +35,7 @@ def bundle(graph,out):
         domains[n["domain"]].append(key)
         search[key]={"title":n["title"],"aliases":n.get("aliases",[]),"type":n["type"],"domain":n["domain"],"facets":n.get("facets",[]),"permission":n.get("permission"),"path":n.get("path"),"sections":[{"id":s["id"],"title":s["title"],"aliases":s.get("aliases",[])} for s in graph["sections"].get(key,[])]}
     parts={"nodes":nodes,"relations":graph["relations"],"backlinks":graph["backlinks"],"sections":graph["sections"],"search":search,"domains":dict(domains),"document-links":graph["document_links"]}
+    parts["retrieval-concepts"]={"schema":1,"concepts":graph.get("retrieval_concepts", {})}
     for name,value in parts.items():
         (out/(name+".json")).write_text(json.dumps(value,sort_keys=True,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     manifest={"revision":graph["revision"],"files":[name+".json" for name in parts],"counts":{"nodes":len(nodes),"relations":len(graph["relations"]),"document_links":len(graph["document_links"]),"sections":sum(map(len,graph["sections"].values()))}}
