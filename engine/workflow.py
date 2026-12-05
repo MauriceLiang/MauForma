@@ -17,7 +17,7 @@ def catalogs(root=ROOT):
         ("workflows/modules/catalog.json","modules")))
 
 def workflow_revision(root=ROOT):
-    return digest({"catalogs":catalogs(root),"composable":composable_modules(root),"reading_protocol":3})
+    return digest({"catalogs":catalogs(root),"composable":composable_modules(root),"reading_protocol":4})
 
 def composable_modules(root=ROOT):
     return read(root/"workflows/modules/composable.json")["modules"]
@@ -210,13 +210,13 @@ def make_plan(raw,graph,root=ROOT):
         ids+=["topic."+x for x in step["topics"] if x not in task["excluded"] and "topic."+x not in retrieval["blocked"] and (not graph["nodes"]["topic."+x].get("permission") or "topic."+x in retrieval["topics"])]
         if key == "investigate" and not discovery:
             ids = [node for node in ids if node != "topic.overview"]
-        if key in {"locate", "design"} and task["broad"]:
+        if key in {"locate", "reference", "design"} and task["broad"]:
             # Scheduled design branches supply these decisions to integration.
             # Independently required rule sources are still listed by ID.
             ids = [node for node in ids if node not in design_topics]
         if key in branches and "rule.content-first" in retrieval["active_rules"] and key == "composition-design":
             ids.append("rule.content-first")
-        focused_verification = bool(task["work_modules"]) or task["template"] in {"localized-fix", "motion-engineering"}
+        focused_verification = bool(task["work_modules"]) or not task["broad"]
         if (step["kind"] == "verification" and focused_verification and "audit" not in task["signals"]
                 and "topic.audit" in ids):
             ids = [node for node in ids if node != "topic.audit"]
@@ -243,6 +243,15 @@ def make_plan(raw,graph,root=ROOT):
         if key in {"design", "implement", "resources"} and task["broad"]:
             sections = {guide: sorted(ids) for guide, ids in design_reading.items()}
         if sections:
+            sections = dict(sections)
+            if "workspace" in task["signals"]:
+                sections.pop("guide.product-experience-integration", None)
+            navigation = "guide.navigation-architecture"
+            if navigation in sections and task["template"] == "page-refinement" and "navigation" not in task["signals"]:
+                # Keep navigation state and authority checks while inheriting the layout.
+                sections[navigation] = [part for part in sections[navigation] if part not in {
+                    "s-1-strategy-map-not-a-rigid-numeric-formula", "s-2-real-ia-choices-not-three-skins-of-one-component",
+                }]
             plan[-1]["reading_sections"] = sections
         if supplemental:
             plan[-1]["supplemental_knowledge"] = supplemental
@@ -487,12 +496,18 @@ def next_step(plan,state,graph,step_id=None):
     return {"status":"ready","step":step,"ready_steps":[s["id"] for s in ready],"active_rules":plan["retrieval"]["rule_details"],"inputs":{k:complete[k]["outputs"] for k in step["depends_on"]},"resources":resources,"delivery_status":delivery,"automatic_verification":False}
 
 
-def remaining_reading(plan, state, graph, guide, step_id=None, root=ROOT):
+def remaining_reading(plan, state, graph, guide, step_id=None, root=ROOT, *, section=None):
     resources = next_step(plan, state, graph, step_id).get("resources", {})
     for row in resources.get("read_now", []):
-        if row["id"] == guide and row["type"] == "guide" and "required_sections" not in row:
-            return unread_text((root / row["path"]).read_text(encoding="utf-8"), row.get("reviewed_sections", []))
-    raise ValueError("Choose an offered whole guide. For required sections use excerpt.")
+        if row["id"] != guide or row["type"] != "guide":
+            continue
+        raw = (root / row["path"]).read_text(encoding="utf-8")
+        required = row.get("required_sections", [])
+        if section is not None and any(part["id"] == section for part in required):
+            return section_text(raw.splitlines(), find_section(graph, guide, section))
+        if section is None and not required:
+            return unread_text(raw, row.get("reviewed_sections", []))
+    raise ValueError("Choose an offered whole guide or supply one of its required section IDs")
 
 
 def receipt_context(plan, step, guide, section=None):
@@ -593,7 +608,7 @@ def rewind(plan,state,step_id):
         if set(s["depends_on"])&invalid:invalid.add(s["id"])
     return {**state,"completed":{k:v for k,v in state["completed"].items() if k not in invalid}}
 
-def mark_read(plan,state,graph,ids,step_id=None,sections=(), *, receipts=None, sources=(), root=ROOT):
+def mark_read(plan,state,graph,ids,step_id=None,sections=(), *, receipts=None, require_bound=False, sources=(), root=ROOT):
     validate_state(plan,state)
     if graph["revision"]!=plan["graph_revision"]:raise ValueError("Knowledge graph changed; replan")
     current = next_step(plan,state,graph,step_id)
@@ -603,6 +618,8 @@ def mark_read(plan,state,graph,ids,step_id=None,sections=(), *, receipts=None, s
     accompanying = {key: graph["nodes"][key]["source_files"] for key in ids if graph["nodes"][key].get("source_files")}
     if set(sources) != {path for files in accompanying.values() for path in files}:
         raise ValueError("Declare each accompanying source file with --source after inspection")
+    if require_bound and receipts is None:
+        raise ValueError("Context-bound page receipts are required")
     section_bodies = []
     if sections:
         if len(ids) != 1:
@@ -621,6 +638,8 @@ def mark_read(plan,state,graph,ids,step_id=None,sections=(), *, receipts=None, s
         proof = verify_page_coverage(body, receipts)
         context = receipt_context(plan, current["step"]["id"], guide, sections[0] if sections else None)
         bound = any("context" in receipt for receipt in receipts)
+        if require_bound and not bound:
+            raise ValueError("Context-bound page receipts are required")
         if bound and not all(receipt.get("context") == context for receipt in receipts):
             raise ValueError("Page receipts are bound to a different reading context")
         reading = {**context, "context_bound": bound, **proof}

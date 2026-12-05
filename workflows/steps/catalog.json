@@ -18,7 +18,20 @@
       ],
       "completion": [
         "Context and baseline evidence identify actual product and limitations."
-      ]
+      ],
+      "reading_sections": {
+        "guide.design-discovery-interview": [
+          "s-grounding-rule-user-intent-outranks-the-design-questionnaire",
+          "s-gate-dd0-minimal-product-discovery-brief",
+          "s-gate-dd1-diagnose-the-actual-unknown-before-proposing-style",
+          "s-gate-dd2-present-design-options-with-real-tradeoffs",
+          "s-gate-dd3-ownership-of-approval",
+          "s-gate-dd4-convert-choice-into-an-implementable-brief",
+          "s-gate-dd5-acceptance-and-feedback",
+          "s-source-parity-restoration-explicit-content-first-priority-and-two-stage-conversation",
+          "s-source-anti-patterns-and-plain-language-glossary"
+        ]
+      }
     },
     "design": {
       "title": "Decide content, layout, interaction and art direction",
@@ -39,7 +52,15 @@
       ],
       "completion": [
         "Design decision is coherent and approved or delegated; optional features have explicit selection."
-      ]
+      ],
+      "reading_sections": {
+        "guide.advanced-design-craft": [
+          "s-1-make-a-real-choice-before-skin",
+          "s-2-twelve-craft-capabilities-apply-only-what-matters",
+          "s-4-select-original-references-by-content-not-style-labels",
+          "s-5-evidence-and-iteration"
+        ]
+      }
     },
     "resources": {
       "title": "Choose compatible components and implementation resources",
@@ -287,6 +308,20 @@
           "s-2-card-decision-content-independence-is-necessary-but-not-sufficient",
           "s-3-prioritize-and-disclose",
           "s-5-make-and-verify-the-layout-decision"
+        ],
+        "guide.advanced-design-craft": [
+          "s-1-make-a-real-choice-before-skin",
+          "s-2-twelve-craft-capabilities-apply-only-what-matters",
+          "s-4-select-original-references-by-content-not-style-labels",
+          "s-5-evidence-and-iteration"
+        ],
+        "guide.semantic-spacing-rhythm-gate": [
+          "s-v6-20-discover-inherited-bad-spacing-before-protecting-good-spacing",
+          "s-v6-19-do-not-unintentionally-collapse-inherited-spacing",
+          "s-gate-sr0-spatial-relationship-map-before-choosing-numbers",
+          "s-gate-sr1-five-spacing-roles-not-fixed-site-wide-pixels",
+          "s-gate-sr2-spacing-rhythm-and-optical-review",
+          "s-gate-sr4-browser-geometry-and-perceptual-qa-both-required"
         ]
       }
     },
@@ -312,6 +347,21 @@
           "s-1-identify-the-real-task-and-its-cost",
           "s-2-choose-interaction-patterns-by-context",
           "s-3-responsive-interaction-not-only-reflow"
+        ],
+        "guide.navigation-architecture": [
+          "s-0-fact-first-six-tradeoff-questions",
+          "s-1-strategy-map-not-a-rigid-numeric-formula",
+          "s-2-real-ia-choices-not-three-skins-of-one-component",
+          "s-3-cross-screen-conservation-of-identity-and-state",
+          "s-4-when-to-remove-navigation",
+          "s-5-coordinate-with-approved-color-and-design-system"
+        ],
+        "guide.product-experience-integration": [
+          "s-1-learn-the-experience-not-the-skin",
+          "s-2-map-cross-region-roles-and-capability-integration",
+          "s-3-composite-component-craft",
+          "s-5-information-lifecycle-and-notices",
+          "s-6-verify-integrated-experience"
         ]
       }
     },
@@ -339,6 +389,12 @@
           "s-3-color-and-gradient-as-positive-tools",
           "s-4-material-selection",
           "s-5-auxiliary-visual-elements-and-typography"
+        ],
+        "guide.advanced-design-craft": [
+          "s-1-make-a-real-choice-before-skin",
+          "s-2-twelve-craft-capabilities-apply-only-what-matters",
+          "s-4-select-original-references-by-content-not-style-labels",
+          "s-5-evidence-and-iteration"
         ]
       }
     },

@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "engine"))
 
-from graph import compile_graph
+from graph import compatible, compile_graph, read
 from sections import excerpt_page
 from workflow import advance, catalogs, initial_state, make_plan, mark_read, next_step, remaining_reading, rewind, step_resources
 
@@ -28,7 +28,7 @@ TASKS = {
 }
 
 
-def replay(plan, graph, reverse=False):
+def replay(plan, graph, reverse=False, resource_choices=None):
     """Run the declared contracts to report using explicit fixture evidence."""
     state = initial_state(plan)
     events = []
@@ -57,6 +57,7 @@ def replay(plan, graph, reverse=False):
         if phase == "resources":
             evidence["capability_resources"] = {key: {"mode": "original", "reason": "Contract replay fixture"}
                                                for key in plan["retrieval"]["selected"]}
+            evidence["capability_resources"].update(resource_choices or {})
         if step["kind"] == "verification":
             evidence.update(assessment="incomplete", blocker="No product execution in contract replay",
                             checks={key: {"status": "NOT_TESTED", "evidence": "Contract replay fixture"}
@@ -78,7 +79,8 @@ def main():
         raise ValueError("Every workflow template needs a representative task")
     plans = []
     for template, query in TASKS.items():
-        for framework, mode in (("react","Operate"),("vue","Read"),("vanilla","Experience")):
+        for framework, mode in (("react", "Operate"), ("vue", "Read"),
+                                ("vanilla", "Experience"), ("vanilla", "Persuade")):
             plans.append({"template":template,"query":query,"framework":framework,"mode":mode})
     all_signals = ["navigation", "forms", "charts", "copy", "spacing"]
     all_modules = ["navigation-review", "form-review", "chart-review", "copy-review", "spacing-review"]
@@ -109,6 +111,8 @@ def main():
                 "step": step["id"], "depends_on": step["depends_on"], "produces": step["produces"],
                 "mandatory": {row["id"]: [s["id"] for s in row["required_sections"]]
                               if "required_sections" in row else "full" for row in required},
+                "source_files": {row["id"]: row["source_files"] for row in required if row["source_files"]},
+                "verification_tools": [row["id"] for row in reading.get("verification_tools", [])],
                 "optional": [row["id"] for row in reading["optional_resources"]],
                 "obligations": step["obligations"],
             })
@@ -117,7 +121,8 @@ def main():
         verified = {key for step in rows_for_steps for key in step["obligations"]}
         if set(plan["mandatory_obligations"]) - verified:
             raise ValueError("Lost mandatory verification")
-        rows.append({"task": plan["task"], "steps": rows_for_steps, "lifecycle": replay(plan, graph)})
+        rows.append({"task": plan["task"], "steps": rows_for_steps, "rule_sources": plan["retrieval"]["rule_details"],
+                     "lifecycle": replay(plan, graph)})
     refused = []
     for task, expected in (
         ({**plans[-2], "permissions": []}, "authorized"),
@@ -134,10 +139,29 @@ def main():
         else:
             raise ValueError("Unsafe matrix case unexpectedly accepted")
     reversed_branches = replay(make_plan(plans[-4], graph), graph, reverse=True)
+    glisse = "implementation.glisse.segmented-control"
+    source_replay = replay(make_plan(plans[-2], graph), graph, resource_choices={
+        "capability.optics": {"mode": "adapt", "ids": [glisse], "reason": "Contract replay fixture"},
+    })
+    source_read = next(row for event in source_replay for row in event["reads"] if row["guide"] == glisse)
+    if source_read["source_bytes"] <= 0:
+        raise ValueError("An adopted implementation must load its accompanying sources")
+    framework_matrix = []
+    component = graph["nodes"][glisse]
+    for framework in read(ROOT / "core/architecture.json")["frameworks"]:
+        task = {"template": "component-engineering", "query": TASKS["component-engineering"],
+                "framework": framework, "mode": "Operate"}
+        plan = make_plan(task, graph)
+        enabled = compatible(component, {**plan["task"], "permissions": ["optics"]})
+        if compatible(component, plan["task"]) or enabled != (framework in component["frameworks"]):
+            raise ValueError(f"Optical component compatibility changed for {framework}")
+        framework_matrix.append({"framework": framework, "plan_id": plan["plan_id"],
+                                 "glisse_with_optics": enabled, "glisse_without_optics": False})
     print(json.dumps({"scope":"CONTRACT REPLAY with fixture artifacts", "revision":graph["revision"],
                       "valid_cases":len(rows), "refused_cases":len(refused),
                       "planning_roots_by_domain":dict(sorted(root_domains.items())),
                       "required_items_by_domain":dict(sorted(domain_hits.items())),
+                      "framework_compatibility":framework_matrix, "selected_source_replay":source_replay,
                       "plans":rows,"refusals":refused,"alternate_ready_order":reversed_branches}, indent=2,ensure_ascii=False))
 
 

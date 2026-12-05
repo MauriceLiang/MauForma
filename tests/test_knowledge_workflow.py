@@ -91,10 +91,23 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         while batch := next_step(p,state,self.graph)["resources"]["read_now"]:
             row = batch[0]
             if row["id"] == guide:
+                from sections import excerpt_page
+                from workflow import receipt_context, remaining_reading
                 section = row["required_sections"][0]["id"]
                 with self.assertRaises(ValueError):
                     mark_read(p,state,self.graph,[guide],sections=["s-choice-and-navigation"])
-                state = mark_read(p,state,self.graph,[guide],sections=[section])
+                with self.assertRaisesRegex(ValueError, "Context-bound"):
+                    mark_read(p, state, self.graph, [guide], sections=[section], require_bound=True)
+                body = remaining_reading(p, state, self.graph, guide, "implement", section=section)
+                receipt = excerpt_page(body, max(4, len(body.encode("utf-8"))))["receipt"]
+                with self.assertRaisesRegex(ValueError, "Context-bound"):
+                    mark_read(p, state, self.graph, [guide], sections=[section], receipts=[receipt], require_bound=True)
+                receipt["context"] = receipt_context(p, "implement", guide, "s-choice-and-navigation")
+                with self.assertRaisesRegex(ValueError, "different reading context"):
+                    mark_read(p, state, self.graph, [guide], sections=[section], receipts=[receipt], require_bound=True)
+                receipt["context"] = receipt_context(p, "implement", guide, section)
+                state = mark_read(p, state, self.graph, [guide], sections=[section], receipts=[receipt], require_bound=True)
+                self.assertTrue(state["page_reads"][-1]["context_bound"])
                 read.append(section)
             else:
                 if row["id"] == source:
@@ -177,6 +190,22 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         self.assertIn("rule.components", choice["knowledge"])
         self.assertNotIn("required_sections", batch["guide.component-library-first-gate"])
         self.assertIn("required_sections", batch["guide.layout-archetype-selection"])
+
+    def test_partial_planning_keeps_navigation_state_and_restores_full_strategy_for_a_confirmed_change(self):
+        guide = "guide.navigation-architecture"
+        def reading(plan):
+            phase = next(step for step in plan["steps"] if step["id"] == "interaction-design")
+            return phase["reading_sections"][guide]
+
+        baseline = self.plan(signals=["layout"])
+        confirmed = self.plan(signals=["layout", "navigation", "workspace"])
+        preserve_state = "s-3-cross-screen-conservation-of-identity-and-state"
+        compare_ia = "s-2-real-ia-choices-not-three-skins-of-one-component"
+        self.assertIn(preserve_state, reading(baseline))
+        self.assertNotIn(compare_ia, reading(baseline))
+        self.assertIn(compare_ia, reading(confirmed))
+        phase = next(step for step in confirmed["steps"] if step["id"] == "interaction-design")
+        self.assertNotIn("guide.product-experience-integration", phase["reading_sections"])
 
     def test_design_step_excerpts_do_not_satisfy_whole_guide_later(self):
         from workflow import step_resources
@@ -411,6 +440,13 @@ class KnowledgeWorkflowTests(unittest.TestCase):
             self.assertEqual(reported[deferred]["status"], "pending")
             self.assertEqual(reported[guide]["status"], "needs-recheck" if expected else "full-reviewed")
             self.assertEqual(guide in stderr.getvalue(), bool(expected))
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with (patch("mauforma.compile_graph", return_value=graph),
+              patch.object(sys, "argv", ["mauforma.py", "audit-knowledge", "--require-full-review"]),
+              redirect_stdout(stdout), redirect_stderr(stderr)):
+            self.assertEqual(main(), 1)
+        self.assertIn("Current whole-guide review required", stderr.getvalue())
+        self.assertEqual(json.loads(stdout.getvalue())["governance"]["guide_review"][deferred]["status"], "pending")
 
     def test_studies_and_implementations_are_optional(self):
         p=self.plan(signals=["optics"],permissions=["optics"],selected=["capability.optics"])

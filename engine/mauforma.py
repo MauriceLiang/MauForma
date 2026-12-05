@@ -38,6 +38,8 @@ def main():
     knowledge_audit = sub.add_parser("audit-knowledge")
     knowledge_audit.add_argument("--fail-on-stale-review", action="store_true",
                                  help="return an error when reviewed guide text has changed")
+    knowledge_audit.add_argument("--require-full-review", action="store_true",
+                                 help="require a current whole-guide review for every guide")
     build=sub.add_parser("build-index");build.add_argument("out",type=Path)
     sub.add_parser("validate")
     n=sub.add_parser("node");n.add_argument("id")
@@ -64,9 +66,12 @@ def main():
             s.add_argument("ids",nargs="+")
             s.add_argument("--section",action="append",default=[],help="record an inspected required section of a single guide")
             s.add_argument("--pages", type=Path, help="JSON array of ordered receipts for one section or whole guide")
+            s.add_argument("--require-bound-receipts", action="store_true",
+                           help="require page receipts from this plan, graph, step and reading scope")
             s.add_argument("--source", action="append", default=[], help="record an inspected accompanying source path")
         if cmd=="remaining":
-            s.add_argument("id", help="offered whole guide whose unread text should be returned")
+            s.add_argument("id", help="guide offered in the current reading batch")
+            s.add_argument("--section", help="read one currently required section instead of the remaining whole guide")
             add_paging(s)
         if cmd in {"next","read","remaining"}:s.add_argument("--step",dest="ready_step")
         if cmd=="next":
@@ -127,19 +132,26 @@ def main():
                 elif a.cmd=="rewind":result=rewind(plan,state,a.step)
                 elif a.cmd=="replan":result=replan(plan,state,read(a.task),graph)
                 elif a.cmd=="remaining":
-                    body = remaining_reading(plan,state,graph,a.id,a.ready_step)
+                    body = remaining_reading(plan,state,graph,a.id,a.ready_step,section=a.section)
                     step = next_step(plan,state,graph,a.ready_step)["step"]["id"]
-                    return print_reading(body,a,receipt_context(plan,step,a.id))
+                    return print_reading(body,a,receipt_context(plan,step,a.id,a.section))
                 else:
                     receipts = read(a.pages) if a.pages else None
                     if a.pages and not isinstance(receipts, list):
                         raise ValueError("--pages expects a JSON array of page receipts")
-                    result=mark_read(plan,state,graph,a.ids,a.ready_step,a.section,receipts=receipts,sources=a.source)
+                    result=mark_read(plan,state,graph,a.ids,a.ready_step,a.section,receipts=receipts,
+                                     require_bound=a.require_bound_receipts,sources=a.source)
         print(json.dumps(result,ensure_ascii=False,indent=2))
-        if a.cmd == "audit-knowledge" and a.fail_on_stale_review:
-            outdated = [key for key, row in result["governance"]["guide_review"].items()
-                        if row["status"] == "needs-recheck"]
-            if outdated:
+        if a.cmd == "audit-knowledge":
+            reviews = result["governance"]["guide_review"]
+            if a.require_full_review:
+                incomplete = [key for key, row in reviews.items() if row["status"] != "full-reviewed"]
+                if incomplete:
+                    print(f"Current whole-guide review required for {len(incomplete)} guides; see the JSON audit.",
+                          file=sys.stderr)
+                    return 1
+            if a.fail_on_stale_review and (outdated := [key for key, row in reviews.items()
+                                                      if row["status"] == "needs-recheck"]):
                 print("Review changed guide text for: " + ", ".join(outdated), file=sys.stderr)
                 return 1
         return 0

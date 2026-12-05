@@ -198,15 +198,15 @@
     },
     {
       "id": "control-ownership",
-      "decision": "keep",
+      "decision": "revise",
       "owner": "guide.component-library-first-gate",
-      "reason": "The library gate governs dependency authority and primitive selection. Shared wrappers own product APIs and tokens. The consistency gate covers migration of same-role controls and checks the opened popup on the actual route.",
+      "reason": "Library First governs dependency authority and primitive selection. Review-only work records ownership and findings. Authorized edits with fixed dependencies may keep or choose eligible native controls. The consistency guide covers migration and actual opened states.",
       "preserved_exception": "Native controls remain available for simple fields or restricted dependencies. A specialist primitive can share the established token layer.",
       "sources": [
         {
           "guide": "guide.component-library-first-gate",
           "section": "s-authority-and-exception-boundaries-b04-en-zh-equivalent",
-          "fingerprint": "4409f646ff266e412e5d98293eac7241a62614c15a77982f158dc07da72c2ae1"
+          "fingerprint": "83fcf666ec5ae85a2eaaebd53d4a33bf52dfb0ef0c248f268c4fd6c119489c88"
         },
         {
           "guide": "guide.component-first",
@@ -313,15 +313,15 @@
     },
     {
       "id": "inherited-spacing-defects",
-      "decision": "keep",
+      "decision": "merge",
       "owner": "guide.proactive-visual-defect-discovery-gate",
-      "reason": "The discovery gate inspects accidental contact on the current page. The regression gate compares the same region across changes once its role and baseline have been assessed.",
+      "reason": "The discovery gate retains baseline-free diagnosis, while the matched before/after contract and specialist guides own layout invariants and evidence. The reviewed table routes the inherited cases without re-stating these rules.",
       "preserved_exception": "Connected surfaces can deliberately touch. A baseline with accidental contact still needs diagnosis.",
       "sources": [
         {
           "guide": "guide.proactive-visual-defect-discovery-gate",
           "section": "s-gate-d2-discover-inherited-failures-and-protect-good-existing-behavior",
-          "fingerprint": "e10dde64e19c7ef1d13a137d801b1ea131377915fcc0c97e4b846061003e2afc"
+          "fingerprint": "ce69e0d3e0178f342c506949f5a5cf67785cf0e33cb6fdf83a23d5d68cbfbf07"
         },
         {
           "guide": "guide.spacing-regression-protection-gate",
@@ -460,7 +460,7 @@
         {
           "guide": "guide.component-library-first-gate",
           "section": "s-authority-and-exception-boundaries-b04-en-zh-equivalent",
-          "fingerprint": "4409f646ff266e412e5d98293eac7241a62614c15a77982f158dc07da72c2ae1"
+          "fingerprint": "83fcf666ec5ae85a2eaaebd53d4a33bf52dfb0ef0c248f268c4fd6c119489c88"
         },
         {
           "guide": "guide.framework-vue-nuxt",
@@ -572,6 +572,25 @@
           "guide": "guide.frontend-architecture-and-gates",
           "section": "s-color-choice-gate-approval-is-not-an-agent-aesthetic-default",
           "fingerprint": "c92be181b0e6e4412ee5177c591f496242b7e32193ae9e1791bd81942639269e"
+        }
+      ]
+    },
+    {
+      "id": "navigation-workspace-scope",
+      "decision": "revise",
+      "owner": "guide.product-experience-routing-gate",
+      "reason": "Product routing controls when to propose a different information architecture. Page scope and user approval govern implementation of any discovered structural change.",
+      "preserved_exception": "Report a structural finding during a read-only or local repair without rewriting navigation. The component and framework choices are implementation decisions within the same scope.",
+      "sources": [
+        {
+          "guide": "guide.product-experience-routing-gate",
+          "section": "s-px0-scope-evidence-and-decision-precedence",
+          "fingerprint": "e1cd8f335b54d92b4e21def4ef8de3dfc3d06e2a1cdafa158cace2f0fa21f60b"
+        },
+        {
+          "guide": "guide.web-scope-and-app-types",
+          "section": "s-framework-and-shell-boundaries",
+          "fingerprint": "7d92568ec187ce294586aa3e8b6a2dcfe9ce97d11ef1490dffb4cf71c62b42b8"
         }
       ]
     }
@@ -770,6 +789,97 @@
         "guide.animation-integration-lifecycle"
       ],
       "fingerprint": "26db35da75367c70f53d085aaebdbef15e49035c16bd25a3a1c174af6d44a0b1"
+    },
+    {
+      "guide": "guide.product-experience-routing-gate",
+      "scope": "Scope, product and task classification, layout candidates, recovery and acceptance",
+      "findings": "Keep the product category and page mode as independent axes. Structural findings can inform a scoped report without authorizing a redesign. Keep the actual page task and save/submit unit authoritative.",
+      "peers": [
+        "guide.web-scope-and-app-types",
+        "guide.settings-form-layout-gate"
+      ],
+      "fingerprint": "7948136203897d01cc9ac084f2a2581488cd427e30bdea4e20eea69279eac983"
+    },
+    {
+      "guide": "guide.web-scope-and-app-types",
+      "scope": "Product-type guidance and browser, WebView and native boundaries",
+      "findings": "Keep the task and density examples specific to product types. Route shared implementation scope to the framework matrix. Apply Web guidance to the DOM inside desktop shells and use native conventions for platform chrome.",
+      "peers": [
+        "guide.framework-support-matrix",
+        "guide.product-experience-routing-gate"
+      ],
+      "fingerprint": "2bd5592c2a22243347c656c9532df5c28deb97dda4599cab297db088b0240274"
+    },
+    {
+      "guide": "guide.framework-support-matrix",
+      "scope": "Browser framework scope, compatibility, dependency selection and existing stack choices",
+      "findings": "Keep platform and runtime ownership here. Redirect control selection to the gate that owns native exceptions and dependency authority. Preserve configured stack and verify package APIs at the installed version.",
+      "peers": [
+        "guide.web-scope-and-app-types",
+        "guide.component-library-first-gate"
+      ],
+      "fingerprint": "93b42fe72270f4c1794efa67e71721f3dbc7fbcd2974790cdc3018c311aa23db"
+    },
+    {
+      "guide": "guide.component-library-first-gate",
+      "scope": "Control and dependency authority, inventory, native exceptions, shared semantics and first delivery",
+      "findings": "Review-only mentions belong to inventory and findings. Restricted dependency changes during implementation may still use mature installed or eligible native controls. Keep actual integration, keyboard and opened-state verification.",
+      "peers": [
+        "guide.framework-support-matrix",
+        "guide.component-consistency-and-selection-gate"
+      ],
+      "fingerprint": "2b26d3a4d1923f01a702c76414be70466e7149dc8f3d40d7599f119c6661eaf3"
+    },
+    {
+      "guide": "guide.component-consistency-and-selection-gate",
+      "scope": "Ownership map, same-role migration, native popup evidence, composition and actual rendered behavior",
+      "findings": "Use real matching control states and inspect overlays in their actual root. Keep native popup limitations, component API ownership and supported-platform evidence independent of whether an automated scanner reports candidates.",
+      "peers": [
+        "guide.component-library-first-gate",
+        "guide.glisse-component-reference"
+      ],
+      "fingerprint": "7fd7925063a4be3a5ff89a61fc45b0d5a66237d872f832752a11ad745f75d837"
+    },
+    {
+      "guide": "guide.motion-consent-experience-gate",
+      "scope": "Motion choice precedence, plain-language options, lifecycle, state preservation and verification",
+      "findings": "Retain the existing approved motion within its scope. Ask about unresolved or expanded effects. Preserve application fallbacks even when motion initialization fails and independent reduced-motion cancellation.",
+      "peers": [
+        "guide.motion-governance",
+        "guide.design-discovery-interview"
+      ],
+      "fingerprint": "543f1ba36328ee00c17af4c398bc2f4185ac119086a7c54863ef7563189a5111"
+    },
+    {
+      "guide": "guide.glisse-component-reference",
+      "scope": "Pinned React component API, lifecycle, controlled state, sheet, scroll and theming",
+      "findings": "Verify selected props and versions from the pinned exports, keep native select behavior, and provide a usable name and focus destination for sheet dismissal. Preserve full toolbar depth and overlay theme inheritance.",
+      "peers": [
+        "guide.component-consistency-and-selection-gate",
+        "guide.liquid-glass-optics"
+      ],
+      "fingerprint": "0e7586a1b30305cde9a1a47ccab21816ef4229ad132dc33842b1313f649da575"
+    },
+    {
+      "guide": "guide.liquid-glass-optics",
+      "scope": "Authorization, sampled and live renderers, material fallback, performance and evidence",
+      "findings": "Keep the ordinary surface for unreadable or missing media. Require an on/off pixel comparison in each claimed optical environment and record WebKit screening independently from actual Safari. Preserve existing component semantics.",
+      "peers": [
+        "guide.glisse-component-reference",
+        "guide.visual-qa"
+      ],
+      "fingerprint": "a92c78f12f33a2b30dca78ebcddc455d1854e96288937c61a6bb04d756454f3b"
+    },
+    {
+      "guide": "guide.proactive-visual-defect-discovery-gate",
+      "scope": "Baseline-free discovery, scope triggers, inspection checklist, spacing evidence, fix-and-recapture and privacy",
+      "findings": "Consolidated repeated specialist instructions and kept the inspection order and all major failure classes. Baseline-free diagnosis stays distinct from protecting valid layout. Local repairs preserve connected-surface exceptions and unobserved states stay incomplete.",
+      "peers": [
+        "guide.spacing-regression-protection-gate",
+        "guide.component-consistency-and-selection-gate",
+        "guide.product-experience-routing-gate"
+      ],
+      "fingerprint": "6758e94f91b7aad8a6cc5ad456b9b33c23329a73e2bde26c207fc7731d913b82"
     }
   ]
 }

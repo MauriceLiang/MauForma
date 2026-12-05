@@ -44,7 +44,7 @@ A project normally has one **primary styled component language**, but multiple s
 
 ## Gate C3 — Real UI verification and truthful reporting
 
-Before declaring a mixed-control design fixed, compare same-function controls at the same viewport/data/state on actual routes. Verify **closed + expanded** state, selected/hover/focus/disabled/error, keyboard and pointer, overlay stacking/scroll, localization, zoom and dark/light modes supported by the app. Native OS popups may require actual interactive device-level inspection beyond DOM screenshots; if inaccessible, report NOT TESTED.
+Before declaring a mixed-control design fixed, compare same-function controls at matching viewport, data and state on actual routes. Exercise **closed and expanded** states, selected, hover, focus, disabled and error feedback, keyboard and pointer, overlay stacking and scroll, localization, zoom and supported color schemes. Verify native option menus on the target browser and OS. When using an overlay portal, inspect the popup in its actual root, including the inherited theme, final position and restored focus. Record states you could not inspect as NOT TESTED.
 
 Final compact evidence: product mode/constraints → existing sources and inconsistency → chosen strategy and rejected options → affected controls/files → real-page outcomes → exceptions and untested limitations.
 

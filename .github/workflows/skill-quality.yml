@@ -140,7 +140,7 @@ jobs:
               --cases "verification/evaluation/$suite.json" \
               > "$RUNNER_TEMP/retrieval/$suite.json" || failed=1
           done
-          python3 verification/evaluation/benchmark_retrieval.py --min-guide-hits-at-3 50 \
+          python3 verification/evaluation/benchmark_retrieval.py --strict \
             --cases verification/evaluation/retrieval-expanded.json \
             > "$RUNNER_TEMP/retrieval/retrieval-expanded.json" || failed=1
           exit "$failed"

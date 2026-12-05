@@ -70,7 +70,7 @@ Shaders cannot automatically read arbitrary pixels behind arbitrary DOM componen
 | backdrop-filter:url(#svgFilter) background-refraction pipeline | **Not universally guaranteed**; WebKit/Firefox compatibility risks | Experimental progressive enhancement **only after actual target-browser pixel tests** |
 | WebGL shader | Controlled sampled background, GPU budget and lifecycle needed | Optional higher-fidelity route with static fallback |
 
-Do not hide a fallback merely because @supports claims a property exists. **Actual pixel comparison:** screenshot stripe/text background with refraction off and on and confirm meaningful displacement. Test Chromium, Safari/WebKit and Firefox separately **or explicitly mark untested browsers NOT TESTED**.
+Keep the readable surface until the actual optical path is available. Compare the same stripe or text backdrop, control state and viewport with refraction off and on to confirm meaningful displacement. Test each declared browser, including Chromium, Safari and Firefox where applicable, and record the exact version and tested path. Playwright WebKit can screen for differences. Verify real Safari separately when it is a target. If marked media is unreadable, unavailable or fails to load, check that the same control remains legible, focusable and operable on the ordinary surface.
 
 Official support and issues:
 - https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter
