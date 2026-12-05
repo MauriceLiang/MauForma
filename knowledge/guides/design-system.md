@@ -99,7 +99,7 @@ Do not auto-attach eyebrows, English subtitles, fake chapter numbers or slogans 
 
 ## K. v6.6 — User-approved, globally coordinated navigation palette
 
-Before new design or major recoloring, read existing branding and full-page palette. **User-specified HEX/brand decisions prevail**. If unresolved, after official reference research present 2–3 complete **Sidebar + Main + Topbar + Card + Data Chart** combinations for choice, rather than silently deciding. Sidebar may have distinct tokens but inherits from project MASTER, **not a separate unrelated brand system**. Record actual user choice, source and exact value; changing an approved color requires renewed consent.
+Before new design or major recoloring, read existing branding and the whole-page palette. Follow [Sidebar Color Discovery](sidebar-color-discovery.md) for confirmed, inherited, delegated and pending choices. Record the decision source and keep each user-specified HEX value exact. Define navigation tokens in the shared theme and preview their effects on the sidebar, main region, top bar, panels and charts.
 
 Rules: `knowledge/guides/sidebar-color-discovery.md`, `resources/schemas/sidebar-color-decision.schema.json`; preview: `laboratory/diagnostics/sidebar-color-preview.html`; numerical contrast: `verification/tools/validate_sidebar_color_decision.py`. Passing the calculator means the specified pairs have sufficient numerical contrast, **not** whole-page coordination or screenshot verification.
 

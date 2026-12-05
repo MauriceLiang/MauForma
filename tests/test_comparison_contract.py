@@ -39,6 +39,15 @@ class ComparisonTests(unittest.TestCase):
     def test_partial_data_requires_explicit_null(self):
         d=copy.deepcopy(self.example);d["series"][2]["points"][0].pop("missing_reason")
         self.expect(d,"missing value requires explicit reason")
+    def test_partial_series_preserves_missing_buckets(self):
+        d=copy.deepcopy(self.example);d["series"][2]["points"].pop()
+        self.expect(d,"partial series must list each shared bucket")
+    def test_observed_zero_is_distinct_from_missing(self):
+        d=copy.deepcopy(self.example)
+        d["series"][0]["points"][0]["value"]=0
+        self.assertEqual(validate_contract(d), [])
+        d["series"][0]["points"][0]["missing_reason"]="not-collected"
+        self.expect(d,"point marked missing must have a null value")
     def test_complete_status_cannot_hide_missing_point(self):
         d=copy.deepcopy(self.example);d["series"][2]["status"]="available"
         self.expect(d,"available requires complete")

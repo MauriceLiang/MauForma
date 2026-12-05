@@ -34,7 +34,7 @@ The production method is `knowledge/guides/design-first-production-workflow.md`.
 
 ## 4. Efficient on-demand reference routing
 
-Use `engine/mauforma.py` as the unified entry for search, plan, node, resource, search-sections, sections, excerpt, next, read, complete, rewind and replan. The graph activates confirmed rules, resources and evidence obligations. Read one primary guide plus at most two supporting guides per batch; mandatory checks are independent of the loading budget. Read only applicable sections and actual selected source. Never read all related nodes or install all suggested libraries. Follow typed prerequisites and selected capability links; related references are optional.
+Use `engine/mauforma.py` for search, planning and execution. Read one primary guide plus at most two supporting guides per batch. Follow `next` for required sections and selected sources. Use `excerpt GUIDE SECTION --token-budget N` for paged reading and `remaining` when a full guide has partially read sections. Mark reading after the last page. Mandatory checks apply independently of the loading budget. Follow typed prerequisites and selected capability links. Related references are optional.
 
 If Python is unavailable, apply the same workflow manually using `core/WORKFLOW.md`, `knowledge/guides/reference-routing.md` and the domain maps in maps/README.md. The generated legacy catalog is a compatibility view, not a separate execution policy. For detailed interpretation use `knowledge/guides/execution-handbook.en.md`. Source acknowledgements are in ACKNOWLEDGMENTS.md; Chinese: README.zh-CN.md.
 

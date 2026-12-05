@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import random
+import signal
 import shutil
 import subprocess
 import sys
@@ -141,9 +142,21 @@ def run_trial(out,run_id):
     transcript=folder/"stdout.jsonl";stderr=folder/"stderr.log"
     try:
         with prompt.open("rb") as stdin,transcript.open("wb") as stdout,stderr.open("wb") as err:
-            result=subprocess.run(argv,cwd=worktree,stdin=stdin,stdout=stdout,stderr=err,env=env,timeout=manifest["timeout_seconds"],check=False)
-        code=result.returncode
-    except (OSError,subprocess.TimeoutExpired) as e:failure=type(e).__name__
+            with subprocess.Popen(argv, cwd=worktree, stdin=stdin, stdout=stdout, stderr=err,
+                                  env=env, start_new_session=os.name == "posix") as process:
+                try:
+                    code = process.wait(timeout=manifest["timeout_seconds"])
+                except (subprocess.TimeoutExpired, KeyboardInterrupt):
+                    # The adapter can launch its own CLI and tools. Stop the trial group before collecting its diff.
+                    try:
+                        if os.name == "posix":
+                            os.killpg(process.pid, signal.SIGKILL)
+                        else:
+                            process.kill()
+                    except ProcessLookupError:
+                        pass
+                    raise
+    except (OSError,subprocess.TimeoutExpired,KeyboardInterrupt) as e:failure=type(e).__name__
     row["elapsed_seconds"]=round(time.monotonic()-started,3)
     row["exit_code"]=code;row["execution_failure"]=failure
     row["transcript"]=str(transcript);row["transcript_sha256"]=sha(transcript) if transcript.is_file() else None
@@ -167,7 +180,8 @@ def main():
     args=p.parse_args()
     try:
         result=prepare(args.config,args.out) if args.command=="prepare" else run_trial(args.out,args.run_id)
-        print(json.dumps(result,ensure_ascii=False,indent=2));return 0
+        print(json.dumps(result,ensure_ascii=False,indent=2))
+        return int(result.get("state") == "EXECUTION_FAILED")
     except (ValueError,KeyError,OSError,subprocess.CalledProcessError) as e:
         print(str(e),file=sys.stderr);return 1
 if __name__=="__main__":raise SystemExit(main())

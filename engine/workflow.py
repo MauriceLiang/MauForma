@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 from graph import ROOT, compatible, read, retrieve, node_resources
-from sections import find_section
+from sections import find_section, section_text, unread_text
 
 def digest(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
@@ -127,6 +127,12 @@ def validate_catalogs(graph,root=ROOT):
         if not s.get("actions") or not s.get("completion"):raise ValueError("Step must explain execution and completion: "+key)
         if not s["produces"] or len(set(s["produces"]))!=len(s["produces"]):raise ValueError("Missing/duplicate outputs: "+key)
         if any("topic."+t not in graph["nodes"] for t in s["topics"]):raise ValueError("Unknown step topic: "+key)
+        primary = {g for topic in s["topics"] for g in graph["nodes"]["topic."+topic]["relations"]["primary"]}
+        for guide, ids in s.get("reading_sections", {}).items():
+            available = {h["id"] for h in graph["sections"].get(guide, [])}
+            if (guide not in primary or not isinstance(ids, list) or not ids
+                    or len(set(ids)) != len(ids) or set(ids) - available):
+                raise ValueError("Invalid step reading sections: " + key)
     for name,t in templates.items():
         seq=t["steps"]
         if not seq or len(seq)!=len(set(seq)) or set(seq)-steps.keys() or seq[0]!="investigate" or seq[-1]!="report" or "verify" not in seq:raise ValueError("Invalid workflow: "+name)
@@ -183,6 +189,12 @@ def make_plan(raw,graph,root=ROOT):
             raise ValueError("Cannot link separated specialist phases")
         ordered=order_specialists([seq[i] for i in positions],task["work_links"])
         for i,key in zip(positions,ordered):seq[i]=key
+    # Reuse the scheduled phases' reading contracts when a broad preliminary
+    # or integration step pulls in the same guides before or after those phases.
+    design_reading = {}
+    for key in seq:
+        for guide, sections in steps[key].get("reading_sections", {}).items():
+            design_reading.setdefault(guide, set()).update(sections)
     for i,key in enumerate(seq):
         step=steps[key]
         ids=[]
@@ -211,6 +223,11 @@ def make_plan(raw,graph,root=ROOT):
         plan.append({"id":key,"title":step["title"],"depends_on":deps,"produces":step["produces"],
                      "actions":step["actions"],"completion":step["completion"],"kind":step["kind"],"knowledge":list(dict.fromkeys(ids)),
                      "obligations":retrieval["verification"] if step["kind"]=="verification" else []})
+        sections = step.get("reading_sections")
+        if key in {"locate", "design"} and task["broad"]:
+            sections = {guide: sorted(ids) for guide, ids in design_reading.items()}
+        if sections:
+            plan[-1]["reading_sections"] = sections
     # Validate the actual generated dependency graph, not just template lists.
     available=set()
     for s in plan:
@@ -234,11 +251,13 @@ def initial_state(plan):
 
 
 def step_resources(plan, state, graph, step):
-    """Credit excerpts only for reviewed source-specific requirements in this step."""
+    """Credit only the excerpts declared for the current design step or selected source."""
     task = plan["task"]
     knowledge = step["knowledge"]
     loaded = state["loaded"]
     if step["id"] != "implement":
+        if step.get("reading_sections"):
+            return scoped_resources(graph, task, knowledge, state, step["reading_sections"])
         return node_resources(graph, task, knowledge, loaded)
 
     decisions = state["completed"].get("resources", {}).get("capability_resources", {})
@@ -261,9 +280,14 @@ def step_resources(plan, state, graph, step):
             else:
                 whole.add(guide)
 
-    credited = list(loaded)
+    return scoped_resources(graph, task, [*knowledge, *sorted(sources)], state,
+                            {guide: needed[guide] for guide in needed.keys() - whole})
+
+
+def scoped_resources(graph, task, knowledge, state, needed):
+    credited = list(state["loaded"])
     outstanding = {}
-    for guide in sorted(needed.keys() - whole):
+    for guide in sorted(needed):
         records = state.get("section_reads", {}).get(guide, {})
         remaining = [s for s in graph["sections"][guide] if s["id"] in needed[guide] and records.get(s["id"]) != s["fingerprint"]]
         if remaining:
@@ -271,7 +295,7 @@ def step_resources(plan, state, graph, step):
         else:
             credited.append(guide)
 
-    resources = node_resources(graph, task, [*knowledge, *sorted(sources)], credited)
+    resources = node_resources(graph, task, knowledge, credited)
     for row in resources["read_now"] + resources["pending"]:
         if row["id"] in outstanding:
             row["required_sections"] = outstanding[row["id"]]
@@ -294,12 +318,13 @@ def validate_state(plan,state,graph=None):
         if not isinstance(records, dict):
             raise ValueError("Invalid section read records")
         for guide, readings in records.items():
-            profile = graph["nodes"].get(guide, {}).get("reading_sections")
-            if not profile or not isinstance(readings, dict):
+            # A replan may remove a step. Its observations remain valid history;
+            # scoped_resources grants credit only against the current requirements.
+            current = {s["id"]: s["fingerprint"] for s in graph["sections"].get(guide, [])}
+            if not current or not isinstance(readings, dict):
                 raise ValueError("Invalid guide in section read records")
-            allowed = set(profile["always"]).union(*profile["by_source"].values())
             for key, fingerprint in readings.items():
-                if key not in allowed or find_section(graph, guide, key)["fingerprint"] != fingerprint:
+                if key not in current or current[key] != fingerprint:
                     raise ValueError("Stale or unknown section read record")
     for key,evidence in complete.items():
         s=steps[key]
@@ -394,7 +419,47 @@ def next_step(plan,state,graph,step_id=None):
         if len(complete)!=len(plan["steps"]):raise ValueError("No executable step; check dependencies")
         return {"status":"finished-recording","automatic_verification":False}
     delivery=delivery_status(plan,complete) if step["kind"]=="delivery" else "REPORTED"
-    return {"status":"ready","step":step,"ready_steps":[s["id"] for s in ready],"active_rules":plan["retrieval"]["rule_details"],"inputs":{k:complete[k]["outputs"] for k in step["depends_on"]},"resources":step_resources(plan,state,graph,step),"delivery_status":delivery,"automatic_verification":False}
+    resources = step_resources(plan, state, graph, step)
+    for item in resources["read_now"] + resources["pending"]:
+        records = state.get("section_reads", {}).get(item["id"], {})
+        if records and "required_sections" not in item:
+            reviewed = [section for section in graph["sections"][item["id"]] if section["id"] in records]
+            item["reviewed_sections"] = [{k: section[k] for k in ("id", "start", "end")} for section in reviewed]
+    return {"status":"ready","step":step,"ready_steps":[s["id"] for s in ready],"active_rules":plan["retrieval"]["rule_details"],"inputs":{k:complete[k]["outputs"] for k in step["depends_on"]},"resources":resources,"delivery_status":delivery,"automatic_verification":False}
+
+
+def remaining_reading(plan, state, graph, guide, step_id=None, root=ROOT):
+    resources = next_step(plan, state, graph, step_id).get("resources", {})
+    for row in resources.get("read_now", []):
+        if row["id"] == guide and row["type"] == "guide" and "required_sections" not in row:
+            return unread_text((root / row["path"]).read_text(encoding="utf-8"), row.get("reviewed_sections", []))
+    raise ValueError("Choose an offered whole guide. For required sections use excerpt.")
+
+
+def budget_reading(resources, text_budget, root=ROOT):
+    """Narrow the offered batch in order, keeping an oversized first item reachable."""
+    if text_budget < 4:
+        raise ValueError("Use a reading budget of at least four UTF-8 bytes")
+    batch = []
+    total = 0
+    for row in resources["read_now"]:
+        path = root / row["path"]
+        if sections := row.get("required_sections"):
+            lines = path.read_text(encoding="utf-8").splitlines()
+            cost = sum(len(section_text(lines, section).encode("utf-8")) for section in sections)
+        elif reviewed := row.get("reviewed_sections"):
+            cost = len(unread_text(path.read_text(encoding="utf-8"), reviewed).encode("utf-8"))
+        else:
+            cost = path.stat().st_size
+        if batch and total + cost > text_budget:
+            break
+        batch.append({**row, "text_bytes": cost})
+        total += cost
+        if total >= text_budget:
+            break
+    return {**resources, "read_now": batch,
+            "pending": resources["read_now"][len(batch):] + resources["pending"],
+            "reading_budget": {"text_bytes": total, "limit_bytes": text_budget, "oversize_item": total > text_budget}}
 
 def advance(plan,state,graph,step_id,evidence):
     item=next_step(plan,state,graph,step_id)

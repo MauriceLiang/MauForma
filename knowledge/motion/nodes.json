@@ -220,7 +220,14 @@
       "title": "motion consent experience gate",
       "path": "knowledge/guides/motion-consent-experience-gate.md",
       "maturity": "legacy-unreviewed",
-      "aliases": [],
+      "aliases": [
+        "reduced motion",
+        "disable decorative motion",
+        "reduced-motion preference",
+        "减少动态效果",
+        "减少动效",
+        "关闭装饰动效"
+      ],
       "relations": {},
       "role": "specialist-guide",
       "authority": "read-in-linked-context"
@@ -263,7 +270,16 @@
       "title": "motion rehearsal and evidence",
       "path": "knowledge/guides/motion-rehearsal-and-evidence.md",
       "maturity": "legacy-unreviewed",
-      "aliases": [],
+      "aliases": [
+        "mid-transition",
+        "interrupted transition",
+        "motion evidence",
+        "capture the transition",
+        "动效取证",
+        "中途打断",
+        "转场录像",
+        "动效帧"
+      ],
       "relations": {},
       "role": "specialist-guide",
       "authority": "read-in-linked-context"
@@ -395,7 +411,28 @@
       "title": "spatial motion continuity",
       "path": "knowledge/guides/spatial-motion-continuity.md",
       "maturity": "legacy-unreviewed",
-      "aliases": [],
+      "aliases": [
+        "return from detail",
+        "back to the filtered list",
+        "restore scroll and focus",
+        "history return",
+        "详情返回",
+        "回到筛选列表",
+        "共享元素",
+        "返回焦点",
+        "scroll position and focus",
+        "restore scroll position",
+        "focus after navigation",
+        "滚动位置恢复"
+      ],
+      "section_aliases": {
+        "s-3-implementation-and-lifecycle": [
+          "cross-document transition",
+          "cross-document transitions",
+          "跨文档转场",
+          "跨文档过渡"
+        ]
+      },
       "relations": {},
       "role": "specialist-guide",
       "authority": "read-in-linked-context"

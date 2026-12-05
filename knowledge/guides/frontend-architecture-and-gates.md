@@ -126,7 +126,7 @@ After composition, run semantic-copy-hygiene.md deletion/necessity reasoning. Us
 
 ## Color Choice Gate — approval is not an Agent aesthetic default
 
-Before recoloring, inventory confirmed colors and current Sidebar/Main system. When undecided, present **2–3 genuinely different whole-workspace palettes** for user selection or explicit delegated choice. Never infer that starting development confirms the Agent's favorite color. For an exact HEX, retain assigned role **exactly** and adjust surrounding contrast with explanation. Functional fixes and approved inherited colors do not require new questioning. See sidebar-color-discovery.md, design-system/sidebar-color-decision.json. Actual screenshots should compare Sidebar/Topbar/Main/Card/Chart together.
+Before recoloring, inventory confirmed colors and the shared theme. Use [Sidebar Color Discovery](sidebar-color-discovery.md) to resolve open choices and record their authority. Carry inherited and explicitly delegated choices into the theme, retaining fixed HEX values. Check the effect on contrast and coordination across the sidebar, top bar, main region, panels and charts in the working product.
 
 ## Navigation Architecture Gate — before composition/components
 

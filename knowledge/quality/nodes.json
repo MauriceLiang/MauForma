@@ -104,7 +104,14 @@
       "title": "visual overlap and legibility gate",
       "path": "knowledge/guides/visual-overlap-and-legibility-gate.md",
       "maturity": "legacy-unreviewed",
-      "aliases": [],
+      "aliases": [
+        "overlapping labels",
+        "text overlaps",
+        "字号放大",
+        "文字重叠",
+        "标签遮挡",
+        "互相遮挡"
+      ],
       "relations": {},
       "role": "specialist-guide",
       "authority": "read-in-linked-context"

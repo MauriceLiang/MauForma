@@ -58,7 +58,21 @@
       ],
       "completion": [
         "Resource decision identifies actual source paths, stack and alternatives."
-      ]
+      ],
+      "reading_sections": {
+        "guide.component-library-first-gate": [
+          "s-authority-and-exception-boundaries-b04-en-zh-equivalent",
+          "s-core-rule-reuse-mature-controls-instead-of-recreating-interaction-primitives",
+          "s-gate-0-inventory-and-selection-before-the-first-business-page",
+          "s-gate-a-build-necessary-shared-controls-before-multiplying-business-pages",
+          "s-gate-b-unified-theme-and-component-ownership",
+          "s-gate-c-first-delivery-acceptance-before-the-user-reports-defects"
+        ],
+        "guide.framework-support-matrix": [
+          "s-web-implementation-scope",
+          "s-decision-conditions"
+        ]
+      }
     },
     "implement": {
       "title": "Implement actual authorized change",
@@ -123,7 +137,15 @@
       ],
       "completion": [
         "Motion plan describes actual state ownership and measurable continuity."
-      ]
+      ],
+      "reading_sections": {
+        "guide.spatial-motion-continuity": [
+          "s-1-discover-relationships-before-choosing-effects",
+          "s-2-positive-vocabulary",
+          "s-3-implementation-and-lifecycle",
+          "s-5-evidence-and-acceptance"
+        ]
+      }
     },
     "optics-design": {
       "title": "Choose material roles, readable media and fallback",
@@ -257,7 +279,16 @@
       ],
       "completion": [
         "Composition uses actual content and explains the chosen alternative."
-      ]
+      ],
+      "reading_sections": {
+        "guide.layout-archetype-selection": [
+          "s-1-choose-the-task-before-the-container",
+          "s-content-driven-composition-a-buildable-counterfactual",
+          "s-2-card-decision-content-independence-is-necessary-but-not-sufficient",
+          "s-3-prioritize-and-disclose",
+          "s-5-make-and-verify-the-layout-decision"
+        ]
+      }
     },
     "interaction-design": {
       "title": "Design task paths, state and recovery",
@@ -275,7 +306,14 @@
       ],
       "completion": [
         "Interaction plan covers actual operation and supported devices."
-      ]
+      ],
+      "reading_sections": {
+        "guide.interaction-archetype-selection": [
+          "s-1-identify-the-real-task-and-its-cost",
+          "s-2-choose-interaction-patterns-by-context",
+          "s-3-responsive-interaction-not-only-reflow"
+        ]
+      }
     },
     "art-direction": {
       "title": "Choose product-specific hierarchy, typography, palette and material",
@@ -293,7 +331,16 @@
       ],
       "completion": [
         "Art direction is coherent with product, content and user authority."
-      ]
+      ],
+      "reading_sections": {
+        "guide.contextual-visual-language": [
+          "s-1-three-levels-of-constraints",
+          "s-2-shape-system-not-one-radius",
+          "s-3-color-and-gradient-as-positive-tools",
+          "s-4-material-selection",
+          "s-5-auxiliary-visual-elements-and-typography"
+        ]
+      }
     },
     "navigation-design": {
       "title": "Navigation architecture",

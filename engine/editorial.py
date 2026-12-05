@@ -5,7 +5,7 @@ def review_inventory(graph, data, owners):
     """Expose the full review queue and preserve the exact scope of each decision."""
     rows = {
         key: {"path": node["path"], "domain": node["domain"], "families": [], "rules": [],
-              "decisions": [], "changed_sections": [], "status": "pending"}
+              "decisions": [], "changed_sections": [], "reviewed_sections": [], "status": "pending"}
         for key, node in sorted(graph["nodes"].items()) if node["type"] == "guide"
     }
     for rule, record in owners.items():
@@ -32,8 +32,9 @@ def review_inventory(graph, data, owners):
             row = rows[guide]
             if key not in row["decisions"]:
                 row["decisions"].append(key)
-            if current is None or current["fingerprint"] != source["fingerprint"]:
-                row["changed_sections"].append(source["section"])
+            field = "reviewed_sections" if current and current["fingerprint"] == source["fingerprint"] else "changed_sections"
+            if source["section"] not in row[field]:
+                row[field].append(source["section"])
             row["status"] = "needs-recheck" if row["changed_sections"] else "sections-reviewed"
     return rows
 

@@ -36,7 +36,7 @@ Establish `decision_question` (what user wants to learn), `entities`, `metrics`,
 
 ## Gate C1 — Optional multi-object comparison structure
 
-1. **Page header:** Direct “Compare Projects” + one actual decision goal line, such as “Compare commit and collaboration trends over the same time interval,” never generic slogan.
+1. **Page header:** Use a clear heading when the page needs one. Place any distinct time window, coverage or decision context beside the filters or result it describes. Apply the [heading and copy tests](semantic-copy-hygiene.md) before adding a goal line.
 2. **Selected object strip:** 2–4 removable/replacable repository chips in the main content, stable order/colors matching the legend. With 7+ entities use search/Popover/Drawer instead of dedicating one-third of page to permanent selector.
 3. **Compact differences:** Choose one primary comparative target and show only 2–3 **genuinely comparable** deltas. If insufficient sample, say “Not comparable/No data”—never fabricate leaders.
 4. **One main trend:** Shared X-axis window, aggregation and unit. Every selected object has a real series **or an explicit coverage/no-data state in legend**. For three selected and only one available series, identify the other two as missing, hidden or failed rather than implying all appeared.
@@ -47,11 +47,11 @@ Establish `decision_question` (what user wants to learn), `entities`, `metrics`,
 
 ## Gate C2 — Data contract: truth outranks three colored lines
 
-Record in `laboratory/examples/comparison-contract-demo.json`:
+Record the contract in the target workspace. Use [the example fixture](../../laboratory/examples/comparison-contract-demo.json) as a template.
 
 - `selected_entity_ids` must correspond **one-to-one** with `series[].entity_id`; if observations are absent, explicitly mark `no_data`. **Do not synthesize a nonexistent line just to populate legend.**
-- Every `series[].points[].bucket` belongs to common `time_buckets` with consistent unit/granularity/window. Missing buckets use `null` and `missing_reason`, not filled zeros.
-- Check each entity's coverage window; uncovered intervals cannot be zero or masquerade as complete.
+- List each shared `time_buckets` entry for available and partial series. Use `null` and a reason for each missing observation. An entirely unavailable entity can use an empty point list with `no_data` and a visible coverage explanation.
+- Keep numeric zero for measurements that observed zero events. Carry missingness through chart gaps, tooltip text, table cells and exports.
 - Each discrete metric gives `unit`, `direction`, `sample_size`, `coverage_status`. Deltas, ranks or percentages only when definitions are actually comparable.
 - A screenshot with three selected objects and one visible line is not proof a multi-object comparison has been completed.
 

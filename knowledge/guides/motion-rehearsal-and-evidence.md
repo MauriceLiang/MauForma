@@ -59,7 +59,7 @@ The repository provides a newly authored **Motion Continuity Lab** at laboratory
 ~~~bash
 python3 -m http.server 8000
 node verification/tools/motion_rehearsal.mjs \
-  --url http://127.0.0.1:8000/assets/motion-continuity-lab.html \
+  --url http://127.0.0.1:8000/laboratory/diagnostics/motion-continuity-lab.html \
   --scenario laboratory/diagnostics/motion-continuity-lab.scenario.json \
   --out ./artifacts/motion-lab
 ~~~

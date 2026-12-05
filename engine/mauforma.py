@@ -7,9 +7,24 @@ from pathlib import Path
 from graph import compile_graph, read, retrieve, find_resources, lookup_knowledge, ROOT
 from indexing import bundle, audit, render_map
 from section_search import search_sections
-from sections import find_section, section_text
+from sections import excerpt_page, find_section, section_text
 from editorial import governance
-from workflow import task_search, replan, make_plan, initial_state, next_step, advance, rewind, mark_read, validate_catalogs, workflow_revision
+from workflow import budget_reading, remaining_reading, task_search, replan, make_plan, initial_state, next_step, advance, rewind, mark_read, validate_catalogs, workflow_revision
+
+
+def add_paging(parser):
+    parser.add_argument("--token-budget", type=int, help="cap text per page using one UTF-8 byte per budget unit")
+    parser.add_argument("--cursor", help="resume a budgeted reading from its returned next_cursor")
+
+
+def print_reading(body, args):
+    if args.token_budget is None:
+        if args.cursor is not None:
+            raise ValueError("--cursor requires --token-budget")
+        print(body, end="")
+    else:
+        print(json.dumps(excerpt_page(body, args.token_budget, args.cursor), ensure_ascii=False, indent=2))
+    return 0
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -26,18 +41,24 @@ def main():
     sec=sub.add_parser("sections");sec.add_argument("id")
     excerpt=sub.add_parser("excerpt");excerpt.add_argument("id");excerpt.add_argument("section")
     excerpt.add_argument("--direct", action="store_true", help="show the section's own text without subheadings")
+    add_paging(excerpt)
     for cmd in ("search","plan"):
         pl=sub.add_parser(cmd);pl.add_argument("task",type=Path)
     st=sub.add_parser("init");st.add_argument("plan",type=Path)
     rp=sub.add_parser("replan");rp.add_argument("plan",type=Path);rp.add_argument("state",type=Path);rp.add_argument("task",type=Path)
-    for cmd in ("next","complete","rewind","read"):
+    for cmd in ("next","complete","rewind","read","remaining"):
         s=sub.add_parser(cmd);s.add_argument("plan",type=Path);s.add_argument("state",type=Path)
         if cmd in {"complete","rewind"}:s.add_argument("step")
         if cmd=="complete":s.add_argument("evidence",type=Path)
         if cmd=="read":
             s.add_argument("ids",nargs="+")
             s.add_argument("--section",action="append",default=[],help="record an inspected required section of a single guide")
-        if cmd in {"next","read"}:s.add_argument("--step",dest="ready_step")
+        if cmd=="remaining":
+            s.add_argument("id", help="offered whole guide whose unread text should be returned")
+            add_paging(s)
+        if cmd in {"next","read","remaining"}:s.add_argument("--step",dest="ready_step")
+        if cmd=="next":
+            s.add_argument("--reading-budget", type=int, help="offer a reading batch sized in UTF-8 bytes")
     a=p.parse_args()
     try:
         graph=compile_graph(check_compatibility=a.cmd!="legacy-index")
@@ -61,8 +82,7 @@ def main():
         elif a.cmd=="excerpt":
             h=find_section(graph,a.id,a.section)
             lines=(ROOT/graph["nodes"][a.id]["path"]).read_text(encoding="utf-8").splitlines()
-            print(section_text(lines,h,direct=a.direct),end="")
-            return 0
+            return print_reading(section_text(lines,h,direct=a.direct),a)
         elif a.cmd=="map":
             print(render_map(graph,a.domain),end="")
             return 0
@@ -78,10 +98,14 @@ def main():
             if a.cmd=="init":result=initial_state(plan)
             else:
                 state=read(a.state)
-                if a.cmd=="next":result=next_step(plan,state,graph,a.ready_step)
+                if a.cmd=="next":
+                    result=next_step(plan,state,graph,a.ready_step)
+                    if a.reading_budget is not None and "resources" in result:
+                        result["resources"] = budget_reading(result["resources"], a.reading_budget)
                 elif a.cmd=="complete":result=advance(plan,state,graph,a.step,read(a.evidence))
                 elif a.cmd=="rewind":result=rewind(plan,state,a.step)
                 elif a.cmd=="replan":result=replan(plan,state,read(a.task),graph)
+                elif a.cmd=="remaining":return print_reading(remaining_reading(plan,state,graph,a.id,a.ready_step),a)
                 else:result=mark_read(plan,state,graph,a.ids,a.ready_step,a.section)
         print(json.dumps(result,ensure_ascii=False,indent=2))
         return 0

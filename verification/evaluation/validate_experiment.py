@@ -24,6 +24,9 @@ def validate(report):
     if report.get("current_skill_revision")==report.get("previous_skill_revision"):errors.append("Distinct skill revisions required")
     runs=report.get("runs",[])
     if not isinstance(runs,list) or any(not isinstance(r,dict) for r in runs):return errors+["Invalid runs"]
+    checks = report.get("workflow_checks", [])
+    if not isinstance(checks, list) or not all(nonempty(key) for key in checks) or len(set(checks)) != len(checks):
+        return errors + ["Invalid shared workflow checklist"]
     counts=Counter(r.get("arm") for r in runs)
     if set(counts)!=ARMS or len(set(counts.values()))!=1 or min(counts.values(),default=0)<2:errors.append("Balanced three-arm experiment requires at least two runs per arm")
     for k in ("id","session","worktree"):
@@ -32,6 +35,14 @@ def validate(report):
     devices=[]
     for r in runs:
         label=str(r.get("id"))
+        if checks or "workflow_observations" in r:
+            observations = r.get("workflow_observations")
+            if (not checks or not isinstance(observations, dict) or set(observations) != set(checks)
+                    or any(value not in ("met", "missed", "unobserved") for value in observations.values())):
+                errors.append(label + ": score every shared workflow check")
+        rework = r.get("rework_cycles", "UNAVAILABLE")
+        if rework != "UNAVAILABLE" and (type(rework) is not int or rework < 0):
+            errors.append(label + ": invalid rework cycle count")
         for k in shared:
             if not nonempty(r.get(k)) or r[k]!=report.get(k):errors.append(label+": unmatched "+k)
         expected={"no-skill":"none","previous-skill":report.get("previous_skill_revision"),"current-skill":report.get("current_skill_revision")}.get(r.get("arm"))

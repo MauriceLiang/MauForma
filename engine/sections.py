@@ -9,6 +9,45 @@ def section_text(lines, section, direct=False):
     return "\n".join(lines[section["start"] - 1:end]) + "\n"
 
 
+def unread_text(text, reviewed):
+    """Return unread spans in order, including any text before the first heading."""
+    lines = text.splitlines(keepends=True)
+    parts = []
+    offset = 0
+    for section in sorted(reviewed, key=lambda row: row["start"]):
+        start = section["start"] - 1
+        if start > offset:
+            parts.extend(lines[offset:start])
+        offset = max(offset, section["end"])
+    parts.extend(lines[offset:])
+    return "".join(parts)
+
+
+def excerpt_page(text, token_budget, cursor=None):
+    """Limit excerpt text using the UTF-8 byte upper bound for byte-level BPE."""
+    if token_budget < 4:
+        raise ValueError("Use a text budget of at least four to fit one UTF-8 character")
+    data = text.encode("utf-8")
+    fingerprint = hashlib.sha256(data).hexdigest()
+    start = 0
+    if cursor is not None:
+        digest, _, offset = cursor.partition(":")
+        if digest != fingerprint or not offset.isascii() or not offset.isdecimal():
+            raise ValueError("Invalid cursor or excerpt changed")
+        start = int(offset)
+        if start >= len(data) or data[start] & 0xc0 == 0x80:
+            raise ValueError("Cursor is outside the excerpt or splits a UTF-8 character")
+    end = min(start + token_budget, len(data))
+    if end < len(data):
+        while data[end] & 0xc0 == 0x80:
+            end -= 1
+        newline = data.rfind(b"\n", start, end)
+        if newline >= start + (end - start) // 2:
+            end = newline + 1
+    return {"text": data[start:end].decode(), "text_bytes": end - start,
+            "total_text_bytes": len(data), "next_cursor": f"{fingerprint}:{end}" if end < len(data) else None}
+
+
 def address_sections(headings, lines):
     parents = []
     used = set()

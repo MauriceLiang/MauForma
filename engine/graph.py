@@ -46,6 +46,8 @@ def compile_graph(root=ROOT,check_compatibility=True):
                 raise ValueError("Unknown framework: "+key)
             if n["type"] in {"guide","reference","implementation","study","verification","repository-check","tool","catalog","template","diagnostic"} and not n.get("path"):
                 raise ValueError("Missing resource path: "+key)
+            if "section_aliases" in n and (n["type"] != "guide" or not isinstance(n["section_aliases"], dict)):
+                raise ValueError("Section aliases belong to guide nodes: " + key)
             if n.get("path"):
                 p=root/n["path"]
                 if not p.resolve().is_relative_to(root.resolve()) or not p.is_file():
@@ -123,6 +125,13 @@ def compile_graph(root=ROOT,check_compatibility=True):
                 if relative in guides and guides[relative]!=key:
                     document_links.append({"source":key,"relation":"links_to","target":guides[relative],"line":i})
         address_sections(headings, lines)
+        by_id = {section["id"]: section for section in headings}
+        for section_id, aliases in nodes[key].get("section_aliases", {}).items():
+            if (section_id not in by_id or not isinstance(aliases, list) or not aliases
+                    or any(not isinstance(alias, str) or not alias.strip() for alias in aliases)
+                    or len({normalized(alias) for alias in aliases}) != len(aliases)):
+                raise ValueError(f"Invalid search aliases for {key} / {section_id}")
+            by_id[section_id]["aliases"] = aliases
         sections[key]=headings
     validate_reading_sections(nodes, sections)
     for e in document_links:backlinks[e["target"]].append(e)

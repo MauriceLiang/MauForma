@@ -108,6 +108,44 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         with self.assertRaises(ValueError):validate_state(p,state,self.graph)
         self.assertEqual(p,make_plan(p["task"],self.graph))
 
+    def test_budgeted_excerpt_reassembles_exact_unicode_and_detects_drift(self):
+        from sections import excerpt_page
+        body = "布局\nMéthode 🎛️ 123\n" * 3
+        cursor = None
+        result = []
+        while True:
+            page = excerpt_page(body, 8, cursor)
+            self.assertEqual(page["text_bytes"], len(page["text"].encode()))
+            self.assertLessEqual(page["text_bytes"], 8)
+            result.append(page["text"])
+            cursor = page["next_cursor"]
+            if cursor is None:
+                break
+            with self.assertRaises(ValueError):
+                excerpt_page(body + "changed", 8, cursor)
+        self.assertEqual("".join(result), body)
+        with self.assertRaises(ValueError):
+            excerpt_page(body, 3)
+
+    def test_design_step_excerpts_do_not_satisfy_whole_guide_later(self):
+        from workflow import step_resources
+        plan = self.plan()
+        step = next(s for s in plan["steps"] if s["id"] == "composition-design")
+        guide, ids = next(iter(step["reading_sections"].items()))
+        locate = next(s for s in plan["steps"] if s["id"] == "locate")
+        self.assertEqual(set(locate["reading_sections"][guide]), set(ids))
+        state = initial_state(plan)
+        early = step_resources(plan, state, self.graph, locate)
+        self.assertTrue(any(r["id"] == guide and r.get("required_sections") for r in early["read_now"] + early["pending"]))
+        rows = step_resources(plan, state, self.graph, step)
+        offered = next(r for r in rows["read_now"] + rows["pending"] if r["id"] == guide)
+        self.assertEqual({s["id"] for s in offered["required_sections"]}, set(ids))
+        state["section_reads"][guide] = {s["id"]: s["fingerprint"] for s in self.graph["sections"][guide] if s["id"] in ids}
+        rows = step_resources(plan, state, self.graph, step)
+        self.assertNotIn(guide, [r["id"] for r in rows["read_now"] + rows["pending"]])
+        full = step_resources(plan, state, self.graph, {"id": "verify", "knowledge": [guide]})
+        self.assertEqual(full["read_now"][0]["id"], guide)
+
     def test_explicit_specialist_links_and_cycles(self):
         task=dict(signals=["navigation","forms"],work_modules=["navigation-review","form-review"])
         p=self.plan(**task,work_links=[{"before":"navigation-design","after":"form-design"}])
@@ -143,6 +181,46 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         results=search_sections(self.graph,"reduced motion",{"permissions":[],"framework":"react","mode":"Operate"})
         self.assertTrue(results)
         self.assertTrue(all(row["selection_required"] and row["start"]<=row["matched_line"]<=row["end"] for row in results))
+
+    def test_compound_section_search_keeps_both_issues_in_view(self):
+        from section_search import search_sections
+        hits = search_sections(self.graph, "设置页同一行的下拉框展开后超出视口，同时说明文字和标签也错位",
+                               {"permissions": [], "framework": "vue", "mode": "Operate"}, limit=3)
+        guides = {hit["id"] for hit in hits}
+        self.assertEqual(len(guides), 3)
+        self.assertIn("guide.settings-form-layout-gate", guides)
+        self.assertIn("guide.component-consistency-and-selection-gate", guides)
+
+    def test_budget_narrows_batch_without_discarding_reading(self):
+        from workflow import budget_reading
+        plan = self.plan()
+        state = initial_state(plan)
+        step = next_step(plan, state, self.graph)
+        resources = step["resources"]
+        sized = budget_reading(resources, 4)
+        self.assertTrue(sized["reading_budget"]["oversize_item"])
+        self.assertEqual(len(sized["read_now"]), 1)
+        self.assertEqual([r["id"] for r in sized["read_now"] + sized["pending"]],
+                         [r["id"] for r in resources["read_now"] + resources["pending"]])
+        with self.assertRaises(ValueError):
+            advance(plan, state, self.graph, step["step"]["id"], self.evidence(step["step"]))
+
+    def test_remaining_reading_preserves_unread_text_around_subtree(self):
+        from sections import address_sections, unread_text
+        lines = ["Intro", "# Guide", "Context", "## Known", "Previously read", "### Child", "Read with parent",
+                 "## Unread", "Still required"]
+        headings = [{"level": level, "title": title, "start": start}
+                    for level, title, start in [(1,"Guide",2),(2,"Known",4),(3,"Child",6),(2,"Unread",8)]]
+        address_sections(headings, lines)
+        self.assertEqual(unread_text("\n".join(lines), headings[1:3]), "Intro\n# Guide\nContext\n## Unread\nStill required")
+
+    def test_section_alias_resolves_data_contract_and_plot_guidance(self):
+        from section_search import search_sections
+        task = {"permissions": [], "framework": "react", "mode": "Operate"}
+        rows = search_sections(self.graph, "The chart axes align but missing values look like zeros", task, limit=3)
+        chapters = {row["id"]: row["section"] for row in rows}
+        self.assertEqual(chapters["guide.comparison-page-design"], "s-gate-c2-data-contract-truth-outranks-three-colored-lines")
+        self.assertEqual(chapters["guide.chart-interior-alignment"], "s-alignment-does-not-mean-forcing-every-canvas-to-the-same-height")
 
     def test_compound_retrieval_and_compatibility_reasons(self):
         from graph import find_resources,lookup_knowledge

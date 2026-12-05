@@ -195,6 +195,385 @@
           "fingerprint": "5678cc636b7b7f834a80c9d8b07fba89e86beba5398cc7e7ddb3026d19225929"
         }
       ]
+    },
+    {
+      "id": "control-ownership",
+      "decision": "keep",
+      "owner": "guide.component-library-first-gate",
+      "reason": "The library gate governs dependency authority and primitive selection. Shared wrappers own product APIs and tokens. The consistency gate covers migration of same-role controls and checks the opened popup on the actual route.",
+      "preserved_exception": "Native controls remain available for simple fields or restricted dependencies. A specialist primitive can share the established token layer.",
+      "sources": [
+        {
+          "guide": "guide.component-library-first-gate",
+          "section": "s-authority-and-exception-boundaries-b04-en-zh-equivalent",
+          "fingerprint": "4409f646ff266e412e5d98293eac7241a62614c15a77982f158dc07da72c2ae1"
+        },
+        {
+          "guide": "guide.component-first",
+          "section": "s-primitive-controls-should-reuse-established-libraries-not-a-new-homemade-ui",
+          "fingerprint": "587f5f1c98e59f8e6afae787be9a4a562de7d6a91f948567cfa1fff85a409603"
+        },
+        {
+          "guide": "guide.component-consistency-and-selection-gate",
+          "section": "s-gate-c2-converge-mixed-controls-without-breaking-behavior",
+          "fingerprint": "c7bfb58eeb43a6aa3070d9911b900600990303a3efb8a1142e62f654f65373cd"
+        }
+      ]
+    },
+    {
+      "id": "theme-decision-source",
+      "decision": "revise",
+      "owner": "guide.palette-art-direction",
+      "reason": "Palette guidance owns the decision source. The theme workflow now distinguishes an unresolved user choice from a delegated choice before asking for palette variants.",
+      "preserved_exception": "A fixed brand accent can coexist with neutral dark surfaces. An inherited palette can be implemented without requesting another selection.",
+      "sources": [
+        {
+          "guide": "guide.palette-art-direction",
+          "section": "s-exceptions-and-decision-provenance",
+          "fingerprint": "1e4eb8db40f2c0926a2d7426010d1fa5e439798eff1d05cb9b3516877a84ef12"
+        },
+        {
+          "guide": "guide.theme-design",
+          "section": "s-2-theme-decision-workflow",
+          "fingerprint": "7f88ec787df1f8906eb60733965f6168ecd062e979ec0948c42d8d3b5b1b85fa"
+        }
+      ]
+    },
+    {
+      "id": "route-motion-evidence",
+      "decision": "revise",
+      "owner": "guide.spatial-motion-continuity",
+      "reason": "The continuity guide defines route identity and history checks. The rehearsal procedure supplies capture and replay instructions. Its example URL now points to the served lab file.",
+      "preserved_exception": "Same-document captures can show positional continuity. Velocity handoff and cross-document navigation require separate observed evidence.",
+      "sources": [
+        {
+          "guide": "guide.spatial-motion-continuity",
+          "section": "s-5-evidence-and-acceptance",
+          "fingerprint": "ef6566f5f9f26523a63ff5da59fba97bac4e36a4beec122cf8a6cda52dbbeb14"
+        },
+        {
+          "guide": "guide.motion-rehearsal-and-evidence",
+          "section": "s-gate-mr3-executable-sampling-approach-framework-independent",
+          "fingerprint": "f3a6da9a877c769c436f138b299388f3619aad17d315992fe495817e06ff259b"
+        }
+      ]
+    },
+    {
+      "id": "heading-and-copy-scope",
+      "decision": "keep",
+      "owner": "guide.title-prefix-role-gate",
+      "reason": "The heading gate tests independent meaning and placement at any heading level. The H0 examples apply that decision to task-page H1s. The copy guide also evaluates non-heading text against audience and information loss.",
+      "preserved_exception": "A real breadcrumb may repeat the current title. Data scope or state can move to its owning control, and an approved editorial kicker can carry independent meaning.",
+      "sources": [
+        {
+          "guide": "guide.title-prefix-role-gate",
+          "section": "s-gate-h-s-self-sufficient-heading-by-default-all-page-types",
+          "fingerprint": "048822e2358546092b470d03e48dc4a9d5c19f0f9ff8cc5d27add17c0ed3feae"
+        },
+        {
+          "guide": "guide.page-header-antipatterns",
+          "section": "s-gate-h0-default-hard-prohibition-of-explanatory-pre-h1-eyebrows-on-task-pages",
+          "fingerprint": "03d0e8a78ca52d9d4061dc797d4f1339d75590d28f4794173df9589aebe0f3a9"
+        },
+        {
+          "guide": "guide.semantic-copy-hygiene",
+          "section": "s-four-tests-of-necessity",
+          "fingerprint": "da306e48c16825eea3eb6c5092efbb1485723df7b02d4976bc3acba8d099025c"
+        }
+      ]
+    },
+    {
+      "id": "motion-timing-scope",
+      "decision": "keep",
+      "owner": "guide.motion-governance",
+      "reason": "Governance provides timing ranges and accessibility requirements. The interaction entrypoint differentiates showcase and frequent operations. Craft describes how to coordinate related elements. The component gate can select immediate feedback.",
+      "preserved_exception": "The suggested stagger applies to related showcase elements. Rapid input, reduced motion and sensitive transactions retain immediate feedback.",
+      "sources": [
+        {
+          "guide": "guide.motion-governance",
+          "section": "s-suggested-durations-heuristics-not-official-anime-js-constants",
+          "fingerprint": "bc435813004f62542644dc6b43b89d167a45dd03bad6c41ed0084d3cf87faeb2"
+        },
+        {
+          "guide": "guide.motion-and-interaction",
+          "section": "s-motion-intensity-by-context",
+          "fingerprint": "26c081304a374ff5df13dce02fb7a01162df275d2ba98262cf81f481db94293e"
+        },
+        {
+          "guide": "guide.motion-craft-and-continuity",
+          "section": "s-gate-mc3-timing-easing-and-layering-have-distinct-roles",
+          "fingerprint": "d68d136b32b3736cc13f69beaada9ce0a1570530cd7ebe633fd0e4ae203d9489"
+        },
+        {
+          "guide": "guide.component-motion-choreography-gate",
+          "section": "s-gate-cm3-when-the-right-motion-is-no-motion",
+          "fingerprint": "0a60184c686bc224acd9e5f586238e88ea3bebea448a65c94f0f0e4d8f51e90c"
+        }
+      ]
+    },
+    {
+      "id": "inherited-spacing-defects",
+      "decision": "keep",
+      "owner": "guide.proactive-visual-defect-discovery-gate",
+      "reason": "The discovery gate inspects accidental contact on the current page. The regression gate compares the same region across changes once its role and baseline have been assessed.",
+      "preserved_exception": "Connected surfaces can deliberately touch. A baseline with accidental contact still needs diagnosis.",
+      "sources": [
+        {
+          "guide": "guide.proactive-visual-defect-discovery-gate",
+          "section": "s-gate-d2-discover-inherited-failures-and-protect-good-existing-behavior",
+          "fingerprint": "e10dde64e19c7ef1d13a137d801b1ea131377915fcc0c97e4b846061003e2afc"
+        },
+        {
+          "guide": "guide.spacing-regression-protection-gate",
+          "section": "s-v6-20-protect-only-good-inherited-gaps-never-an-already-broken-baseline",
+          "fingerprint": "47e74fe2c975287b8cd00bc875eedac18bb6852b03a806a5d405e91f54201ef2"
+        }
+      ]
+    },
+    {
+      "id": "review-evidence-scope",
+      "decision": "keep",
+      "owner": "guide.page-design-review-gate",
+      "reason": "The page review ties a finding to actual scope, rendered state, decision and follow-up. The browser protocol bounds what a capture can establish. The rubric defines functional and accessibility vetoes.",
+      "preserved_exception": "A matched desktop capture can support a desktop layout finding. Mobile behavior, backend outcomes and a functioning reduced-motion path each require their own evidence.",
+      "sources": [
+        {
+          "guide": "guide.page-design-review-gate",
+          "section": "s-4-close-evidence-not-just-findings",
+          "fingerprint": "f19549bdd8c06a6e69d7ef5ad9ec2620b086e13198b6f0d447bc5f3b68e3e5f8"
+        },
+        {
+          "guide": "guide.browser-qa-protocol",
+          "section": "s-invalid-evidence",
+          "fingerprint": "c01b1b7688a4e167f1243216eece9d917ef9252eec867c5b9e2f986807b5ff7a"
+        },
+        {
+          "guide": "guide.ui-review-rubric",
+          "section": "s-immediate-blockers-veto-conditions",
+          "fingerprint": "4601b55daf06bb6fd32883a6148c2e3e16f4a8fece2e3b672d2fe554de557891"
+        }
+      ]
+    },
+    {
+      "id": "sidebar-palette-authority",
+      "decision": "revise",
+      "owner": "guide.sidebar-color-discovery",
+      "reason": "Sidebar color discovery establishes decision authority. The navigation guide now applies that rule and uses the confirmed palette in semantic navigation tokens. The theme guide defines the shared decision sources.",
+      "preserved_exception": "A scoped repair can inherit its palette. An explicit delegation lets the agent choose and document color without a separate vote.",
+      "sources": [
+        {
+          "guide": "guide.sidebar-color-discovery",
+          "section": "s-color-choice-gate-new-sites-major-redesigns-or-explicit-color-direction-requests",
+          "fingerprint": "b777555d0583518a7127278ad628ddaffbb25ac83de177906169e16335df6900"
+        },
+        {
+          "guide": "guide.sidebar-navigation-design",
+          "section": "s-sidebar-palette-and-selection-are-user-decisions",
+          "fingerprint": "acd09c235521d2ec35e5f3567728257b0e2fa9d294212c2413af3171e228adcd"
+        },
+        {
+          "guide": "guide.theme-design",
+          "section": "s-2-theme-decision-workflow",
+          "fingerprint": "7f88ec787df1f8906eb60733965f6168ecd062e979ec0948c42d8d3b5b1b85fa"
+        }
+      ]
+    },
+    {
+      "id": "sidebar-selection-and-focus",
+      "decision": "keep",
+      "owner": "guide.sidebar-selection-indicator-gate",
+      "reason": "The selection guide owns marker placement. The navigation guide maps route, hover and focus states to semantics and shared tokens.",
+      "preserved_exception": "A tree connector or progress rail can encode a real relationship. The keyboard focus cue remains independently visible.",
+      "sources": [
+        {
+          "guide": "guide.sidebar-selection-indicator-gate",
+          "section": "s-one-clear-and-explainable-selected-state-structure",
+          "fingerprint": "e07107aa78d4a675321f3a9d1bcbcbbcfa8efccb27f0c7018e2502ab4aba2d95"
+        },
+        {
+          "guide": "guide.sidebar-navigation-design",
+          "section": "s-2-one-dominant-visual-system-for-selected-state",
+          "fingerprint": "03890ba20b11f0fe837235e5f898864b6b75ad752476448d3b27f9a8a3eafce6"
+        }
+      ]
+    },
+    {
+      "id": "form-layout-and-label-reachability",
+      "decision": "keep",
+      "owner": "guide.settings-form-layout-gate",
+      "reason": "The form guide defines layout by save unit and responsive composition. The geometry guide defines natural width and reflow for atomic controls. The legibility gate verifies actual collisions and occlusion.",
+      "preserved_exception": "Long options may wrap. Deliberate truncation with a reachable full value and readable anchored overlays remain valid.",
+      "sources": [
+        {
+          "guide": "guide.settings-form-layout-gate",
+          "section": "s-sf3-spacing-surface-and-responsive-acceptance",
+          "fingerprint": "cade8a98aea51ed178a2869d9f749a95a60f658b1a530aee5071c4e132817b8d"
+        },
+        {
+          "guide": "guide.control-geometry-gate",
+          "section": "s-1-decide-whether-the-text-is-divisible",
+          "fingerprint": "01af3245ad0fc4d5bdcfd80288e897f03976a5793e23b78f05db38196daa2995"
+        },
+        {
+          "guide": "guide.visual-overlap-and-legibility-gate",
+          "section": "s-lo0-independent-information-must-not-visually-collide",
+          "fingerprint": "1f9ad4d56c34f788a97fbf16c0e93fbffe3362127634a5439c305b8813f20b14"
+        }
+      ]
+    },
+    {
+      "id": "scroll-bar-and-scroll-evidence",
+      "decision": "revise",
+      "owner": "guide.glisse-component-reference",
+      "reason": "The Glisse guide owns toolbar depth and the ScrollArea contract. The performance guide describes the sampler and now links to a served example route. The viewport gate covers the final item on the actual scroll container.",
+      "preserved_exception": "Check nested scroll containers and touch separately. A narrow fade can suit a standalone scroll edge. The bar depth covers the full toolbar when content scrolls underneath.",
+      "sources": [
+        {
+          "guide": "guide.glisse-component-reference",
+          "section": "s-scrolling-under-a-toolbar",
+          "fingerprint": "316dcd5ef5284df560ed99e22da2991a0b5f97bf6839ad440eb75e885fdaf789"
+        },
+        {
+          "guide": "guide.scroll-performance-evidence",
+          "section": "s-scroll-performance-evidence",
+          "fingerprint": "5746eb2b725772ac895b9cc27c029460ae833cc726ec5c081aef4e17e1b5111d"
+        },
+        {
+          "guide": "guide.grid-alignment-and-viewport-safety",
+          "section": "s-gate-v2-browser-acceptance-requires-scrolling-to-the-very-end",
+          "fingerprint": "1f103ea57390accb1f39813c50cb6cf54722f6c44d1073c2f12b0212f81ddf27"
+        }
+      ]
+    },
+    {
+      "id": "framework-component-ownership",
+      "decision": "keep",
+      "owner": "guide.framework-support-matrix",
+      "reason": "The framework matrix keeps framework and runtime compatibility decisions portable. The control-library gate governs implementation authority and reuse. The framework guides supply stack-specific component integration.",
+      "preserved_exception": "An installed wrapper with proven keyboard behavior can be retained. Confirm SSR, hydration and accessibility for the actual component when adopting a new dependency.",
+      "sources": [
+        {
+          "guide": "guide.framework-support-matrix",
+          "section": "s-decision-conditions",
+          "fingerprint": "9a68b8c5b391fc798a3e467d69816c6df1afd876236648da1e4fded8be0f9c1a"
+        },
+        {
+          "guide": "guide.component-library-first-gate",
+          "section": "s-authority-and-exception-boundaries-b04-en-zh-equivalent",
+          "fingerprint": "4409f646ff266e412e5d98293eac7241a62614c15a77982f158dc07da72c2ae1"
+        },
+        {
+          "guide": "guide.framework-vue-nuxt",
+          "section": "s-6-component-first-acceptance",
+          "fingerprint": "273a6e47e543a799517c06d2432c361d1a80c027abe2075ea2ad29ae5c139e02"
+        },
+        {
+          "guide": "guide.framework-react-next",
+          "section": "s-6-component-first-acceptance",
+          "fingerprint": "42f402dd0b96b18e71d9a2fbaec1d5d49d24e5e84e64dab26f75d81882bb1256"
+        }
+      ]
+    },
+    {
+      "id": "comparison-missing-data",
+      "decision": "revise",
+      "owner": "guide.comparison-page-design",
+      "reason": "The comparison guide owns the data contract. The chart guide checks gaps and tooltips. Architecture and the synthetic comparison case explain source ownership and how to verify changes.",
+      "preserved_exception": "Observed zero remains numeric. A wholly unavailable entity can declare no_data with no plotted points and a visible reason.",
+      "sources": [
+        {
+          "guide": "guide.comparison-page-design",
+          "section": "s-gate-c2-data-contract-truth-outranks-three-colored-lines",
+          "fingerprint": "d2c2b8f376fc067715b125751b67b085d8fd05afb890ae62a623d35e4ba66590"
+        },
+        {
+          "guide": "guide.chart-interior-alignment",
+          "section": "s-alignment-does-not-mean-forcing-every-canvas-to-the-same-height",
+          "fingerprint": "7d31233ef5727ff4891ed266edae1bcc7f8ea603044fbd3d49ab1f75f6027e9c"
+        },
+        {
+          "guide": "guide.frontend-architecture-and-gates",
+          "section": "s-comparison-page-engineering-contract",
+          "fingerprint": "a02bb999e52b1d5159b963a2807f658751f6adeaa1d5153d8b0d78720b4c77f3"
+        },
+        {
+          "guide": "guide.comparison-ux-case",
+          "section": "s-transferable-rules",
+          "fingerprint": "5a0ce9b18fc3e15c16af08eea754ed52740bd3b75f39cc19742f52eeea11b035"
+        }
+      ]
+    },
+    {
+      "id": "comparison-heading-necessity",
+      "decision": "revise",
+      "owner": "guide.semantic-copy-hygiene",
+      "reason": "The copy guide owns the heading and necessity decision. The comparison guide gives time window, coverage and decision context a place beside their data or filters.",
+      "preserved_exception": "A standalone comparison page can have a heading. A goal line can carry incremental scope or a decision context.",
+      "sources": [
+        {
+          "guide": "guide.semantic-copy-hygiene",
+          "section": "s-information-necessity-before-composition-page-identity-is-not-a-mandatory-visual-header",
+          "fingerprint": "cd0b6581973fc14faf1dfa2d5304207b85e2d918df656e12ab6a8d7de630afa3"
+        },
+        {
+          "guide": "guide.comparison-page-design",
+          "section": "s-gate-c1-optional-multi-object-comparison-structure",
+          "fingerprint": "c9f9059974d748bac8ec55899a9a6fd4c851a536fbb08aff3c1b860621178541"
+        }
+      ]
+    },
+    {
+      "id": "overview-focal-density",
+      "decision": "keep",
+      "owner": "guide.page-density-and-content-priority",
+      "reason": "The density guide owns selection and placement of content by task. The hierarchy guide sets focal priority and the overview example shows first-visit versus persistent content.",
+      "preserved_exception": "First-visit guidance can be present when it helps reach the primary task. Keep required notices, meaningful status and findable secondary actions.",
+      "sources": [
+        {
+          "guide": "guide.page-density-and-content-priority",
+          "section": "s-gate-p0-inventory-genuine-page-content-first",
+          "fingerprint": "2ab647a33abf93b560fc7b777096a1fa62d568d17c5dee4e6caa13819e75b5b9"
+        },
+        {
+          "guide": "guide.perceptual-hierarchy-gate",
+          "section": "s-1-prioritize-from-actual-user-tasks-not-html-tag-names",
+          "fingerprint": "cd5092ece415a10300774efc97dc9622a68f1e28d31a0f360a7a9713c44c55d8"
+        },
+        {
+          "guide": "guide.overview-density-case",
+          "section": "s-transferable-rules",
+          "fingerprint": "d6369c3f4cd12ea039aeb3a055a18788eecb6744211f2ef70cfe10f7d363d5e0"
+        },
+        {
+          "guide": "guide.design-system",
+          "section": "s-l-v6-8-master-shared-language-per-page-density-from-task",
+          "fingerprint": "87f6aca090093d03323ad6657ff86396de54e12e90df0888bdd3f84cb7ba355a"
+        }
+      ]
+    },
+    {
+      "id": "theme-authority-in-system",
+      "decision": "link",
+      "owner": "guide.sidebar-color-discovery",
+      "reason": "The color discovery guide defines the allowed choice sources. The design system and frontend architecture now apply that same rule to tokens and review.",
+      "preserved_exception": "An explicitly delegated color choice can proceed with a recorded rationale. An approved fixed color remains exact, with surrounding contrast adjusted as needed.",
+      "sources": [
+        {
+          "guide": "guide.sidebar-color-discovery",
+          "section": "s-color-choice-gate-new-sites-major-redesigns-or-explicit-color-direction-requests",
+          "fingerprint": "b777555d0583518a7127278ad628ddaffbb25ac83de177906169e16335df6900"
+        },
+        {
+          "guide": "guide.design-system",
+          "section": "s-k-v6-6-user-approved-globally-coordinated-navigation-palette",
+          "fingerprint": "4ab3ab6bd8a17034c829ed87927e0d280eb85a9e506f676340412c3b2906cfe8"
+        },
+        {
+          "guide": "guide.frontend-architecture-and-gates",
+          "section": "s-color-choice-gate-approval-is-not-an-agent-aesthetic-default",
+          "fingerprint": "c92be181b0e6e4412ee5177c591f496242b7e32193ae9e1791bd81942639269e"
+        }
+      ]
     }
   ]
 }

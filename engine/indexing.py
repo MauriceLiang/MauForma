@@ -33,7 +33,7 @@ def bundle(graph,out):
     domains=defaultdict(list);search={}
     for key,n in sorted(nodes.items()):
         domains[n["domain"]].append(key)
-        search[key]={"title":n["title"],"aliases":n.get("aliases",[]),"type":n["type"],"domain":n["domain"],"facets":n.get("facets",[]),"permission":n.get("permission"),"path":n.get("path"),"sections":[{"id":s["id"],"title":s["title"]} for s in graph["sections"].get(key,[])]}
+        search[key]={"title":n["title"],"aliases":n.get("aliases",[]),"type":n["type"],"domain":n["domain"],"facets":n.get("facets",[]),"permission":n.get("permission"),"path":n.get("path"),"sections":[{"id":s["id"],"title":s["title"],"aliases":s.get("aliases",[])} for s in graph["sections"].get(key,[])]}
     parts={"nodes":nodes,"relations":graph["relations"],"backlinks":graph["backlinks"],"sections":graph["sections"],"search":search,"domains":dict(domains),"document-links":graph["document_links"]}
     for name,value in parts.items():
         (out/(name+".json")).write_text(json.dumps(value,sort_keys=True,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

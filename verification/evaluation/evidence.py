@@ -40,9 +40,16 @@ def summarize(report):
     result={}
     for arm,rows in sorted(groups.items()):
         stats={"runs":len(rows),"functional_pass":sum(r.get("functional_status")=="PASS" and not r.get("hard_blockers") for r in rows)}
-        for key in ("elapsed_seconds","tokens","tool_calls"):
+        for key in ("elapsed_seconds","tokens","tool_calls","rework_cycles"):
             values=[r[key] for r in rows if type(r.get(key)) in (int,float)]
             stats[key]={"median":median(values) if values else None,"observed":len(values),"total":len(rows)}
+        rates = []
+        for r in rows:
+            observed = r.get("workflow_observations", {})
+            if observed and "unobserved" not in observed.values():
+                rates.append(sum(v == "met" for v in observed.values()) / len(observed))
+        stats["workflow_adherence"] = {"median": median(rates) if rates else None,
+                                       "observed": len(rates), "total": len(rows)}
         dimensions=defaultdict(list)
         for r in rows:
             for k,d in ratings.get(r["id"],{}).items():dimensions[k].append(d["score"])

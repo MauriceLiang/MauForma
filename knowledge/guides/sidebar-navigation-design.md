@@ -101,7 +101,7 @@ State distinctions:
 
 ## Sidebar palette and selection are user decisions
 
-Given a Sidebar screenshot, inspect **Sidebar/Main/Topbar/Card/Chart** together, not just a dark sidebar that “looks technical.” For new/redesign without resolved color, read `knowledge/guides/sidebar-color-discovery.md` and `knowledge/guides/sidebar-color-reference-cases.md`, recommend 2–3 coordinated whole-page directions, and let the user decide. Official examples provide semantic color methods, not directly transferable brand HEX values.
+Review adjacent navigation, main content, top bar and data views together. Apply [Sidebar Color Discovery](sidebar-color-discovery.md#color-choice-gate--new-sites-major-redesigns-or-explicit-color-direction-requests) to establish the decision source. An approved palette carries forward. With explicit color delegation, choose and document a coordinated palette. Present whole-page options when the palette remains an open user decision.
 
 Respect explicit black/white/green/purple/blue or specific HEX choices. Where contrast fails, adjust **surrounding** text/selected/hover/focus/main, not secretly rewrite the selected brand color. `laboratory/diagnostics/sidebar-color-preview.html` is a conceptual whole-page preview; verify on the actual app. Unapproved recommendations cannot be committed as final theme. Existing confirmed colors can be inherited. Sidebar tokens remain owned by global MASTER, not a competing brand theme.
 
