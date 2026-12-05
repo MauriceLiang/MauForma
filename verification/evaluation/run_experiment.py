@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Prepare and execute isolated local Agent trials. No secrets are copied.
-The adapter must actually isolate Agent context and record its own provenance.
+"""Prepare local research worktrees and run explicitly configured commands.
+The researcher must establish independent sessions and record their provenance.
 This runner never labels a process, screenshot, or result independently verified.
 """
 from __future__ import annotations
@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import signal
 import shutil
 import subprocess
@@ -63,9 +64,9 @@ def prepare(config_path,out):
     if set(commands)!=set(ARMS) or any(not isinstance(a,list) or not a or not all(isinstance(x,str) and x for x in a) for a in commands.values()):
         raise ValueError("Explicit executable argv required for each arm")
     for arm,argv in commands.items():
-        if "{" in argv[0] or not shutil.which(argv[0]):raise ValueError("Agent adapter executable unavailable for "+arm)
+        if "{" in argv[0] or not shutil.which(argv[0]):raise ValueError("Configured executable unavailable for "+arm)
     if schema == 2 and len({tuple(argv) for argv in commands.values()}) != 1:
-        raise ValueError("All schema 2 arms must use the same adapter command")
+        raise ValueError("All schema 2 arms must use the same command")
     if not isinstance(cfg.get("seed",0),int):raise ValueError("Seed must be integer")
     baseline=revision(target,cfg["baseline_commit"])
     previous=revision(skill,cfg["previous_skill_revision"])
@@ -97,42 +98,6 @@ def prepare(config_path,out):
         manifest["runs"].append(row);write_json(out/"manifest.json",manifest)
     return manifest
 
-def codex_metrics(path, process_completed=True):
-    """Report totals only for a completed event stream with observed usage."""
-    tokens = 0
-    tool_calls = 0
-    complete_turn = False
-    usage_available = True
-    session = None
-    tool_types = {"command_execution", "mcp_tool_call", "web_search", "file_change", "tool_call"}
-    with path.open(encoding="utf-8", errors="replace") as stream:
-        for line in stream:
-            try:
-                event = json.loads(line)
-            except ValueError:
-                continue
-            if not isinstance(event, dict):
-                continue
-            kind = event.get("type")
-            if kind == "thread.started":
-                session = event.get("thread_id")
-            if kind in {"thread.started", "turn.started", "turn.failed", "item.started", "item.completed"}:
-                complete_turn = False
-            if kind == "item.completed":
-                item = event.get("item")
-                if isinstance(item, dict) and item.get("type") in tool_types:
-                    tool_calls += 1
-            if kind == "turn.completed":
-                complete_turn = True
-                usage = event.get("usage")
-                if isinstance(usage, dict) and all(type(usage.get(k)) is int and usage[k] >= 0 for k in ("input_tokens", "output_tokens")):
-                    tokens += usage["input_tokens"] + usage["output_tokens"]
-                else:
-                    usage_available = False
-    complete = process_completed and complete_turn and isinstance(session, str) and bool(session.strip())
-    return {"tokens": tokens if complete and usage_available else "UNAVAILABLE",
-            "tool_calls": tool_calls if complete else "UNAVAILABLE", "observed_session": session}
-
 def run_trial(out,run_id):
     out=out.resolve();path=out/"manifest.json";manifest=read_json(path)
     row=next((r for r in manifest["runs"] if r["id"]==run_id),None)
@@ -144,13 +109,10 @@ def run_trial(out,run_id):
         raise ValueError("Skill baseline changed")
     values={"worktree":str(worktree),"skill":row["skill_path"],"run_dir":str(folder),"prompt":str(prompt),"arm":row["arm"]}
     # Replace only the documented literal placeholders, never eval or shell.
-    argv=[]
-    for arg in manifest["commands"][row["arm"]]:
-        for k,v in values.items():arg=arg.replace("{"+k+"}",v)
-        argv.append(arg)
-    if not argv[0]:raise ValueError("Missing adapter executable")
-    # Each adapter gets a distinct context directory. It must use it to disable
-    # global Skill injection and avoid resuming sessions; the runner cannot prove that.
+    placeholders = re.compile(r"\{(worktree|skill|run_dir|prompt|arm)\}")
+    argv = [placeholders.sub(lambda match: values[match[1]], arg) for arg in manifest["commands"][row["arm"]]]
+    if not argv[0]:raise ValueError("Missing configured executable")
+    # This is a per-trial evidence directory, not proof of session isolation.
     ctx=folder/"agent-context";ctx.mkdir()
     env={**os.environ,"MAUFORMA_EXPERIMENT_CONTEXT":str(ctx),"MAUFORMA_EXPERIMENT_SKILL":row["skill_path"],"MAUFORMA_EXPERIMENT_ARM":row["arm"]}
     effective_config = folder / "effective-config.json"
@@ -158,7 +120,7 @@ def run_trial(out,run_id):
         env["MAUFORMA_EXPERIMENT_CONFIG_EVIDENCE"] = str(effective_config)
     row["state"]="RUNNING";write_json(path,manifest)
     started=time.monotonic();code=None;failure=None
-    transcript=folder/"stdout.jsonl";stderr=folder/"stderr.log"
+    transcript=folder/"stdout.log";stderr=folder/"stderr.log"
     try:
         with prompt.open("rb") as stdin,transcript.open("wb") as stdout,stderr.open("wb") as err:
             with subprocess.Popen(argv, cwd=worktree, stdin=stdin, stdout=stdout, stderr=err,
@@ -166,7 +128,7 @@ def run_trial(out,run_id):
                 try:
                     code = process.wait(timeout=manifest["timeout_seconds"])
                 except (subprocess.TimeoutExpired, KeyboardInterrupt):
-                    # The adapter can launch its own CLI and tools. Stop the trial group before collecting its diff.
+                    # Stop the command and its process group on POSIX before collecting the diff.
                     try:
                         if os.name == "posix":
                             os.killpg(process.pid, signal.SIGKILL)
@@ -181,15 +143,21 @@ def run_trial(out,run_id):
     if effective_config.is_file():
         row["effective_config_evidence"] = str(effective_config)
     row["transcript"]=str(transcript);row["transcript_sha256"]=sha(transcript) if transcript.is_file() else None
-    if transcript.is_file():
-        row.update(codex_metrics(transcript, process_completed=code == 0 and failure is None))
-        row["session"]=row.get("observed_session")
-    # Include added files in the diff on this disposable worktree without committing.
-    untracked=git(worktree,"ls-files","--others","--exclude-standard","-z").split(b"\0")
-    for raw in untracked:
-        if raw:git(worktree,"add","-N","--",os.fsdecode(raw))
-    diff=folder/"source.diff";diff.write_bytes(git(worktree,"diff","--binary","HEAD","--"))
-    row["source_diff"]=str(diff);row["source_diff_sha256"]=sha(diff)
+    row["stderr"]=str(stderr);row["stderr_sha256"]=sha(stderr) if stderr.is_file() else None
+    row.update(tokens="UNAVAILABLE", tool_calls="UNAVAILABLE")
+    # Capture committed and uncommitted changes relative to the fixed baseline.
+    try:
+        untracked=git(worktree,"ls-files","--others","--exclude-standard","-z").split(b"\0")
+        for raw in untracked:
+            if raw:git(worktree,"add","-N","--",os.fsdecode(raw))
+        diff=folder/"source.diff"
+        diff.write_bytes(git(worktree,"diff","--binary",manifest["baseline_commit"],"--"))
+        row["source_diff"]=str(diff);row["source_diff_sha256"]=sha(diff)
+    except (OSError,subprocess.CalledProcessError) as exc:
+        row["collection_failure"] = type(exc).__name__
+        row["state"] = "EVIDENCE_COLLECTION_FAILED"
+        write_json(path,manifest)
+        return row
     row["state"]="EXECUTED_UNREVIEWED" if code==0 and not failure else "EXECUTION_FAILED"
     write_json(path,manifest)
     return row
@@ -202,7 +170,7 @@ def main():
     try:
         result=prepare(args.config,args.out) if args.command=="prepare" else run_trial(args.out,args.run_id)
         print(json.dumps(result,ensure_ascii=False,indent=2))
-        return int(result.get("state") == "EXECUTION_FAILED")
+        return int(result.get("state") in {"EXECUTION_FAILED", "EVIDENCE_COLLECTION_FAILED"})
     except (ValueError,KeyError,OSError,subprocess.CalledProcessError) as e:
         print(str(e),file=sys.stderr);return 1
 if __name__=="__main__":raise SystemExit(main())

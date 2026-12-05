@@ -119,6 +119,9 @@ jobs:
           python3 engine/mauforma.py audit-knowledge --require-full-review > "$RUNNER_TEMP/mauforma-knowledge-audit.json" || failed=1
           python3 engine/mauforma.py build-index /tmp/mauforma-index || failed=1
           python3 verification/evaluation/workflow_matrix.py > "$RUNNER_TEMP/mauforma-workflow-matrix.json" || failed=1
+          python3 verification/evaluation/validate_experiment.py verification/evaluation/application.template.json || failed=1
+          python3 verification/evaluation/validate_experiment.py verification/evaluation/experiment.template.json || failed=1
+          # Discovery includes installed-Skill portability and neutral evidence contracts. No agent CLI is needed.
           python3 -m unittest discover -s tests -v || failed=1
           exit "$failed"
       - name: Upload workflow coverage matrix

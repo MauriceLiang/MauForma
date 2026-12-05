@@ -7,51 +7,33 @@
   "current_skill_revision": "PIN_CURRENT_COMMIT",
   "prompt_file": "/absolute/path/to/task-prompt.txt",
   "task": "One concrete real product task",
-  "model_config": "PIN_MODEL_AND_HOST_CONFIGURATION",
+  "model_config": "Record the pinned model and effective execution configuration",
   "budget": {
     "timeout_seconds": 1800,
-    "usage_policy": "Measure observed usage from completed events. Apply the same declared stopping rule in every arm."
+    "usage_policy": "Describe the shared stopping rule and how actual usage is observed"
   },
   "data_mode": "PIN_REAL_OR_FIXTURE_DATA",
-  "isolation_method": "Describe how the adapter disables global skills, exposes exactly the pinned skill and starts a fresh session",
+  "isolation_method": "Describe how each run starts a fresh session and exposes only its assigned Skill",
   "repeats": 2,
   "seed": 731,
   "commands": {
     "no-skill": [
-      "/absolute/path/to/python3",
-      "/absolute/path/to/MauForma/verification/evaluation/codex_adapter.py",
-      "--model",
-      "PIN_MODEL",
-      "--expect-version",
-      "PIN_FULL_CODEX_VERSION",
-      "--reasoning-effort",
-      "medium"
+      "/absolute/path/to/researcher-chosen-command",
+      "{worktree}"
     ],
     "previous-skill": [
-      "/absolute/path/to/python3",
-      "/absolute/path/to/MauForma/verification/evaluation/codex_adapter.py",
-      "--model",
-      "PIN_MODEL",
-      "--expect-version",
-      "PIN_FULL_CODEX_VERSION",
-      "--reasoning-effort",
-      "medium"
+      "/absolute/path/to/researcher-chosen-command",
+      "{worktree}"
     ],
     "current-skill": [
-      "/absolute/path/to/python3",
-      "/absolute/path/to/MauForma/verification/evaluation/codex_adapter.py",
-      "--model",
-      "PIN_MODEL",
-      "--expect-version",
-      "PIN_FULL_CODEX_VERSION",
-      "--reasoning-effort",
-      "medium"
+      "/absolute/path/to/researcher-chosen-command",
+      "{worktree}"
     ]
   },
   "execution_policy": {
-    "sandbox": "workspace-write",
-    "approval": "never",
-    "tools": "PIN_AND_CHECK_AVAILABLE_TOOLS",
-    "network": "PIN_AND_CHECK_NETWORK_SCOPE"
+    "sandbox": "Describe actual allowed workspace boundaries",
+    "approval": "Describe actual user-approved operations",
+    "tools": "Describe applicable tool access and restrictions",
+    "network": "Describe actual network access and restrictions"
   }
 }

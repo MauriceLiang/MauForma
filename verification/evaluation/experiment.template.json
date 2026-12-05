@@ -1,15 +1,17 @@
 {
-  "schema": 2,
+  "kind": "study",
+  "schema": 3,
   "status": "INCOMPLETE",
   "baseline_commit": "",
   "current_skill_revision": "",
   "previous_skill_revision": "7c29ca06e69ebcd43f1d674f4ea87fd3b2cb8640",
   "task": "",
+  "prompt": "",
   "prompt_hash": "",
   "model_config": "",
   "budget": {
     "timeout_seconds": 1800,
-    "usage_policy": "Measure observed usage from completed events. Apply the same declared stopping rule in every arm."
+    "usage_policy": "Describe the shared stopping rule and the provenance of measured usage"
   },
   "data_mode": "",
   "runs": [],
@@ -18,14 +20,33 @@
     "Actual independent runs and physical-device reviews not yet collected"
   ],
   "execution_policy": {
-    "sandbox": "workspace-write",
-    "approval": "never",
-    "tools": "PIN_AND_CHECK_AVAILABLE_TOOLS",
-    "network": "PIN_AND_CHECK_NETWORK_SCOPE"
+    "sandbox": "Describe actual allowed workspace boundaries",
+    "approval": "Describe actual user-approved operations",
+    "tools": "Describe applicable tool access and restrictions",
+    "network": "Describe actual network access and restrictions"
   },
   "workflow_checks": [
     "inspected_actual_product",
     "documented_design_decisions",
     "validated_working_product"
-  ]
+  ],
+  "isolation_method": "Describe the evidence that sessions were independent and only the assigned Skill was exposed",
+  "metric_protocol": {
+    "elapsed_seconds": {
+      "required": true,
+      "basis": "Wall-clock seconds from delivery of the task to termination"
+    },
+    "tokens": {
+      "required": false,
+      "basis": "Observed input plus output under the same documented usage and cache accounting"
+    },
+    "tool_calls": {
+      "required": false,
+      "basis": "Documented count of completed tool operations under the same event rules"
+    },
+    "rework_cycles": {
+      "required": true,
+      "basis": "Rounds of changes following a failed check or review and followed by a retest"
+    }
+  }
 }

@@ -1,6 +1,8 @@
 # Knowledge-first task execution
 
-Start from [SKILL.md](../SKILL.md) for user authority, design decisions and acceptance. The local Python CLI builds a plan and records the evidence the host supplies. The host inspects the product and executes the work. Write state serially in the target project's private scratch directory. Use a script path relative to the installed Skill.
+Start from [SKILL.md](../SKILL.md) for user authority, design decisions and acceptance. The local Python CLI builds the plan and records evidence supplied by the coding agent already handling the task. That agent inspects, implements and verifies the product with its current tools and permissions. A separate research session is optional and outside the normal workflow.
+
+Resolve `SKILL_ROOT` from the actual installed `SKILL.md`. Call the script by absolute path from the project or other authorized working directory. The examples below use local shell variables for file paths and adapt to equivalent shell syntax. Write task, plan, evidence and state files in the authorized project workspace or private scratch directory. Replace state serially only after successful commands. If Python or a script call is unavailable, use the existing maps and guides to execute the same workflow manually and record any check that could not run as `NOT_TESTED` or `BLOCKED`.
 
 ## Confirm the task
 
@@ -10,16 +12,16 @@ Save the task as JSON. This example reviews existing navigation and form behavio
 {"intent":"review","scope":"page","query":"Inspect keyboard navigation and errors on the settings form","framework":"react","mode":"Operate","signals":["navigation","forms"],"work_modules":["navigation-review","form-review"],"work_links":[{"before":"navigation-audit","after":"form-audit"}]}
 ```
 
-Run `python3 engine/mauforma.py search TASK.json`. Inspect the suggested template, applicable rules, candidate and blocked capabilities, and product verification obligations. Confirm the intent and scope against the actual request, then add the chosen `template` (here `design-audit`) to the task before planning.
+Run `python3 "$SKILL_ROOT/engine/mauforma.py" search "$TASK_JSON"`. Inspect the suggested template, applicable rules, candidate and blocked capabilities, and product verification obligations. Confirm the intent and scope against the actual request, then add the chosen `template` (here `design-audit`) to the task before planning.
 
 Record granted permissions in `permissions`, chosen capabilities in `selected`, existing capabilities under review in `observed` and rejected candidates in `declined`. An unresolved confirmed candidate blocks completion of resource selection, implementation and all verification steps, including audits. Search hints and permission alone leave the selection open.
 
 ## Execute a plan
 
 ```sh
-python3 engine/mauforma.py plan TASK.json > PLAN.json
-python3 engine/mauforma.py init PLAN.json > STATE.json
-python3 engine/mauforma.py next PLAN.json STATE.json
+python3 "$SKILL_ROOT/engine/mauforma.py" plan "$TASK_JSON" > "$PLAN_JSON"
+python3 "$SKILL_ROOT/engine/mauforma.py" init "$PLAN_JSON" > "$STATE_JSON"
+python3 "$SKILL_ROOT/engine/mauforma.py" next "$PLAN_JSON" "$STATE_JSON"
 ```
 
 1. Choose a step from `ready_steps`. Inspect its inputs, outputs and `resources.read_now`. Use `next PLAN.json STATE.json --step ID` to work on a particular ready branch. A `work_links` edge joins two explicitly selected specialist steps. In the example `form-audit` waits for `navigation-audit`. Editing templates use design steps that feed `resources`. Audits gather findings that feed `verify`.
@@ -43,7 +45,7 @@ Pass `--task-byte-target N` to `next` to size the next batch against a task-wide
 Each successful `read`, `complete` or `rewind` returns the **whole new state** on stdout. Use a new file and replace the previous state only on success. For example, after reading an offered guide:
 
 ```sh
-python3 engine/mauforma.py read PLAN.json STATE.json "$GUIDE_ID" --step "$STEP_ID" > STATE.next.json && mv STATE.next.json STATE.json
+python3 "$SKILL_ROOT/engine/mauforma.py" read "$PLAN_JSON" "$STATE_JSON" "$GUIDE_ID" --step "$STEP_ID" > "$STATE_JSON.next" && mv "$STATE_JSON.next" "$STATE_JSON"
 ```
 
 ## Correct or resume work
@@ -69,6 +71,6 @@ For a compound request, use `search-sections QUERY --intent "short labels wrap v
 
 Use `--auto-intents` to propose clauses when the request contains distinct issues. The result retains the original query and marks the clauses for confirmation. Use `--explain` to see which heading, body coverage and design concepts contributed to a section's rank. The concept catalog in `core/retrieval-concepts.json` links recurring bilingual design cues to guide IDs. These results feed knowledge discovery. Rule activation and capability adoption still use the confirmed task and its permissions.
 
-For maintainers, `validate` checks the graph, ownership, maps and workflow contracts. `audit-knowledge` lists editorial coverage and duplicate candidates. CI uses `audit-knowledge --fail-on-stale-review` to catch changes to previously reviewed text and attaches the JSON audit to `workflow-coverage`. For a release candidate, run `audit-knowledge --require-full-review` to require current whole-guide coverage and retain the JSON report if the gate fails. `build-index OUT` generates disposable indexes outside canonical sources. The [legacy router](../knowledge/guides/reference-routing.md) remains available to older integrations.
+For maintainers, `validate` checks the graph, ownership, maps and workflow contracts. `audit-knowledge` lists editorial coverage and duplicate candidates. CI uses `audit-knowledge --require-full-review` to require current whole-guide coverage and attaches the JSON audit to `workflow-coverage`. `build-index OUT` generates disposable indexes outside canonical sources. The [legacy router](../knowledge/guides/reference-routing.md) remains available to older integrations.
 
 For a phrase that should lead to a particular chapter, maintain its bilingual search terms under the guide's `section_aliases` in the domain's `nodes.json`. Key the list by the stable section ID from `sections GUIDE_ID`. These phrases affect search ranking. Plans still derive permissions and required reading from graph rules and user decisions.

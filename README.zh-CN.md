@@ -4,7 +4,7 @@
 
 **让设计有依据，让实现有品质。**
 
-面向 AI Agent 的设计与前端工程 Skill。  
+面向 Coding Agent 的设计与前端工程 Skill。<br>
 独特的视觉表达，连贯的交互体验，细腻的动效。
 
 [English](README.md) · [简体中文](README.zh-CN.md)
@@ -34,13 +34,13 @@ MauForma 将产品体验、视觉创作、前端实现与设计验收融入同�
 
 ## 快速开始
 
-在 Agent 配置的 Skills 根目录中执行以下命令，创建独立的 mauforma 子目录（具体安装位置以客户端为准）：
+将 MauForma 克隆或复制到当前 Coding Agent 配置的 Skill 根目录下，单独放入一个子目录。
 
 ```bash
 git clone https://github.com/MauriceLiang/MauForma.git mauforma
 ```
 
-将仓库放入对应 Skill 目录后，通过客户端支持的方式调用 `mauforma`。
+通过当前 Agent 的 Skill 机制调用 `mauforma`。如果宿主没有 Skill 发现功能，提供 [SKILL.md](SKILL.md) 的实际路径，让 Agent 读取入口和适用的引用文件。两种方式使用同一份入口，并沿用当前工作区和已授予的权限。MauForma 无需额外账户、API Key、模型、插件或 Agent 会话。当前 Agent 使用自身常规配置。
 
 例如：
 

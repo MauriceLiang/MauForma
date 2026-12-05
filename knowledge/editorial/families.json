@@ -764,12 +764,12 @@
     {
       "guide": "guide.real-project-benchmark",
       "scope": "Project preparation, sampling, states, evidence classes and legacy reports",
-      "findings": "The current three-arm protocol governs an efficacy experiment. Maintain paired captures plus an independent rubric. Maintainer changes remain useful calibration evidence.",
+      "findings": "The current Agent records real product acceptance independently of the optional three-arm efficacy study. The comparison keeps pinned configurations, actual session and Skill-exposure evidence, matched physical-device captures and independent rubric. Optional missing usage stays unavailable; comparative token claims require actual comparable measurements.",
       "peers": [
         "guide.ui-review-rubric",
         "guide.browser-qa-protocol"
       ],
-      "fingerprint": "54bd40a58aa924adf6c074f2c038808ed2bede24ef5f10cae57e9d3443f5b4b5"
+      "fingerprint": "442f26b0832f8bf110e103c213d8b9b8aa32b62f11aa6afd499a282f4bc42de3"
     },
     {
       "guide": "guide.chart-interior-alignment",
