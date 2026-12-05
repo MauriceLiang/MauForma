@@ -244,12 +244,12 @@
       "decision": "revise",
       "owner": "guide.spatial-motion-continuity",
       "reason": "The continuity guide defines route identity and history checks. The rehearsal procedure supplies capture and replay instructions. Its example URL now points to the served lab file.",
-      "preserved_exception": "Same-document captures can show positional continuity. Velocity handoff and cross-document navigation require separate observed evidence.",
+      "preserved_exception": "The shared illustration inherits spring velocity in the same-document study. Cross-document snapshots use native navigation and have separate evidence.",
       "sources": [
         {
           "guide": "guide.spatial-motion-continuity",
           "section": "s-5-evidence-and-acceptance",
-          "fingerprint": "ef6566f5f9f26523a63ff5da59fba97bac4e36a4beec122cf8a6cda52dbbeb14"
+          "fingerprint": "d178a94ee9eeb9f20151c933f45a3e485c609412510490322f2ce59829dd0fcb"
         },
         {
           "guide": "guide.motion-rehearsal-and-evidence",
@@ -574,6 +574,56 @@
           "fingerprint": "c92be181b0e6e4412ee5177c591f496242b7e32193ae9e1791bd81942639269e"
         }
       ]
+    }
+  ],
+  "full_reviews": [
+    {
+      "guide": "guide.overview-density-case",
+      "scope": "Counterexample, all transferable rules and verification",
+      "findings": "The example applies the density guide to first-visit and persistent content. It keeps independent section spacing and requires observing separate visit states.",
+      "fingerprint": "d800beeb3694abdfcd2d0b65d78d2e21c9e5c0c5d5187525a388ba2a8fd5ffc2"
+    },
+    {
+      "guide": "guide.comparison-ux-case",
+      "scope": "Scenario, transfer rules and verification",
+      "findings": "Keep the example as a composition and verification exercise. Compare actual selected series with the legend, preserve data coverage and missing values, and inspect the rendered plot interior. The example fixture covers structure.",
+      "fingerprint": "438bf9891d133875939b62e4e1713d412ef8f02c9f2a29ecfd0c8aaf5e1af108"
+    },
+    {
+      "guide": "guide.scroll-performance-evidence",
+      "scope": "Method, runnable example and measurement limits",
+      "findings": "The sampler covers document scrolling and separates timing evidence from visual judgment. Nested scrollers, touch and decoding need their own observations. Thresholds depend on the product and test environment.",
+      "fingerprint": "5746eb2b725772ac895b9cc27c029460ae833cc726ec5c081aef4e17e1b5111d"
+    },
+    {
+      "guide": "guide.grid-alignment-case",
+      "scope": "Counterexample, rules and verification",
+      "findings": "Keep the example distinct from the viewport contract. Shared grid tracks apply when roles are peers. Intentional asymmetry and ordinary scrolling are valid. A fixed bar requires an end-of-scroll reachability check.",
+      "fingerprint": "3180e760ae11775e2e0847cdb36c2d94f1e943b01198bad0d5af1e4d4fa22b4f"
+    },
+    {
+      "guide": "guide.run-monitor-case",
+      "scope": "Scenario, rules and verification",
+      "findings": "Keep lifecycle monitoring distinct from human assignment. Preserve unknown progress and valid transitions. Verify retry and permission outcomes against the actual product.",
+      "fingerprint": "d8a6b9872b7a2644bf9f7dce38d4a0736cb22560bf3e10c3771a9dc84c0cfaeb"
+    },
+    {
+      "guide": "guide.creative-scene-selection",
+      "scope": "Selection route, commands, procedural limitations, fallback and handoff",
+      "findings": "The shelf is optional technique material. The query score supplies a candidate; planned media, adoption authority and device checks determine whether to use it. The plain fallback keeps tasks accessible.",
+      "fingerprint": "3e8fad9072ca884e69c70605c0e9066134a10b434f75dba9a84a9dbb07a2c79b"
+    },
+    {
+      "guide": "guide.react-component-engineering",
+      "scope": "Scope, component contracts, performance, lifecycle and acceptance",
+      "findings": "Keep this as a React application of the component library and framework contracts. Preserve controlled state, Client Component boundaries, installed versions and actual keyboard/lifecycle tests.",
+      "fingerprint": "99a1c6bd54451b75062037624bd8ed2817c56c440c6c1fa1ab09a7c642b1c658"
+    },
+    {
+      "guide": "guide.vue-component-engineering",
+      "scope": "Scope, architecture, engineering and quality checks",
+      "findings": "Keep this as a Vue application of the same library policy. Inherit the chosen primitives and make Props/Emits/Slots and SSR boundaries explicit. The Options API exception preserves existing applications.",
+      "fingerprint": "8d85b5c8697f441bd273d9102eb3ecb4cd9ff89396941896b0e47d9ba868e424"
     }
   ]
 }

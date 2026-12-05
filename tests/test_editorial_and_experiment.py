@@ -41,6 +41,17 @@ class ExperimentContractTests(unittest.TestCase):
         cfg=json.loads((ROOT/"verification/evaluation/runner-config.template.json").read_text("utf-8"))
         self.assertEqual(set(cfg["commands"]),set(module.ARMS))
         self.assertGreaterEqual(cfg["repeats"],2)
+        self.assertEqual(len({tuple(command) for command in cfg["commands"].values()}), 1)
+        self.assertGreater(cfg["budget"]["timeout_seconds"], 0)
+
+    def test_current_experiment_requires_workflow_results_and_finite_metrics(self):
+        module=load("experiment","verification/evaluation/validate_experiment.py")
+        report={"schema":2,"status":"EVIDENCE_RECORDED","runs":[{"id":"one","arm":"current-skill",
+                                                               "elapsed_seconds":float("nan")}]}
+        errors=module.validate(report)
+        self.assertTrue(any("elapsed_seconds" in error for error in errors))
+        self.assertTrue(any("workflow check" in error for error in errors))
+        self.assertTrue(any("rework" in error for error in errors))
 
     def test_artifact_hashes_detect_changes(self):
         import tempfile

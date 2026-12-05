@@ -6,14 +6,15 @@ import sys
 from pathlib import Path
 from graph import compile_graph, read, retrieve, find_resources, lookup_knowledge, ROOT
 from indexing import bundle, audit, render_map
-from section_search import search_sections
+from section_search import search_intents, search_sections
 from sections import excerpt_page, find_section, section_text
 from editorial import governance
 from workflow import budget_reading, remaining_reading, task_search, replan, make_plan, initial_state, next_step, advance, rewind, mark_read, validate_catalogs, workflow_revision
 
 
 def add_paging(parser):
-    parser.add_argument("--token-budget", type=int, help="cap text per page using one UTF-8 byte per budget unit")
+    parser.add_argument("--byte-budget", "--token-budget", dest="token_budget", type=int,
+                        help="maximum UTF-8 bytes per page")
     parser.add_argument("--cursor", help="resume a budgeted reading from its returned next_cursor")
 
 
@@ -38,6 +39,8 @@ def main():
     m=sub.add_parser("map");m.add_argument("domain")
     for cmd in ("resource","lookup","search-sections"):
         resource=sub.add_parser(cmd);resource.add_argument("query");resource.add_argument("--framework");resource.add_argument("--mode");resource.add_argument("--allow",action="append",default=[]);resource.add_argument("--media",action="append",default=[]);resource.add_argument("--gpu",action="store_true")
+        if cmd=="search-sections":
+            resource.add_argument("--intent", action="append", default=[], help="add a separately phrased issue to the compound retrieval")
     sec=sub.add_parser("sections");sec.add_argument("id")
     excerpt=sub.add_parser("excerpt");excerpt.add_argument("id");excerpt.add_argument("section")
     excerpt.add_argument("--direct", action="store_true", help="show the section's own text without subheadings")
@@ -53,6 +56,8 @@ def main():
         if cmd=="read":
             s.add_argument("ids",nargs="+")
             s.add_argument("--section",action="append",default=[],help="record an inspected required section of a single guide")
+            s.add_argument("--pages", type=Path, help="JSON array of ordered receipts for one section or whole guide")
+            s.add_argument("--source", action="append", default=[], help="record an inspected accompanying source path")
         if cmd=="remaining":
             s.add_argument("id", help="offered whole guide whose unread text should be returned")
             add_paging(s)
@@ -77,7 +82,11 @@ def main():
             cfg=read(ROOT/"core/architecture.json")
             if set(a.allow)-set(cfg["permissions"]) or a.framework and a.framework not in cfg["frameworks"] or a.mode and a.mode not in cfg["modes"]:raise ValueError("Unknown resource constraint")
             finder={"resource":find_resources,"lookup":lookup_knowledge,"search-sections":search_sections}[a.cmd]
-            result=finder(graph,a.query,{"framework":a.framework,"mode":a.mode,"permissions":a.allow,"media":a.media,"gpu":a.gpu})
+            task={"framework":a.framework,"mode":a.mode,"permissions":a.allow,"media":a.media,"gpu":a.gpu}
+            if a.cmd=="search-sections" and a.intent:
+                result=search_intents(graph,a.query,a.intent,task)
+            else:
+                result=finder(graph,a.query,task)
         elif a.cmd=="sections":result=graph["sections"][a.id]
         elif a.cmd=="excerpt":
             h=find_section(graph,a.id,a.section)
@@ -106,7 +115,11 @@ def main():
                 elif a.cmd=="rewind":result=rewind(plan,state,a.step)
                 elif a.cmd=="replan":result=replan(plan,state,read(a.task),graph)
                 elif a.cmd=="remaining":return print_reading(remaining_reading(plan,state,graph,a.id,a.ready_step),a)
-                else:result=mark_read(plan,state,graph,a.ids,a.ready_step,a.section)
+                else:
+                    receipts = read(a.pages) if a.pages else None
+                    if a.pages and not isinstance(receipts, list):
+                        raise ValueError("--pages expects a JSON array of page receipts")
+                    result=mark_read(plan,state,graph,a.ids,a.ready_step,a.section,receipts=receipts,sources=a.source)
         print(json.dumps(result,ensure_ascii=False,indent=2))
         return 0
     except (ValueError,KeyError,TypeError,OSError) as exc:

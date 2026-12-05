@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 from graph import ROOT, compatible, read, retrieve, node_resources
-from sections import find_section, section_text, unread_text
+from sections import find_section, section_text, unread_text, verify_page_coverage
 
 def digest(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
@@ -17,7 +17,7 @@ def catalogs(root=ROOT):
         ("workflows/modules/catalog.json","modules")))
 
 def workflow_revision(root=ROOT):
-    return digest({"catalogs":catalogs(root),"composable":composable_modules(root)})
+    return digest({"catalogs":catalogs(root),"composable":composable_modules(root),"reading_protocol":2})
 
 def composable_modules(root=ROOT):
     return read(root/"workflows/modules/composable.json")["modules"]
@@ -256,8 +256,13 @@ def step_resources(plan, state, graph, step):
     knowledge = step["knowledge"]
     loaded = state["loaded"]
     if step["id"] != "implement":
-        if step.get("reading_sections"):
-            return scoped_resources(graph, task, knowledge, state, step["reading_sections"])
+        if scoped := step.get("reading_sections"):
+            # A topic's curated sections cannot narrow an independent rule,
+            # capability, verification obligation or explicit guide request.
+            independent = [key for key in knowledge if graph["nodes"][key]["type"] != "topic"]
+            whole = {row["id"] for row in node_resources(graph, task, independent, budget=0)["pending"]}
+            return scoped_resources(graph, task, knowledge, state,
+                                    {guide: ids for guide, ids in scoped.items() if guide not in whole})
         return node_resources(graph, task, knowledge, loaded)
 
     decisions = state["completed"].get("resources", {}).get("capability_resources", {})
@@ -314,6 +319,13 @@ def validate_state(plan,state,graph=None):
             node = graph["nodes"].get(key, {})
             if not node.get("path") or node["type"] == "repository-check" or not compatible(node, plan["task"]):
                 raise ValueError("Invalid resource in read records: " + key)
+        sources = state.get("source_reads", {})
+        if not isinstance(sources, dict):
+            raise ValueError("Invalid source file read records")
+        for key in state["loaded"]:
+            expected = graph["nodes"][key].get("source_files", [])
+            if expected and sources.get(key) != expected:
+                raise ValueError("Missing accompanying source file read records: " + key)
         records = state.get("section_reads", {})
         if not isinstance(records, dict):
             raise ValueError("Invalid section read records")
@@ -442,6 +454,7 @@ def budget_reading(resources, text_budget, root=ROOT):
         raise ValueError("Use a reading budget of at least four UTF-8 bytes")
     batch = []
     total = 0
+    source_total = 0
     for row in resources["read_now"]:
         path = root / row["path"]
         if sections := row.get("required_sections"):
@@ -451,15 +464,18 @@ def budget_reading(resources, text_budget, root=ROOT):
             cost = len(unread_text(path.read_text(encoding="utf-8"), reviewed).encode("utf-8"))
         else:
             cost = path.stat().st_size
-        if batch and total + cost > text_budget:
+        source_cost = sum((root / source).stat().st_size for source in row["source_files"])
+        if batch and total + source_total + cost + source_cost > text_budget:
             break
-        batch.append({**row, "text_bytes": cost})
+        batch.append({**row, "text_bytes": cost, "source_bytes": source_cost})
         total += cost
-        if total >= text_budget:
+        source_total += source_cost
+        if total + source_total >= text_budget:
             break
     return {**resources, "read_now": batch,
             "pending": resources["read_now"][len(batch):] + resources["pending"],
-            "reading_budget": {"text_bytes": total, "limit_bytes": text_budget, "oversize_item": total > text_budget}}
+            "reading_budget": {"text_bytes": total, "source_bytes": source_total,
+                               "limit_bytes": text_budget, "oversize_item": total + source_total > text_budget}}
 
 def advance(plan,state,graph,step_id,evidence):
     item=next_step(plan,state,graph,step_id)
@@ -490,12 +506,28 @@ def rewind(plan,state,step_id):
         if set(s["depends_on"])&invalid:invalid.add(s["id"])
     return {**state,"completed":{k:v for k,v in state["completed"].items() if k not in invalid}}
 
-def mark_read(plan,state,graph,ids,step_id=None,sections=()):
+def mark_read(plan,state,graph,ids,step_id=None,sections=(), *, receipts=None, sources=(), root=ROOT):
     validate_state(plan,state)
     if graph["revision"]!=plan["graph_revision"]:raise ValueError("Knowledge graph changed; replan")
     available=next_step(plan,state,graph,step_id).get("resources",{})
     allowed={x["id"] for x in available.get("read_now",[])}
     if not ids or set(ids)-allowed:raise ValueError("Mark only current reading batch after actually reading")
+    accompanying = {key: graph["nodes"][key]["source_files"] for key in ids if graph["nodes"][key].get("source_files")}
+    if set(sources) != {path for files in accompanying.values() for path in files}:
+        raise ValueError("Declare each accompanying source file with --source after inspection")
+    if receipts is not None:
+        if len(ids) != 1 or len(sections) > 1:
+            raise ValueError("Page receipts cover one guide or one required section at a time")
+        guide = ids[0]
+        if sections:
+            h = find_section(graph, guide, sections[0])
+            lines = (root / graph["nodes"][guide]["path"]).read_text(encoding="utf-8").splitlines()
+            body = section_text(lines, h)
+        else:
+            body = remaining_reading(plan, state, graph, guide, step_id, root)
+        proof = verify_page_coverage(body, receipts)
+        reading = {"graph_revision": graph["revision"], "guide": guide, "section": sections[0] if sections else None, **proof}
+        state = {**state, "page_reads": [*state.get("page_reads", []), reading]}
     if sections:
         if len(ids) != 1:
             raise ValueError("Record sections for one guide at a time")
@@ -506,7 +538,10 @@ def mark_read(plan,state,graph,ids,step_id=None,sections=()):
         records = state.get("section_reads", {})
         stamps = {key: find_section(graph, guide, key)["fingerprint"] for key in sections}
         return {**state, "section_reads": {**records, guide: {**records.get(guide, {}), **stamps}}}
-    return {**state,"loaded":list(dict.fromkeys([*state["loaded"],*ids]))}
+    result = {**state,"loaded":list(dict.fromkeys([*state["loaded"],*ids]))}
+    if accompanying:
+        result["source_reads"] = {**state.get("source_reads", {}), **accompanying}
+    return result
 
 
 def replan(old,state,raw,graph,root=ROOT):
@@ -522,12 +557,16 @@ def replan(old,state,raw,graph,root=ROOT):
         if a==b:
             new["loaded"]=state["loaded"][:]
             new["section_reads"]=state.get("section_reads", {}).copy()
+            new["source_reads"]=state.get("source_reads", {}).copy()
+            new["page_reads"]=state.get("page_reads", [])[:]
             if "investigate" in state["completed"]:new["completed"]["investigate"]=state["completed"]["investigate"]
         elif all(old["task"].get(k)==fresh["task"].get(k) for k in set(old["task"])|set(fresh["task"]) if k not in {"work_modules","work_links"}):
             # Only workflow composition changed. Preserve equal, still-ready work
             # contracts, not implementation or downstream certification.
             new["loaded"]=state["loaded"][:]
             new["section_reads"]=state.get("section_reads", {}).copy()
+            new["source_reads"]=state.get("source_reads", {}).copy()
+            new["page_reads"]=state.get("page_reads", [])[:]
             old_steps={s["id"]:s for s in old["steps"]}
             for s in fresh["steps"]:
                 key=s["id"]

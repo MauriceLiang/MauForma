@@ -3,15 +3,16 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import {chromium} from 'playwright';
-const root=path.resolve('laboratory/examples/design-studies/continuity'),out=path.resolve('continuity-browser-artifacts');
+const root=path.resolve('.'),out=path.resolve(process.env.MAUFORMA_BROWSER_EVIDENCE || 'continuity-browser-artifacts');
 fs.mkdirSync(out,{recursive:true});
-const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://localhost'),target=path.resolve(root,'.'+u.pathname);if(target!==root&&!target.startsWith(root+path.sep)){res.writeHead(403).end();return}const file=target===root?path.join(root,'index.html'):target;try{res.writeHead(200,{'Content-Type':file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'text/html'});res.end(fs.readFileSync(file))}catch{res.writeHead(404).end()}});
+const studyPath='/laboratory/examples/design-studies/continuity/';
+const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://localhost'),target=path.resolve(root,'.'+u.pathname);if(!target.startsWith(root+path.sep)||!(u.pathname.startsWith(studyPath)||u.pathname.startsWith('/resources/implementations/motion/'))){res.writeHead(403).end();return}const file=u.pathname.endsWith('/')?path.join(target,'index.html'):target;try{res.writeHead(200,{'Content-Type':/\.m?js$/.test(file)?'text/javascript':file.endsWith('.css')?'text/css':'text/html'});res.end(fs.readFileSync(file))}catch{res.writeHead(404).end()}});
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH});
 const evidence=[];
-const base='http://127.0.0.1:'+server.address().port+'/';
+const base='http://127.0.0.1:'+server.address().port+studyPath;
 const capture=async(page,name,width)=>page.screenshot({path:path.join(out,name+'-'+width+'.png'),fullPage:true,animations:'allow'});
-const settled=page=>page.waitForFunction(()=>!document.getAnimations().some(a=>a.playState==='running'||a.pending));
+const settled=page=>page.waitForFunction(()=>!document.querySelector('[data-geometry-moving]')&&!document.getAnimations().some(a=>a.playState==='running'||a.pending));
 const rect=page=>page.locator('#subject').boundingBox();
 const delta=(a,b)=>Math.max(...['x','y','width','height'].map(k=>Math.abs(a[k]-b[k])));
 try{
@@ -49,12 +50,23 @@ try{
     const result=await page.evaluate(async wait=>{
       const node=document.querySelector('#subject'),r=()=>{const b=node.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height}};
       document.querySelector('nav [data-route="overview"]').click();
-      await new Promise(resolve=>setTimeout(resolve,wait));const before=r();
-      document.querySelector('nav [data-route="detail"]').click();return {before,after:r()};
+      await new Promise(resolve=>setTimeout(resolve,wait));
+      const sample=()=>new Promise(resolve=>requestAnimationFrame(time=>resolve({time,...r()})));
+      const first=await sample(), before=await sample();
+      let retarget;
+      node.addEventListener('mf-subject-retarget',event=>{retarget=event.detail},{once:true});
+      document.querySelector('nav [data-route="detail"]').click();
+      return {first,before,after:r(),retarget};
     },wait);
     assert.ok(delta(result.before,result.after)<5,'interrupt retarget from visible geometry '+wait);
+    const { inherited, appliedVelocity } = result.retarget;
+    assert.deepEqual(appliedVelocity,inherited,'retarget preserved the painted spring velocity');
+    const measuredVelocity=Object.fromEntries(['x','y','width','height'].map(axis=>[
+      axis,(result.before[axis]-result.first[axis])*1000/(result.before.time-result.first.time),
+    ]));
+    assert.ok(Object.values(inherited).some(v=>Math.abs(v)>4),'interrupt an actively moving subject');
     await settled(page);assert.ok(delta(end,await rect(page))<2,'latest route wins');
-    evidence.push({width,interruptionMs:wait,retargetDelta:delta(result.before,result.after)});
+    evidence.push({width,interruptionMs:wait,retargetDelta:delta(result.before,result.after),measuredVelocity,inherited,appliedVelocity});
   }
   // Immediate route intent across unrelated view, without a false media transform.
   await page.evaluate(()=>{document.querySelector('nav [data-route="overview"]').click();document.querySelector('nav [data-route="settings"]').click()});
@@ -93,6 +105,6 @@ try{
  await page.locator('#return-overview').click();
  assert.equal(new URL(page.url()).hash,'#overview');
  await ctx.close();
- fs.writeFileSync(path.join(out,'geometry.json'),JSON.stringify({status:'DEMO_ONLY',evidence,limitations:['Position continuity, not inherited velocity','Chromium only; no independent aesthetics certification']},null,2));
+ fs.writeFileSync(path.join(out,'geometry.json'),JSON.stringify({status:'DEMO_ONLY',browser:browser.version(),evidence,limitations:['Velocity state checked at retarget; frame-derived velocity is a finite difference','Synthetic Chromium study']},null,2));
  console.log('Shared subject, persistent shell, history, retargeting, theme, reduced motion and fallback: PASS (DEMO ONLY)');
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve))}

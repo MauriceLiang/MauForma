@@ -99,7 +99,9 @@ class KnowledgeWorkflowTests(unittest.TestCase):
             else:
                 if row["id"] == source:
                     with self.assertRaises(ValueError):advance(p,state,self.graph,"implement",self.evidence(step))
-                state = mark_read(p,state,self.graph,[row["id"]])
+                    with self.assertRaisesRegex(ValueError, "accompanying source"):
+                        mark_read(p,state,self.graph,[source])
+                state = mark_read(p,state,self.graph,[row["id"]],sources=row["source_files"])
         self.assertEqual(set(read), {"s-adoption-and-state","s-menus-and-overlays","s-material-and-theme"})
         self.assertNotIn(guide,state["loaded"])
         self.assertIn(source,state["loaded"])
@@ -126,6 +128,37 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         self.assertEqual("".join(result), body)
         with self.assertRaises(ValueError):
             excerpt_page(body, 3)
+
+    def test_receipts_require_complete_current_subtree_in_order(self):
+        from sections import excerpt_page, verify_page_coverage
+        body = "## 🎛️ 中文\ntext\n### Child\nRequired rule\n"
+        receipts = []
+        cursor = None
+        while True:
+            page = excerpt_page(body, 10, cursor)
+            receipts.append(page["receipt"])
+            cursor = page["next_cursor"]
+            if cursor is None:
+                break
+        self.assertEqual(verify_page_coverage(body, receipts)["text_bytes"], len(body.encode()))
+        for wrong in (receipts[:-1], receipts[::-1], [*receipts, receipts[-1]]):
+            with self.assertRaises(ValueError):
+                verify_page_coverage(body, wrong)
+        with self.assertRaises(ValueError):
+            verify_page_coverage(body + "changed", receipts)
+        direct = excerpt_page(body.split("###")[0], 1200)["receipt"]
+        with self.assertRaises(ValueError):
+            verify_page_coverage(body, [direct])
+
+    def test_independent_rule_retains_full_guide_during_section_scoping(self):
+        from workflow import step_resources
+        plan = self.plan()
+        locate = next(s for s in plan["steps"] if s["id"] == "locate")
+        resources = step_resources(plan, initial_state(plan), self.graph, locate)
+        batch = {r["id"]: r for r in resources["read_now"] + resources["pending"]}
+        self.assertIn("rule.components", locate["knowledge"])
+        self.assertNotIn("required_sections", batch["guide.component-library-first-gate"])
+        self.assertIn("required_sections", batch["guide.layout-archetype-selection"])
 
     def test_design_step_excerpts_do_not_satisfy_whole_guide_later(self):
         from workflow import step_resources
@@ -390,7 +423,8 @@ class KnowledgeWorkflowTests(unittest.TestCase):
             ids=[x["id"] for x in n["resources"]["read_now"]]
             if not ids:return state
             self.assertLessEqual(len(ids),3)
-            state=mark_read(p,state,self.graph,ids)
+            sources = [path for row in n["resources"]["read_now"] for path in row["source_files"]]
+            state=mark_read(p,state,self.graph,ids,sources=sources)
 
     def evidence(self,step,assessment="accepted"):
         e={"outputs":{k:"concrete test fixture evidence" for k in step["produces"]}}

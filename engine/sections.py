@@ -45,7 +45,29 @@ def excerpt_page(text, token_budget, cursor=None):
         if newline >= start + (end - start) // 2:
             end = newline + 1
     return {"text": data[start:end].decode(), "text_bytes": end - start,
-            "total_text_bytes": len(data), "next_cursor": f"{fingerprint}:{end}" if end < len(data) else None}
+            "total_text_bytes": len(data), "next_cursor": f"{fingerprint}:{end}" if end < len(data) else None,
+            "receipt": {"body_sha256": fingerprint, "start": start, "end": end}}
+
+
+def verify_page_coverage(body, receipts):
+    """Check byte coverage against the expected body returned by this reader."""
+    data = body.encode("utf-8")
+    fingerprint = hashlib.sha256(data).hexdigest()
+    offset = 0
+    if not isinstance(receipts, list) or not receipts:
+        raise ValueError("Expected a nonempty ordered list of page receipts")
+    for receipt in receipts:
+        if not isinstance(receipt, dict) or receipt.get("body_sha256") != fingerprint:
+            raise ValueError("Page receipt does not match the required reading")
+        start, end = receipt.get("start"), receipt.get("end")
+        if (type(start) is not int or type(end) is not int or start != offset
+                or not start <= end <= len(data) or (start == end and (data or len(receipts) != 1))
+                or (end < len(data) and data[end] & 0xc0 == 0x80)):
+            raise ValueError("Page receipts must describe contiguous UTF-8 coverage")
+        offset = end
+    if offset != len(data):
+        raise ValueError("Page receipts do not cover the end of the required reading")
+    return {"mode": "page-coverage", "body_sha256": fingerprint, "text_bytes": offset, "pages": len(receipts)}
 
 
 def address_sections(headings, lines):

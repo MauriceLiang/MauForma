@@ -36,6 +36,18 @@ def review_inventory(graph, data, owners):
             if source["section"] not in row[field]:
                 row[field].append(source["section"])
             row["status"] = "needs-recheck" if row["changed_sections"] else "sections-reviewed"
+    full_reviews = set()
+    for review in data.get("full_reviews", []):
+        key = review["guide"]
+        if key not in rows or key in full_reviews or not review["scope"].strip() or not review["findings"].strip():
+            raise ValueError("Invalid full-guide review: " + key)
+        full_reviews.add(key)
+        row = rows[key]
+        row["full_review"] = review
+        if graph["resource_digests"][row["path"]] != review["fingerprint"]:
+            row["status"] = "needs-recheck"
+        elif not row["changed_sections"]:
+            row["status"] = "full-reviewed"
     return rows
 
 

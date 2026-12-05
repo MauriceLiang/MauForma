@@ -14,15 +14,22 @@ def hash_file(path):
 
 def artifact_manifest(report,root):
     root=root.resolve();result={}
+    keys = (*ARTIFACTS, "effective_config_evidence") if report.get("schema") == 2 else ARTIFACTS
+    transcripts = set()
     for row in report.get("runs",[]):
         records={}
-        for key in (*ARTIFACTS,):
+        for key in keys:
             raw=row.get(key)
             if not isinstance(raw,str) or not raw:raise ValueError("Missing artifact: "+str(row.get("id"))+" "+key)
             p=(root/raw).resolve()
             if not p.is_relative_to(root) or not p.is_file() or (key!="source_diff" and not p.stat().st_size):
                 raise ValueError("Missing, empty or external artifact: "+key)
             records[key]={"path":p.relative_to(root).as_posix(),"sha256":hash_file(p),"bytes":p.stat().st_size}
+        if report.get("schema") == 2:
+            transcript = records["transcript"]["sha256"]
+            if transcript in transcripts:
+                raise ValueError("Distinct session transcripts required")
+            transcripts.add(transcript)
         result[row["id"]]=records
     return result
 
