@@ -1,9 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Instrument archive — continuity study</title><script>try{document.documentElement.dataset.theme=localStorage.getItem('mf-continuity-theme')|| (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}</script><link rel="stylesheet" href="style.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Instrument archive — continuity study</title>
+<script>
+{
+  let theme;
+  try { theme = localStorage.getItem('mf-continuity-theme'); } catch {}
+  if (theme !== 'light' && theme !== 'dark') {
+    theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.documentElement.dataset.theme = theme;
+}
+</script><link rel="stylesheet" href="style.css"></head>
 <body>
 <header id="shell"><div class="brand"><svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="currentColor"/><path d="M7 18h22M18 7v22M10 10l16 16M26 10L10 26" stroke="currentColor" fill="none"/></svg><span>Instrument archive</span></div>
 <nav id="nav" aria-label="Workspace"><span id="indicator" aria-hidden="true"></span><a href="#overview" data-route="overview">Collection</a><a href="#detail" data-route="detail">Instrument</a><a href="#settings" data-route="settings">Preferences</a></nav>
-<button id="theme" type="button" aria-label="Switch color theme" aria-pressed="false">Dark mode</button></header>
+<button id="theme" type="button" aria-label="Switch to dark mode">Dark mode</button></header>
 <main id="main">
 <div class="topline"><span id="breadcrumb">Collection / 07</span><span class="sample">Original local study</span></div>
 <section id="work" data-route="overview">

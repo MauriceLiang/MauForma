@@ -10,7 +10,13 @@ const routes=['overview','detail','settings'],animations=new Map();let current=n
 try{themeChoice=localStorage.getItem('mf-continuity-theme');$('#disable-motion').checked=localStorage.getItem('mf-continuity-motion')==='off'}catch{}
 const motionAllowed=()=>!reduced.matches&&!$('#disable-motion').checked&&typeof subject.animate==='function';
 const applyMotionPolicy=()=>{document.documentElement.dataset.motion=motionAllowed()?'on':'off';if(!motionAllowed())settle()};
-const applyTheme=()=>{const value=themeChoice==='dark'||themeChoice==='light'?themeChoice:system.matches?'dark':'light';document.documentElement.dataset.theme=value;$('#theme').textContent=value==='dark'?'Light mode':'Dark mode';$('#theme').setAttribute('aria-pressed',String(value==='dark'))};
+function applyTheme(){
+ const value=themeChoice==='dark'||themeChoice==='light'?themeChoice:system.matches?'dark':'light';
+ const button=$('#theme');
+ document.documentElement.dataset.theme=value;
+ button.textContent=value==='dark'?'Light mode':'Dark mode';
+ button.setAttribute('aria-label',`Switch to ${button.textContent.toLowerCase()}`);
+}
 function save(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}
 function setTheme(v){themeChoice=v;save('mf-continuity-theme',v);applyTheme()}
 $('#theme').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));

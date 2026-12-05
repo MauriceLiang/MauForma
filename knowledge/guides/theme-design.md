@@ -62,6 +62,10 @@ Standard: https://www.w3.org/TR/WCAG22/
 
 Switch theme via root `data-theme`; switch light/dark via `data-scheme`. Components use semantic references like `var(--spui-accent)`, **not** hard-coded “green theme” constants.
 
+Keep palette and scheme independent. Light and dark select their own background, surface, text and control tokens within the same approved palette. Match the root `color-scheme` to the effective scheme so native controls follow it. For a product that offers System, Light and Dark, apply the saved preference before first paint when the host allows it, and subscribe to system changes while System is selected. If storage is unavailable, keep the current selection usable for the session and use the product default on reload.
+
+Check first paint, refresh, a system change while in System mode, and a system change while an explicit choice is active. Keep focus, filters and selection intact when applying the theme. Use the [spatial continuity guide](spatial-motion-continuity.md#3-implementation-and-lifecycle) when a theme change includes motion.
+
 ## 7. Integrate with inherited theme architecture
 
 If the app already uses Tailwind CSS variables, CSS Modules, UnoCSS, themed Reka wrappers or SwiftUI Color assets, map the **semantic roles** to its existing system. The invariant is **one source of truth + component reuse + verifiability**, not specific stylesheet filenames.

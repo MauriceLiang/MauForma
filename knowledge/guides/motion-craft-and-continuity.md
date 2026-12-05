@@ -23,7 +23,7 @@ For an important real interaction, record a compact storyboard, not an essay for
 2. **Trigger:** Real pointer/keyboard/touch/data event. Feedback begins immediately when input occurs.
 3. **During:** Specify what moves, makes room, exits or waits, and the causal order/priority.
 4. **After:** A complete, operable result; no ghost layers, half opacity, empty placeholders or lost focus.
-5. **Interrupt:** Trigger again or reverse around **30% or 70% progress**; movement continues from the *current visible state*, not a sudden jump to the original start.
+5. **Interrupt:** Trigger again or reverse around **30% or 70% progress**. Start from the current visible state. For a spring that promises velocity inheritance, check the carried velocity separately from the position at retarget.
 6. **Reduced:** Remove nonessential motion without losing state, feedback, accurate data or keyboard function.
 
 Only marketing demos, instructional narratives or animation stories normally require 3–5 longer narrative beats, a final payoff, poster frame or optional loop. **Never make production interactions wait for storytelling.**

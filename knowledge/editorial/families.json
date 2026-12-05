@@ -704,6 +704,72 @@
         "guide.component-library-first-gate"
       ],
       "fingerprint": "6cc48a8f3e7e8dba0741b399e00d7f4667f64edf822cd797323df53df1f59428"
+    },
+    {
+      "guide": "guide.theme-design",
+      "scope": "Palette provenance, semantic roles, contrast, CSS integration and Sidebar/Main coordination",
+      "findings": "Document scheme and palette as independent choices. Give light and dark separate semantic surface roles, keep native control appearance in sync, and verify System mode independently from explicit overrides. Preserve approved brand values and contextual contrast review.",
+      "peers": [
+        "guide.palette-art-direction",
+        "guide.sidebar-color-discovery",
+        "guide.spatial-motion-continuity"
+      ],
+      "fingerprint": "f8c4988bef16ce675d3a28ff40236cdd763490a80133cb17b2050579e940bc37"
+    },
+    {
+      "guide": "guide.spatial-motion-continuity",
+      "scope": "Identity graph, semantic treatments, same-document and native navigation, theme, source learning and acceptance",
+      "findings": "Keep route identity and treatment decisions here. Document the ordinary link and same-scope fallback for the native path. Route theme preference handling to Theme Design while retaining motion and intermediate contrast checks here.",
+      "peers": [
+        "guide.theme-design",
+        "guide.motion-craft-and-continuity",
+        "guide.motion-rehearsal-and-evidence"
+      ],
+      "fingerprint": "72d170db2f771ae253c31584e468b656d96eea6177f400a4d113f53f9837423b"
+    },
+    {
+      "guide": "guide.motion-craft-and-continuity",
+      "scope": "Motion purpose, storyboards, component and data treatment, interruption, creative scope and independent review",
+      "findings": "Require evidence for model velocity only when the chosen mechanism promises it. Preserve immediate feedback, visible-state interruption, reduced motion and distinct evidence for production behavior and simulated stories.",
+      "peers": [
+        "guide.spatial-motion-continuity",
+        "guide.motion-rehearsal-and-evidence",
+        "guide.motion-governance"
+      ],
+      "fingerprint": "1fc1650e468ee388f8811e9f055c2cdc86ae617bca40f24799804e3721a4677c"
+    },
+    {
+      "guide": "guide.motion-rehearsal-and-evidence",
+      "scope": "Scenario scope, screenshots, rAF and playback sampling, failure diagnosis, commands and evidence levels",
+      "findings": "Refer to the route owner for acceptance scenarios. Record adjacent DOM geometry timestamps and model retarget state when checking velocity. Preserve the tool's separate capture and review statuses and label synthetic runs.",
+      "peers": [
+        "guide.motion-craft-and-continuity",
+        "guide.spatial-motion-continuity",
+        "guide.browser-qa-protocol"
+      ],
+      "fingerprint": "3ccbda81e62647d7340f93fa8f043a93e534caa6888022e9d5dd01c64ff8e564"
+    },
+    {
+      "guide": "guide.motion-governance",
+      "scope": "Permission sequence, timing heuristics, accessibility, lifecycle and effect examples",
+      "findings": "Check inherited permission before adopting a mechanism. Use the selection guide for dependency choices and keep these timing ranges contextual. Immediate state feedback remains available with added motion disabled.",
+      "peers": [
+        "guide.motion-consent-experience-gate",
+        "guide.animation-engine-selection",
+        "guide.motion-craft-and-continuity"
+      ],
+      "fingerprint": "9f112a46cf6ea2a900809be83de6ff4ec0259552044a0b6d32db00b7ebfc4c2b"
+    },
+    {
+      "guide": "guide.animation-engine-selection",
+      "scope": "Framework and engine decision matrices, SSR and cleanup, effect tiers, specialist tools and timing examples",
+      "findings": "Link recurrent timing ranges to Motion Governance while retaining distance and easing examples for specific mechanisms. Preserve installed-version checks, one property owner, and the distinction between a source collection and its runtime.",
+      "peers": [
+        "guide.motion-governance",
+        "guide.animation-engine-extension",
+        "guide.animation-integration-lifecycle"
+      ],
+      "fingerprint": "26db35da75367c70f53d085aaebdbef15e49035c16bd25a3a1c174af6d44a0b1"
     }
   ]
 }

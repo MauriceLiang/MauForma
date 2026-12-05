@@ -73,13 +73,29 @@ try{
   assert.equal(await page.locator('#work').isVisible(),false);
   assert.equal(await page.locator('#settings-panel').isVisible(),true);
   assert.equal(await page.locator('#subject').evaluate(n=>n.getAnimations().length),0);
+  const readTheme = () => page.locator('html').getAttribute('data-theme');
+  const waitForTheme = theme => page.waitForFunction(value => document.documentElement.dataset.theme === value, theme);
+  await page.locator('#system-theme').focus();
+  await page.emulateMedia({colorScheme:'dark'});
+  await waitForTheme('dark');
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'system-theme');
+  assert.equal(new URL(page.url()).hash,'#settings');
+  await page.emulateMedia({colorScheme:'light'});
+  await waitForTheme('light');
   await page.locator('#theme').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');await capture(page,'settings-dark',width);
+  assert.equal(await page.getByRole('button',{name:'Switch to light mode'}).count(),1);
+  await page.emulateMedia({colorScheme:'dark'});
+  await page.emulateMedia({colorScheme:'light'});
+  assert.equal(await readTheme(),'dark','explicit dark preference survives system changes');
   await page.locator('#disable-motion').check();
   await page.locator('nav [data-route="overview"]').click();
   assert.equal(await page.locator('#subject').evaluate(n=>n.getAnimations().length),0);
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await page.reload();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');assert.equal(await page.locator('html').getAttribute('data-motion'),'off');
-  await page.locator('nav [data-route="settings"]').click();await page.locator('#disable-motion').uncheck();
+  await page.locator('nav [data-route="settings"]').click();
+  await page.locator('#system-theme').click();
+  await waitForTheme('light');
+  await page.locator('#disable-motion').uncheck();
   await page.locator('nav [data-route="overview"]').click();
   await page.evaluate(()=>document.querySelector('nav [data-route="detail"]').click());
   await page.emulateMedia({reducedMotion:'reduce'});
@@ -105,6 +121,26 @@ try{
  await page.locator('#return-overview').click();
  assert.equal(new URL(page.url()).hash,'#overview');
  await ctx.close();
- fs.writeFileSync(path.join(out,'geometry.json'),JSON.stringify({status:'DEMO_ONLY',browser:browser.version(),evidence,limitations:['Velocity state checked at retarget; frame-derived velocity is a finite difference','Synthetic Chromium study']},null,2));
+ // Hold the app module back to inspect the scheme set by the document itself.
+ const bootstrap = await browser.newContext({colorScheme:'dark'});
+ const firstPage = await bootstrap.newPage();
+ await firstPage.route('**/continuity/app.js', route => route.abort());
+ await firstPage.goto(base);
+ assert.equal(await firstPage.locator('html').getAttribute('data-theme'),'dark');
+ await firstPage.evaluate(() => localStorage.setItem('mf-continuity-theme','light'));
+ await firstPage.reload();
+ assert.equal(await firstPage.locator('html').getAttribute('data-theme'),'light');
+ await firstPage.evaluate(() => localStorage.setItem('mf-continuity-theme','obsolete-preference'));
+ await firstPage.reload();
+ assert.equal(await firstPage.locator('html').getAttribute('data-theme'),'dark');
+ assert.equal(await firstPage.locator('html').evaluate(node => getComputedStyle(node).colorScheme),'dark');
+ await firstPage.addInitScript(() => {
+   Object.defineProperty(window,'localStorage',{get() { throw new DOMException('Storage unavailable','SecurityError'); }});
+ });
+ await firstPage.reload();
+ assert.equal(await firstPage.locator('html').getAttribute('data-theme'),'dark');
+ await bootstrap.close();
+ const themeChecks = ['live-system', 'explicit-override', 'reload-persistence', 'restore-system', 'focus-and-route', 'before-app-saved-value', 'before-app-invalid-value', 'before-app-storage-unavailable'];
+ fs.writeFileSync(path.join(out,'geometry.json'),JSON.stringify({status:'DEMO_ONLY',browser:browser.version(),evidence,themeChecks,limitations:['Velocity state checked at retarget; frame-derived velocity is a finite difference','Synthetic Chromium study']},null,2));
  console.log('Shared subject, persistent shell, history, retargeting, theme, reduced motion and fallback: PASS (DEMO ONLY)');
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve))}
