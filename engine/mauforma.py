@@ -9,7 +9,7 @@ from indexing import bundle, audit, render_map
 from section_search import search_intents, search_sections
 from sections import excerpt_page, find_section, section_text
 from editorial import governance
-from workflow import budget_reading, remaining_reading, task_search, replan, make_plan, initial_state, next_step, advance, rewind, mark_read, validate_catalogs, workflow_revision
+from workflow import budget_reading, reading_totals, remaining_reading, task_search, replan, make_plan, initial_state, next_step, advance, rewind, mark_read, validate_catalogs, workflow_revision
 
 
 def add_paging(parser):
@@ -64,6 +64,7 @@ def main():
         if cmd in {"next","read","remaining"}:s.add_argument("--step",dest="ready_step")
         if cmd=="next":
             s.add_argument("--reading-budget", type=int, help="offer a reading batch sized in UTF-8 bytes")
+            s.add_argument("--task-byte-target", type=int, help="compare reading recorded so far with a task-wide byte target")
     a=p.parse_args()
     try:
         graph=compile_graph(check_compatibility=a.cmd!="legacy-index")
@@ -111,6 +112,8 @@ def main():
                     result=next_step(plan,state,graph,a.ready_step)
                     if a.reading_budget is not None and "resources" in result:
                         result["resources"] = budget_reading(result["resources"], a.reading_budget)
+                    if a.task_byte_target is not None:
+                        result["task_reading"] = reading_totals(state, target=a.task_byte_target)
                 elif a.cmd=="complete":result=advance(plan,state,graph,a.step,read(a.evidence))
                 elif a.cmd=="rewind":result=rewind(plan,state,a.step)
                 elif a.cmd=="replan":result=replan(plan,state,read(a.task),graph)

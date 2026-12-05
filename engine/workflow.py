@@ -314,6 +314,12 @@ def validate_state(plan,state,graph=None):
     if set(complete)-steps.keys():raise ValueError("Unknown completed step")
     if not isinstance(state.get("loaded"),list) or not all(isinstance(k,str) for k in state["loaded"]):raise ValueError("Invalid loaded state")
     if len(set(state["loaded"]))!=len(state["loaded"]):raise ValueError("Duplicate read records")
+    log = state.get("reading_log", [])
+    if (not isinstance(log, list) or any(
+            not isinstance(event, dict) or event.get("basis") not in ("host-declared", "page-coverage")
+            or any(type(event.get(key)) is not int or event[key] < 0 for key in ("text_bytes", "source_bytes"))
+            for event in log)):
+        raise ValueError("Invalid reading log")
     if graph is not None:
         for key in state["loaded"]:
             node = graph["nodes"].get(key, {})
@@ -477,6 +483,19 @@ def budget_reading(resources, text_budget, root=ROOT):
             "reading_budget": {"text_bytes": total, "source_bytes": source_total,
                                "limit_bytes": text_budget, "oversize_item": total + source_total > text_budget}}
 
+
+def reading_totals(state, *, target=None):
+    """Count bytes represented by recorded reading claims, scoped to this plan."""
+    if target is not None and target < 4:
+        raise ValueError("Use a task reading target of at least four bytes")
+    events = state.get("reading_log", [])
+    text = sum(event["text_bytes"] for event in events)
+    sources = sum(event["source_bytes"] for event in events)
+    return {"recorded_text_bytes": text, "recorded_source_bytes": sources,
+            "page_covered_text_bytes": sum(event["text_bytes"] for event in events if event["basis"] == "page-coverage"),
+            "target_bytes": target, "target_exceeded": target is not None and text + sources > target,
+            "model_tokens": "UNAVAILABLE"}
+
 def advance(plan,state,graph,step_id,evidence):
     item=next_step(plan,state,graph,step_id)
     if item.get("status")!="ready" or item["step"]["id"]!=step_id:raise ValueError("Cannot skip prerequisites or complete a different step")
@@ -515,19 +534,7 @@ def mark_read(plan,state,graph,ids,step_id=None,sections=(), *, receipts=None, s
     accompanying = {key: graph["nodes"][key]["source_files"] for key in ids if graph["nodes"][key].get("source_files")}
     if set(sources) != {path for files in accompanying.values() for path in files}:
         raise ValueError("Declare each accompanying source file with --source after inspection")
-    if receipts is not None:
-        if len(ids) != 1 or len(sections) > 1:
-            raise ValueError("Page receipts cover one guide or one required section at a time")
-        guide = ids[0]
-        if sections:
-            h = find_section(graph, guide, sections[0])
-            lines = (root / graph["nodes"][guide]["path"]).read_text(encoding="utf-8").splitlines()
-            body = section_text(lines, h)
-        else:
-            body = remaining_reading(plan, state, graph, guide, step_id, root)
-        proof = verify_page_coverage(body, receipts)
-        reading = {"graph_revision": graph["revision"], "guide": guide, "section": sections[0] if sections else None, **proof}
-        state = {**state, "page_reads": [*state.get("page_reads", []), reading]}
+    section_bodies = []
     if sections:
         if len(ids) != 1:
             raise ValueError("Record sections for one guide at a time")
@@ -535,6 +542,25 @@ def mark_read(plan,state,graph,ids,step_id=None,sections=(), *, receipts=None, s
         item = next(row for row in available["read_now"] if row["id"] == guide)
         if set(sections) - {s["id"] for s in item.get("required_sections", [])}:
             raise ValueError("Section is outside this step's outstanding reading requirements")
+        lines = (root / graph["nodes"][guide]["path"]).read_text(encoding="utf-8").splitlines()
+        section_bodies = [section_text(lines, find_section(graph, guide, key)) for key in dict.fromkeys(sections)]
+    if receipts is not None:
+        if len(ids) != 1 or len(sections) > 1:
+            raise ValueError("Page receipts cover one guide or one required section at a time")
+        guide = ids[0]
+        body = section_bodies[0] if sections else remaining_reading(plan, state, graph, guide, step_id, root)
+        proof = verify_page_coverage(body, receipts)
+        reading = {"graph_revision": graph["revision"], "guide": guide, "section": sections[0] if sections else None, **proof}
+        state = {**state, "page_reads": [*state.get("page_reads", []), reading]}
+        text_bytes = proof["text_bytes"]
+    elif sections:
+        text_bytes = sum(len(body.encode("utf-8")) for body in section_bodies)
+    else:
+        text_bytes = sum((root / graph["nodes"][key]["path"]).stat().st_size for key in set(ids))
+    event = {"resources": list(ids), "sections": list(sections), "basis": "page-coverage" if receipts is not None else "host-declared",
+             "text_bytes": text_bytes, "source_bytes": sum((root / path).stat().st_size for path in set(sources))}
+    state = {**state, "reading_log": [*state.get("reading_log", []), event]}
+    if sections:
         records = state.get("section_reads", {})
         stamps = {key: find_section(graph, guide, key)["fingerprint"] for key in sections}
         return {**state, "section_reads": {**records, guide: {**records.get(guide, {}), **stamps}}}
@@ -559,6 +585,7 @@ def replan(old,state,raw,graph,root=ROOT):
             new["section_reads"]=state.get("section_reads", {}).copy()
             new["source_reads"]=state.get("source_reads", {}).copy()
             new["page_reads"]=state.get("page_reads", [])[:]
+            new["reading_log"]=state.get("reading_log", [])[:]
             if "investigate" in state["completed"]:new["completed"]["investigate"]=state["completed"]["investigate"]
         elif all(old["task"].get(k)==fresh["task"].get(k) for k in set(old["task"])|set(fresh["task"]) if k not in {"work_modules","work_links"}):
             # Only workflow composition changed. Preserve equal, still-ready work
@@ -567,6 +594,7 @@ def replan(old,state,raw,graph,root=ROOT):
             new["section_reads"]=state.get("section_reads", {}).copy()
             new["source_reads"]=state.get("source_reads", {}).copy()
             new["page_reads"]=state.get("page_reads", [])[:]
+            new["reading_log"]=state.get("reading_log", [])[:]
             old_steps={s["id"]:s for s in old["steps"]}
             for s in fresh["steps"]:
                 key=s["id"]

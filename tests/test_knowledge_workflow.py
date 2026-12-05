@@ -225,7 +225,7 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         self.assertIn("guide.component-consistency-and-selection-gate", guides)
 
     def test_budget_narrows_batch_without_discarding_reading(self):
-        from workflow import budget_reading
+        from workflow import budget_reading, reading_totals
         plan = self.plan()
         state = initial_state(plan)
         step = next_step(plan, state, self.graph)
@@ -237,6 +237,11 @@ class KnowledgeWorkflowTests(unittest.TestCase):
                          [r["id"] for r in resources["read_now"] + resources["pending"]])
         with self.assertRaises(ValueError):
             advance(plan, state, self.graph, step["step"]["id"], self.evidence(step["step"]))
+        recorded = mark_read(plan, state, self.graph, [sized["read_now"][0]["id"]])
+        accounting = reading_totals(recorded, target=4)
+        self.assertEqual(accounting["recorded_text_bytes"], sized["read_now"][0]["text_bytes"])
+        self.assertEqual(accounting["model_tokens"], "UNAVAILABLE")
+        self.assertTrue(accounting["target_exceeded"])
 
     def test_remaining_reading_preserves_unread_text_around_subtree(self):
         from sections import address_sections, unread_text

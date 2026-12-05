@@ -34,6 +34,8 @@ When a later step requires the full guide, `next` lists previously read ranges u
 
 Use `--byte-budget` on `excerpt` and `remaining` for the byte cap. The older `--token-budget` spelling has the same byte semantics. To check paginated coverage, save each page's `receipt` in order in a JSON array outside the Skill. Pass `--pages RECEIPTS.json` to the corresponding `read` command. For a scoped read, include its single `--section SECTION_ID`. The engine checks the body fingerprint, UTF-8 offsets and complete coverage before recording it. A short `--direct` excerpt cannot credit a longer subtree. Ordinary `read` records the host's declaration. Receipt validation establishes text coverage from the supplied records. Host behavior and actual model usage require separate observation.
 
+Pass `--task-byte-target N` to `next` to compare the plan's recorded reading with a task-wide target. The totals show guide text, accompanying source and page-covered bytes. When the target is exceeded, keep the required reading for the ready step and use the batch cap or review optional resource choices.
+
 Each successful `read`, `complete` or `rewind` returns the **whole new state** on stdout. Use a new file and replace the previous state only on success. For example, after reading an offered guide:
 
 ```sh

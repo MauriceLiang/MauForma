@@ -356,7 +356,17 @@
       ],
       "completion": [
         "Record selected navigation pattern, rationale, responsive and keyboard behavior."
-      ]
+      ],
+      "reading_sections": {
+        "guide.navigation-architecture": [
+          "s-0-fact-first-six-tradeoff-questions",
+          "s-1-strategy-map-not-a-rigid-numeric-formula",
+          "s-2-real-ia-choices-not-three-skins-of-one-component",
+          "s-3-cross-screen-conservation-of-identity-and-state",
+          "s-4-when-to-remove-navigation",
+          "s-5-coordinate-with-approved-color-and-design-system"
+        ]
+      }
     },
     "form-design": {
       "title": "Form architecture",
@@ -372,7 +382,15 @@
       ],
       "completion": [
         "Record field geometry, interaction states, validation and recovery."
-      ]
+      ],
+      "reading_sections": {
+        "guide.settings-form-layout-gate": [
+          "s-sf0-identify-save-and-interaction-units-before-r1-r2",
+          "s-sf1-independent-setting-rows",
+          "s-sf2-multi-field-submitted-forms",
+          "s-sf3-spacing-surface-and-responsive-acceptance"
+        ]
+      }
     },
     "chart-design": {
       "title": "Data visualization",
@@ -388,7 +406,12 @@
       ],
       "completion": [
         "Record chart selection, data mapping, hierarchy, failure states and interaction."
-      ]
+      ],
+      "reading_sections": {
+        "guide.chart-interior-alignment": [
+          "s-alignment-does-not-mean-forcing-every-canvas-to-the-same-height"
+        ]
+      }
     },
     "copy-design": {
       "title": "Semantic content",
@@ -404,7 +427,20 @@
       ],
       "completion": [
         "Record keep/merge/move/split/delete decisions and semantic headings."
-      ]
+      ],
+      "reading_sections": {
+        "guide.semantic-copy-hygiene": [
+          "s-title-self-sufficiency-a-stronger-default-than-decorative-explanation",
+          "s-universal-title-copy-gate-inherited-content-is-not-exempt",
+          "s-title-prefix-versus-real-section-heading-classify-the-relationship-first",
+          "s-four-tests-of-necessity",
+          "s-semantic-heading-roles",
+          "s-container-level-content-audit",
+          "s-product-facing-data-versus-implementation-identifiers",
+          "s-information-necessity-before-composition-page-identity-is-not-a-mandatory-visual-header",
+          "s-local-data-composition-and-ownership"
+        ]
+      }
     },
     "spacing-design": {
       "title": "Spatial rhythm",
@@ -420,7 +456,17 @@
       ],
       "completion": [
         "Record spacing ownership, responsive behavior and intentional exceptions."
-      ]
+      ],
+      "reading_sections": {
+        "guide.semantic-spacing-rhythm-gate": [
+          "s-v6-20-discover-inherited-bad-spacing-before-protecting-good-spacing",
+          "s-v6-19-do-not-unintentionally-collapse-inherited-spacing",
+          "s-gate-sr0-spatial-relationship-map-before-choosing-numbers",
+          "s-gate-sr1-five-spacing-roles-not-fixed-site-wide-pixels",
+          "s-gate-sr2-spacing-rhythm-and-optical-review",
+          "s-gate-sr4-browser-geometry-and-perceptual-qa-both-required"
+        ]
+      }
     },
     "navigation-audit": {
       "title": "Navigation paths",
@@ -436,7 +482,17 @@
       ],
       "completion": [
         "Record the observed behavior, its location and any untested states."
-      ]
+      ],
+      "reading_sections": {
+        "guide.navigation-architecture": [
+          "s-0-fact-first-six-tradeoff-questions",
+          "s-1-strategy-map-not-a-rigid-numeric-formula",
+          "s-2-real-ia-choices-not-three-skins-of-one-component",
+          "s-3-cross-screen-conservation-of-identity-and-state",
+          "s-4-when-to-remove-navigation",
+          "s-5-coordinate-with-approved-color-and-design-system"
+        ]
+      }
     },
     "form-audit": {
       "title": "Form behavior",
@@ -452,7 +508,17 @@
       ],
       "completion": [
         "Record the observed behavior, its location and any untested states."
-      ]
+      ],
+      "reading_sections": {
+        "guide.settings-form-layout-gate": [
+          "s-sf0-identify-save-and-interaction-units-before-r1-r2",
+          "s-sf1-independent-setting-rows",
+          "s-sf2-multi-field-submitted-forms",
+          "s-sf3-spacing-surface-and-responsive-acceptance",
+          "s-sf4-integration-with-mauforma-phases-gates",
+          "s-sf5-scenario-matrix-complements-source-scans"
+        ]
+      }
     },
     "chart-audit": {
       "title": "Chart interpretation",
@@ -468,7 +534,13 @@
       ],
       "completion": [
         "Record the observed behavior, its location and any untested states."
-      ]
+      ],
+      "reading_sections": {
+        "guide.chart-interior-alignment": [
+          "s-alignment-does-not-mean-forcing-every-canvas-to-the-same-height",
+          "s-automated-audit-boundaries"
+        ]
+      }
     },
     "copy-audit": {
       "title": "Copy and meaning",
@@ -484,7 +556,21 @@
       ],
       "completion": [
         "Record the observed behavior, its location and any untested states."
-      ]
+      ],
+      "reading_sections": {
+        "guide.semantic-copy-hygiene": [
+          "s-title-self-sufficiency-a-stronger-default-than-decorative-explanation",
+          "s-universal-title-copy-gate-inherited-content-is-not-exempt",
+          "s-title-prefix-versus-real-section-heading-classify-the-relationship-first",
+          "s-four-tests-of-necessity",
+          "s-semantic-heading-roles",
+          "s-container-level-content-audit",
+          "s-verification",
+          "s-product-facing-data-versus-implementation-identifiers",
+          "s-information-necessity-before-composition-page-identity-is-not-a-mandatory-visual-header",
+          "s-local-data-composition-and-ownership"
+        ]
+      }
     },
     "spacing-audit": {
       "title": "Spacing relationships",
@@ -500,7 +586,17 @@
       ],
       "completion": [
         "Record the observed behavior, its location and any untested states."
-      ]
+      ],
+      "reading_sections": {
+        "guide.semantic-spacing-rhythm-gate": [
+          "s-v6-20-discover-inherited-bad-spacing-before-protecting-good-spacing",
+          "s-v6-19-do-not-unintentionally-collapse-inherited-spacing",
+          "s-gate-sr0-spatial-relationship-map-before-choosing-numbers",
+          "s-gate-sr1-five-spacing-roles-not-fixed-site-wide-pixels",
+          "s-gate-sr2-spacing-rhythm-and-optical-review",
+          "s-gate-sr4-browser-geometry-and-perceptual-qa-both-required"
+        ]
+      }
     }
   }
 }
