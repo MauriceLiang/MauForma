@@ -12,7 +12,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-CHECKOUT_DIRECTORIES = (".github", "core", "engine", "examples", "index", "knowledge", "laboratory", "maps",
+CHECKOUT_DIRECTORIES = (".github", "core", "engine", "index", "knowledge", "laboratory", "maps",
                         "resources", "tests", "verification", "workflows")
 
 
