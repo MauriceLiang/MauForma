@@ -116,8 +116,7 @@ jobs:
           python3 verification/tools/preview_design_variants.py --help || failed=1
           python3 verification/tools/plan_ui_hardening.py --help || failed=1
           python3 engine/mauforma.py validate || failed=1
-          python3 engine/mauforma.py audit-knowledge > /tmp/mauforma-knowledge-audit.json || failed=1
-          python3 -c 'import json; d=json.load(open("/tmp/mauforma-knowledge-audit.json")); print(json.dumps(d, ensure_ascii=False))' || failed=1
+          python3 engine/mauforma.py audit-knowledge --fail-on-stale-review > "$RUNNER_TEMP/mauforma-knowledge-audit.json" || failed=1
           python3 engine/mauforma.py build-index /tmp/mauforma-index || failed=1
           python3 verification/evaluation/workflow_matrix.py > "$RUNNER_TEMP/mauforma-workflow-matrix.json" || failed=1
           python3 -m unittest discover -s tests -v || failed=1
@@ -127,7 +126,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: workflow-coverage
-          path: ${{ runner.temp }}/mauforma-workflow-matrix.json
+          path: |
+            ${{ runner.temp }}/mauforma-workflow-matrix.json
+            ${{ runner.temp }}/mauforma-knowledge-audit.json
           if-no-files-found: error
       - name: Check retrieval regressions
         if: ${{ !cancelled() }}

@@ -35,7 +35,9 @@ def main():
     sub=p.add_subparsers(dest="cmd",required=True)
     sub.add_parser("index")
     sub.add_parser("legacy-index")
-    sub.add_parser("audit-knowledge")
+    knowledge_audit = sub.add_parser("audit-knowledge")
+    knowledge_audit.add_argument("--fail-on-stale-review", action="store_true",
+                                 help="return an error when reviewed guide text has changed")
     build=sub.add_parser("build-index");build.add_argument("out",type=Path)
     sub.add_parser("validate")
     n=sub.add_parser("node");n.add_argument("id")
@@ -134,6 +136,12 @@ def main():
                         raise ValueError("--pages expects a JSON array of page receipts")
                     result=mark_read(plan,state,graph,a.ids,a.ready_step,a.section,receipts=receipts,sources=a.source)
         print(json.dumps(result,ensure_ascii=False,indent=2))
+        if a.cmd == "audit-knowledge" and a.fail_on_stale_review:
+            outdated = [key for key, row in result["governance"]["guide_review"].items()
+                        if row["status"] == "needs-recheck"]
+            if outdated:
+                print("Review changed guide text for: " + ", ".join(outdated), file=sys.stderr)
+                return 1
         return 0
     except (ValueError,KeyError,TypeError,OSError) as exc:
         print("ERROR: "+str(exc),file=sys.stderr);return 1

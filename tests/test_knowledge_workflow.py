@@ -387,6 +387,31 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         section["fingerprint"] = "changed"
         self.assertEqual(governance(g)["guide_review"][source["guide"]]["status"], "needs-recheck")
 
+    def test_strict_editorial_audit_writes_report_when_a_review_is_stale(self):
+        import io
+        import json
+        from contextlib import redirect_stderr, redirect_stdout
+        from unittest.mock import patch
+        from editorial import governance
+        from mauforma import main
+
+        graph = copy.deepcopy(self.graph)
+        rows = governance(graph)["guide_review"]
+        guide = next(key for key, row in rows.items() if row["status"] == "full-reviewed")
+        deferred = next(key for key, row in rows.items() if row["status"] == "pending")
+        for expected in (0, 1):
+            if expected:
+                graph["resource_digests"][rows[guide]["path"]] = "changed"
+            stdout, stderr = io.StringIO(), io.StringIO()
+            with (patch("mauforma.compile_graph", return_value=graph),
+                  patch.object(sys, "argv", ["mauforma.py", "audit-knowledge", "--fail-on-stale-review"]),
+                  redirect_stdout(stdout), redirect_stderr(stderr)):
+                self.assertEqual(main(), expected)
+            reported = json.loads(stdout.getvalue())["governance"]["guide_review"]
+            self.assertEqual(reported[deferred]["status"], "pending")
+            self.assertEqual(reported[guide]["status"], "needs-recheck" if expected else "full-reviewed")
+            self.assertEqual(guide in stderr.getvalue(), bool(expected))
+
     def test_studies_and_implementations_are_optional(self):
         p=self.plan(signals=["optics"],permissions=["optics"],selected=["capability.optics"])
         result=node_resources(self.graph,p["task"],["capability.optics"],budget=100)
