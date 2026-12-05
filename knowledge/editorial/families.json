@@ -738,13 +738,13 @@
     {
       "guide": "guide.spatial-motion-continuity",
       "scope": "Identity graph, semantic treatments, same-document and native navigation, theme, source learning and acceptance",
-      "findings": "Keep route identity and treatment decisions here. Document the ordinary link and same-scope fallback for the native path. Route theme preference handling to Theme Design while retaining motion and intermediate contrast checks here.",
+      "findings": "Keep route identity and treatment decisions here. Document the ordinary link and same-scope fallback for the native path. Route theme preference handling to Theme Design while retaining motion and intermediate contrast checks here. The rectangle adapter releases invalid endpoints, and the Chromium trace records the actual DOM rectangles on each side of retargeting.",
       "peers": [
         "guide.theme-design",
         "guide.motion-craft-and-continuity",
         "guide.motion-rehearsal-and-evidence"
       ],
-      "fingerprint": "72d170db2f771ae253c31584e468b656d96eea6177f400a4d113f53f9837423b"
+      "fingerprint": "2fa02614667a033c2860d355d180ec9f19d510fcb5a39b8dd4d91ba42d7cf0c7"
     },
     {
       "guide": "guide.motion-craft-and-continuity",

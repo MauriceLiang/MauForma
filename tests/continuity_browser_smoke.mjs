@@ -15,6 +15,9 @@ const capture=async(page,name,width)=>page.screenshot({path:path.join(out,name+'
 const settled=page=>page.waitForFunction(()=>!document.querySelector('[data-geometry-moving]')&&!document.getAnimations().some(a=>a.playState==='running'||a.pending));
 const rect=page=>page.locator('#subject').boundingBox();
 const delta=(a,b)=>Math.max(...['x','y','width','height'].map(k=>Math.abs(a[k]-b[k])));
+const velocityBetween = (from, to) => Object.fromEntries(['x', 'y', 'width', 'height'].map(axis => [
+  axis, (to[axis] - from[axis]) * 1000 / (to.time - from.time),
+]));
 try{
  for(const width of [1280,390]){
   const context=await browser.newContext({viewport:{width,height:850},colorScheme:'light',reducedMotion:'no-preference'});
@@ -56,17 +59,21 @@ try{
       let retarget;
       node.addEventListener('mf-subject-retarget',event=>{retarget=event.detail},{once:true});
       document.querySelector('nav [data-route="detail"]').click();
-      return {first,before,after:r(),retarget};
+      const after = {time: performance.now(), ...r()};
+      const afterFrames = [await sample(), await sample(), await sample()];
+      return {first,before,after,afterFrames,retarget};
     },wait);
     assert.ok(delta(result.before,result.after)<5,'interrupt retarget from visible geometry '+wait);
     const { inherited, appliedVelocity } = result.retarget;
     assert.deepEqual(appliedVelocity,inherited,'retarget preserved the painted spring velocity');
-    const measuredVelocity=Object.fromEntries(['x','y','width','height'].map(axis=>[
-      axis,(result.before[axis]-result.first[axis])*1000/(result.before.time-result.first.time),
-    ]));
+    const measuredVelocity = velocityBetween(result.first, result.before);
+    const measuredVelocityAfter = velocityBetween(result.afterFrames[0], result.afterFrames[1]);
+    assert.ok([...Object.values(measuredVelocity), ...Object.values(measuredVelocityAfter)].every(Number.isFinite));
     assert.ok(Object.values(inherited).some(v=>Math.abs(v)>4),'interrupt an actively moving subject');
     await settled(page);assert.ok(delta(end,await rect(page))<2,'latest route wins');
-    evidence.push({width,interruptionMs:wait,retargetDelta:delta(result.before,result.after),measuredVelocity,inherited,appliedVelocity});
+    evidence.push({width,interruptionMs:wait,retargetDelta:delta(result.before,result.after),measuredVelocity,
+      measuredVelocityAfter,inherited,appliedVelocity, target:result.retarget.to,
+      beforeFrames:[result.first,result.before], retargetSample:result.after, afterFrames:result.afterFrames});
   }
   // Immediate route intent across unrelated view, without a false media transform.
   await page.evaluate(()=>{document.querySelector('nav [data-route="overview"]').click();document.querySelector('nav [data-route="settings"]').click()});
