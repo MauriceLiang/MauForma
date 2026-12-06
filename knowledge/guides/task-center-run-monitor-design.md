@@ -42,7 +42,8 @@ The backend `task_id` must be unique and not arbitrarily recycled. `repository`,
 - **Missing:** `progress:null` ≠ 0%; `error:null` ≠ “unknown error”; `updated_at:null` ≠ “just now”.
 - **State consistency:** Filter counts derived from same data as list; state and actions agree; `succeeded` alone does not mean complete GitHub dataset coverage.
 - **Attention:** Actionable `partial/failed/blocked` may enter Attention. Retry depends on `retryable`, permissions, backend support and cause; no fake buttons for all unusual states. Blocked authentication/metric definition generally needs a repair action first.
-- **Retry:** User trigger → check latest Run status/permission → backend request → update after response. Do not fake server success on click. Optimistic feedback requires rollback/error explanation; handle duplicates through backend-supported idempotency or disabled pending action.
+- **Retry:** User trigger → check latest Run status/permission → backend request → update after response. Verify success against the server response. Optimistic feedback requires rollback/error explanation. Handle duplicates through backend-supported idempotency or a disabled pending action.
+- **Repository example lifecycle:** The static model accepts Retry only for `partial` or `failed` with `retryable: true`. A true flag requires the example to expose Retry. For an actual service, use its state transitions and current capability and permissions to decide the action.
 - **Cancel/pause:** Offer only when backend and permission support exist. Explain impact if irreversible or affecting subsequent jobs; no decorative actions.
 - **Live updates:** Poll/SSE/WebSocket/manual refresh all possible; show last update and disconnected status. Refresh should not jump list to top, clear filters or change active object without cause; new-run prompt can avoid forced reordering.
 - **Row detail:** One relevant failure cause or next action near row; do not repeat a paragraph “progress percent unknown; showing stage” everywhere.
@@ -72,9 +73,9 @@ Do not fill available width with duplicated explanation. Appropriate content wid
 
 ## Gate T5 — Real browser acceptance
 
-- On supported desktop (e.g. 1440×900, 1280×720) and narrow (e.g. 390×844), assess scan speed, action/status/progress clarity, row/column alignment.
+- Follow the [declared support scope](browser-qa-protocol.md#required-acceptance-matrix--only-within-the-products-actual-scope). At the supported viewports, assess scan speed, action/status/progress clarity and row/column alignment.
 - Filter counts match actual rows; search/pagination scope labels do not mislead.
-- `partial/failed/blocked` have distinct permissions/actions; Retry never shows on unauthorized succeeded/queued records.
+- Verify distinct failure/status actions against the actual lifecycle and current capability and permissions. For the repository example, check Retry on eligible partial and failed runs and inspect the blocked run’s detail and reason.
 - Only confirmed progress denominators lead to percentage bars; unknown shows indeterminate/state.
 - Detail, logs and expand work without destroying layout; long repo/error copy wraps/truncates with access to full values.
 - Small screens retain all tasks and scroll-to-end; fixed bars never cover action Buttons.
@@ -86,7 +87,7 @@ Do not fill available width with duplicated explanation. Appropriate content wid
 - Synthetic review: `knowledge/guides/run-monitor-case.md`
 - Schema/examples: `resources/schemas/task-center-run.schema.json`, `laboratory/examples/task-center-demo.json`
 - Interaction demo: `laboratory/diagnostics/task-center-layout-lab.html` (filter/search/detail/simulated retry)
-- Contract validator: `python3 verification/tools/validate_task_center.py laboratory/examples/task-center-demo.json --repository`
+- Contract validator: `python3 verification/tools/validate_task_center.py laboratory/examples/task-center-demo.json --repository`. Declare `view.supported_viewports` for the project and record distinct tested IDs in `review.viewports` with evidence and results for filters, actions and scroll-to-end. Browser PASS needs coverage of every declared ID. Existing models without a declaration still require at least two distinct tested IDs. The validator checks the recorded fields. Actual review still requires the browser and service evidence above.
 - Browser fixture: `tests/task_center_browser_smoke.mjs`. Real products require their own code/browser/API evidence.
 
 v6.8 content selection, v6.9 Grid/scroll safety and v6.10 comparison-data rules remain valid; a Task Center applying Run Monitor rules is **not** a page comparing objects A and B.

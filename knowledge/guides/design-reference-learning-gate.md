@@ -53,7 +53,7 @@ These conditions refine, and do not weaken, the gates above:
 - Never disclose user identity, employer, project name, URL, business data, contact details, logo or uniquely identifiable layout in public laboratory/examples/commit messages/issues/CI logs. Do not include such information even as deliberately rejected test strings.
 - **No proactive reverse sourcing.** Do not OCR the screenshot, download matching images, search Drive or external links for the identifiable original, or upload it again merely to save a good reference. Any future specific permission to save assets still requires confirming publication scope.
 - **Licenses:** Review publicly sourced icon versions and license notices separately through official repositories. Do not extract original brands, commercial fonts, artwork or UI components from the reference. Generic public demos using MIT or other licensed icon sets must retain applicable notices.
-- **Review-before-publication is a human/Agent responsibility.** A static script cannot prove that all business semantics and identifiable visuals were removed. Inspect all added files **and** PR/commit text before publication. An anonymous-looking screenshot is not proof of authorization.
+- **Review each proposed publication.** A person or an Agent inspects the actual added files, visual assets and PR/commit text for source identity, privacy, licensing and authorized scope. Obtain any human approval required by the user or project and the user's explicit consent before publishing their reference material. A static script assists the review. Authorization and privacy clearance depend on the actual material and release scope.
 
 ### RL1 — Reference Insights Matrix (mandatory fields)
 
@@ -90,11 +90,11 @@ For each entry, separate a **transferable principle** from an expression that **
 
 ### RL4 — Pre-publication checklist
 
-- [ ] No original reference image or derivative, source path/data URI or screenshot artifact is introduced.
+- [ ] Analysis-only work introduces no original reference image, derivative, source path/data URI or screenshot artifact. Any approved source material stays within the explicit publication scope.
 - [ ] No identifiable person, organization, product or real data; sample names, menus, fields and interactions are newly invented.
 - [ ] Principles state where they apply **and do not** apply.
 - [ ] Licensed third-party assets come from verified official channels, with required notices; none extracted from a screenshot.
-- [ ] README, PR title/body, commits, Issues and CI logs disclose no identifying source data.
+- [ ] A person or an Agent inspected the added files and release text, including README, PR title/body, commits, Issues and CI logs, for identifying source data and authorized scope. Obtain any required human approval before release.
 - [ ] Inherited Tokens and explicit user color/motion choices remain authoritative.
 - [ ] The original synthetic demo was actually checked for reading, navigation, filtering, density, responsive and zoom states on real browser.
 - [ ] When the **real target product** was not tested, label any completed checks EXAMPLE VERIFIED ONLY rather than claiming the user's app was optimized.

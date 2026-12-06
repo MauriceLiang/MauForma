@@ -10,7 +10,12 @@ Keep one owner for each editable value. Glisse passes the new value directly to 
 
 ## Choice and navigation
 
-Use `SegmentedControl` for mutually exclusive values and `TabBar` for destinations. Both take an `items` array with stable values. Connect navigation to the actual router. Check that the lens aligns with the selected label at the first and last positions after resizing its parent. The lab's local segment patch matters when flex or grid stretches the bar. Use `RadioGroup` for visible alternatives, `Select` for a compact native list and `Combobox` for filtered choices. A combobox distinguishes the selected value (`onValueChange`, including null) from typed text (`onInputValueChange`). Preserve native list behavior on the target platform.
+Use `SegmentedControl` for mutually exclusive values. Give every `TabBar` item a stable value. Choose the mode by what the item opens:
+
+- **Route destinations:** Give **every item** a real `href` so Glisse renders navigation links and applies `aria-current="page"` to the selected link. Derive the controlled `value` from the current route so direct links and browser back/forward select the right destination. Pass the router's link component through `link` when the project needs it.
+- **Local panels:** Omit `href` on all items to use Glisse's `tablist`, `tab` and `aria-selected` semantics. Connect the selected value to the corresponding accessible content panel. Use one mode per bar and verify the integrated keyboard and panel behavior.
+
+Check that the lens aligns with the selected label at the first and last positions after resizing its parent. The lab's local segment patch matters when flex or grid stretches the bar. Use `RadioGroup` for visible alternatives, `Select` for a compact native list and `Combobox` for filtered choices. A combobox distinguishes the selected value (`onValueChange`, including null) from typed text (`onInputValueChange`). Preserve native list behavior on the target platform.
 
 For a sidebar, place `Sidebar` and `SidebarInset` inside `SidebarProvider`. Keep the selected destination on `Sidebar` and expansion on the provider. Follow the [Sidebar part hierarchy](../../resources/vendor/glisse/docs/components.md#sidebar).
 

@@ -148,10 +148,10 @@ For cases and exceptions see [page-header-antipatterns.md](page-header-antipatte
 
 - [ ] Every item has a reuse/adapt/build decision.
 - [ ] Equivalent controls have one visual owner, not redundant unexplained variants.
-- [ ] Gallery contains actual copy and states with at least one visual review.
+- [ ] A new shared UI layer or substantial shared-component work has a gallery with actual copy, applicable states and visual review. Scoped repairs use affected routes and available fixtures.
 - [ ] Components reference tokens and support keyboard/error/disabled/dynamic content.
 - [ ] Pages avoid `!important` patches to “save” one attractive local control.
-- [ ] Operational headers share PageHeader and do not make giant marketing Heros/empty English prefixes universal.
+- [ ] Where equivalent operational pages need a visible header, reuse a shared PageHeader or existing equivalent. Direct task content can provide orientation when a standalone header adds no information.
 
 ## Desktop workbench components (v6.3)
 

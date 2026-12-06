@@ -609,7 +609,7 @@
         {
           "guide": "guide.ai-frontend-prompt-policy",
           "section": "s-v5-distinguish-creative-sites-from-enterprise-workbenches",
-          "fingerprint": "332eaac744bbaa4fae2ef73968640ebd5066bff3eeb0605ffed886bb2da2f24e"
+          "fingerprint": "c60c7926db3edb807a4da8a019bb995cd0cf701e0284d55e8d73b7a6763fabad"
         }
       ]
     },
@@ -754,12 +754,12 @@
     {
       "guide": "guide.full-source-handoff",
       "scope": "Source authority, selection, portable export and verification",
-      "findings": "Authorized source export applies to reproducible handoff. Real-project research methodology has one owner. Keep local-media attribution, exact entry paths and explicit dependency checks.",
+      "findings": "Authorized source export applies to reproducible handoff. Check each selected source and a separate brief for rights, private data and credentials. The source manifest hashes only the named source files. Keep local-media attribution, exact entry paths and explicit dependency checks.",
       "peers": [
         "guide.real-project-benchmark",
         "guide.design-reference-learning-gate"
       ],
-      "fingerprint": "682685e1ab73efa2fa6cc0e013030d9614c394ff213361166d8f3e677a74c427"
+      "fingerprint": "da5cde18feae0279c11b8432fb3908416d793f03e6aa5a5c2790aa85f69d13a0"
     },
     {
       "guide": "guide.real-project-benchmark",
@@ -910,22 +910,22 @@
     {
       "guide": "guide.motion-consent-experience-gate",
       "scope": "Motion choice precedence, plain-language options, lifecycle, state preservation and verification",
-      "findings": "Retain the existing approved motion within its scope. Ask about unresolved or expanded effects. Preserve application fallbacks even when motion initialization fails and independent reduced-motion cancellation.",
+      "findings": "Retain the existing approved motion within its scope. Ask about unresolved or expanded effects. Preserve application fallbacks even when motion initialization fails and independent reduced-motion cancellation. Point directly to the accessibility and motion references.",
       "peers": [
         "guide.motion-governance",
         "guide.design-discovery-interview"
       ],
-      "fingerprint": "543f1ba36328ee00c17af4c398bc2f4185ac119086a7c54863ef7563189a5111"
+      "fingerprint": "4a303a9bcb6724d08923799d0840e616f78b3a4edc43202f652cd3ad5ded3198"
     },
     {
       "guide": "guide.glisse-component-reference",
       "scope": "Pinned React component API, lifecycle, controlled state, sheet, scroll and theming",
-      "findings": "Verify selected props and versions from the pinned exports, keep native select behavior, and provide a usable name and focus destination for sheet dismissal. Preserve full toolbar depth and overlay theme inheritance.",
+      "findings": "Use real hrefs for every route item and current-route selection. Local content tabs omit hrefs and retain accessible panel behavior. Verify props against the pinned exports, keep native select behavior, and provide a usable name and focus destination for sheet dismissal. Preserve full toolbar depth and overlay theme inheritance.",
       "peers": [
         "guide.component-consistency-and-selection-gate",
         "guide.liquid-glass-optics"
       ],
-      "fingerprint": "0e7586a1b30305cde9a1a47ccab21816ef4229ad132dc33842b1313f649da575"
+      "fingerprint": "3baefb55d9338898a2e8838b050722ca707874e73ccc25e4c9660499d67ae57a"
     },
     {
       "guide": "guide.liquid-glass-optics",
@@ -1167,12 +1167,12 @@
     {
       "guide": "guide.component-first",
       "scope": "Architecture layers, primitive ownership, wrapper contracts, shared tokens and state evidence",
-      "findings": "A shared PageHeader is appropriate only where a visible title has value. Keep standard props and native behavior, prevent duplicate saves during loading, and permit justified native or specialist controls. Gallery evidence applies to new shared systems or substantial shared changes; scoped fixes reuse existing fixtures and verify real affected call sites.",
+      "findings": "A shared PageHeader is appropriate only where a visible title has value. Keep standard props and native behavior, prevent duplicate saves during loading, and permit justified native or specialist controls. Gate B applies gallery evidence to new shared systems or substantial shared changes. Scoped fixes reuse existing fixtures and verify real affected call sites.",
       "peers": [
         "guide.component-library-first-gate",
         "guide.semantic-copy-hygiene"
       ],
-      "fingerprint": "3237951d879a83abcfd77b6f094b1934498eabf8a3e54113872d15ed5c9b95f2"
+      "fingerprint": "f572a59a30db250346f3c04f1c62c7ec575b35d64732053609a559903370151c"
     },
     {
       "guide": "guide.control-geometry-gate",
@@ -1263,12 +1263,12 @@
     {
       "guide": "guide.design-reference-learning-gate",
       "scope": "RL0–RL4 provenance, privacy, candidate synthesis, task scope and pre-publication",
-      "findings": "Removed the unconditional example requirement from Skill maintenance; original samples remain appropriate when teaching a decision. Keep private derivatives out of public outputs and distinguish licensed assets, owned designs and visual inference.",
+      "findings": "Original samples remain appropriate when teaching a decision. Keep private derivatives out of public outputs and distinguish licensed assets, owned designs and visual inference. A person or an Agent reviews scope and release contents. Required human approval and explicit source-publication consent still apply.",
       "peers": [
         "guide.design-dna-protocol",
         "guide.external-design-case-library"
       ],
-      "fingerprint": "b8ac0e8022e45f555bca6e9d53279dc341d3aedb4f4299b60d0a414f491d0d3d"
+      "fingerprint": "611d3d5e13e7895df6148d0d1f35f826ab513e0bb38948f1b8c9ac0486aa907f"
     },
     {
       "guide": "guide.design-system",
@@ -1434,13 +1434,13 @@
     {
       "guide": "guide.task-center-run-monitor-design",
       "scope": "Run and human task separation, meaningful metrics, operations states and authorization, list and real API tests",
-      "findings": "Keep observed zero distinct from unknown progress and avoid showing fabricated time or completion. Preserve permission-aware retry/cancel, filter versus total scope, differentiated blocked/waiting and list position after updates.",
+      "findings": "Keep observed zero distinct from unknown progress and use the actual service for retry, cancel and permissions. The fixture allows Retry only for eligible partial or failed runs. The static record tracks actual tests against declared supported viewports, with evidence and filters, actions and scroll-to-end kept as requirements.",
       "peers": [
         "guide.run-monitor-case",
         "guide.interaction-archetype-selection",
         "guide.page-density-and-content-priority"
       ],
-      "fingerprint": "005f824f9024f7b3338ae32c52d6823342f71478c61208b46a62da9a8e9b55f2"
+      "fingerprint": "bc6a5cd74d3a704f454a54800ad88fa976913df9589e68fce01e39f29e349d04"
     },
     {
       "guide": "guide.visual-critique-loop",
@@ -1456,13 +1456,13 @@
     {
       "guide": "guide.ai-frontend-prompt-policy",
       "scope": "Scope triggers, existing controls/source, hierarchy and design authority, general QA and specialist references",
-      "findings": "Keep this as behavior interpretation for product work. Scope setup and evidence to affected routes, preserve approved motion and brand, and route data, spacing and sidebar specifics to their domain owners. Its implementation handoff points to the framework matrix, which owns the repeated compatibility source list.",
+      "findings": "Scope setup and evidence to affected routes, preserve approved motion and brand, and route data, spacing and sidebar specifics to their domain owners. Make PageHeader and shared-layer showcase conditional. Use the reference owner's publication review and the framework owner's compatibility matrix.",
       "peers": [
         "guide.execution-handbook.en",
         "guide.frontend-architecture-and-gates",
         "guide.semantic-boundaries.en"
       ],
-      "fingerprint": "180919a68cee0ebc4c6608d40c38cdbb23cc082ace0c83cf09cc221295aeb693"
+      "fingerprint": "05690758307d36b3de9a4cd8390dc4d14c5f96b3ef9674c4c479660b5d540def"
     },
     {
       "guide": "guide.execution-handbook.en",
@@ -1614,13 +1614,13 @@
     {
       "guide": "guide.component-motion-choreography-gate",
       "scope": "Real inventory, mechanism roles, component showcase, immediate feedback and browser replay",
-      "findings": "Distinguish chosen visual motion from required semantic state feedback. Keep visible focus and low-cost reduced-motion support, and scope a showcase to relevant controls. A page fade alone cannot provide state-level evidence.",
+      "findings": "Distinguish chosen visual motion from required semantic state feedback. Keep visible focus and low-cost reduced-motion support, and scope a showcase to relevant controls. Link directly to the accessibility and motion references. A page fade alone cannot provide state-level evidence.",
       "peers": [
         "guide.motion-consent-experience-gate",
         "guide.motion-craft-and-continuity",
         "guide.component-craft-gate"
       ],
-      "fingerprint": "0ec4f2cbcdaffb1eca42fe7401a119f189c397dfb4f65d7f2667e904089f8a7e"
+      "fingerprint": "b4d70ec954d7a22d263a6f543f3f6be9380cc4abd1eb8810ae7e9c08b8204bff"
     },
     {
       "guide": "guide.creative-component-libraries",
@@ -1819,7 +1819,7 @@
     {
       "guide": "guide.visual-qa",
       "scope": "Read both halves of the full checklist, all numbered gates, tooling, reference safeguards and specialty QA",
-      "findings": "Aligned destructive-action checks with risk and real recovery, sample mobile dimensions with supported scope, and gallery evidence with substantial shared work. Corrected route versus widget selection semantics and retained eligible native control exceptions. Kept local reference privacy, real-route business tests and genuine optical displacement as independent evidence.",
+      "findings": "Keep visible titles and shared galleries scoped to product needs. Use the reference learning owner's review conditions and the run monitor owner's service lifecycle. Preserve the destructive-action, supported-viewport, native-control, privacy, business and optical evidence boundaries.",
       "peers": [
         "guide.component-first",
         "guide.component-craft-gate",
@@ -1828,7 +1828,7 @@
         "guide.interaction-archetype-selection",
         "guide.liquid-glass-optics"
       ],
-      "fingerprint": "7e846de263cbf8118ae973ddd6806bf4dad5b01574e71bc85c74ddad5906ca3e"
+      "fingerprint": "d617e776e28606fcb5640011bc508e5c72f6077fd46db8245cba1d58edf6827c"
     }
   ]
 }

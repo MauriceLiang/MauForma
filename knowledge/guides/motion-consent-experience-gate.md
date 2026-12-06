@@ -74,4 +74,4 @@ Every effect needs an answer to **what it improves over an immediate switch**. W
 
 ### Reference standard
 
-Follow applicable accessibility guidance and platform motion preferences. Official sources are centralized in the repository README. See `knowledge/guides/animation-engine-selection.md` for engine choice, `knowledge/guides/animation-integration-lifecycle.md` for cleanup/fallback, `knowledge/guides/design-discovery-interview.md` for user decision provenance, and `knowledge/guides/visual-qa.md` for full-page QA.
+Follow applicable accessibility guidance and platform motion preferences. Find standards and implementation sources in [Acknowledgments](../../ACKNOWLEDGMENTS.md#设计体系可访问性与浏览器规范) and its [motion and component references](../../ACKNOWLEDGMENTS.md#动效组件与可视化生态). See `knowledge/guides/animation-engine-selection.md` for engine choice, `knowledge/guides/animation-integration-lifecycle.md` for cleanup/fallback, `knowledge/guides/design-discovery-interview.md` for user decision provenance, and `knowledge/guides/visual-qa.md` for full-page QA.

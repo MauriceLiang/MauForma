@@ -54,7 +54,7 @@ Reference: knowledge/guides/spacing-regression-protection-gate.md; synthetic reg
 - [ ] Do public synthetic examples use a newly invented domain, navigation and fictional data, with **no identifiable source project name, address, logo or business record**?
 - [ ] If Clean Enterprise is used, is that suitable for actual product content and user choices, instead of overriding brand, artistic direction or motion in unrelated products?
 - [ ] Are icon sources and licenses verified officially for the new demo; were icons/fonts/navigation/data density and primary task/responsiveness tested in the browser?
-- [ ] Did publication receive **human review of commits, PR and added files**? Do not treat verification/tools/validate_design_reference.py PASS as proof of complete privacy/copyright clearance.
+- [ ] Did a person or an Agent inspect the added files, visual assets and PR/commit text, and obtain any human approval and explicit source-publication consent required by the [reference release review](design-reference-learning-gate.md#source-parity-requirements-from-the-original-rl0rl4-contract)? The static checker assists this review without determining privacy or copyright clearance.
 - [ ] If the real product was not edited, does the report explicitly say only Skill/original-demo verification occurred?
 
 See knowledge/guides/design-reference-learning-gate.md, knowledge/guides/clean-enterprise-design.md, laboratory/examples/design-reference-learning/reference-principles.json, tests/design_reference_browser_smoke.mjs.
@@ -194,11 +194,11 @@ See knowledge/guides/component-consistency-and-selection-gate.md; verification/t
 
 ## Operational page headings / AI template patterns
 
-- [ ] **Hard first-delivery gate:** Operational management/workbench/settings/data/list/edit H1 has **no explanatory pretitle**, uppercased fake category, ornamental number or letter-spaced overline, even if not an exact repeat of H1.
-- [ ] Real breadcrumbs remain **navigation**; necessary status/version/data range appear by their relevant functional area, and explanatory help normally belongs **below H1**.
+- [ ] When an operational management, workbench, settings, data, list or edit page benefits from a visible H1, omit explanatory pretitles, fake categories, ornamental numbers and overlines. Apply the [visible title necessity test](semantic-copy-hygiene.md#information-necessity-before-composition--page-identity-is-not-a-mandatory-visual-header).
+- [ ] Real breadcrumbs remain navigation. Put status, version, data range and explanatory help by the relevant task or control.
 - [ ] Small labels, English headings and subtitles provide distinct real information; unjustified ornament was removed.
-- [ ] Primary action remains beside title and actual list/form appears early in a normal supported viewport.
-- [ ] Equivalent task pages use UiPageHeader or existing shared equivalent; preserve real breadcrumbs, technical terminology and essential warnings.
+- [ ] Place the primary action where users start its task. Check that the actual list or form appears early in a supported viewport.
+- [ ] When equivalent task pages need visible titles, reuse UiPageHeader or the existing shared equivalent. Preserve real breadcrumbs, technical terminology, essential warnings and accessible orientation.
 - [ ] Compare knowledge/guides/page-header-antipatterns.md and laboratory/diagnostics/page-header-antipattern-gallery.html; record before/after and rationale.
 
 ## Specialist visual-technology checks
@@ -319,7 +319,7 @@ See knowledge/guides/comparison-page-design.md, knowledge/guides/chart-interior-
 - [ ] Can a task row quickly show object, job type, status, progress/current stage, updated time and legitimate actions, without repeated filler and huge blank areas?
 - [ ] Are aggregate counts derived from the same data scope, attention classification coherent, and post-filter visible counts/scope clear?
 - [ ] Is progress derived from true completed/total/unit? **Never draw fabricated percentage without stable denominator**; show partial completion and error causes honestly.
-- [ ] Does Retry appear only with actual capability, authority and valid lifecycle, not as a clickable action for blocked/completed/queued work?
+- [ ] Does Retry depend on the actual service's lifecycle, capability, current permissions and failure cause? In the repository's example model, only partial or failed runs can be retryable. See the [run monitor contract](task-center-run-monitor-design.md#gate-t2--data-contract-for-each-job-row).
 - [ ] Does Detail expose real stages/errors/logs on the actual system? A synthetic demo must not claim a backend Retry succeeded.
 - [ ] Does filter/search/sort/refresh preserve user context, with auto-refresh source/time disclosed?
 - [ ] On narrow screen, can rows/controls be read and focused, last run scrolled to, long repo names/errors without horizontal overflow?

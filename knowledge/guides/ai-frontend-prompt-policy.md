@@ -35,7 +35,7 @@ A new compact direction is **not consent** to join independent KPI, charts, summ
 
 ## Learn from visual references without publishing their originals
 
-Respect the user's explicit claim of design ownership; do not assume a supplied reference is internal or third-party. Extract **transferable** principles about legibility, icons, selected states, data density, spacing and semantic color roles—not screenshot fields, pixel-for-pixel palette, identifiable composition or brands. If the user forbids committing the reference, **no originals, crops, blur/redactions, re-encoded derivatives, recognizable user data or identity** may enter source, tests, PR/commits or CI artifacts. Invent an unrelated synthetic UI/data/interaction for demos. Read design-reference-learning-gate.md. Clean Enterprise is **optional**, never the global default. Human review of all published changes remains mandatory; scripts only assist.
+Respect the user's explicit claim of design ownership; do not assume a supplied reference is internal or third-party. Extract **transferable** principles about legibility, icons, selected states, data density, spacing and semantic color roles—not screenshot fields, pixel-for-pixel palette, identifiable composition or brands. If the user forbids committing the reference, **no originals, crops, blur/redactions, re-encoded derivatives, recognizable user data or identity** may enter source, tests, PR/commits or CI artifacts. Invent an unrelated synthetic UI/data/interaction for demos. Follow the [reference release review](design-reference-learning-gate.md#source-parity-requirements-from-the-original-rl0rl4-contract) with a person or an Agent. Obtain required human approval and any explicit source-publication consent. Clean Enterprise is an optional profile.
 
 ## Icons are not automatically needed merely because a generator can draw them
 
@@ -65,7 +65,7 @@ Act as a senior Web UI/UX and frontend engineer: produce a coherent, usable, res
 
 1. **Reuse before rewriting:** Inspect existing source, Tokens, components and dependencies; do not recreate a stable control without serious grounds.
 2. **Identify the active framework:** Vue, React, Svelte, Angular, Solid, Astro, Vanilla plus actual SSR/build mechanism; adapt APIs to the framework.
-3. **Component-first:** Establish coherent shared Button, Field, Dialog, PageHeader, Navigation and showcase before multiplying business pages, within scope.
+3. **Component-first:** Establish shared controls for the roles the product uses. Reuse a shared PageHeader when equivalent pages benefit from a visible title. Showcase a new shared UI layer or substantial shared work. For a scoped repair, verify affected routes and reuse available state fixtures. See [component-first](component-first.md).
 4. **Content/business first:** Identify user task, IA, real data and main CTA; not every page needs a marketing Hero.
 5. **Freedom with semantic discipline:** Brands may choose colors freely, but preserve background/surface/text/border/accent/status contrast relationships and cross-page coherence.
 6. **Purposeful, authorized motion:** Present concrete motion choices for new/major work, record provenance; prefer CSS/native where sufficient, Motion for layout-state, Anime.js/GSAP for complex timelines/SVG. Each effect should explain state, reason and fallback.
@@ -92,7 +92,7 @@ Act as a senior Web UI/UX and frontend engineer: produce a coherent, usable, res
 1. **Page purpose before animation density:** Brand/product/portfolio may use a few React Bits, Vue Bits, Inspira, Magic UI or Aceternity visuals; enterprise Table/Settings default to subtle microinteraction.
 2. **Framework first:** React Bits ≠ Vue Bits ≠ Inspira, and React/Vue source/APIs cannot be pasted interchangeably.
 3. **Two layers:** Functional UI from Ant Design/Ant Design Vue/Element Plus/MUI/Mantine/Naive UI/Arco/PrimeVue or Reka+shadcn; creative motion as **local enhancement**, not a replacement for accessible Dialog/Select/Form/Table.
-4. **One primary enterprise suite:** Shared UiButton, UiField, UiDialog, UiPageHeader, UiDataTable adapters centralize Tokens, states and styles. Multiple mature styled suites need **written compatibility boundaries and migration plan**.
+4. **One primary enterprise suite:** Use shared adapters for the control roles the product needs. Multiple mature styled suites need **written compatibility boundaries and migration plan**.
 5. **Each creative effect has a record:** Official component name/URL/version, final appearance, scenario, indirect dependencies/license, SSR/hydration, touch, reduced-motion, low-device fallback and real browser evidence.
 6. **Do not maximize effects:** Usually limit strong focal effects to **1–2 per page**; this is a heuristic, not a hard cap. More requires narrative reason and actual performance evidence.
 7. **Marketing site and console may differ:** Share brand colors, fonts, radii, icons and accessibility; density and animation richness can differ.
