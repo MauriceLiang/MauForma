@@ -57,23 +57,29 @@ import { easeOutCubic, range } from './scroll-math.js';
 
 // Mission clock driven by scroll progress: 0 → 1 maps to T+ 00:00:00 → T+ 01:30:00
 const hms = (s) => [s / 3600, (s % 3600) / 60, s % 60].map((v) => String(Math.floor(v)).padStart(2, '0')).join(':');
-drive(stage, (p) => {
+const staticClock = clock.textContent;
+const staticElevation = elev.textContent;
+const stopReadout = drive(stage, (p) => {
   clock.textContent = `T+ ${hms(p * 5400)}`;
   // The elevation follows the same window the subject climbs in, so the number and the picture agree.
   elev.textContent = `${(easeOutCubic(range(p, 0.04, 0.5)) * 12.4).toFixed(1)}°`;
+}, () => {
+  clock.textContent = staticClock;
+  elev.textContent = staticElevation;
 });
 
 // Local time, once a minute
 const local = () => (timeEl.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Lisbon' }) + ' in Lisbon');
 local();
-setInterval(local, 60_000);
+const timeInterval = setInterval(local, 60_000);
+// On teardown, call clearInterval(timeInterval) and stopReadout().
 ```
 
 ```css
 .hud { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; font-variant-numeric: tabular-nums; }
 ```
 
-Mark readouts that tick every frame `aria-hidden="true"`; they're texture, not content.
+Provide the baseline values or equivalent information in the initial HTML. Use `aria-hidden="true"` only for a redundant decorative readout. When the value conveys real content, provide an accessible stable value or restrained announcement that does not fire every frame.
 
 ## One nav colour over any background
 

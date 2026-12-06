@@ -62,7 +62,7 @@ Required evidence is an **actually triggered state change**, not the existence o
 
 ## Related standards
 
-External systems, implementation sources and accessibility credits are indexed in the repository README. Confirm current official APIs, dependencies and licenses before adopting any implementation library.
+Find external systems, implementation sources and accessibility credits in the [Acknowledgments reference index](../../ACKNOWLEDGMENTS.md#specifications-and-design-ecosystems). Confirm current official APIs, dependencies and licenses before adopting any implementation library.
 
 Real implementation must additionally use knowledge/guides/motion-craft-and-continuity.md (storyboard, identity, neighboring layout, text/media and anchors) and knowledge/guides/motion-rehearsal-and-evidence.md (full transition, reversing/interrupting, sampling and recapture).
 

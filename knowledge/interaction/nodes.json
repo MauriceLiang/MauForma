@@ -68,7 +68,15 @@
       "title": "sidebar selection indicator gate",
       "path": "knowledge/guides/sidebar-selection-indicator-gate.md",
       "maturity": "legacy-unreviewed",
-      "aliases": [],
+      "aliases": [
+        "active sidebar marker",
+        "sidebar rail",
+        "selected navigation indicator",
+        "侧栏选中项",
+        "侧栏指示条",
+        "导航选中态",
+        "侧栏色条"
+      ],
       "relations": {},
       "role": "specialist-guide",
       "authority": "read-in-linked-context"

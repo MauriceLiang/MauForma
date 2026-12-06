@@ -195,6 +195,1640 @@
           "fingerprint": "5678cc636b7b7f834a80c9d8b07fba89e86beba5398cc7e7ddb3026d19225929"
         }
       ]
+    },
+    {
+      "id": "control-ownership",
+      "decision": "revise",
+      "owner": "guide.component-library-first-gate",
+      "reason": "Library First governs dependency authority and primitive selection. Review-only work records ownership and findings. Authorized edits with fixed dependencies may keep or choose eligible native controls. The consistency guide covers migration and actual opened states.",
+      "preserved_exception": "Native controls remain available for simple fields or restricted dependencies. A specialist primitive can share the established token layer.",
+      "sources": [
+        {
+          "guide": "guide.component-library-first-gate",
+          "section": "s-authority-and-exception-boundaries-b04-en-zh-equivalent",
+          "fingerprint": "83fcf666ec5ae85a2eaaebd53d4a33bf52dfb0ef0c248f268c4fd6c119489c88"
+        },
+        {
+          "guide": "guide.component-first",
+          "section": "s-primitive-controls-should-reuse-established-libraries-not-a-new-homemade-ui",
+          "fingerprint": "587f5f1c98e59f8e6afae787be9a4a562de7d6a91f948567cfa1fff85a409603"
+        },
+        {
+          "guide": "guide.component-consistency-and-selection-gate",
+          "section": "s-gate-c2-converge-mixed-controls-without-breaking-behavior",
+          "fingerprint": "c7bfb58eeb43a6aa3070d9911b900600990303a3efb8a1142e62f654f65373cd"
+        }
+      ]
+    },
+    {
+      "id": "theme-decision-source",
+      "decision": "revise",
+      "owner": "guide.palette-art-direction",
+      "reason": "Palette guidance owns the decision source. The theme workflow now distinguishes an unresolved user choice from a delegated choice before asking for palette variants.",
+      "preserved_exception": "A fixed brand accent can coexist with neutral dark surfaces. An inherited palette can be implemented without requesting another selection.",
+      "sources": [
+        {
+          "guide": "guide.palette-art-direction",
+          "section": "s-exceptions-and-decision-provenance",
+          "fingerprint": "1e4eb8db40f2c0926a2d7426010d1fa5e439798eff1d05cb9b3516877a84ef12"
+        },
+        {
+          "guide": "guide.theme-design",
+          "section": "s-2-theme-decision-workflow",
+          "fingerprint": "7f88ec787df1f8906eb60733965f6168ecd062e979ec0948c42d8d3b5b1b85fa"
+        }
+      ]
+    },
+    {
+      "id": "route-motion-evidence",
+      "decision": "revise",
+      "owner": "guide.spatial-motion-continuity",
+      "reason": "The continuity guide defines route identity and history checks. The rehearsal procedure supplies capture and replay instructions. Its example URL now points to the served lab file.",
+      "preserved_exception": "The shared illustration inherits spring velocity in the same-document study. Cross-document snapshots use native navigation and have separate evidence.",
+      "sources": [
+        {
+          "guide": "guide.spatial-motion-continuity",
+          "section": "s-5-evidence-and-acceptance",
+          "fingerprint": "d178a94ee9eeb9f20151c933f45a3e485c609412510490322f2ce59829dd0fcb"
+        },
+        {
+          "guide": "guide.motion-rehearsal-and-evidence",
+          "section": "s-gate-mr3-executable-sampling-approach-framework-independent",
+          "fingerprint": "f3a6da9a877c769c436f138b299388f3619aad17d315992fe495817e06ff259b"
+        }
+      ]
+    },
+    {
+      "id": "heading-and-copy-scope",
+      "decision": "keep",
+      "owner": "guide.title-prefix-role-gate",
+      "reason": "The heading gate tests independent meaning and placement at any heading level. The H0 examples apply that decision to task-page H1s. The copy guide also evaluates non-heading text against audience and information loss.",
+      "preserved_exception": "A real breadcrumb may repeat the current title. Data scope or state can move to its owning control, and an approved editorial kicker can carry independent meaning.",
+      "sources": [
+        {
+          "guide": "guide.title-prefix-role-gate",
+          "section": "s-gate-h-s-self-sufficient-heading-by-default-all-page-types",
+          "fingerprint": "048822e2358546092b470d03e48dc4a9d5c19f0f9ff8cc5d27add17c0ed3feae"
+        },
+        {
+          "guide": "guide.page-header-antipatterns",
+          "section": "s-gate-h0-default-hard-prohibition-of-explanatory-pre-h1-eyebrows-on-task-pages",
+          "fingerprint": "03d0e8a78ca52d9d4061dc797d4f1339d75590d28f4794173df9589aebe0f3a9"
+        },
+        {
+          "guide": "guide.semantic-copy-hygiene",
+          "section": "s-four-tests-of-necessity",
+          "fingerprint": "da306e48c16825eea3eb6c5092efbb1485723df7b02d4976bc3acba8d099025c"
+        }
+      ]
+    },
+    {
+      "id": "motion-timing-scope",
+      "decision": "keep",
+      "owner": "guide.motion-governance",
+      "reason": "Governance provides timing ranges and accessibility requirements. The interaction entrypoint differentiates showcase and frequent operations. Craft describes how to coordinate related elements. The component gate can select immediate feedback.",
+      "preserved_exception": "The suggested stagger applies to related showcase elements. Rapid input, reduced motion and sensitive transactions retain immediate feedback.",
+      "sources": [
+        {
+          "guide": "guide.motion-governance",
+          "section": "s-suggested-durations-heuristics-not-official-anime-js-constants",
+          "fingerprint": "bc435813004f62542644dc6b43b89d167a45dd03bad6c41ed0084d3cf87faeb2"
+        },
+        {
+          "guide": "guide.motion-and-interaction",
+          "section": "s-motion-intensity-by-context",
+          "fingerprint": "26c081304a374ff5df13dce02fb7a01162df275d2ba98262cf81f481db94293e"
+        },
+        {
+          "guide": "guide.motion-craft-and-continuity",
+          "section": "s-gate-mc3-timing-easing-and-layering-have-distinct-roles",
+          "fingerprint": "d68d136b32b3736cc13f69beaada9ce0a1570530cd7ebe633fd0e4ae203d9489"
+        },
+        {
+          "guide": "guide.component-motion-choreography-gate",
+          "section": "s-gate-cm3-when-the-right-motion-is-no-motion",
+          "fingerprint": "0a60184c686bc224acd9e5f586238e88ea3bebea448a65c94f0f0e4d8f51e90c"
+        }
+      ]
+    },
+    {
+      "id": "inherited-spacing-defects",
+      "decision": "merge",
+      "owner": "guide.proactive-visual-defect-discovery-gate",
+      "reason": "The discovery gate retains baseline-free diagnosis, while the matched before/after contract and specialist guides own layout invariants and evidence. The reviewed table routes the inherited cases without re-stating these rules.",
+      "preserved_exception": "Connected surfaces can deliberately touch. A baseline with accidental contact still needs diagnosis.",
+      "sources": [
+        {
+          "guide": "guide.proactive-visual-defect-discovery-gate",
+          "section": "s-gate-d2-discover-inherited-failures-and-protect-good-existing-behavior",
+          "fingerprint": "ce69e0d3e0178f342c506949f5a5cf67785cf0e33cb6fdf83a23d5d68cbfbf07"
+        },
+        {
+          "guide": "guide.spacing-regression-protection-gate",
+          "section": "s-v6-20-protect-only-good-inherited-gaps-never-an-already-broken-baseline",
+          "fingerprint": "47e74fe2c975287b8cd00bc875eedac18bb6852b03a806a5d405e91f54201ef2"
+        }
+      ]
+    },
+    {
+      "id": "review-evidence-scope",
+      "decision": "keep",
+      "owner": "guide.page-design-review-gate",
+      "reason": "The page review ties a finding to actual scope, rendered state, decision and follow-up. The browser protocol bounds what a capture can establish. The rubric defines functional and accessibility vetoes.",
+      "preserved_exception": "A matched desktop capture can support a desktop layout finding. Mobile behavior, backend outcomes and a functioning reduced-motion path each require their own evidence.",
+      "sources": [
+        {
+          "guide": "guide.page-design-review-gate",
+          "section": "s-4-close-evidence-not-just-findings",
+          "fingerprint": "f19549bdd8c06a6e69d7ef5ad9ec2620b086e13198b6f0d447bc5f3b68e3e5f8"
+        },
+        {
+          "guide": "guide.browser-qa-protocol",
+          "section": "s-invalid-evidence",
+          "fingerprint": "c01b1b7688a4e167f1243216eece9d917ef9252eec867c5b9e2f986807b5ff7a"
+        },
+        {
+          "guide": "guide.ui-review-rubric",
+          "section": "s-immediate-blockers-veto-conditions",
+          "fingerprint": "4601b55daf06bb6fd32883a6148c2e3e16f4a8fece2e3b672d2fe554de557891"
+        }
+      ]
+    },
+    {
+      "id": "sidebar-palette-authority",
+      "decision": "revise",
+      "owner": "guide.sidebar-color-discovery",
+      "reason": "Sidebar color discovery establishes decision authority. The navigation guide now applies that rule and uses the confirmed palette in semantic navigation tokens. The theme guide defines the shared decision sources.",
+      "preserved_exception": "A scoped repair can inherit its palette. An explicit delegation lets the agent choose and document color without a separate vote.",
+      "sources": [
+        {
+          "guide": "guide.sidebar-color-discovery",
+          "section": "s-color-choice-gate-new-sites-major-redesigns-or-explicit-color-direction-requests",
+          "fingerprint": "b40ff5ebf0b8a3c112835496a6cad7172d55da31974841995ae4067af2939e28"
+        },
+        {
+          "guide": "guide.sidebar-navigation-design",
+          "section": "s-sidebar-palette-and-selection-are-user-decisions",
+          "fingerprint": "e1d4261218d9d04c8ca15fec08c463ccda01ba7808d0359206c5bff07d04fb57"
+        },
+        {
+          "guide": "guide.theme-design",
+          "section": "s-2-theme-decision-workflow",
+          "fingerprint": "7f88ec787df1f8906eb60733965f6168ecd062e979ec0948c42d8d3b5b1b85fa"
+        }
+      ]
+    },
+    {
+      "id": "sidebar-selection-and-focus",
+      "decision": "keep",
+      "owner": "guide.sidebar-selection-indicator-gate",
+      "reason": "The selection guide owns marker placement. The navigation guide maps route, hover and focus states to semantics and shared tokens.",
+      "preserved_exception": "A tree connector or progress rail can encode a real relationship. The keyboard focus cue remains independently visible.",
+      "sources": [
+        {
+          "guide": "guide.sidebar-selection-indicator-gate",
+          "section": "s-one-clear-and-explainable-selected-state-structure",
+          "fingerprint": "e07107aa78d4a675321f3a9d1bcbcbbcfa8efccb27f0c7018e2502ab4aba2d95"
+        },
+        {
+          "guide": "guide.sidebar-navigation-design",
+          "section": "s-2-one-dominant-visual-system-for-selected-state",
+          "fingerprint": "03890ba20b11f0fe837235e5f898864b6b75ad752476448d3b27f9a8a3eafce6"
+        }
+      ]
+    },
+    {
+      "id": "form-layout-and-label-reachability",
+      "decision": "keep",
+      "owner": "guide.settings-form-layout-gate",
+      "reason": "The form guide defines layout by save unit and responsive composition. The geometry guide defines natural width and reflow for atomic controls. The legibility gate verifies actual collisions and occlusion.",
+      "preserved_exception": "Long options may wrap. Deliberate truncation with a reachable full value and readable anchored overlays remain valid.",
+      "sources": [
+        {
+          "guide": "guide.settings-form-layout-gate",
+          "section": "s-sf3-spacing-surface-and-responsive-acceptance",
+          "fingerprint": "cade8a98aea51ed178a2869d9f749a95a60f658b1a530aee5071c4e132817b8d"
+        },
+        {
+          "guide": "guide.control-geometry-gate",
+          "section": "s-1-decide-whether-the-text-is-divisible",
+          "fingerprint": "01af3245ad0fc4d5bdcfd80288e897f03976a5793e23b78f05db38196daa2995"
+        },
+        {
+          "guide": "guide.visual-overlap-and-legibility-gate",
+          "section": "s-lo0-independent-information-must-not-visually-collide",
+          "fingerprint": "1f9ad4d56c34f788a97fbf16c0e93fbffe3362127634a5439c305b8813f20b14"
+        }
+      ]
+    },
+    {
+      "id": "scroll-bar-and-scroll-evidence",
+      "decision": "revise",
+      "owner": "guide.glisse-component-reference",
+      "reason": "The Glisse guide owns toolbar depth and the ScrollArea contract. The performance guide describes the sampler and now links to a served example route. The viewport gate covers the final item on the actual scroll container.",
+      "preserved_exception": "Check nested scroll containers and touch separately. A narrow fade can suit a standalone scroll edge. The bar depth covers the full toolbar when content scrolls underneath.",
+      "sources": [
+        {
+          "guide": "guide.glisse-component-reference",
+          "section": "s-scrolling-under-a-toolbar",
+          "fingerprint": "316dcd5ef5284df560ed99e22da2991a0b5f97bf6839ad440eb75e885fdaf789"
+        },
+        {
+          "guide": "guide.scroll-performance-evidence",
+          "section": "s-scroll-performance-evidence",
+          "fingerprint": "5746eb2b725772ac895b9cc27c029460ae833cc726ec5c081aef4e17e1b5111d"
+        },
+        {
+          "guide": "guide.grid-alignment-and-viewport-safety",
+          "section": "s-gate-v2-browser-acceptance-requires-scrolling-to-the-very-end",
+          "fingerprint": "1f103ea57390accb1f39813c50cb6cf54722f6c44d1073c2f12b0212f81ddf27"
+        }
+      ]
+    },
+    {
+      "id": "framework-component-ownership",
+      "decision": "keep",
+      "owner": "guide.framework-support-matrix",
+      "reason": "The framework matrix keeps framework and runtime compatibility decisions portable. The control-library gate governs implementation authority and reuse. The framework guides supply stack-specific component integration.",
+      "preserved_exception": "An installed wrapper with proven keyboard behavior can be retained. Confirm SSR, hydration and accessibility for the actual component when adopting a new dependency.",
+      "sources": [
+        {
+          "guide": "guide.framework-support-matrix",
+          "section": "s-decision-conditions",
+          "fingerprint": "9a68b8c5b391fc798a3e467d69816c6df1afd876236648da1e4fded8be0f9c1a"
+        },
+        {
+          "guide": "guide.component-library-first-gate",
+          "section": "s-authority-and-exception-boundaries-b04-en-zh-equivalent",
+          "fingerprint": "83fcf666ec5ae85a2eaaebd53d4a33bf52dfb0ef0c248f268c4fd6c119489c88"
+        },
+        {
+          "guide": "guide.framework-vue-nuxt",
+          "section": "s-6-component-first-acceptance",
+          "fingerprint": "3bdb384fa69fb379c5c1724a228fb6e83b341e6cf4bc1acce40771db99d85d74"
+        },
+        {
+          "guide": "guide.framework-react-next",
+          "section": "s-6-component-first-acceptance",
+          "fingerprint": "42f402dd0b96b18e71d9a2fbaec1d5d49d24e5e84e64dab26f75d81882bb1256"
+        }
+      ]
+    },
+    {
+      "id": "comparison-missing-data",
+      "decision": "revise",
+      "owner": "guide.comparison-page-design",
+      "reason": "The comparison guide owns the data contract. The chart guide checks gaps and tooltips. Architecture and the synthetic comparison case explain source ownership and how to verify changes.",
+      "preserved_exception": "Observed zero remains numeric. A wholly unavailable entity can declare no_data with no plotted points and a visible reason.",
+      "sources": [
+        {
+          "guide": "guide.comparison-page-design",
+          "section": "s-gate-c2-data-contract-truth-outranks-three-colored-lines",
+          "fingerprint": "d2c2b8f376fc067715b125751b67b085d8fd05afb890ae62a623d35e4ba66590"
+        },
+        {
+          "guide": "guide.chart-interior-alignment",
+          "section": "s-alignment-does-not-mean-forcing-every-canvas-to-the-same-height",
+          "fingerprint": "7d31233ef5727ff4891ed266edae1bcc7f8ea603044fbd3d49ab1f75f6027e9c"
+        },
+        {
+          "guide": "guide.frontend-architecture-and-gates",
+          "section": "s-comparison-page-engineering-contract",
+          "fingerprint": "a02bb999e52b1d5159b963a2807f658751f6adeaa1d5153d8b0d78720b4c77f3"
+        },
+        {
+          "guide": "guide.comparison-ux-case",
+          "section": "s-transferable-rules",
+          "fingerprint": "5a0ce9b18fc3e15c16af08eea754ed52740bd3b75f39cc19742f52eeea11b035"
+        }
+      ]
+    },
+    {
+      "id": "comparison-heading-necessity",
+      "decision": "revise",
+      "owner": "guide.semantic-copy-hygiene",
+      "reason": "The copy guide owns the heading and necessity decision. The comparison guide gives time window, coverage and decision context a place beside their data or filters.",
+      "preserved_exception": "A standalone comparison page can have a heading. A goal line can carry incremental scope or a decision context.",
+      "sources": [
+        {
+          "guide": "guide.semantic-copy-hygiene",
+          "section": "s-information-necessity-before-composition-page-identity-is-not-a-mandatory-visual-header",
+          "fingerprint": "cd0b6581973fc14faf1dfa2d5304207b85e2d918df656e12ab6a8d7de630afa3"
+        },
+        {
+          "guide": "guide.comparison-page-design",
+          "section": "s-gate-c1-optional-multi-object-comparison-structure",
+          "fingerprint": "1b1c8ee99337d4d1b8c86a38326ecaf79d2317c842d2b6d814012829f8a98dee"
+        }
+      ]
+    },
+    {
+      "id": "overview-focal-density",
+      "decision": "keep",
+      "owner": "guide.page-density-and-content-priority",
+      "reason": "The density guide owns selection and placement of content by task. The hierarchy guide sets focal priority and the overview example shows first-visit versus persistent content.",
+      "preserved_exception": "First-visit guidance can be present when it helps reach the primary task. Keep required notices, meaningful status and findable secondary actions.",
+      "sources": [
+        {
+          "guide": "guide.page-density-and-content-priority",
+          "section": "s-gate-p0-inventory-genuine-page-content-first",
+          "fingerprint": "2ab647a33abf93b560fc7b777096a1fa62d568d17c5dee4e6caa13819e75b5b9"
+        },
+        {
+          "guide": "guide.perceptual-hierarchy-gate",
+          "section": "s-1-prioritize-from-actual-user-tasks-not-html-tag-names",
+          "fingerprint": "cd5092ece415a10300774efc97dc9622a68f1e28d31a0f360a7a9713c44c55d8"
+        },
+        {
+          "guide": "guide.overview-density-case",
+          "section": "s-transferable-rules",
+          "fingerprint": "d6369c3f4cd12ea039aeb3a055a18788eecb6744211f2ef70cfe10f7d363d5e0"
+        },
+        {
+          "guide": "guide.design-system",
+          "section": "s-l-v6-8-master-shared-language-per-page-density-from-task",
+          "fingerprint": "87f6aca090093d03323ad6657ff86396de54e12e90df0888bdd3f84cb7ba355a"
+        }
+      ]
+    },
+    {
+      "id": "theme-authority-in-system",
+      "decision": "link",
+      "owner": "guide.sidebar-color-discovery",
+      "reason": "The color discovery guide defines the allowed choice sources. The design system and frontend architecture now apply that same rule to tokens and review.",
+      "preserved_exception": "An explicitly delegated color choice can proceed with a recorded rationale. An approved fixed color remains exact, with surrounding contrast adjusted as needed.",
+      "sources": [
+        {
+          "guide": "guide.sidebar-color-discovery",
+          "section": "s-color-choice-gate-new-sites-major-redesigns-or-explicit-color-direction-requests",
+          "fingerprint": "b40ff5ebf0b8a3c112835496a6cad7172d55da31974841995ae4067af2939e28"
+        },
+        {
+          "guide": "guide.design-system",
+          "section": "s-k-v6-6-user-approved-globally-coordinated-navigation-palette",
+          "fingerprint": "4ab3ab6bd8a17034c829ed87927e0d280eb85a9e506f676340412c3b2906cfe8"
+        },
+        {
+          "guide": "guide.frontend-architecture-and-gates",
+          "section": "s-color-choice-gate-approval-is-not-an-agent-aesthetic-default",
+          "fingerprint": "c92be181b0e6e4412ee5177c591f496242b7e32193ae9e1791bd81942639269e"
+        }
+      ]
+    },
+    {
+      "id": "navigation-workspace-scope",
+      "decision": "revise",
+      "owner": "guide.product-experience-routing-gate",
+      "reason": "Product routing controls when to propose a different information architecture. Page scope and user approval govern implementation of any discovered structural change.",
+      "preserved_exception": "Report a structural finding during a read-only or local repair without rewriting navigation. The component and framework choices are implementation decisions within the same scope.",
+      "sources": [
+        {
+          "guide": "guide.product-experience-routing-gate",
+          "section": "s-px0-scope-evidence-and-decision-precedence",
+          "fingerprint": "e1cd8f335b54d92b4e21def4ef8de3dfc3d06e2a1cdafa158cace2f0fa21f60b"
+        },
+        {
+          "guide": "guide.web-scope-and-app-types",
+          "section": "s-framework-and-shell-boundaries",
+          "fingerprint": "7d92568ec187ce294586aa3e8b6a2dcfe9ce97d11ef1490dffb4cf71c62b42b8"
+        }
+      ]
+    },
+    {
+      "id": "framework-compatibility-reference-list",
+      "decision": "link",
+      "owner": "guide.framework-support-matrix",
+      "reason": "Use the framework component-layer table as the source of compatible library guides and examples. The embedded prompt policy applies that decision at selection time without repeating the three destinations.",
+      "preserved_exception": "Keep prompt-side product-purpose, authority and evidence checks. References to React or Vue recipes do not authorize dependencies or framework migrations.",
+      "sources": [
+        {
+          "guide": "guide.framework-support-matrix",
+          "section": "s-v5-additional-creative-and-enterprise-component-layers",
+          "fingerprint": "8096f40599acf81b0f42e480dc69d462aa76f23000ffbb01ac7dc811568e4880"
+        },
+        {
+          "guide": "guide.ai-frontend-prompt-policy",
+          "section": "s-v5-distinguish-creative-sites-from-enterprise-workbenches",
+          "fingerprint": "c60c7926db3edb807a4da8a019bb995cd0cf701e0284d55e8d73b7a6763fabad"
+        }
+      ]
+    },
+    {
+      "id": "scope-of-component-gallery-evidence",
+      "decision": "revise",
+      "owner": "guide.component-first",
+      "reason": "Shared component architecture owns the gallery trigger. Component craft and visual QA apply it to new or materially changed shared components and verify the product call sites.",
+      "preserved_exception": "A scoped repair can reuse existing fixtures and real call sites. A component with only one genuine treatment does not require invented variants.",
+      "sources": [
+        {
+          "guide": "guide.component-first",
+          "section": "s-mandatory-implementation-gates",
+          "fingerprint": "9936eeeb4d776e8095d34c723d4db0ff27793ce07bb6f979c05bbb25e580994c"
+        },
+        {
+          "guide": "guide.component-craft-gate",
+          "section": "s-5-delivery-and-verification",
+          "fingerprint": "3d5a521c1a0c8a023ed5ae9fb22fa3657aac2a72257329e91b23d1cf71db5ca0"
+        },
+        {
+          "guide": "guide.visual-qa",
+          "section": "s-gate-b-components-before-bulk-implementation",
+          "fingerprint": "554b582bb6325e5edf080953987839ec5d66a805a39eb13e09a0b486a53676db"
+        }
+      ]
+    },
+    {
+      "id": "scroll-implementation-fallback-evidence",
+      "decision": "revise",
+      "owner": "guide.scroll-scene-design",
+      "reason": "Scroll scene engineering requires readable, reachable static content and cleanup. The film and reveal recipes keep a poster or visible DOM as the initial and failure path, then opt into enhancement when ready.",
+      "preserved_exception": "Decorative media may be hidden or skipped under reduced motion or an unavailable engine. The poster, meaningful data, alternative text and actions remain accessible.",
+      "sources": [
+        {
+          "guide": "guide.scroll-scene-design",
+          "section": "s-engineering-and-performance",
+          "fingerprint": "93f2d336bcd21a93928f1e96af71a1e62d3ef22310c6d15ee7e02cd8622d1d6f"
+        },
+        {
+          "guide": "guide.scroll-patterns.film",
+          "section": "s-6-start-with-an-accessible-poster",
+          "fingerprint": "8db7be77c2e2893d20397880d8baa53abeb33174ca4eca20d42429acfe4288dd"
+        },
+        {
+          "guide": "guide.scroll-patterns.reveals",
+          "section": "s-reveals",
+          "fingerprint": "0c97013c8b5cb439ba7d2c2cae845781c1047855aecdf2cfc5a9b7970431f126"
+        }
+      ]
+    }
+  ],
+  "full_reviews": [
+    {
+      "guide": "guide.overview-density-case",
+      "scope": "Counterexample, all transferable rules and verification",
+      "findings": "The example applies the density guide to first-visit and persistent content. It keeps independent section spacing and requires observing separate visit states.",
+      "fingerprint": "d800beeb3694abdfcd2d0b65d78d2e21c9e5c0c5d5187525a388ba2a8fd5ffc2"
+    },
+    {
+      "guide": "guide.comparison-ux-case",
+      "scope": "Scenario, transfer rules and verification",
+      "findings": "Keep the example as a composition and verification exercise. Compare actual selected series with the legend, preserve data coverage and missing values, and inspect the rendered plot interior. The example fixture covers structure.",
+      "fingerprint": "438bf9891d133875939b62e4e1713d412ef8f02c9f2a29ecfd0c8aaf5e1af108"
+    },
+    {
+      "guide": "guide.scroll-performance-evidence",
+      "scope": "Method, runnable example and measurement limits",
+      "findings": "The sampler covers document scrolling and separates timing evidence from visual judgment. Nested scrollers, touch and decoding need their own observations. Thresholds depend on the product and test environment.",
+      "fingerprint": "5746eb2b725772ac895b9cc27c029460ae833cc726ec5c081aef4e17e1b5111d"
+    },
+    {
+      "guide": "guide.grid-alignment-case",
+      "scope": "Counterexample, rules and verification",
+      "findings": "Keep the example distinct from the viewport contract. Shared grid tracks apply when roles are peers. Intentional asymmetry and ordinary scrolling are valid. A fixed bar requires an end-of-scroll reachability check.",
+      "fingerprint": "3180e760ae11775e2e0847cdb36c2d94f1e943b01198bad0d5af1e4d4fa22b4f"
+    },
+    {
+      "guide": "guide.run-monitor-case",
+      "scope": "Scenario, rules and verification",
+      "findings": "Keep lifecycle monitoring distinct from human assignment. Preserve unknown progress and valid transitions. Verify retry and permission outcomes against the actual product.",
+      "fingerprint": "d8a6b9872b7a2644bf9f7dce38d4a0736cb22560bf3e10c3771a9dc84c0cfaeb"
+    },
+    {
+      "guide": "guide.creative-scene-selection",
+      "scope": "Selection route, commands, procedural limitations, fallback and handoff",
+      "findings": "The shelf is optional technique material. The query score supplies a candidate; planned media, adoption authority and device checks determine whether to use it. The plain fallback keeps tasks accessible.",
+      "fingerprint": "3e8fad9072ca884e69c70605c0e9066134a10b434f75dba9a84a9dbb07a2c79b"
+    },
+    {
+      "guide": "guide.react-component-engineering",
+      "scope": "Scope, component contracts, performance, lifecycle and acceptance",
+      "findings": "Keep this as a React application of the component library and framework contracts. Preserve controlled state, Client Component boundaries, installed versions and actual keyboard/lifecycle tests.",
+      "fingerprint": "99a1c6bd54451b75062037624bd8ed2817c56c440c6c1fa1ab09a7c642b1c658"
+    },
+    {
+      "guide": "guide.vue-component-engineering",
+      "scope": "Scope, architecture, engineering and quality checks",
+      "findings": "Keep this as a Vue application of the same library policy. Inherit the chosen primitives and make Props/Emits/Slots and SSR boundaries explicit. The Options API exception preserves existing applications.",
+      "fingerprint": "8d85b5c8697f441bd273d9102eb3ecb4cd9ff89396941896b0e47d9ba868e424"
+    },
+    {
+      "guide": "guide.animation-engine-extension",
+      "scope": "Engine comparison, adoption handoff and specialist categories",
+      "findings": "Keep candidate evaluation separate from the runtime chooser. Verify fallback, ownership, version and licensing when a candidate becomes a dependency.",
+      "peers": [
+        "guide.animation-engine-selection",
+        "guide.animation-integration-lifecycle"
+      ],
+      "fingerprint": "8254b39722380f458e6f7ac0c3385ef0b9b8636dfbf3be6140c965791d8237ef"
+    },
+    {
+      "guide": "guide.motion-and-interaction",
+      "scope": "Reference routing, inherited examples, intensity table and focus/hover CSS",
+      "findings": "Keep the contextual intensity examples and tokenized focus treatment. Implementation authority remains with the existing purpose, cancellation and continuity rules.",
+      "peers": [
+        "guide.motion-governance",
+        "guide.motion-craft-and-continuity"
+      ],
+      "fingerprint": "2ecca2f4e8286763c1c914afcbd5dc35b8d3e214831f7dc7586965d076fcb4ab"
+    },
+    {
+      "guide": "guide.design-style-catalog",
+      "scope": "All eight profiles, interpreter and runnable search example",
+      "findings": "The profiles offer product-specific alternatives. User-approved direction and the real task take precedence, and teams can mix roles without handing design authority to ranking.",
+      "peers": [
+        "guide.aesthetic-authorship",
+        "guide.contextual-visual-language"
+      ],
+      "fingerprint": "eed7034dc8832356a416f4a8ad16ac6f564bcf4206a5889a2ee816c5d0061f0f"
+    },
+    {
+      "guide": "guide.agent-team-handoff",
+      "scope": "Role sequence, example split and review contract",
+      "findings": "Shared components remain under a foundation owner. Removed the arbitrary control count so a delegated workflow sizes inventory to the required interactions.",
+      "peers": [
+        "guide.component-first",
+        "guide.component-library-first-gate"
+      ],
+      "fingerprint": "bf115633ce8ab1acf41a1d4cb4fc38966b392518b983b5c4bd2f9f559483f340"
+    },
+    {
+      "guide": "guide.full-source-handoff",
+      "scope": "Source authority, selection, portable export and verification",
+      "findings": "Authorized source export applies to reproducible handoff. Check each selected source and a separate brief for rights, private data and credentials. The source manifest hashes only the named source files. Keep local-media attribution, exact entry paths and explicit dependency checks.",
+      "peers": [
+        "guide.real-project-benchmark",
+        "guide.design-reference-learning-gate"
+      ],
+      "fingerprint": "da5cde18feae0279c11b8432fb3908416d793f03e6aa5a5c2790aa85f69d13a0"
+    },
+    {
+      "guide": "guide.real-project-benchmark",
+      "scope": "Project preparation, sampling, states, evidence classes and legacy reports",
+      "findings": "The current Agent records real product acceptance independently of the optional three-arm efficacy study. The comparison keeps pinned configurations, actual session and Skill-exposure evidence, matched physical-device captures and independent rubric. Optional missing usage stays unavailable; comparative token claims require actual comparable measurements.",
+      "peers": [
+        "guide.ui-review-rubric",
+        "guide.browser-qa-protocol"
+      ],
+      "fingerprint": "442f26b0832f8bf110e103c213d8b9b8aa32b62f11aa6afd499a282f4bc42de3"
+    },
+    {
+      "guide": "guide.chart-interior-alignment",
+      "scope": "Plot geometry, zero/missing semantics and DOM audit boundary",
+      "findings": "Own plot alignment and label overlap. Keep comparison coverage with the data contract. Preserve distinct units and rendered Canvas limits.",
+      "peers": [
+        "guide.comparison-page-design",
+        "guide.grid-alignment-and-viewport-safety"
+      ],
+      "fingerprint": "83d4d68cfee151481c9716afb00a54498e416609e12b69f70e0328b92dc8b194"
+    },
+    {
+      "guide": "guide.framework-other-web",
+      "scope": "Svelte, Angular, Solid, Astro and Vanilla stack ownership and acceptance",
+      "findings": "The guide describes plausible implementation paths. The framework matrix and existing dependency choices govern adoption. Preserve native controls, framework lifecycle and graceful degradation.",
+      "peers": [
+        "guide.framework-support-matrix",
+        "guide.component-library-first-gate"
+      ],
+      "fingerprint": "6cc48a8f3e7e8dba0741b399e00d7f4667f64edf822cd797323df53df1f59428"
+    },
+    {
+      "guide": "guide.theme-design",
+      "scope": "Palette provenance, semantic roles, contrast, CSS integration and Sidebar/Main coordination",
+      "findings": "Document scheme and palette as independent choices. Give light and dark separate semantic surface roles, keep native control appearance in sync, and verify System mode independently from explicit overrides. Preserve approved brand values and contextual contrast review.",
+      "peers": [
+        "guide.palette-art-direction",
+        "guide.sidebar-color-discovery",
+        "guide.spatial-motion-continuity"
+      ],
+      "fingerprint": "f8c4988bef16ce675d3a28ff40236cdd763490a80133cb17b2050579e940bc37"
+    },
+    {
+      "guide": "guide.spatial-motion-continuity",
+      "scope": "Identity graph, semantic treatments, same-document and native navigation, theme, source learning and acceptance",
+      "findings": "Keep route identity and treatment decisions here. Document the ordinary link and same-scope fallback for the native path. Route theme preference handling to Theme Design while retaining motion and intermediate contrast checks here. The rectangle adapter releases invalid endpoints, and the Chromium trace records the actual DOM rectangles on each side of retargeting.",
+      "peers": [
+        "guide.theme-design",
+        "guide.motion-craft-and-continuity",
+        "guide.motion-rehearsal-and-evidence"
+      ],
+      "fingerprint": "2fa02614667a033c2860d355d180ec9f19d510fcb5a39b8dd4d91ba42d7cf0c7"
+    },
+    {
+      "guide": "guide.motion-craft-and-continuity",
+      "scope": "Motion purpose, storyboards, component and data treatment, interruption, creative scope and independent review",
+      "findings": "Require evidence for model velocity only when the chosen mechanism promises it. Preserve immediate feedback, visible-state interruption, reduced motion and distinct evidence for production behavior and simulated stories.",
+      "peers": [
+        "guide.spatial-motion-continuity",
+        "guide.motion-rehearsal-and-evidence",
+        "guide.motion-governance"
+      ],
+      "fingerprint": "1fc1650e468ee388f8811e9f055c2cdc86ae617bca40f24799804e3721a4677c"
+    },
+    {
+      "guide": "guide.motion-rehearsal-and-evidence",
+      "scope": "Scenario scope, screenshots, rAF and playback sampling, failure diagnosis, commands and evidence levels",
+      "findings": "Refer to the route owner for acceptance scenarios. Record adjacent DOM geometry timestamps and model retarget state when checking velocity. Preserve the tool's separate capture and review statuses and label synthetic runs.",
+      "peers": [
+        "guide.motion-craft-and-continuity",
+        "guide.spatial-motion-continuity",
+        "guide.browser-qa-protocol"
+      ],
+      "fingerprint": "3ccbda81e62647d7340f93fa8f043a93e534caa6888022e9d5dd01c64ff8e564"
+    },
+    {
+      "guide": "guide.motion-governance",
+      "scope": "Permission sequence, timing heuristics, accessibility, lifecycle and effect examples",
+      "findings": "Check inherited permission before adopting a mechanism. Use the selection guide for dependency choices and keep these timing ranges contextual. Immediate state feedback remains available with added motion disabled.",
+      "peers": [
+        "guide.motion-consent-experience-gate",
+        "guide.animation-engine-selection",
+        "guide.motion-craft-and-continuity"
+      ],
+      "fingerprint": "9f112a46cf6ea2a900809be83de6ff4ec0259552044a0b6d32db00b7ebfc4c2b"
+    },
+    {
+      "guide": "guide.animation-engine-selection",
+      "scope": "Framework and engine decision matrices, SSR and cleanup, effect tiers, specialist tools and timing examples",
+      "findings": "Link recurrent timing ranges to Motion Governance while retaining distance and easing examples for specific mechanisms. Preserve installed-version checks, one property owner, and the distinction between a source collection and its runtime.",
+      "peers": [
+        "guide.motion-governance",
+        "guide.animation-engine-extension",
+        "guide.animation-integration-lifecycle"
+      ],
+      "fingerprint": "26db35da75367c70f53d085aaebdbef15e49035c16bd25a3a1c174af6d44a0b1"
+    },
+    {
+      "guide": "guide.product-experience-routing-gate",
+      "scope": "Scope, product and task classification, layout candidates, recovery and acceptance",
+      "findings": "Keep the product category and page mode as independent axes. Structural findings can inform a scoped report without authorizing a redesign. Keep the actual page task and save/submit unit authoritative.",
+      "peers": [
+        "guide.web-scope-and-app-types",
+        "guide.settings-form-layout-gate"
+      ],
+      "fingerprint": "7948136203897d01cc9ac084f2a2581488cd427e30bdea4e20eea69279eac983"
+    },
+    {
+      "guide": "guide.web-scope-and-app-types",
+      "scope": "Product-type guidance and browser, WebView and native boundaries",
+      "findings": "Keep the task and density examples specific to product types. Route shared implementation scope to the framework matrix. Apply Web guidance to the DOM inside desktop shells and use native conventions for platform chrome.",
+      "peers": [
+        "guide.framework-support-matrix",
+        "guide.product-experience-routing-gate"
+      ],
+      "fingerprint": "2bd5592c2a22243347c656c9532df5c28deb97dda4599cab297db088b0240274"
+    },
+    {
+      "guide": "guide.framework-support-matrix",
+      "scope": "Browser framework scope, compatibility, dependency selection and existing stack choices",
+      "findings": "Keep platform and runtime ownership here. Redirect control selection to the gate that owns native exceptions and dependency authority. Preserve configured stack and verify package APIs at the installed version.",
+      "peers": [
+        "guide.web-scope-and-app-types",
+        "guide.component-library-first-gate"
+      ],
+      "fingerprint": "93b42fe72270f4c1794efa67e71721f3dbc7fbcd2974790cdc3018c311aa23db"
+    },
+    {
+      "guide": "guide.component-library-first-gate",
+      "scope": "Control and dependency authority, inventory, native exceptions, shared semantics and first delivery",
+      "findings": "Review-only mentions belong to inventory and findings. Restricted dependency changes during implementation may still use mature installed or eligible native controls. Keep actual integration, keyboard and opened-state verification.",
+      "peers": [
+        "guide.framework-support-matrix",
+        "guide.component-consistency-and-selection-gate"
+      ],
+      "fingerprint": "2b26d3a4d1923f01a702c76414be70466e7149dc8f3d40d7599f119c6661eaf3"
+    },
+    {
+      "guide": "guide.component-consistency-and-selection-gate",
+      "scope": "Ownership map, same-role migration, native popup evidence, composition and actual rendered behavior",
+      "findings": "Use real matching control states and inspect overlays in their actual root. Keep native popup limitations, component API ownership and supported-platform evidence independent of whether an automated scanner reports candidates.",
+      "peers": [
+        "guide.component-library-first-gate",
+        "guide.glisse-component-reference"
+      ],
+      "fingerprint": "7fd7925063a4be3a5ff89a61fc45b0d5a66237d872f832752a11ad745f75d837"
+    },
+    {
+      "guide": "guide.motion-consent-experience-gate",
+      "scope": "Motion choice precedence, plain-language options, lifecycle, state preservation and verification",
+      "findings": "Retain the existing approved motion within its scope. Ask about unresolved or expanded effects. Preserve application fallbacks even when motion initialization fails and independent reduced-motion cancellation. Point directly to the accessibility and motion references.",
+      "peers": [
+        "guide.motion-governance",
+        "guide.design-discovery-interview"
+      ],
+      "fingerprint": "65475926d73ac26297f0312968a46ff967691ddce95da22149ef71b8c1895e4d"
+    },
+    {
+      "guide": "guide.glisse-component-reference",
+      "scope": "Pinned React component API, lifecycle, controlled state, sheet, scroll and theming",
+      "findings": "Use real hrefs for every route item and current-route selection. Local content tabs omit hrefs and retain accessible panel behavior. Verify props against the pinned exports, keep native select behavior, and provide a usable name and focus destination for sheet dismissal. Preserve full toolbar depth and overlay theme inheritance.",
+      "peers": [
+        "guide.component-consistency-and-selection-gate",
+        "guide.liquid-glass-optics"
+      ],
+      "fingerprint": "3baefb55d9338898a2e8838b050722ca707874e73ccc25e4c9660499d67ae57a"
+    },
+    {
+      "guide": "guide.liquid-glass-optics",
+      "scope": "Authorization, sampled and live renderers, material fallback, performance and evidence",
+      "findings": "Keep the ordinary surface for unreadable or missing media. Require an on/off pixel comparison in each claimed optical environment and record WebKit screening independently from actual Safari. Preserve existing component semantics.",
+      "peers": [
+        "guide.glisse-component-reference",
+        "guide.visual-qa"
+      ],
+      "fingerprint": "a92c78f12f33a2b30dca78ebcddc455d1854e96288937c61a6bb04d756454f3b"
+    },
+    {
+      "guide": "guide.proactive-visual-defect-discovery-gate",
+      "scope": "Baseline-free discovery, scope triggers, inspection checklist, spacing evidence, fix-and-recapture and privacy",
+      "findings": "Consolidated repeated specialist instructions and kept the inspection order and all major failure classes. Baseline-free diagnosis stays distinct from protecting valid layout. Local repairs preserve connected-surface exceptions and unobserved states stay incomplete.",
+      "peers": [
+        "guide.spacing-regression-protection-gate",
+        "guide.component-consistency-and-selection-gate",
+        "guide.product-experience-routing-gate"
+      ],
+      "fingerprint": "6758e94f91b7aad8a6cc5ad456b9b33c23329a73e2bde26c207fc7731d913b82"
+    },
+    {
+      "guide": "guide.grid-alignment-and-viewport-safety",
+      "scope": "Shared track examples, comparison geometry, scroll ownership, fixed clearance and measured acceptance",
+      "findings": "Removed default horizontal clipping from the inner scroll example. Keep shared row starts for comparable content, allow intentional masonry and an inner data scroll, and check final interactive items and open overlays.",
+      "peers": [
+        "guide.semantic-spacing-rhythm-gate",
+        "guide.chart-interior-alignment"
+      ],
+      "fingerprint": "23efb85003b541d4af89a88503bfab1b0807543ab7bd3baee3eb8824f7cb0265"
+    },
+    {
+      "guide": "guide.layout-archetype-selection",
+      "scope": "Task and data archetypes, matched open composition, card and disclosure decisions, layoutSelection evidence",
+      "findings": "Keep the open/weak-shell comparison as the page-scale counterpart to local boundary review. Independent heterogeneous previews can remain cards, and an approved narrow fix can compare within its scope.",
+      "peers": [
+        "guide.recursive-composition",
+        "guide.surface-architecture-gate"
+      ],
+      "fingerprint": "d38073ebd64e3fcd7f9d09f1d65bf367bafdafda9ff04357b8195580bc4f61e5"
+    },
+    {
+      "guide": "guide.page-density-and-content-priority",
+      "scope": "Content inventory and placement, page task density, first-use and returning states, comparison and task monitoring",
+      "findings": "The content plan owns the removed placement token and redundancy evidence. Protect conditions and real constraints, keep a return path to deferred content, and avoid percentages for runs without a denominator.",
+      "peers": [
+        "guide.semantic-copy-hygiene",
+        "guide.task-center-run-monitor-design"
+      ],
+      "fingerprint": "4934bdcaefdb19b8c469317a6f66a38d4bc38065c0abb2359613716127d0ac35"
+    },
+    {
+      "guide": "guide.page-header-antipatterns",
+      "scope": "H-Base, strict H0, H01–H20 examples, optional component props and rendered evidence",
+      "findings": "The anti-patterns illustrate the H1 case within H-S. Keep breadcrumbs, valid narrative and real scope help where they have distinct meaning. A first-pass task header does not need a decorative overline, and a functional-only fix does not expand to every route.",
+      "peers": [
+        "guide.title-prefix-role-gate",
+        "guide.semantic-copy-hygiene"
+      ],
+      "fingerprint": "81ffc766a0c8d5fa91c4673d55de70e6b2e6842cb8b1652695dc94893251beda"
+    },
+    {
+      "guide": "guide.recursive-composition",
+      "scope": "Local ownership, semantic data grouping, layered boundaries, control states and local-plus-whole review",
+      "findings": "Linked the page-scale matched composition decision to its owner. Keep meaningful separators, target/source distinctions, native controls and state, and review consolidated data and boundaries at both parent and region levels.",
+      "peers": [
+        "guide.layout-archetype-selection",
+        "guide.product-experience-integration"
+      ],
+      "fingerprint": "86163b03708ec781ed6d6e5242953a705fdc8e4299e7f58899a3417059442721"
+    },
+    {
+      "guide": "guide.semantic-copy-hygiene",
+      "scope": "Information necessity, copy and heading roles, technical identifiers, visible title decisions and orientation evidence",
+      "findings": "Corrected the section placement spelling to the content-plan schema. Preserve accessible orientation, real breadcrumbs, timely warnings and copyable IDs for genuine support tasks after removing repeated visual chrome.",
+      "peers": [
+        "guide.page-density-and-content-priority",
+        "guide.title-prefix-role-gate"
+      ],
+      "fingerprint": "11b5e2740ebf186700ec5daa3a89cae24ef3dbdfff5008837c6a23b5d1424b0f"
+    },
+    {
+      "guide": "guide.semantic-spacing-rhythm-gate",
+      "scope": "Relationship roles, parent tokens, CSS example, responsive and optical evidence",
+      "findings": "Keep SR0 as the source for inside, peer, section, connected and anchored roles. Let inherited defect discovery and regression protection handle the baseline; preserve intentional joins, zoom and genuine editorial asymmetry.",
+      "peers": [
+        "guide.proactive-visual-defect-discovery-gate",
+        "guide.spacing-regression-protection-gate"
+      ],
+      "fingerprint": "6bb86c6decf727f8cb5fb07d77467c04d78eadf2b89b56e88901064e4fcb4e8a"
+    },
+    {
+      "guide": "guide.spacing-regression-protection-gate",
+      "scope": "Inherited good-gap protection, matched geometry, heuristic coverage and actual-route delivery",
+      "findings": "Keep gap comparison separate from baseline-free discovery. A clean result with no comparable pairs cannot close the review. Connected components require a scoped reason, and a genuinely bad inherited gap can be fixed.",
+      "peers": [
+        "guide.semantic-spacing-rhythm-gate",
+        "guide.proactive-visual-defect-discovery-gate"
+      ],
+      "fingerprint": "67aa1aefdad20052a4ff2c7b51706c6f3b689be64c2fc5298ce887e54dc48142"
+    },
+    {
+      "guide": "guide.surface-architecture-gate",
+      "scope": "Container decision tree, competing compositions, surface value, real state and density verification",
+      "findings": "Keep ownership of the visible surface choice here and route parent gaps and attached bars to their gates. Open collections, independent galleries, split workspaces and genuine bounded panels remain valid according to task.",
+      "peers": [
+        "guide.layout-archetype-selection",
+        "guide.surface-edge-accent-gate"
+      ],
+      "fingerprint": "0fa90f27e65b5f62ebfc6b6098e92f612d5d61ab7f21d11f2d295439f62a36e3"
+    },
+    {
+      "guide": "guide.title-prefix-role-gate",
+      "scope": "H-S semantic counterfactual, three-pass review, KEEP evidence, inherited and styled cases",
+      "findings": "Keep H-S as the role and placement owner. Moving real scope, source or state is preferable when already represented elsewhere; retain justified editorial preambles and actual breadcrumbs. DOM flags are candidates and missing evidence blocks VERIFIED.",
+      "peers": [
+        "guide.page-header-antipatterns",
+        "guide.semantic-copy-hygiene"
+      ],
+      "fingerprint": "a8860e60c7d64d6dc764a6e457e00f43900f901c1ebe5e728416543287d800bd"
+    },
+    {
+      "guide": "guide.typography-hierarchy",
+      "scope": "Role-driven type, applicable contrast and scaling, localization, chart labels and rendered review",
+      "findings": "Reconciled visible H1 guidance with information necessity. Keep programmatic orientation and contrast/zoom while permitting a useful hidden heading or compact task-first entry. Numeric ranges remain typography starting values.",
+      "peers": [
+        "guide.perceptual-hierarchy-gate",
+        "guide.semantic-copy-hygiene"
+      ],
+      "fingerprint": "6adeca29e184d9a9b16dfa5e172f73acf85c2fd1562438252e6b78e536698ffb"
+    },
+    {
+      "guide": "guide.whitespace-and-surface-composition",
+      "scope": "Macro, meso and micro groups, density examples, analytics and run-list edge cases",
+      "findings": "Retain optical weight and space decisions as companion guidance. Canonical parent gaps and before/after preservation stay in their own gates; intentional shared tables, brand Heroes and narrow layered lists remain valid.",
+      "peers": [
+        "guide.semantic-spacing-rhythm-gate",
+        "guide.surface-architecture-gate",
+        "guide.spacing-regression-protection-gate"
+      ],
+      "fingerprint": "18fbc9764206c6732ada76da0da815909c607eea7768d782108698ed13aeaf07"
+    },
+    {
+      "guide": "guide.surface-edge-accent-gate",
+      "scope": "Rendered S0 scope, synthetic code, separated markers, focus and data exceptions, hard acceptance",
+      "findings": "Keep the rendered flush-shape rule centralized here. Full focus outlines and actual progress, selection semantics and timelines remain essential. Specialist sidebar indicators require positive spacing and evidence in final states.",
+      "peers": [
+        "guide.sidebar-selection-indicator-gate",
+        "guide.surface-architecture-gate"
+      ],
+      "fingerprint": "ce2cb713c1d4b9a2454cf62390ad801b1e8daf7fec48abbfb499ef8c6c1d4b64"
+    },
+    {
+      "guide": "guide.interaction-archetype-selection",
+      "scope": "Task tracing, risk and reversibility, widget patterns, narrow interaction and real outcome evidence",
+      "findings": "Preserve transactions and confirmation when reducing task cost. Allow genuine Undo only with backend support, let a detail view replace a split pane at narrow widths, and keep the chosen-pattern field open to justified hybrids.",
+      "peers": [
+        "guide.navigation-architecture",
+        "guide.product-experience-integration"
+      ],
+      "fingerprint": "abf2dc3c65d5ba49411efe2ad97a2724fa0aa5cf94992674b1a9212d28a47146"
+    },
+    {
+      "guide": "guide.navigation-architecture",
+      "scope": "Navigation ownership, strategy options, responsive state retention, approved color and source examples",
+      "findings": "Keep actual destination IDs, different action levels and scoped delegation. A reading or immersive route can omit permanent global navigation when return access remains available. Do not authorize palette revisions through placement work.",
+      "peers": [
+        "guide.sidebar-navigation-design",
+        "guide.sidebar-color-discovery",
+        "guide.interaction-archetype-selection"
+      ],
+      "fingerprint": "fc905afeeb5cf21891dcf8fdc74e31502ba336708587763c236d9350a60881e6"
+    },
+    {
+      "guide": "guide.sidebar-color-discovery",
+      "scope": "Decision provenance, candidate selection, palette integration, contrast conflict and whole-page validation",
+      "findings": "Clarified that a color requirement applies to the scope the user named. Retain a fixed HEX, adapt its surroundings for contrast and carry forward approved theme choices without another interview.",
+      "peers": [
+        "guide.palette-art-direction",
+        "guide.theme-design",
+        "guide.sidebar-color-reference-cases"
+      ],
+      "fingerprint": "ce6cccfca45d40122d7823da000f352b5cacd2e9efe35abf1789731ad8806fd0"
+    },
+    {
+      "guide": "guide.sidebar-color-reference-cases",
+      "scope": "Source-linked mechanisms, fictional coordinated palettes and evidence provenance",
+      "findings": "Retain official documentation, observed UI and original interpretation as distinct provenance. The example graphite and warm combinations are material to specific products and should never be reported as source-brand colors or final user choices.",
+      "peers": [
+        "guide.sidebar-color-discovery",
+        "guide.palette-art-direction"
+      ],
+      "fingerprint": "4d8da4ca0cf69726cabe4c695f9392a434b1e61a2973f66304275a2e972dc56e"
+    },
+    {
+      "guide": "guide.sidebar-navigation-design",
+      "scope": "Optical icon review, roles and states, actual navigation and object distinctions, supported responsive states",
+      "findings": "Linked palette ownership to the decision guide. Route selection, recent-object emphasis and keyboard focus are distinct even when they coexist. Keep account and footer navigation reachable at short heights.",
+      "peers": [
+        "guide.navigation-architecture",
+        "guide.sidebar-color-discovery",
+        "guide.sidebar-selection-indicator-gate"
+      ],
+      "fingerprint": "5940c87c37a7e069469e59912cc082cd38e5be64f7de4d876ea2f562aa3eb27e"
+    },
+    {
+      "guide": "guide.sidebar-selection-indicator-gate",
+      "scope": "External gutter, route-owned state, layout example, renderer and optional audit",
+      "findings": "Removed the sample declaration that erased the link's leading border and shadows. Keep a justified marker in its own gutter, preserve the complete item styling and focus, and retain actual tree and progress tracks as separate semantics.",
+      "peers": [
+        "guide.surface-edge-accent-gate",
+        "guide.sidebar-navigation-design"
+      ],
+      "fingerprint": "86d066d7aa93f4874432726d93b5474cc2e03c82b25b5c55edccf3c71242c5c1"
+    },
+    {
+      "guide": "guide.workspace-component-refinement",
+      "scope": "High-frequency component strategies, installed icons, shared state cues and actual product checks",
+      "findings": "Keep workbench-specific defaults as candidates. Clear search scope and real keyboard shortcuts, responsive pane recovery and data-table integrity outrank visual minimalism; a brand header or approved media-led design may need another treatment.",
+      "peers": [
+        "guide.component-consistency-and-selection-gate",
+        "guide.surface-architecture-gate",
+        "guide.sidebar-navigation-design"
+      ],
+      "fingerprint": "be73155e9ccd1b38c383e6d56d3813fed428ba317c20844bb2a5f4c2e9c993e8"
+    },
+    {
+      "guide": "guide.component-craft-gate",
+      "scope": "Component purpose, library and state dependencies, local composition and verification gates",
+      "findings": "Scoped the gallery requirement to new or substantially revised shared controls. Preserve real-call-site review for bounded fixes, distinct variants when supported and immediate state feedback when motion is disabled. A gallery can show only the base treatment when the product has no other legitimate variant.",
+      "peers": [
+        "guide.component-first",
+        "guide.component-library-first-gate",
+        "guide.interaction-archetype-selection"
+      ],
+      "fingerprint": "b8c495ed263de68870c4aade1f6f54ea2d35fb4400f3f2a414b453c03444ddf9"
+    },
+    {
+      "guide": "guide.component-first",
+      "scope": "Architecture layers, primitive ownership, wrapper contracts, shared tokens and state evidence",
+      "findings": "A shared PageHeader is appropriate only where a visible title has value. Keep standard props and native behavior, prevent duplicate saves during loading, and permit justified native or specialist controls. Gate B applies gallery evidence to new shared systems or substantial shared changes. Scoped fixes reuse existing fixtures and verify real affected call sites.",
+      "peers": [
+        "guide.component-library-first-gate",
+        "guide.semantic-copy-hygiene"
+      ],
+      "fingerprint": "f572a59a30db250346f3c04f1c62c7ec575b35d64732053609a559903370151c"
+    },
+    {
+      "guide": "guide.control-geometry-gate",
+      "scope": "Atomic versus multiline labels, parent width, CSS and actual rendered stress tests",
+      "findings": "Fixed the responsive CSS example so its named container query can trigger. Keep intentional local table scrolling, meaningful multiline exceptions and icon names rather than forcing one-line styling on all content.",
+      "peers": [
+        "guide.settings-form-layout-gate",
+        "guide.grid-alignment-and-viewport-safety"
+      ],
+      "fingerprint": "a81b03f26684d2188b4eb28f22c422a7d811a519fb6e1fd12859ff507ba36d68"
+    },
+    {
+      "guide": "guide.enterprise-ui-library-guide",
+      "scope": "Framework catalog, installed-version adapters, operations needs, mixed library and specialist boundaries",
+      "findings": "Keep the catalog as candidate evidence. Preserve SSR and version checks, actual imports, native simple-control exceptions and licensing for advanced grid packages; the canonical component gate governs adoption authority.",
+      "peers": [
+        "guide.framework-support-matrix",
+        "guide.component-library-first-gate",
+        "guide.component-consistency-and-selection-gate"
+      ],
+      "fingerprint": "d1ebd258713816d9194ea4db36dafa6cb6247f52900fb6e4374dd0088f96475b"
+    },
+    {
+      "guide": "guide.settings-form-layout-gate",
+      "scope": "Independent saves, multi-field transactions, hybrid settings, destructive actions and dynamic states",
+      "findings": "Save ownership governs row versus stacked design. Preserve label/help/error association, explicit failure and recovery, separately justified dangerous actions and reflow for long errors and constrained widths.",
+      "peers": [
+        "guide.product-experience-routing-gate",
+        "guide.control-geometry-gate",
+        "guide.interaction-archetype-selection"
+      ],
+      "fingerprint": "7d99cf73411ef0fb082ae9495c1a3d6d1f71d501df287f6f44b584af2627bdb7"
+    },
+    {
+      "guide": "guide.comparison-page-design",
+      "scope": "Comparison questions, entity strip, data and coverage contracts, interior chart evidence and real regression",
+      "findings": "Retained stable entity and series identity while removing fixed selector-count assumptions. Distinguish null from observed zero throughout plots, tooltip, matrix and export, and permit different scales when units or chart types differ.",
+      "peers": [
+        "guide.chart-interior-alignment",
+        "guide.comparison-ux-case",
+        "guide.page-density-and-content-priority"
+      ],
+      "fingerprint": "0305fdab626275bc8b567e6ab933dc8444a0fcb0214cb4b7e0390933272327ba"
+    },
+    {
+      "guide": "guide.design-dna-protocol",
+      "scope": "Authorized capture, screenshot versus computed evidence, analyst inference, schema and optional extraction",
+      "findings": "Keep observable WHAT and analytical WHY explicitly labeled. A reference link supplied for another purpose is outside the capture trigger; no invented exact CSS, product APIs or author motivation from pixels.",
+      "peers": [
+        "guide.design-reference-learning-gate",
+        "guide.contextual-visual-language"
+      ],
+      "fingerprint": "ef9c45702ed49254a4b40eec2ba5ca7e0c6c937d370a3c1d99716a85b2b6a515"
+    },
+    {
+      "guide": "guide.advanced-design-craft",
+      "scope": "Content-driven composition and capabilities, bounded case synthesis, study selection and art-direction evidence",
+      "findings": "Keep the twelve craft lenses as optional positive tools. Case notes describe transferable timing and geometric patterns rather than new observation or exact imitation. Quiet craft and project-specific references remain valid.",
+      "peers": [
+        "guide.layout-archetype-selection",
+        "guide.design-reference-learning-gate",
+        "guide.measured-design-heuristics"
+      ],
+      "fingerprint": "e098c799cde2909e4b525e6f4e471fbd3ca091c50d0ec81fe2e71cc72b6030f0"
+    },
+    {
+      "guide": "guide.clean-enterprise-design",
+      "scope": "Optional operations profile, semantic tokens, icon/library examples, four-mode transfer and evidence",
+      "findings": "Keep the restraint and readable record guidance tied to long-session workbenches. Brand and typography stay authoritative; independent cards, strong imagery and purposeful motion remain valid where they serve the task.",
+      "peers": [
+        "guide.contextual-visual-language",
+        "guide.workspace-component-refinement",
+        "guide.icon-art-direction-gate"
+      ],
+      "fingerprint": "39b6ece92d9ed5704b106a170c12b14099251b6f1488fc09c87e05c561ce2cad"
+    },
+    {
+      "guide": "guide.contextual-visual-language",
+      "scope": "Requirement levels, shape geometry, gradient and material cases, auxiliary roles and evidence",
+      "findings": "Preserve hard layout and accessibility checks, project discretion for shape and ordinary frosting, and opt-in only for stronger capability scopes. Nested radii guidance applies to concentric contours, not independent controls.",
+      "peers": [
+        "guide.design-system",
+        "guide.liquid-glass-optics",
+        "guide.palette-art-direction"
+      ],
+      "fingerprint": "4050125e1d5a22904c8d9a2308751272d3d74194bdc241bf660391c5e63e135c"
+    },
+    {
+      "guide": "guide.design-reference-learning-gate",
+      "scope": "RL0–RL4 provenance, privacy, candidate synthesis, task scope and pre-publication",
+      "findings": "Original samples remain appropriate when teaching a decision. Keep private derivatives out of public outputs and distinguish licensed assets, owned designs and visual inference. A person or an Agent reviews scope and release contents. Required human approval and explicit source-publication consent still apply.",
+      "peers": [
+        "guide.design-dna-protocol",
+        "guide.external-design-case-library"
+      ],
+      "fingerprint": "611d3d5e13e7895df6148d0d1f35f826ab513e0bb38948f1b8c9ac0486aa907f"
+    },
+    {
+      "guide": "guide.design-system",
+      "scope": "Shared token layers, profile illustrations, typography and surface decisions, responsive and role contracts",
+      "findings": "Scoped the gallery sequence to new or substantially revised shared systems. Preserve inherited local repairs, single semantic token ownership and page-level density, with authentic states and actual focus/behavior evidence.",
+      "peers": [
+        "guide.component-first",
+        "guide.theme-design",
+        "guide.contextual-visual-language"
+      ],
+      "fingerprint": "8db4c0b9630c985c55e2ff8cc3ac56b5063b20e1bde91c9ae5ce2973713e36d3"
+    },
+    {
+      "guide": "guide.external-design-case-library",
+      "scope": "Pinned corpus provenance, selective lookup, sampled scenarios, licensing and interpretation limits",
+      "findings": "Reference the dated index rather than describing snapshot counts as live totals. Indexed unreviewed records are candidates, and research notes do not grant permission to copy trademarks, fonts or layout.",
+      "peers": [
+        "guide.design-reference-learning-gate",
+        "guide.design-dna-protocol"
+      ],
+      "fingerprint": "5c744b3bdb4bb911634e90c1e7951374f4806aa8545dbb701ab5fc4d7c6d430a"
+    },
+    {
+      "guide": "guide.icon-art-direction-gate",
+      "scope": "Candidate roles, installed versions, optical family comparison, accessibility and evidence levels",
+      "findings": "Clarified the review sample for small groups. Preserve actual glyph meaning, user-approved families, name and target for icon-only actions and the distinction between rendered candidate findings and semantic judgments. The 6–12 sample is an option for larger icon groups, not a quota for small sets.",
+      "peers": [
+        "guide.sidebar-navigation-design",
+        "guide.component-craft-gate"
+      ],
+      "fingerprint": "8dbc90f6c862a30d7c307a135b22f959366402ff947d269be42d51e162e2e96a"
+    },
+    {
+      "guide": "guide.palette-art-direction",
+      "scope": "Palette origin, contextual atmospheres, role separation, provenance and real contrast",
+      "findings": "Keep color rationale and scope as the authority layer. A confirmed hue or exact HEX is carried forward without a repeat vote; approved brand accent can coexist with neutral dark surfaces and independent data/status colors.",
+      "peers": [
+        "guide.theme-design",
+        "guide.sidebar-color-discovery",
+        "guide.contextual-visual-language"
+      ],
+      "fingerprint": "3e89c35c33569262e2a232c2023e21cfa1c3a2c3c2305ba864cdb733031e194e"
+    },
+    {
+      "guide": "guide.visual-tech-selection-12",
+      "scope": "Mechanism matrix, conditional combinations, engineering checks, framework fallback and optical alternatives",
+      "findings": "Removed implications that ordinary SaaS requires Anime.js or that 3D needs GSAP. Keep physics separate from rendering and ordinary frosting separate from experimental refraction. Protect usable fallback and respect actual approved dependencies.",
+      "peers": [
+        "guide.animation-engine-selection",
+        "guide.liquid-glass-optics",
+        "guide.animation-integration-lifecycle"
+      ],
+      "fingerprint": "64bcb3d8df789bcb670015c5850a216162da8cf30bae2874d259c99fd083e6dc"
+    },
+    {
+      "guide": "guide.aesthetic-authorship",
+      "scope": "Source influences, workflow limits, style intensity and license boundaries",
+      "findings": "Keep the review as a synthesis of distinct options. Variance, motion and density dials do not set defaults. Preserve the unverified video-source designation and treat third-party code reuse under its actual license.",
+      "peers": [
+        "guide.art-direction-critique",
+        "guide.external-design-case-library"
+      ],
+      "fingerprint": "b2351dfae86a18754c3d7a83cbd16c94a10ac6180e403567a3dde727ca82e061"
+    },
+    {
+      "guide": "guide.art-direction-critique",
+      "scope": "Four modes, first-screen intent, choice at open scope, candidate evidence and critique",
+      "findings": "Removed the quota of three good and three bad findings. Preserve four-mode tradeoffs, coequal focal subjects when justified and precise evidence instead of manufacturing issues or stopping at gradients. A broad review may consider three real decisions; a narrow fix may have fewer and never fabricates findings.",
+      "peers": [
+        "guide.composition-first-design",
+        "guide.visual-critique-loop"
+      ],
+      "fingerprint": "0a8ff926d0c818e1279ae5ad8d1d5a0ac6ae5d68192f646ff1b19defab54d77d"
+    },
+    {
+      "guide": "guide.composition-first-design",
+      "scope": "Source content, original A0–A4 and C0–C4, alternatives, real viewport and full-page review",
+      "findings": "Aligned the placement vocabulary to the content-plan schema. Preserve actual assets and unknown states, ordered hierarchy and two or more meaningfully different broad options where appropriate; scoped and delegated design remain valid.",
+      "peers": [
+        "guide.page-density-and-content-priority",
+        "guide.project-design-hierarchy",
+        "guide.layout-archetype-selection"
+      ],
+      "fingerprint": "b55c9d21778b6cc30dd153a0ae465a2eff3538d5f1fc5aef2a7015f8294f12c7"
+    },
+    {
+      "guide": "guide.design-craft-loop",
+      "scope": "Five task modes, seven craft domains, critique severity, evidence classes and mode-specific exit",
+      "findings": "Linked content placement to its authoritative plan. Keep independent critique for major changes and distinct that review applies without edits; no new questionnaire for a localized fix and no static claim about actual implementation.",
+      "peers": [
+        "guide.design-first-production-workflow",
+        "guide.visual-critique-loop",
+        "guide.composition-first-design"
+      ],
+      "fingerprint": "c322850a2b843f1746b8c64bbb21778a29c16dbd809520bcb2c2c0bedb62c2f3"
+    },
+    {
+      "guide": "guide.design-discovery-interview",
+      "scope": "Grounding, DD0–DD5, two-stage interview, ownership and retained examples",
+      "findings": "Cleaned the deliverable language. Existing choices and delegated direction remain authoritative, and only unresolved material choices justify asking. Store decisions and evidence in the target project with actual sources, not in the Skill.",
+      "peers": [
+        "guide.project-design-hierarchy",
+        "guide.motion-consent-experience-gate",
+        "guide.sidebar-color-discovery"
+      ],
+      "fingerprint": "4f4bb710fe9588123aa408e6f519d925af510b78434dbb5f4c995d2e370bab20"
+    },
+    {
+      "guide": "guide.design-first-production-workflow",
+      "scope": "Five-stage production, actual content and surfaces, vertical-slice controls and repair loop",
+      "findings": "Keep this as an integration playbook. Scope review-only work to evidence and proposals; keep source and renderer verification separate from reference learning and avoid installing another library for perceived finish.",
+      "peers": [
+        "guide.design-craft-loop",
+        "guide.layout-archetype-selection",
+        "guide.component-library-first-gate"
+      ],
+      "fingerprint": "1875146d94db227871bd6ee0e24f802098dbfac68eced643a62027688c503098"
+    },
+    {
+      "guide": "guide.perceptual-hierarchy-gate",
+      "scope": "P0–P3 attention and actual roles, typography, four modes, staged evidence",
+      "findings": "Keep salience assessment before type sizing. Priority depends on the user's decision, and required notices and provenance stay visible regardless of visual rank. Rapid glance test is a diagnostic, not performance research.",
+      "peers": [
+        "guide.typography-hierarchy",
+        "guide.page-density-and-content-priority",
+        "guide.visual-critique-loop"
+      ],
+      "fingerprint": "c05c78cc31c08722aad5fc186208d0301882f8588604430ef7c5ad3111320db5"
+    },
+    {
+      "guide": "guide.product-experience-integration",
+      "scope": "Workspace family, region ownership, composite controls, real conversational evidence and notices",
+      "findings": "Keep selected object identity and distinct action and notice scopes. Protect IME and draft/scroll recovery, genuine citations, accessibility and design-dependent repeated warnings. Conversational patterns only apply to that confirmed context.",
+      "peers": [
+        "guide.product-experience-routing-gate",
+        "guide.recursive-composition",
+        "guide.interaction-archetype-selection"
+      ],
+      "fingerprint": "d4e29a25395d89df8c268a84cca930189a8a0a4a4a9f59e768918c9b5c7e8349"
+    },
+    {
+      "guide": "guide.progressive-visual-refinement-gate",
+      "scope": "R0–R5 routing, actual baseline, save semantics, rendered verification and evidence statuses",
+      "findings": "Preserve sequence only for broad work; prioritize IA before skin and permit expressive approved colors, emoji and surfaces. A defect found in a review does not authorize implementation.",
+      "peers": [
+        "guide.proactive-visual-defect-discovery-gate",
+        "guide.settings-form-layout-gate",
+        "guide.visual-critique-loop"
+      ],
+      "fingerprint": "ca18e1fb675dbac52e35a05e158b3bf444db4511560d2bdaf97e9932f7db192b"
+    },
+    {
+      "guide": "guide.project-design-hierarchy",
+      "scope": "Authority, global and page overrides, schema/write safety, drift and proof",
+      "findings": "Keep code observation distinct from approved design truth. Exact fixed HEX and approved tokens remain authoritative, while the project can maintain meaningful scoped page exceptions without duplicating MASTER.",
+      "peers": [
+        "guide.design-discovery-interview",
+        "guide.design-system",
+        "guide.skill-gap-workflows"
+      ],
+      "fingerprint": "07fbabfea7761eccb0201916c0c71b4563ca97e195fe83071a8c1d2436c297c2"
+    },
+    {
+      "guide": "guide.task-center-run-monitor-design",
+      "scope": "Run and human task separation, meaningful metrics, operations states and authorization, list and real API tests",
+      "findings": "Keep observed zero distinct from unknown progress and use the actual service for retry, cancel and permissions. The fixture allows Retry only for eligible partial or failed runs. The static record tracks actual tests against declared supported viewports, with evidence and filters, actions and scroll-to-end kept as requirements.",
+      "peers": [
+        "guide.run-monitor-case",
+        "guide.interaction-archetype-selection",
+        "guide.page-density-and-content-priority"
+      ],
+      "fingerprint": "bc6a5cd74d3a704f454a54800ad88fa976913df9589e68fce01e39f29e349d04"
+    },
+    {
+      "guide": "guide.visual-critique-loop",
+      "scope": "Matched before/after, structure and color checks, inherited spacing and specialist presentation evidence",
+      "findings": "Clarified when a palette selection is appropriate. Keep visual critique and implementation authority distinct, require real scroll-end and actual data state when claimed, and route specialty checks to their owners.",
+      "peers": [
+        "guide.sidebar-color-discovery",
+        "guide.grid-alignment-and-viewport-safety",
+        "guide.proactive-visual-defect-discovery-gate"
+      ],
+      "fingerprint": "0159bdcbdb8b2cd112d41ed119a4c13a8247e723f5ee1eed471b4d438d311b94"
+    },
+    {
+      "guide": "guide.ai-frontend-prompt-policy",
+      "scope": "Scope triggers, existing controls/source, hierarchy and design authority, general QA and specialist references",
+      "findings": "Scope setup and evidence to affected routes, preserve approved motion and brand, and route data, spacing and sidebar specifics to their domain owners. Make PageHeader and shared-layer showcase conditional. Use the reference owner's publication review and the framework owner's compatibility matrix.",
+      "peers": [
+        "guide.execution-handbook.en",
+        "guide.frontend-architecture-and-gates",
+        "guide.semantic-boundaries.en"
+      ],
+      "fingerprint": "05690758307d36b3de9a4cd8390dc4d14c5f96b3ef9674c4c479660b5d540def"
+    },
+    {
+      "guide": "guide.execution-handbook.en",
+      "scope": "Task matrix, language, authority, UI interactions, evidence classes and specialized closure",
+      "findings": "Clarified that hidden-tab cleanup applies to ongoing rendering even when it is not a promotional loop. Preserve style-independent title roles, label collision tests and actual server outcomes alongside visual verification.",
+      "peers": [
+        "guide.semantic-boundaries.en",
+        "guide.motion-rehearsal-and-evidence",
+        "guide.browser-qa-protocol"
+      ],
+      "fingerprint": "7283141a660beb800b1b3f60faa80c26461a254f9261f3b93ea36588f65a6484"
+    },
+    {
+      "guide": "guide.figma-fidelity-workflow",
+      "scope": "Source/access confidence, extraction, existing component mapping, matched viewport, states and difference ledger",
+      "findings": "Keep current-selection support distinct from authorized remote node access. Keep screenshot approximation and source inspection separate from matched browser fidelity; retain component semantics and only authorized assets.",
+      "peers": [
+        "guide.design-reference-learning-gate",
+        "guide.semantic-boundaries.en",
+        "guide.component-library-first-gate"
+      ],
+      "fingerprint": "9102b04b6ecf22c31b79a599aacca931b98e9cd56e370c07d064bc91bb69c11a"
+    },
+    {
+      "guide": "guide.framework-react-next",
+      "scope": "React/Next responsibilities, primitives, installed-version SSR, performance and state",
+      "findings": "Separated router choice from Vite build setup. Preserve inherited Radix/Base UI APIs, actual server authorization, version-specific RSC/client boundaries and evidence-based bundle or rerender changes.",
+      "peers": [
+        "guide.framework-support-matrix",
+        "guide.framework-vue-nuxt"
+      ],
+      "fingerprint": "46f8939840ea8e8a1a8c45bb615dc44e5a9591454077b6c7cc3ea94f131b5f78"
+    },
+    {
+      "guide": "guide.framework-vue-nuxt",
+      "scope": "Vue/Nuxt application structure, native and library alternatives, SSR/reactivity lifecycle and QA",
+      "findings": "Scoped component acceptance to the real controls. Keep props/events and client drafts separate from query caches, preserve framework mount/cleanup and maintain existing desktop and locale constraints.",
+      "peers": [
+        "guide.framework-support-matrix",
+        "guide.framework-react-next",
+        "guide.component-library-first-gate"
+      ],
+      "fingerprint": "94fbf8bba616a3e12281821754bc81159ebb26868c7a89c3ab3f149e6faf656b"
+    },
+    {
+      "guide": "guide.frontend-architecture-and-gates",
+      "scope": "Gate 0/A–D, component and layout work, dependency admission, actual interaction and specialist contracts",
+      "findings": "Replaced fixed evidence count with real component-and-page evidence for shared theme rollout. Preserve specific role ownership, early consent, review-only scope and genuine data, queue and layout verification.",
+      "peers": [
+        "guide.design-first-production-workflow",
+        "guide.component-first",
+        "guide.project-design-hierarchy"
+      ],
+      "fingerprint": "7c96491a0538e6bbfe2e0d344b76cc9ae468e93b6871e7306bbc176a24e53482"
+    },
+    {
+      "guide": "guide.reference-routing",
+      "scope": "Compatibility command, active runtime, candidate permissions, resource lookup and index maintenance",
+      "findings": "Keep legacy lookup for existing callers and current runtime authority in WORKFLOW. Confirm hints in context, respect negative signals and gate applicable requirements beyond reading batch limits.",
+      "peers": [
+        "guide.semantic-boundaries.en",
+        "guide.execution-handbook.en"
+      ],
+      "fingerprint": "6314a40d0ffa9af07f403efb373e4140acbe9514bf3a4aa542328fe25df58608"
+    },
+    {
+      "guide": "guide.semantic-boundaries.en",
+      "scope": "B01–B15 scope, locale, dependency and capability authority, actual evidence and exceptions",
+      "findings": "Compared all fifteen entries against Chinese and the machine contract. Preserve locale, no default bulk loading, sourced fidelity, approval before edits and the distinction between synthetic and actual browser results.",
+      "peers": [
+        "guide.semantic-boundaries.zh-CN",
+        "guide.execution-handbook.en"
+      ],
+      "fingerprint": "d51f3b300e982b528653ac8c06f1f9876fefb59e4060bf6921910048f8944cdd"
+    },
+    {
+      "guide": "guide.semantic-boundaries.zh-CN",
+      "scope": "B01–B15 Chinese counterparts and the interpretation and regression rule",
+      "findings": "Compared trigger, required behavior, genuine exceptions and prohibitions to English. Confirmed visual preferences, actual supported locale/viewport and no inferred permissions have equivalent meaning, with no synthetic workflow substitution.",
+      "peers": [
+        "guide.semantic-boundaries.en",
+        "guide.execution-handbook.en"
+      ],
+      "fingerprint": "49674e5f11cc73318dae79ec3409a3aa23cd02b85175470014cd7e1fedcd4b36"
+    },
+    {
+      "guide": "guide.skill-gap-workflows",
+      "scope": "Tool triggers, capture restrictions, observed baselines, incremental risk checks and resume commands",
+      "findings": "Retain local fixture restriction for allow-local, guard scope for global tool installation and keep authored examples, OBSERVED, PLAN_ONLY and CAPTURED_FOR_REVIEW distinct from real target acceptance.",
+      "peers": [
+        "guide.design-dna-protocol",
+        "guide.project-design-hierarchy",
+        "guide.motion-rehearsal-and-evidence"
+      ],
+      "fingerprint": "2d59208950f46d3a471c2520757fe89c1dcfa5d4262e790c105cd6e7bd7c14c1"
+    },
+    {
+      "guide": "guide.stack-guide-11-items",
+      "scope": "Technology layers, twelve entries, scenario selection, official version and license checks",
+      "findings": "Replaced a fixed recheck interval with a version-sensitive action. Keep framework-specific entry points and real behavior ownership, distinguish server-state cache from authorization and avoid dependency installation from the catalog. Quarterly catalog housekeeping is optional; implementation checks the actual versions, support and approved dependency scope.",
+      "peers": [
+        "guide.framework-support-matrix",
+        "guide.enterprise-ui-library-guide",
+        "guide.animation-engine-selection"
+      ],
+      "fingerprint": "bcbfd028c9446e6b1512f418d5021df22df87f975338dd7540f96f9c78822e54"
+    },
+    {
+      "guide": "guide.animation-integration-lifecycle",
+      "scope": "Runtime consent, one property owner, framework mount/cleanup, SSR, renderer and physics disposal",
+      "findings": "Keep property and lifecycle ownership together. Check rapid reversal, reduced motion changes and hidden-tab cleanup, while preserving chart data summaries, DOM interaction and business results when animation stops.",
+      "peers": [
+        "guide.motion-consent-experience-gate",
+        "guide.animation-engine-selection",
+        "guide.scroll-patterns.engine"
+      ],
+      "fingerprint": "7bc6830f6eec6e9f7b23d8543b618f6ce014684dceed629a1f7a0d22bb89fbb4"
+    },
+    {
+      "guide": "guide.animejs-easing-complete",
+      "scope": "Built-in names and direction, extended functions, spring configurations and contexts",
+      "findings": "Clarified the two spring configuration examples from a single API. Keep 45 version-scoped built-ins and contextual easing/settling examples; reduced motion and immediate controls retain precedence.",
+      "peers": [
+        "guide.animejs-official-capabilities",
+        "guide.motion-governance"
+      ],
+      "fingerprint": "482e8274cf78429f15108b186ae95617bf0d442971346738ef321e5e006a6f37"
+    },
+    {
+      "guide": "guide.animejs-official-capabilities",
+      "scope": "Versioned v4 API categories, property and timing dimensions, CSS and WAAPI boundaries",
+      "findings": "Keep this as a dated API reference and the v3 incompatibility warning. Apply the installed version and approved dependencies; distinguish library infrastructure and composable recipes from built-in effects.",
+      "peers": [
+        "guide.animejs-motion-recipes",
+        "guide.animation-engine-selection"
+      ],
+      "fingerprint": "930ec7e3608d4f2ccabfab449e5360610726717ed71207ae008fd9bc38efd443"
+    },
+    {
+      "guide": "guide.animejs-motion-recipes",
+      "scope": "All recipe families, timing tiers, interactive state and text/data expectations",
+      "findings": "Removed the misleading v3 heading and synchronized the text target guidance with the searchable catalog. Keep existing recipe IDs and native implementation options. Sensitive values and real business metrics retain truthful, stable semantics.",
+      "peers": [
+        "guide.animejs-official-capabilities",
+        "guide.expressive-motion-vocabulary"
+      ],
+      "fingerprint": "40fbd9bcf89816857855c56b5c073d0b043696475e4f2559595db3ec2731a4b4"
+    },
+    {
+      "guide": "guide.component-motion-choreography-gate",
+      "scope": "Real inventory, mechanism roles, component showcase, immediate feedback and browser replay",
+      "findings": "Distinguish chosen visual motion from required semantic state feedback. Keep visible focus and low-cost reduced-motion support, and scope a showcase to relevant controls. Link directly to the accessibility and motion references. A page fade alone cannot provide state-level evidence.",
+      "peers": [
+        "guide.motion-consent-experience-gate",
+        "guide.motion-craft-and-continuity",
+        "guide.component-craft-gate"
+      ],
+      "fingerprint": "16f89a14642582ee0f1e3462cb2c2ed64a92bbe6601f56d92bc2bc616505888f"
+    },
+    {
+      "guide": "guide.creative-component-libraries",
+      "scope": "Creative versus functional owners, framework-specific catalog and engine dependencies, licensing and candidate checks",
+      "findings": "Retained the source scorecard as an optional comparison method. Rights, focus, ordinary scrolling and fallback are hard prerequisites regardless of score. Keep paid assets and framework ports within their actual entitlement and dependency scope.",
+      "peers": [
+        "guide.animation-engine-selection",
+        "guide.component-library-first-gate",
+        "guide.expressive-motion-vocabulary"
+      ],
+      "fingerprint": "511e460a39c56dcfeed7367b3b1907ac47b6495b9725de993cd0a0113d826d2c"
+    },
+    {
+      "guide": "guide.expressive-motion-vocabulary",
+      "scope": "Terms and recipes, contextual creative concepts, narrative composition, compatibility and verification",
+      "findings": "Keep meaningful contrasts between time-triggered and scroll-linked movement, scroll snap behavior and feedback, and directed typography versus chart/data changes. Story examples are optional and honor real assets, input and approval.",
+      "peers": [
+        "guide.animejs-motion-recipes",
+        "guide.scroll-scene-design",
+        "guide.motion-rehearsal-and-evidence"
+      ],
+      "fingerprint": "1b738aa6c6538528cbdf463b7546507289fd2258710a141ec0308b83d3d01692"
+    },
+    {
+      "guide": "guide.measured-design-heuristics",
+      "scope": "Source counts, color/type/material house samples, scroll, media, word choices and caveats",
+      "findings": "Reframed source house defaults as scoped observations. Preserve reported counts and licensing, with no claim of independent replication; authored palette, legal assets and normal navigation/fallback still take precedence.",
+      "peers": [
+        "guide.advanced-design-craft",
+        "guide.scroll-scene-design",
+        "guide.palette-art-direction"
+      ],
+      "fingerprint": "1f0b66c6ecd38f8f2e46b98b42b78a6585a50e1fba0c12f5716e72cebe42338d"
+    },
+    {
+      "guide": "guide.scroll-patterns.drawn",
+      "scope": "Per-leg SVG paths, ordered progress, geometry lookup, live caption and itinerary semantics",
+      "findings": "Cached stable path lengths outside the per-frame painter. Initial and restored layouts show the full path and total, with a readable itinerary alongside. Dynamic counters stay scoped to the relevant leg and live captions remain restrained.",
+      "peers": [
+        "guide.scroll-patterns.engine",
+        "guide.scroll-scene-design",
+        "guide.expressive-motion-vocabulary"
+      ],
+      "fingerprint": "bb0ae7ee1fd93f13bf79e92139f14bebc6a0e06c669475dfef7e1bc1a0ab49c9"
+    },
+    {
+      "guide": "guide.scroll-patterns.engine",
+      "scope": "Pinned progress, optional smoothing, frame subscriptions, windows, responsive and SSR caveats",
+      "findings": "Default to native scroll and inject already approved smoothing explicitly. Initial and runtime reduced motion keep static content in flow, cancel animation and restore scene-owned styles and text. Keep the existing driver and client lifecycle authoritative.",
+      "peers": [
+        "guide.scroll-scene-design",
+        "guide.animation-integration-lifecycle"
+      ],
+      "fingerprint": "9e8aeb1e723993e20dfcc3deb999689acf516ce760924ea2297ce5e63eb05efe"
+    },
+    {
+      "guide": "guide.scroll-patterns.film",
+      "scope": "Frame preparation, decode order, cropping, monotone retime, resource budget, static fallback",
+      "findings": "Prevented failed image decode from counting as ready and kept poster-first loading. The shared pin styles activate only with a ready frame driver. Initial or runtime reduced motion retains the poster and controls, and the film exposes teardown for route changes.",
+      "peers": [
+        "guide.scroll-scene-design",
+        "guide.scroll-performance-evidence",
+        "guide.scroll-patterns.engine"
+      ],
+      "fingerprint": "cef405d163d80d6e63a93ae862bdff14d32eb9a954663c82d651bdfe94636cd8"
+    },
+    {
+      "guide": "guide.scroll-patterns.layers",
+      "scope": "Registered media layers, shared crop, near/far motion, text, static and accessibility handling",
+      "findings": "The ordinary flow has a registered still and readable title. Animated layers and inline updates are scoped to activation and restored on reduced motion or teardown. Preserve shared crop and omit duplicate announcements only for decorative layers.",
+      "peers": [
+        "guide.scroll-scene-design",
+        "guide.scroll-patterns.film"
+      ],
+      "fingerprint": "895c51f56c91fb6fcc79e9fd1ee0a7927e71648337e3ad5d3752f01a2458effb"
+    },
+    {
+      "guide": "guide.scroll-patterns.reel",
+      "scope": "Pinned ordered track, per-frame decoration, focus geometry, image and progress readability",
+      "findings": "The same ordered figures form a static list until the frame driver activates the reel. Preference changes and teardown clear transforms and the decorative counter. Preserve order, alternative text and reachable keyboard targets.",
+      "peers": [
+        "guide.scroll-patterns.engine",
+        "guide.interaction-archetype-selection",
+        "guide.scroll-scene-design"
+      ],
+      "fingerprint": "0ddc74f78a09483d738df6158131e51f335568588595fdb7cdcb26a3be32384a"
+    },
+    {
+      "guide": "guide.scroll-patterns.reveals",
+      "scope": "Initial visibility, observer activation, reduced motion, dynamic content and teardown",
+      "findings": "Removed the early global hiding behavior. Only below-fold decorative targets with a registered observer become pending, and teardown restores their visibility. Preserve readable key content and direct keyboard paths.",
+      "peers": [
+        "guide.animation-integration-lifecycle",
+        "guide.scroll-scene-design"
+      ],
+      "fingerprint": "98a282c47ad434ad2618e90e068fe3928e55d8bf2d10c959127e389eae3b72bd"
+    },
+    {
+      "guide": "guide.scroll-patterns.type",
+      "scope": "Measured wordmark, controlled display animation, readout timing, contrast and editorial emphasis",
+      "findings": "The scroll readout restores its baseline values and the independent clock timer has teardown. Keep wordmark sizing scoped, review contrast over real media and let stable accessible information carry meaningful values.",
+      "peers": [
+        "guide.typography-hierarchy",
+        "guide.scroll-patterns.layers",
+        "guide.contextual-visual-language"
+      ],
+      "fingerprint": "30e877d1e19000debe62df994b50a0b3b3a3001139cd3495ced8e494ca5bf391"
+    },
+    {
+      "guide": "guide.scroll-patterns.video-hero",
+      "scope": "Poster-first video, actual playback control, preference fallback, timing and media legibility",
+      "findings": "Changed the example to retain a poster, expose pause/play and stop ambient video under reduced motion. Keep stable CTA content and consider real contrast/asset constraints and lifecycle cleanup.",
+      "peers": [
+        "guide.scroll-scene-design",
+        "guide.animation-integration-lifecycle"
+      ],
+      "fingerprint": "fff12bb12aff90063909e9bba3b51312eea2a5d52fb9d93d1b9a0d4d9233a2e3"
+    },
+    {
+      "guide": "guide.scroll-scene-design",
+      "scope": "Scoped story selection, authoring and licensing, scene patterns, engineering, real clip checkpoints and handoff",
+      "findings": "Corrected the actual scrollshot executable path. Keep native scrolling, bounded assets and posterior fallback, distinguish local stage captures from whole-product performance and require actual acceptance evidence.",
+      "peers": [
+        "guide.scroll-performance-evidence",
+        "guide.creative-scene-selection",
+        "guide.scroll-patterns.engine"
+      ],
+      "fingerprint": "dc08b413e660dc987dd358a0e377cf66724f5c7a1b395a63f2d0b19629e6362d"
+    },
+    {
+      "guide": "guide.browser-qa-protocol",
+      "scope": "Read all browser procedures, CLI examples, coverage labels, severity and specialist matrices",
+      "findings": "Linked destructive-action QA to the interaction owner so irreversible or high-risk changes require prior confirmation and an undo claim needs actual recovery. Preserved B14 real-DOM locators, target-platform native popup inspection, smallest supported desktop, real scroll end and the distinction between fixture rendering and a real backend retry.",
+      "peers": [
+        "guide.interaction-archetype-selection",
+        "guide.visual-overlap-and-legibility-gate",
+        "guide.task-center-run-monitor-design"
+      ],
+      "fingerprint": "de5b07f080e5e1be6f7f5987a6e9a022f68da424f72fbef59b0ed10b317e2d61"
+    },
+    {
+      "guide": "guide.good-vs-bad",
+      "scope": "Read all nineteen worked comparisons, CSS sample, exceptions and reviewer evidence",
+      "findings": "Made the shared operational PageHeader conditional on actual orientation value. The examples preserve optional brand Heroes and real breadcrumb terminals, illustrative sizes and densities, separate theme/status tokens, and shared button behavior. Kept actual rendered evidence as the basis for aesthetic findings.",
+      "peers": [
+        "guide.semantic-copy-hygiene",
+        "guide.page-header-antipatterns",
+        "guide.typography-hierarchy"
+      ],
+      "fingerprint": "486107e48702d95dec0c0670cc73b0f84ef2edb9b2408fe0ae9e5f53f953457c"
+    },
+    {
+      "guide": "guide.page-design-review-gate",
+      "scope": "Read all page and scoped evidence contracts, CLI commands, field definitions and valid exceptions",
+      "findings": "Checked the audit options and closure validator against their source. Distinguished audit exit 1 for candidate triage from validator exit 1 for a failed record. Existing pages require real before evidence; new work starts from the first actual implementation. Kept authorization, approved narrow scope, real open states and native-picker observation.",
+      "peers": [
+        "guide.composition-first-design",
+        "guide.component-consistency-and-selection-gate",
+        "guide.proactive-visual-defect-discovery-gate"
+      ],
+      "fingerprint": "2370723c9a8bd6023be4eddfd828aec48d0045c57102742e3695e2dfb9c3c34e"
+    },
+    {
+      "guide": "guide.quality-antipatterns-by-page-type",
+      "scope": "Read all identity, motion, engineering and data anti-pattern rows, examples and exceptions",
+      "findings": "Resolved the misleading choice between system reduced motion and a pause control. The preference applies to motion treatment, while a pause/stop serves applicable autoplay loops. Existing static behavior can already serve the preference. Preserved purposeful gradients, semantic connected controls, editorial alignment, narrow support and disclosed missing data.",
+      "peers": [
+        "guide.motion-rehearsal-and-evidence",
+        "guide.grid-alignment-and-viewport-safety",
+        "guide.comparison-page-design"
+      ],
+      "fingerprint": "f765222f1617dfafe236f5e3b2ecacf1d10436e7cdb8527b63012cbb11236aed"
+    },
+    {
+      "guide": "guide.ui-review-rubric",
+      "scope": "Read the seven weighted dimensions, blocker precedence, evidence template and all specialist score notes",
+      "findings": "Made supported themes the scope for actual evidence, including both when both are delivered. Preserved the 100-point weighting and independent product-fit veto, source-only and untested classifications, meaningful rail exceptions and final-item reachability on the actual scroller.",
+      "peers": [
+        "guide.product-experience-routing-gate",
+        "guide.visual-critique-loop",
+        "guide.grid-alignment-and-viewport-safety"
+      ],
+      "fingerprint": "4fa8d5141b4918896cd92f6dec13e2674c507889c5d804c8792a43b58e8bd60b"
+    },
+    {
+      "guide": "guide.visual-overlap-and-legibility-gate",
+      "scope": "Read LO0–LO3, all paired-label regressions, genuine overlay exceptions and audit commands",
+      "findings": "Kept this as the acceptance owner for surface collision, glyph collision and foreign-surface occlusion. A Tab indicator and intentional anchored overlay can remain only while the content and hit targets stay operable. Verification still needs actual matched viewports and supported text zoom, with Canvas and OS-owned UI outside the automation's observation.",
+      "peers": [
+        "guide.browser-qa-protocol",
+        "guide.grid-alignment-and-viewport-safety",
+        "guide.semantic-spacing-rhythm-gate"
+      ],
+      "fingerprint": "dd5a6cb29ba209b4b8aaa23ea4037301320e613d3e86235ce9b7636a8620f3b4"
+    },
+    {
+      "guide": "guide.visual-qa",
+      "scope": "Read both halves of the full checklist, all numbered gates, tooling, reference safeguards and specialty QA",
+      "findings": "Keep visible titles and shared galleries scoped to product needs. Use the reference learning owner's review conditions and the run monitor owner's service lifecycle. Preserve the destructive-action, supported-viewport, native-control, privacy, business and optical evidence boundaries.",
+      "peers": [
+        "guide.component-first",
+        "guide.component-craft-gate",
+        "guide.component-library-first-gate",
+        "guide.navigation-architecture",
+        "guide.interaction-archetype-selection",
+        "guide.liquid-glass-optics"
+      ],
+      "fingerprint": "0bca92b73bb27fef0eca8513ecdd84f73bc56686931b5474284834e2345cf823"
     }
   ]
 }

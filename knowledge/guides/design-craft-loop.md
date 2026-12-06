@@ -38,7 +38,7 @@ For a major redesign with missing art direction, propose 2–3 genuinely distinc
 
 ## Loop 2 — Composition and perceptual hierarchy
 
-1. Inventory real content by `primary/supporting/conditional/deferred/removable`; remove dead/repeated content before polishing it.
+1. Use the [content plan](page-density-and-content-priority.md) to assign placement and remove redundant content before polishing it.
 2. Build a grayscale composition with clear P0/P1 focal information. Choose open reading flow, chart grid, task list, product stage, split workspace or other content-driven layout.
 3. Set inside/peer/section/connected spacing relationships **at the parent layout level**. Don't substitute Card padding for peer gap or erase inherited good separation.
 4. Resolve navigation ownership and real scroll-to-end. A visually neat first viewport is not enough when last records or action bars are inaccessible.

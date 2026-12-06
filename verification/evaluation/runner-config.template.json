@@ -1,4 +1,5 @@
 {
+  "schema": 2,
   "target_repo": "/absolute/path/to/authorized-project",
   "skill_repo": "/absolute/path/to/MauForma",
   "baseline_commit": "PIN_TARGET_COMMIT",
@@ -6,44 +7,33 @@
   "current_skill_revision": "PIN_CURRENT_COMMIT",
   "prompt_file": "/absolute/path/to/task-prompt.txt",
   "task": "One concrete real product task",
-  "model_config": "PIN_MODEL_AND_HOST_CONFIGURATION",
-  "budget": "PIN_TOOL_TOKEN_AND_TIME_BUDGET",
+  "model_config": "Record the pinned model and effective execution configuration",
+  "budget": {
+    "timeout_seconds": 1800,
+    "usage_policy": "Describe the shared stopping rule and how actual usage is observed"
+  },
   "data_mode": "PIN_REAL_OR_FIXTURE_DATA",
-  "isolation_method": "Describe how the adapter disables global skills, exposes exactly the pinned skill and starts a fresh session",
+  "isolation_method": "Describe how each run starts a fresh session and exposes only its assigned Skill",
   "repeats": 2,
   "seed": 731,
-  "timeout_seconds": 1800,
   "commands": {
     "no-skill": [
-      "/absolute/path/to/isolated-agent-adapter",
-      "--arm",
-      "{arm}",
-      "--worktree",
-      "{worktree}",
-      "--context",
-      "{run_dir}"
+      "/absolute/path/to/researcher-chosen-command",
+      "{worktree}"
     ],
     "previous-skill": [
-      "/absolute/path/to/isolated-agent-adapter",
-      "--arm",
-      "{arm}",
-      "--worktree",
-      "{worktree}",
-      "--skill",
-      "{skill}",
-      "--context",
-      "{run_dir}"
+      "/absolute/path/to/researcher-chosen-command",
+      "{worktree}"
     ],
     "current-skill": [
-      "/absolute/path/to/isolated-agent-adapter",
-      "--arm",
-      "{arm}",
-      "--worktree",
-      "{worktree}",
-      "--skill",
-      "{skill}",
-      "--context",
-      "{run_dir}"
+      "/absolute/path/to/researcher-chosen-command",
+      "{worktree}"
     ]
+  },
+  "execution_policy": {
+    "sandbox": "Describe actual allowed workspace boundaries",
+    "approval": "Describe actual user-approved operations",
+    "tools": "Describe applicable tool access and restrictions",
+    "network": "Describe actual network access and restrictions"
   }
 }

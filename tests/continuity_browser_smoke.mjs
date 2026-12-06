@@ -3,17 +3,21 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import {chromium} from 'playwright';
-const root=path.resolve('laboratory/examples/design-studies/continuity'),out=path.resolve('continuity-browser-artifacts');
+const root=path.resolve('.'),out=path.resolve(process.env.MAUFORMA_BROWSER_EVIDENCE || 'continuity-browser-artifacts');
 fs.mkdirSync(out,{recursive:true});
-const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://localhost'),target=path.resolve(root,'.'+u.pathname);if(target!==root&&!target.startsWith(root+path.sep)){res.writeHead(403).end();return}const file=target===root?path.join(root,'index.html'):target;try{res.writeHead(200,{'Content-Type':file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'text/html'});res.end(fs.readFileSync(file))}catch{res.writeHead(404).end()}});
+const studyPath='/laboratory/examples/design-studies/continuity/';
+const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://localhost'),target=path.resolve(root,'.'+u.pathname);if(!target.startsWith(root+path.sep)||!(u.pathname.startsWith(studyPath)||u.pathname.startsWith('/resources/implementations/motion/'))){res.writeHead(403).end();return}const file=u.pathname.endsWith('/')?path.join(target,'index.html'):target;try{res.writeHead(200,{'Content-Type':/\.m?js$/.test(file)?'text/javascript':file.endsWith('.css')?'text/css':'text/html'});res.end(fs.readFileSync(file))}catch{res.writeHead(404).end()}});
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH});
 const evidence=[];
-const base='http://127.0.0.1:'+server.address().port+'/';
+const base='http://127.0.0.1:'+server.address().port+studyPath;
 const capture=async(page,name,width)=>page.screenshot({path:path.join(out,name+'-'+width+'.png'),fullPage:true,animations:'allow'});
-const settled=page=>page.waitForFunction(()=>!document.getAnimations().some(a=>a.playState==='running'||a.pending));
+const settled=page=>page.waitForFunction(()=>!document.querySelector('[data-geometry-moving]')&&!document.getAnimations().some(a=>a.playState==='running'||a.pending));
 const rect=page=>page.locator('#subject').boundingBox();
 const delta=(a,b)=>Math.max(...['x','y','width','height'].map(k=>Math.abs(a[k]-b[k])));
+const velocityBetween = (from, to) => Object.fromEntries(['x', 'y', 'width', 'height'].map(axis => [
+  axis, (to[axis] - from[axis]) * 1000 / (to.time - from.time),
+]));
 try{
  for(const width of [1280,390]){
   const context=await browser.newContext({viewport:{width,height:850},colorScheme:'light',reducedMotion:'no-preference'});
@@ -49,25 +53,56 @@ try{
     const result=await page.evaluate(async wait=>{
       const node=document.querySelector('#subject'),r=()=>{const b=node.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height}};
       document.querySelector('nav [data-route="overview"]').click();
-      await new Promise(resolve=>setTimeout(resolve,wait));const before=r();
-      document.querySelector('nav [data-route="detail"]').click();return {before,after:r()};
+      await new Promise(resolve=>setTimeout(resolve,wait));
+      const sample=()=>new Promise(resolve=>requestAnimationFrame(time=>resolve({time,...r()})));
+      const first=await sample(), before=await sample();
+      let retarget;
+      node.addEventListener('mf-subject-retarget',event=>{retarget=event.detail},{once:true});
+      document.querySelector('nav [data-route="detail"]').click();
+      const after = {time: performance.now(), ...r()};
+      const afterFrames = [await sample(), await sample(), await sample()];
+      return {first,before,after,afterFrames,retarget};
     },wait);
     assert.ok(delta(result.before,result.after)<5,'interrupt retarget from visible geometry '+wait);
+    const { inherited, appliedVelocity } = result.retarget;
+    assert.deepEqual(appliedVelocity,inherited,'retarget preserved the painted spring velocity');
+    const measuredVelocity = velocityBetween(result.first, result.before);
+    const measuredVelocityAfter = velocityBetween(result.afterFrames[0], result.afterFrames[1]);
+    assert.ok([...Object.values(measuredVelocity), ...Object.values(measuredVelocityAfter)].every(Number.isFinite));
+    assert.ok(Object.values(inherited).some(v=>Math.abs(v)>4),'interrupt an actively moving subject');
     await settled(page);assert.ok(delta(end,await rect(page))<2,'latest route wins');
-    evidence.push({width,interruptionMs:wait,retargetDelta:delta(result.before,result.after)});
+    evidence.push({width,interruptionMs:wait,retargetDelta:delta(result.before,result.after),measuredVelocity,
+      measuredVelocityAfter,inherited,appliedVelocity, target:result.retarget.to,
+      beforeFrames:[result.first,result.before], retargetSample:result.after, afterFrames:result.afterFrames});
   }
   // Immediate route intent across unrelated view, without a false media transform.
   await page.evaluate(()=>{document.querySelector('nav [data-route="overview"]').click();document.querySelector('nav [data-route="settings"]').click()});
   assert.equal(await page.locator('#work').isVisible(),false);
   assert.equal(await page.locator('#settings-panel').isVisible(),true);
   assert.equal(await page.locator('#subject').evaluate(n=>n.getAnimations().length),0);
+  const readTheme = () => page.locator('html').getAttribute('data-theme');
+  const waitForTheme = theme => page.waitForFunction(value => document.documentElement.dataset.theme === value, theme);
+  await page.locator('#system-theme').focus();
+  await page.emulateMedia({colorScheme:'dark'});
+  await waitForTheme('dark');
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'system-theme');
+  assert.equal(new URL(page.url()).hash,'#settings');
+  await page.emulateMedia({colorScheme:'light'});
+  await waitForTheme('light');
   await page.locator('#theme').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');await capture(page,'settings-dark',width);
+  assert.equal(await page.getByRole('button',{name:'Switch to light mode'}).count(),1);
+  await page.emulateMedia({colorScheme:'dark'});
+  await page.emulateMedia({colorScheme:'light'});
+  assert.equal(await readTheme(),'dark','explicit dark preference survives system changes');
   await page.locator('#disable-motion').check();
   await page.locator('nav [data-route="overview"]').click();
   assert.equal(await page.locator('#subject').evaluate(n=>n.getAnimations().length),0);
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await page.reload();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');assert.equal(await page.locator('html').getAttribute('data-motion'),'off');
-  await page.locator('nav [data-route="settings"]').click();await page.locator('#disable-motion').uncheck();
+  await page.locator('nav [data-route="settings"]').click();
+  await page.locator('#system-theme').click();
+  await waitForTheme('light');
+  await page.locator('#disable-motion').uncheck();
   await page.locator('nav [data-route="overview"]').click();
   await page.evaluate(()=>document.querySelector('nav [data-route="detail"]').click());
   await page.emulateMedia({reducedMotion:'reduce'});
@@ -93,6 +128,26 @@ try{
  await page.locator('#return-overview').click();
  assert.equal(new URL(page.url()).hash,'#overview');
  await ctx.close();
- fs.writeFileSync(path.join(out,'geometry.json'),JSON.stringify({status:'DEMO_ONLY',evidence,limitations:['Position continuity, not inherited velocity','Chromium only; no independent aesthetics certification']},null,2));
+ // Hold the app module back to inspect the scheme set by the document itself.
+ const bootstrap = await browser.newContext({colorScheme:'dark'});
+ const firstPage = await bootstrap.newPage();
+ await firstPage.route('**/continuity/app.js', route => route.abort());
+ await firstPage.goto(base);
+ assert.equal(await firstPage.locator('html').getAttribute('data-theme'),'dark');
+ await firstPage.evaluate(() => localStorage.setItem('mf-continuity-theme','light'));
+ await firstPage.reload();
+ assert.equal(await firstPage.locator('html').getAttribute('data-theme'),'light');
+ await firstPage.evaluate(() => localStorage.setItem('mf-continuity-theme','obsolete-preference'));
+ await firstPage.reload();
+ assert.equal(await firstPage.locator('html').getAttribute('data-theme'),'dark');
+ assert.equal(await firstPage.locator('html').evaluate(node => getComputedStyle(node).colorScheme),'dark');
+ await firstPage.addInitScript(() => {
+   Object.defineProperty(window,'localStorage',{get() { throw new DOMException('Storage unavailable','SecurityError'); }});
+ });
+ await firstPage.reload();
+ assert.equal(await firstPage.locator('html').getAttribute('data-theme'),'dark');
+ await bootstrap.close();
+ const themeChecks = ['live-system', 'explicit-override', 'reload-persistence', 'restore-system', 'focus-and-route', 'before-app-saved-value', 'before-app-invalid-value', 'before-app-storage-unavailable'];
+ fs.writeFileSync(path.join(out,'geometry.json'),JSON.stringify({status:'DEMO_ONLY',browser:browser.version(),evidence,themeChecks,limitations:['Velocity state checked at retarget; frame-derived velocity is a finite difference','Synthetic Chromium study']},null,2));
  console.log('Shared subject, persistent shell, history, retargeting, theme, reduced motion and fallback: PASS (DEMO ONLY)');
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve))}

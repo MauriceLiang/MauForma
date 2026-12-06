@@ -17,6 +17,7 @@
         ],
         "demonstrated_by": [
           "study.continuity",
+          "study.cross-document-continuity",
           "study.motion-velocity"
         ],
         "verified_by": [
@@ -26,7 +27,8 @@
           "rule.motion"
         ],
         "implemented_by": [
-          "implementation.motion.spring"
+          "implementation.motion.spring",
+          "implementation.motion.rect-transition"
         ]
       }
     },
@@ -220,7 +222,14 @@
       "title": "motion consent experience gate",
       "path": "knowledge/guides/motion-consent-experience-gate.md",
       "maturity": "legacy-unreviewed",
-      "aliases": [],
+      "aliases": [
+        "reduced motion",
+        "disable decorative motion",
+        "reduced-motion preference",
+        "减少动态效果",
+        "减少动效",
+        "关闭装饰动效"
+      ],
       "relations": {},
       "role": "specialist-guide",
       "authority": "read-in-linked-context"
@@ -263,7 +272,16 @@
       "title": "motion rehearsal and evidence",
       "path": "knowledge/guides/motion-rehearsal-and-evidence.md",
       "maturity": "legacy-unreviewed",
-      "aliases": [],
+      "aliases": [
+        "mid-transition",
+        "interrupted transition",
+        "motion evidence",
+        "capture the transition",
+        "动效取证",
+        "中途打断",
+        "转场录像",
+        "动效帧"
+      ],
       "relations": {},
       "role": "specialist-guide",
       "authority": "read-in-linked-context"
@@ -395,7 +413,28 @@
       "title": "spatial motion continuity",
       "path": "knowledge/guides/spatial-motion-continuity.md",
       "maturity": "legacy-unreviewed",
-      "aliases": [],
+      "aliases": [
+        "return from detail",
+        "back to the filtered list",
+        "restore scroll and focus",
+        "history return",
+        "详情返回",
+        "回到筛选列表",
+        "共享元素",
+        "返回焦点",
+        "scroll position and focus",
+        "restore scroll position",
+        "focus after navigation",
+        "滚动位置恢复"
+      ],
+      "section_aliases": {
+        "s-3-implementation-and-lifecycle": [
+          "cross-document transition",
+          "cross-document transitions",
+          "跨文档转场",
+          "跨文档过渡"
+        ]
+      },
       "relations": {},
       "role": "specialist-guide",
       "authority": "read-in-linked-context"
@@ -407,6 +446,26 @@
       "title": "Motion recipe catalog",
       "path": "resources/data/motion-effects.json",
       "maturity": "recipe-catalog",
+      "relations": {},
+      "authority": "optional-resource"
+    },
+    {
+      "id": "study.cross-document-continuity",
+      "type": "study",
+      "domain": "motion",
+      "title": "Native cross-document continuity study",
+      "path": "laboratory/examples/design-studies/continuity/documents/index.html",
+      "maturity": "authored-unreviewed",
+      "aliases": [
+        "cross-document transition",
+        "multi-page navigation",
+        "跨文档转场"
+      ],
+      "source_files": [
+        "laboratory/examples/design-studies/continuity/documents/field-optic.html",
+        "laboratory/examples/design-studies/continuity/documents/style.css",
+        "laboratory/examples/design-studies/continuity/documents/observe.js"
+      ],
       "relations": {},
       "authority": "optional-resource"
     },
@@ -815,6 +874,29 @@
       "relations": {
         "related_to": [
           "guide.motion-craft-and-continuity",
+          "guide.spatial-motion-continuity"
+        ]
+      }
+    },
+    {
+      "id": "implementation.motion.rect-transition",
+      "type": "implementation",
+      "domain": "motion",
+      "title": "Shared-element rectangle spring",
+      "path": "resources/implementations/motion/rect-transition.mjs",
+      "maturity": "experimental",
+      "authority": "optional-resource",
+      "aliases": [
+        "shared element spring",
+        "route velocity handoff",
+        "路由速度继承"
+      ],
+      "source_files": [
+        "resources/implementations/motion/spring.mjs"
+      ],
+      "provenance": "Original MauForma wrapper around the local MIT-derived scalar spring",
+      "relations": {
+        "related_to": [
           "guide.spatial-motion-continuity"
         ]
       }

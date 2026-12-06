@@ -4,7 +4,7 @@
 
 ## Authority and exception boundaries (B04, EN/ZH-equivalent)
 
-“Component-first” never grants permission to install unapproved dependencies. Inspect existing UI libraries, lockfiles, project conventions and actual control needs first. Apply the policy only to **controls actually required by the current page**, not an entire mandatory library showcase. When implementation and necessary dependency changes are delegated, the Agent can select a compatible primary library and document its rationale, lockfile impact and verification. If dependencies are prohibited or the task is review-only, reuse semantic native controls and report genuine blockers. Never silently install global Agent hooks, alter a global environment or treat cross-framework libraries as interchangeable.
+“Component-first” never grants permission to install unapproved dependencies. Inspect existing UI libraries, lockfiles, project conventions and the controls needed for the task. For a review-only request, record current ownership, observed behavior and findings. For authorized implementation with dependency changes prohibited, reuse the available components or eligible semantic native controls and report any unmet needs. When the user delegates both implementation and dependency selection, choose a compatible primary library and record its rationale, lockfile impact and verification. Never silently install global tooling or migrate frameworks outside the approved scope.
 
 ## Core rule: reuse mature controls instead of recreating interaction primitives
 

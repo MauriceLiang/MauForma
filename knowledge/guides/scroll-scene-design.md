@@ -52,8 +52,8 @@ Use the actual product and authorized test data. Capture initial paint, settled 
 Run from the project using its installed Playwright (no silent installation):
 
 ```bash
-node /path/to/mauforma/scripts/scrollshot.mjs http://localhost:5173 ./scroll-evidence --reduced
-node /path/to/mauforma/scripts/scrollshot.mjs http://localhost:5173 ./scroll-evidence-dense --stops 0,10,20,30,40,50,60,70,80,90,100
+node /path/to/mauforma/verification/tools/scrollshot.mjs http://localhost:5173 ./scroll-evidence --reduced
+node /path/to/mauforma/verification/tools/scrollshot.mjs http://localhost:5173 ./scroll-evidence-dense --stops 0,10,20,30,40,50,60,70,80,90,100
 ```
 
 The tool also accepts a local build directory or HTML file; serve only approved output, not secrets or private workspace files. It captures viewport images and reports console/page errors, HTTP failures, broken images, video readiness, fonts, ground, horizontal overflow, reached scroll positions, identical neighbors and foreign media. Desktop/mobile reduced-motion captures are enabled with the flag. Default probes target document scrolling; nested containers, canvas semantics, actual video decoding, performance, accessibility and task paths require additional direct tests. Hash equality is a candidate (static holds can be intentional; an animated overlay can mask a stuck scene); a video offscreen/lazy-loaded may need its own probe. Review every image; never infer motion smoothness, design quality, or full functionality from this report. Do not publish private screenshots.

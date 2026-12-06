@@ -18,7 +18,7 @@ ground) over 440svh: the Earth climbs out from behind the horizon while the fore
 ## 2. Stack them with one shared crop
 
 ```html
-<section class="stage" id="rise" style="height: 440svh">
+<section class="stage" id="rise" style="--stage-travel: 440svh">
   <div class="stage__pin">
     <div class="layer" data-layer="sky"><picture>
       <source media="(max-width: 767px)" srcset="/layers/m/sky.webp" />
@@ -27,6 +27,7 @@ ground) over 440svh: the Earth climbs out from behind the horizon while the fore
     <div class="layer" data-layer="subject">…</div>
     <div class="layer" data-layer="midground">…</div>
 
+    <img class="stage-still" src="/layers/earthrise.webp" alt="Earth above the lunar horizon" />
     <h1 class="stage-title">Watch the Earth rise</h1> <!-- sits between mid and near layers -->
 
     <div class="layer" data-layer="foreground">…</div>
@@ -36,7 +37,10 @@ ground) over 440svh: the Earth climbs out from behind the horizon while the fore
 ```
 
 ```css
-.layer { position: absolute; inset: 0; will-change: transform; }
+#rise .layer { display: none; }
+#rise .stage-still { display: block; max-width: 100%; height: auto; }
+#rise[data-scroll-active] .stage-still { display: none; }
+#rise[data-scroll-active] .layer { display: block; position: absolute; inset: 0; will-change: transform; }
 /* One crop for every layer, or they drift apart at some viewport. */
 .layer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 58% 50%; }
 @media (min-width: 768px) { .layer img { object-position: center; } }
@@ -45,14 +49,15 @@ ground) over 440svh: the Earth climbs out from behind the horizon while the fore
 .apron { position: absolute; left: 0; right: 0; top: 100%; height: 110vh; background: var(--ground); }
 ```
 
-Place the title **in the stack**, between the middle and near layers, so the foreground passes in
+Use the [engine’s shared pin styles](engine.md#a-pinned-stage). The ordinary flow contains the
+registered still and readable title. With the scene active, place the title **in the stack**, between the middle and near layers, so the foreground passes in
 front of it. That one choice is most of what makes the scene read as space instead of a picture.
 
 ## 3. Move far slowly, near fast
 
 ```js
 import { drive } from './scroll-engine.js';
-import { clamp, easeOutCubic, lerp, range } from './scroll-math.js';
+import { easeOutCubic, lerp, range } from './scroll-math.js';
 
 const stage = document.querySelector('#rise');
 const L = Object.fromEntries([...stage.querySelectorAll('[data-layer]')].map((el) => [el.dataset.layer, el]));
@@ -64,7 +69,7 @@ const set = (name, y, scale = 1, opacity = 1) => {
   el.style.opacity = String(opacity);
 };
 
-drive(stage, (p) => {
+const stopLayers = drive(stage, (p) => {
   const settle = easeOutCubic(range(p, 0, 0.5));
   const exit = range(p, 0.7, 1);
 
@@ -81,6 +86,12 @@ drive(stage, (p) => {
   title.style.opacity = String(tIn * (1 - range(p, 0.42, 0.52)));
   title.style.letterSpacing = `${lerp(0.6, 0.24, tIn)}em`;            // tracking closes as it resolves
   title.style.filter = tIn < 0.99 ? `blur(${(1 - tIn) * 10}px)` : '';
+}, () => {
+  for (const layer of Object.values(L)) {
+    layer.style.removeProperty('transform');
+    layer.style.removeProperty('opacity');
+  }
+  for (const property of ['opacity', 'letter-spacing', 'filter']) title.style.removeProperty(property);
 });
 ```
 
@@ -92,6 +103,5 @@ fastest, so the scene tilts away rather than sliding off as one sheet.
 - Units are `vh` so the motion scales with the screen. Keep each layer's travel under its own
   transparent margin, or its edge shows.
 - `will-change: transform` on the layers only, never on the section.
-- Reduced motion: keep the mapping (it's driven by the scrollbar) but skip any ambient drift, such as
-  dust or a slow float, that would run on its own.
+- Call `stopLayers` on teardown. The same cleanup restores the still and normal flow when reduced motion takes effect.
 - Decorative layers get `alt=""` and `aria-hidden="true"`; the section gets an `aria-label`.

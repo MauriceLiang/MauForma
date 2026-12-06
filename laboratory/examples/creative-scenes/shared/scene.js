@@ -11,8 +11,50 @@ function film(c,p){const [w,h]=fit(c),keySize=w+'x'+h;if(keySize!==filmSize){fil
 const t=p<.28?smooth(p/.28)*.25:p<.45?.25:p<.73?.25+smooth((p-.45)/.28)*.65:p<.88?.90:.90+smooth((p-.88)/.12)*.10;
 const i=Math.round(t*119);if(!filmCache.has(i)){const frame=document.createElement('canvas');frame.width=w;frame.height=h;sceneFrame(frame.getContext('2d'),w,h,i);filmCache.set(i,frame);while(filmCache.size>4)filmCache.delete(filmCache.keys().next().value)}
 c.getContext('2d').drawImage(filmCache.get(i),0,0);c.dataset.frame=String(i)}
-function drawStage(el){const r=el.getBoundingClientRect(),p=reduced.matches?0:clamp(-r.top/Math.max(1,r.height-innerHeight));el.dataset.progress=p.toFixed(4);const bar=el.querySelector('.progress span');if(bar)bar.style.width=p*100+'%';const c=el.querySelector('canvas');if(c)film(c,p);for(const layer of el.querySelectorAll('[data-depth]'))layer.style.transform='translateY('+(-p*Number(layer.dataset.depth)*110)+'px)';const text=el.querySelector('[data-beat]');if(text){const beats=JSON.parse(text.dataset.beat);const i=Math.min(beats.length-1,Math.floor(p*beats.length));if(text.textContent!==beats[i])text.textContent=beats[i]}}
-function update(){queued=false;if(!visible)return;for(const s of stages){const r=s.getBoundingClientRect();if(r.bottom>=0&&r.top<=innerHeight)drawStage(s)}const route=document.querySelector('[data-route]');if(route){const box=route.getBoundingClientRect(),p=reduced.matches?1:clamp((innerHeight-box.top)/(innerHeight+box.height*.3));const path=route.querySelector('path');path.style.strokeDashoffset=String(1-p);route.dataset.progress=p.toFixed(4)}if(reelStage){const track=reelStage.querySelector('[data-reel]'),r=reelStage.getBoundingClientRect(),p=clamp(-r.top/Math.max(1,r.height-innerHeight));const travel=Math.max(0,track.scrollWidth-reelStage.querySelector('.reel-pin').clientWidth+Math.min(innerWidth*.05,80));track.style.transform=reduced.matches||innerWidth<=760?'none':'translateX('+(-travel*p)+'px)';reelStage.dataset.progress=p.toFixed(4)}}
+function drawStage(stage, rect) {
+  const progress = reduced.matches ? 0 : clamp(-rect.top / Math.max(1, rect.height - innerHeight));
+  stage.dataset.progress = progress.toFixed(4);
+  const bar = stage.querySelector('.progress span');
+  if (bar) bar.style.width = progress * 100 + '%';
+  const canvas = stage.querySelector('canvas');
+  if (canvas) film(canvas, progress);
+  for (const layer of stage.querySelectorAll('[data-depth]')) {
+    layer.style.transform = 'translateY(' + (-progress * Number(layer.dataset.depth) * 110) + 'px)';
+  }
+  const text = stage.querySelector('[data-beat]');
+  if (text) {
+    const beats = JSON.parse(text.dataset.beat);
+    const index = Math.min(beats.length - 1, Math.floor(progress * beats.length));
+    if (text.textContent !== beats[index]) text.textContent = beats[index];
+  }
+}
+function update() {
+  queued = false;
+  if (!visible) return;
+  for (const stage of stages) {
+    const rect = stage.getBoundingClientRect();
+    const onScreen = rect.bottom >= 0 && rect.top <= innerHeight;
+    const endpoint = !reduced.matches && rect.bottom < 0 ? 1 : 0;
+    const previous = stage.dataset.progress;
+    // A jump can take a painted stage past the viewport between two frames.
+    if (onScreen || (previous !== undefined && Number(previous) !== endpoint)) drawStage(stage, rect);
+  }
+  const route = document.querySelector('[data-route]');
+  if (route) {
+    const box = route.getBoundingClientRect();
+    const progress = reduced.matches ? 1 : clamp((innerHeight - box.top) / (innerHeight + box.height * .3));
+    route.querySelector('path').style.strokeDashoffset = String(1 - progress);
+    route.dataset.progress = progress.toFixed(4);
+  }
+  if (reelStage) {
+    const track = reelStage.querySelector('[data-reel]');
+    const rect = reelStage.getBoundingClientRect();
+    const progress = clamp(-rect.top / Math.max(1, rect.height - innerHeight));
+    const travel = Math.max(0, track.scrollWidth - reelStage.querySelector('.reel-pin').clientWidth + Math.min(innerWidth * .05, 80));
+    track.style.transform = reduced.matches || innerWidth <= 760 ? 'none' : 'translateX(' + (-travel * progress) + 'px)';
+    reelStage.dataset.progress = progress.toFixed(4);
+  }
+}
 function schedule(){if(!queued){queued=true;raf=requestAnimationFrame(update)}}
 function mode(){for(const el of stages)el.classList.toggle('is-active',!reduced.matches);if(reelStage)reelStage.classList.toggle('is-active',!reduced.matches&&innerWidth>760);schedule()}
 on(window,'scroll',schedule,{passive:true});on(window,'resize',mode);on(reduced,'change',mode);on(document,'visibilitychange',()=>{visible=!document.hidden;if(visible)schedule()});mode();

@@ -7,11 +7,13 @@ description: Framework-agnostic Web UI/UX design and frontend engineering. Make 
 
 ## 1. Scope, authority and language
 
-This is the single active Agent entrypoint. Design actual Web UI. Native SwiftUI/AppKit/Android implementation is outside scope. Explicit user requirements > confirmed design > working architecture/contracts > Skill guidance. Preserve product behavior, data, brand, accessibility, locale and scope. Use the user's requested language; English instructions do not authorize translating the UI. Test actual target languages; distinguish confirmed / inherited / delegated / proposed / unresolved. Keep project-specific evidence in its own workspace. Consult the relevant B-code in `knowledge/guides/semantic-boundaries.en.md` for ambiguities. No new dependencies outside delegated implementation scope; respect license, SSR and runtime cost. Review alone does not authorize edits.
+This is the single active Agent entrypoint. Load it through your coding agent or read it directly. Resolve paths from this file. Use the current tools and permissions. No specific host, model, extra account, API key or second session is required.
+
+Design actual Web UI. Native SwiftUI/AppKit/Android implementation is outside scope. Explicit user requirements > confirmed design > working architecture/contracts > Skill guidance. Preserve product behavior, data, brand, accessibility, locale and scope. Use the user's requested language; English instructions do not authorize translating the UI. Test actual target languages; distinguish confirmed / inherited / delegated / proposed / unresolved. Keep project-specific evidence in its own workspace. Consult the relevant B-code in `knowledge/guides/semantic-boundaries.en.md` for ambiguities. No new dependencies outside delegated implementation scope; respect license, SSR and runtime cost. Review alone does not authorize edits.
 
 ## 2. Execution process — knowledge-first workflow
 
-Read `core/WORKFLOW.md` before work. Identify task intent, scope and confirmed evidence; inspect active Skill revision, source files, routes, dependencies and actual rendered DOM. Use task-level search first, then confirm the appropriate workflow preset. The planner resolves mandatory constraints and selected modules. Execute the ready node; use its inputs, actions, knowledge, completion requirements and actual outputs. The engine cannot certify aesthetics. Never infer permission from search hints.
+Read `core/WORKFLOW.md`. Confirm intent and scope. Inspect the active Skill revision, sources, routes, dependencies and actual rendered DOM. Search before choosing a workflow. The planner resolves required constraints and selected modules. Follow the ready step's inputs, actions, knowledge and completion requirements. Never infer permission from search hints or aesthetics from the plan.
 
 Use the full workflow for broad work; preserve unrelated design in local work. When delegated, make decisions and build, not just recommend. Update scope or selected capabilities and replan as needed. Do not substitute fixed templates, demos or checklists for product design.
 
@@ -20,7 +22,7 @@ Use the full workflow for broad work; preserve unrelated design in local work. W
 - **Resources and implementation:** Component Library First. Inventory actual components and reuse compatible accessible libraries within authority. Use actual themed Select/Menu/Checkbox/Tab etc. where appropriate; do not simulate complex controls with click-only divs. Keep native controls only for justified legitimate needs. Build shared tokens, real component states and actual source-to-rendered integration before repeating patterns. Implement real data, honest empty/loading/error states and preserve API contracts.
 - **Verification and refinement:** run the target app; compare matched before/after whole-page and local captures, opened controls, real keyboard/pointer interaction, responsive widths, locale and 200% text. Check actual data/functionality, contrast, spatial rhythm, accessibility, source ownership and state recovery. For broad design, independently critique visual hierarchy, composition, component craft and expression; repair and recapture. Return to the responsible decision step when the design is weak. Never substitute a synthetic fixture for actual product evidence.
 
-The production method is `knowledge/guides/design-first-production-workflow.md`. Keep enduring design decisions in design-system/MASTER.md. Compare real Agent outcomes using `knowledge/guides/real-project-benchmark.md`, not test counts.
+Use `knowledge/guides/design-first-production-workflow.md`. Keep enduring decisions in design-system/MASTER.md. `knowledge/guides/real-project-benchmark.md` covers optional maintainer research.
 
 ## 3. Acceptance and escalation — non-negotiable
 
@@ -34,7 +36,7 @@ The production method is `knowledge/guides/design-first-production-workflow.md`.
 
 ## 4. Efficient on-demand reference routing
 
-Use `engine/mauforma.py` as the unified entry for search, plan, node, resource, search-sections, sections, excerpt, next, read, complete, rewind and replan. The graph activates confirmed rules, resources and evidence obligations. Read one primary guide plus at most two supporting guides per batch; mandatory checks are independent of the loading budget. Read only applicable sections and actual selected source. Never read all related nodes or install all suggested libraries. Follow typed prerequisites and selected capability links; related references are optional.
+Use `engine/mauforma.py` for search, planning and execution. Read one primary guide plus at most two supporting guides per batch. Follow `next` for required sections and selected sources. Use `excerpt GUIDE SECTION --token-budget N` for paged reading and `remaining` when a full guide has partially read sections. Mark reading after the last page. Mandatory checks apply independently of the loading budget. Follow typed prerequisites and selected capability links. Related references are optional.
 
 If Python is unavailable, apply the same workflow manually using `core/WORKFLOW.md`, `knowledge/guides/reference-routing.md` and the domain maps in maps/README.md. The generated legacy catalog is a compatibility view, not a separate execution policy. For detailed interpretation use `knowledge/guides/execution-handbook.en.md`. Source acknowledgements are in ACKNOWLEDGMENTS.md; Chinese: README.zh-CN.md.
 

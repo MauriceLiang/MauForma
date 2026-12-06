@@ -18,7 +18,20 @@
       ],
       "completion": [
         "Context and baseline evidence identify actual product and limitations."
-      ]
+      ],
+      "reading_sections": {
+        "guide.design-discovery-interview": [
+          "s-grounding-rule-user-intent-outranks-the-design-questionnaire",
+          "s-gate-dd0-minimal-product-discovery-brief",
+          "s-gate-dd1-diagnose-the-actual-unknown-before-proposing-style",
+          "s-gate-dd2-present-design-options-with-real-tradeoffs",
+          "s-gate-dd3-ownership-of-approval",
+          "s-gate-dd4-convert-choice-into-an-implementable-brief",
+          "s-gate-dd5-acceptance-and-feedback",
+          "s-source-parity-restoration-explicit-content-first-priority-and-two-stage-conversation",
+          "s-source-anti-patterns-and-plain-language-glossary"
+        ]
+      }
     },
     "design": {
       "title": "Decide content, layout, interaction and art direction",
@@ -39,7 +52,15 @@
       ],
       "completion": [
         "Design decision is coherent and approved or delegated; optional features have explicit selection."
-      ]
+      ],
+      "reading_sections": {
+        "guide.advanced-design-craft": [
+          "s-1-make-a-real-choice-before-skin",
+          "s-2-twelve-craft-capabilities-apply-only-what-matters",
+          "s-4-select-original-references-by-content-not-style-labels",
+          "s-5-evidence-and-iteration"
+        ]
+      }
     },
     "resources": {
       "title": "Choose compatible components and implementation resources",
@@ -58,7 +79,21 @@
       ],
       "completion": [
         "Resource decision identifies actual source paths, stack and alternatives."
-      ]
+      ],
+      "reading_sections": {
+        "guide.component-library-first-gate": [
+          "s-authority-and-exception-boundaries-b04-en-zh-equivalent",
+          "s-core-rule-reuse-mature-controls-instead-of-recreating-interaction-primitives",
+          "s-gate-0-inventory-and-selection-before-the-first-business-page",
+          "s-gate-a-build-necessary-shared-controls-before-multiplying-business-pages",
+          "s-gate-b-unified-theme-and-component-ownership",
+          "s-gate-c-first-delivery-acceptance-before-the-user-reports-defects"
+        ],
+        "guide.framework-support-matrix": [
+          "s-web-implementation-scope",
+          "s-decision-conditions"
+        ]
+      }
     },
     "implement": {
       "title": "Implement actual authorized change",
@@ -123,7 +158,15 @@
       ],
       "completion": [
         "Motion plan describes actual state ownership and measurable continuity."
-      ]
+      ],
+      "reading_sections": {
+        "guide.spatial-motion-continuity": [
+          "s-1-discover-relationships-before-choosing-effects",
+          "s-2-positive-vocabulary",
+          "s-3-implementation-and-lifecycle",
+          "s-5-evidence-and-acceptance"
+        ]
+      }
     },
     "optics-design": {
       "title": "Choose material roles, readable media and fallback",
@@ -257,7 +300,30 @@
       ],
       "completion": [
         "Composition uses actual content and explains the chosen alternative."
-      ]
+      ],
+      "reading_sections": {
+        "guide.layout-archetype-selection": [
+          "s-1-choose-the-task-before-the-container",
+          "s-content-driven-composition-a-buildable-counterfactual",
+          "s-2-card-decision-content-independence-is-necessary-but-not-sufficient",
+          "s-3-prioritize-and-disclose",
+          "s-5-make-and-verify-the-layout-decision"
+        ],
+        "guide.advanced-design-craft": [
+          "s-1-make-a-real-choice-before-skin",
+          "s-2-twelve-craft-capabilities-apply-only-what-matters",
+          "s-4-select-original-references-by-content-not-style-labels",
+          "s-5-evidence-and-iteration"
+        ],
+        "guide.semantic-spacing-rhythm-gate": [
+          "s-v6-20-discover-inherited-bad-spacing-before-protecting-good-spacing",
+          "s-v6-19-do-not-unintentionally-collapse-inherited-spacing",
+          "s-gate-sr0-spatial-relationship-map-before-choosing-numbers",
+          "s-gate-sr1-five-spacing-roles-not-fixed-site-wide-pixels",
+          "s-gate-sr2-spacing-rhythm-and-optical-review",
+          "s-gate-sr4-browser-geometry-and-perceptual-qa-both-required"
+        ]
+      }
     },
     "interaction-design": {
       "title": "Design task paths, state and recovery",
@@ -275,7 +341,29 @@
       ],
       "completion": [
         "Interaction plan covers actual operation and supported devices."
-      ]
+      ],
+      "reading_sections": {
+        "guide.interaction-archetype-selection": [
+          "s-1-identify-the-real-task-and-its-cost",
+          "s-2-choose-interaction-patterns-by-context",
+          "s-3-responsive-interaction-not-only-reflow"
+        ],
+        "guide.navigation-architecture": [
+          "s-0-fact-first-six-tradeoff-questions",
+          "s-1-strategy-map-not-a-rigid-numeric-formula",
+          "s-2-real-ia-choices-not-three-skins-of-one-component",
+          "s-3-cross-screen-conservation-of-identity-and-state",
+          "s-4-when-to-remove-navigation",
+          "s-5-coordinate-with-approved-color-and-design-system"
+        ],
+        "guide.product-experience-integration": [
+          "s-1-learn-the-experience-not-the-skin",
+          "s-2-map-cross-region-roles-and-capability-integration",
+          "s-3-composite-component-craft",
+          "s-5-information-lifecycle-and-notices",
+          "s-6-verify-integrated-experience"
+        ]
+      }
     },
     "art-direction": {
       "title": "Choose product-specific hierarchy, typography, palette and material",
@@ -293,7 +381,22 @@
       ],
       "completion": [
         "Art direction is coherent with product, content and user authority."
-      ]
+      ],
+      "reading_sections": {
+        "guide.contextual-visual-language": [
+          "s-1-three-levels-of-constraints",
+          "s-2-shape-system-not-one-radius",
+          "s-3-color-and-gradient-as-positive-tools",
+          "s-4-material-selection",
+          "s-5-auxiliary-visual-elements-and-typography"
+        ],
+        "guide.advanced-design-craft": [
+          "s-1-make-a-real-choice-before-skin",
+          "s-2-twelve-craft-capabilities-apply-only-what-matters",
+          "s-4-select-original-references-by-content-not-style-labels",
+          "s-5-evidence-and-iteration"
+        ]
+      }
     },
     "navigation-design": {
       "title": "Navigation architecture",
@@ -309,7 +412,17 @@
       ],
       "completion": [
         "Record selected navigation pattern, rationale, responsive and keyboard behavior."
-      ]
+      ],
+      "reading_sections": {
+        "guide.navigation-architecture": [
+          "s-0-fact-first-six-tradeoff-questions",
+          "s-1-strategy-map-not-a-rigid-numeric-formula",
+          "s-2-real-ia-choices-not-three-skins-of-one-component",
+          "s-3-cross-screen-conservation-of-identity-and-state",
+          "s-4-when-to-remove-navigation",
+          "s-5-coordinate-with-approved-color-and-design-system"
+        ]
+      }
     },
     "form-design": {
       "title": "Form architecture",
@@ -325,7 +438,15 @@
       ],
       "completion": [
         "Record field geometry, interaction states, validation and recovery."
-      ]
+      ],
+      "reading_sections": {
+        "guide.settings-form-layout-gate": [
+          "s-sf0-identify-save-and-interaction-units-before-r1-r2",
+          "s-sf1-independent-setting-rows",
+          "s-sf2-multi-field-submitted-forms",
+          "s-sf3-spacing-surface-and-responsive-acceptance"
+        ]
+      }
     },
     "chart-design": {
       "title": "Data visualization",
@@ -341,7 +462,12 @@
       ],
       "completion": [
         "Record chart selection, data mapping, hierarchy, failure states and interaction."
-      ]
+      ],
+      "reading_sections": {
+        "guide.chart-interior-alignment": [
+          "s-alignment-does-not-mean-forcing-every-canvas-to-the-same-height"
+        ]
+      }
     },
     "copy-design": {
       "title": "Semantic content",
@@ -357,7 +483,20 @@
       ],
       "completion": [
         "Record keep/merge/move/split/delete decisions and semantic headings."
-      ]
+      ],
+      "reading_sections": {
+        "guide.semantic-copy-hygiene": [
+          "s-title-self-sufficiency-a-stronger-default-than-decorative-explanation",
+          "s-universal-title-copy-gate-inherited-content-is-not-exempt",
+          "s-title-prefix-versus-real-section-heading-classify-the-relationship-first",
+          "s-four-tests-of-necessity",
+          "s-semantic-heading-roles",
+          "s-container-level-content-audit",
+          "s-product-facing-data-versus-implementation-identifiers",
+          "s-information-necessity-before-composition-page-identity-is-not-a-mandatory-visual-header",
+          "s-local-data-composition-and-ownership"
+        ]
+      }
     },
     "spacing-design": {
       "title": "Spatial rhythm",
@@ -373,7 +512,17 @@
       ],
       "completion": [
         "Record spacing ownership, responsive behavior and intentional exceptions."
-      ]
+      ],
+      "reading_sections": {
+        "guide.semantic-spacing-rhythm-gate": [
+          "s-v6-20-discover-inherited-bad-spacing-before-protecting-good-spacing",
+          "s-v6-19-do-not-unintentionally-collapse-inherited-spacing",
+          "s-gate-sr0-spatial-relationship-map-before-choosing-numbers",
+          "s-gate-sr1-five-spacing-roles-not-fixed-site-wide-pixels",
+          "s-gate-sr2-spacing-rhythm-and-optical-review",
+          "s-gate-sr4-browser-geometry-and-perceptual-qa-both-required"
+        ]
+      }
     },
     "navigation-audit": {
       "title": "Navigation paths",
@@ -389,7 +538,17 @@
       ],
       "completion": [
         "Record the observed behavior, its location and any untested states."
-      ]
+      ],
+      "reading_sections": {
+        "guide.navigation-architecture": [
+          "s-0-fact-first-six-tradeoff-questions",
+          "s-1-strategy-map-not-a-rigid-numeric-formula",
+          "s-2-real-ia-choices-not-three-skins-of-one-component",
+          "s-3-cross-screen-conservation-of-identity-and-state",
+          "s-4-when-to-remove-navigation",
+          "s-5-coordinate-with-approved-color-and-design-system"
+        ]
+      }
     },
     "form-audit": {
       "title": "Form behavior",
@@ -405,7 +564,17 @@
       ],
       "completion": [
         "Record the observed behavior, its location and any untested states."
-      ]
+      ],
+      "reading_sections": {
+        "guide.settings-form-layout-gate": [
+          "s-sf0-identify-save-and-interaction-units-before-r1-r2",
+          "s-sf1-independent-setting-rows",
+          "s-sf2-multi-field-submitted-forms",
+          "s-sf3-spacing-surface-and-responsive-acceptance",
+          "s-sf4-integration-with-mauforma-phases-gates",
+          "s-sf5-scenario-matrix-complements-source-scans"
+        ]
+      }
     },
     "chart-audit": {
       "title": "Chart interpretation",
@@ -421,7 +590,13 @@
       ],
       "completion": [
         "Record the observed behavior, its location and any untested states."
-      ]
+      ],
+      "reading_sections": {
+        "guide.chart-interior-alignment": [
+          "s-alignment-does-not-mean-forcing-every-canvas-to-the-same-height",
+          "s-automated-audit-boundaries"
+        ]
+      }
     },
     "copy-audit": {
       "title": "Copy and meaning",
@@ -437,7 +612,21 @@
       ],
       "completion": [
         "Record the observed behavior, its location and any untested states."
-      ]
+      ],
+      "reading_sections": {
+        "guide.semantic-copy-hygiene": [
+          "s-title-self-sufficiency-a-stronger-default-than-decorative-explanation",
+          "s-universal-title-copy-gate-inherited-content-is-not-exempt",
+          "s-title-prefix-versus-real-section-heading-classify-the-relationship-first",
+          "s-four-tests-of-necessity",
+          "s-semantic-heading-roles",
+          "s-container-level-content-audit",
+          "s-verification",
+          "s-product-facing-data-versus-implementation-identifiers",
+          "s-information-necessity-before-composition-page-identity-is-not-a-mandatory-visual-header",
+          "s-local-data-composition-and-ownership"
+        ]
+      }
     },
     "spacing-audit": {
       "title": "Spacing relationships",
@@ -453,7 +642,17 @@
       ],
       "completion": [
         "Record the observed behavior, its location and any untested states."
-      ]
+      ],
+      "reading_sections": {
+        "guide.semantic-spacing-rhythm-gate": [
+          "s-v6-20-discover-inherited-bad-spacing-before-protecting-good-spacing",
+          "s-v6-19-do-not-unintentionally-collapse-inherited-spacing",
+          "s-gate-sr0-spatial-relationship-map-before-choosing-numbers",
+          "s-gate-sr1-five-spacing-roles-not-fixed-site-wide-pixels",
+          "s-gate-sr2-spacing-rhythm-and-optical-review",
+          "s-gate-sr4-browser-geometry-and-perceptual-qa-both-required"
+        ]
+      }
     }
   }
 }

@@ -28,7 +28,7 @@ Identify `Operate / Persuade / Read / Experience`, then construct a **role-drive
 
 ## Hierarchy is not achieved through extreme type sizes
 
-- Prefer **one clear H1** per task page and **2–3 main text levels** for a usable reading path. Do not default to a 40–60px declaration over a workbench with 10px axes.
+- Give the task page a clear programmatic heading and a small set of meaningful text roles. Use [Semantic Copy Hygiene](semantic-copy-hygiene.md#information-necessity-before-composition--page-identity-is-not-a-mandatory-visual-header) to decide whether the page needs a standalone visible title. Keep axis labels legible on compact workbenches.
 - **Relative salience:** If a giant heading is several times larger than real content, question whether it deserves the viewport. This ratio is *not* a universal threshold. A genuinely important KPI may be larger than body text; every KPI need not be enormous.
 - **Metric labels stay adjacent:** For a metric like “3.4 days” with “Issue close P50,” keep context readable and nearby; `n=198` is a real coverage limitation, not decorative fine print.
 - Do not make real chart coordinates, legends or tooltips illegible to save space. On smaller charts first reduce tick count, adjust layout, enable appropriate scrolling or wrapping—do not shrink type without limit.

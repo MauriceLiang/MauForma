@@ -93,6 +93,8 @@ Motion-consent-experience-gate.md is the upstream authority: the user may choose
 
 ## Source-parity restoration: suggested timing (design defaults, not official standards)
 
+Use the [Motion Governance timing guidance](motion-governance.md#suggested-durations--heuristics-not-official-animejs-constants) for recurring interaction contexts. These examples pair distance and timing as starting points. Check the actual content, travel distance and response under repeated input.
+
 | Effect | Reference duration | Magnitude | Suggested easing |
 | --- | --- | --- | --- |
 | Hover / Press | 100–180 ms | scale 0.98–1.00 / subtle color | ease-out |

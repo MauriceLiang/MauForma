@@ -72,7 +72,7 @@ Next recommendation:
 
 - Source-only inspection **cannot substantiate an actual visual score of 98**. Useful evidence includes component-showcase screenshots and at least one actual business-page screenshot.
 - Every deduction must point to a **specific Token, component or page** with a reproducible reason, not a vague adjective.
-- One good theme does not eliminate errors: review both themes, interactive states and real information density.
+- Review every supported theme, interactive states and real information density. If the product supports both light and dark, collect evidence in both.
 - For admin/tools, additionally use page-header-antipatterns.md to review titles, semantic repetition, action placement and first-screen content. Count those defects under hierarchy/whitespace and readability, rather than excusing them because other dimensions look good.
 
 ## v6.3 — Navigation and frequent-component review

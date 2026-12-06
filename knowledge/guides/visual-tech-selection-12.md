@@ -35,9 +35,9 @@ MauForma already covers GSAP, Anime.js, Three.js, Apache ECharts and basic CSS/S
 
 | Site / content | Baseline recommendation | Conditional enhancement | Do not |
 | --- | --- | --- | --- |
-| Ordinary enterprise site / SaaS | CSS + anime.js | GSAP | Let marketing effects consume backend work areas |
+| Ordinary enterprise site / SaaS | CSS, native transitions or the existing framework | An approved compatible timeline engine for a task that needs sequencing | Let marketing effects consume backend work areas |
 | Premium brand / scroll narratives | GSAP + corresponding GSAP/Anime.js SplitText | Curtains.js | Split each body paragraph or add WebGL automatically |
-| 3D product presentation | Three.js + GSAP | None | Fail without static imagery when the model is unavailable or the device is weak |
+| 3D product presentation | Existing 3D renderer and accessible static product imagery | A camera or timeline mechanism if the required motion exceeds the existing renderer's controls | Fail without static imagery when the model is unavailable or the device is weak |
 | Data wall / admin console | Apache ECharts + CSS | None | Re-create routine line charts in PixiJS |
 | Creative 2D poster / mini-game | PixiJS | Matter.js | Call Matter.js a rendering engine |
 | Hand-drawn education | Rough.js + SVG | GSAP | Repaint every high-precision enterprise control as a sketch |

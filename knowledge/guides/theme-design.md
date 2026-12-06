@@ -14,7 +14,7 @@
 
 1. Establish product type (admin, SSH tool, content product), emotional direction (calm/warm/playful/serious) and usage frequency (long daily sessions vs occasional showcase).
 2. Build a **low-saturation neutral base**. In light mode, page background, main surface and soft surface are nearby but distinguishable. Dark-mode values need their own deliberate selection—not a simple inversion of white.
-3. **Respect any user-selected primary color first.** If color remains undecided, present 2–3 coherent full-page palette candidates for choice rather than silently imposing dark blue or any default. Map the selected accent to meaningful UI roles. Neighboring/complementary colors may be proposed, **not** distributed as mandatory ornament. Success/warning/error are independent from brand accent.
+3. **Respect any user-selected primary color first.** Carry an approved inherited palette forward. With delegated color selection, record the rationale and proceed. If the choice remains with the user and is unresolved, present 2–3 coherent full-page palette candidates. [Palette Art Direction](palette-art-direction.md#exceptions-and-decision-provenance) defines these decision sources. Map the selected accent to meaningful UI roles. Neighboring/complementary colors may be proposed, **not** distributed as mandatory ornament. Success/warning/error are independent from brand accent.
 4. Define roles such as `accent`, `on-accent`, `focus`, `text`, `text-soft`, `text-muted`, `control-border`, `surface`, `surface-soft`, `page-bg`, `success/warning/danger`.
 5. Test readable text and meaningful control edges **on each real background**. Preview hover, pressed, focus, disabled and loading; adjust luminance/saturation as needed.
 6. Inspect dark mode separately. Accents often require adjusted luminance; shadows cannot be the only separator; light-theme white-on-accent assumptions may fail.
@@ -61,6 +61,10 @@ Standard: https://www.w3.org/TR/WCAG22/
 ```
 
 Switch theme via root `data-theme`; switch light/dark via `data-scheme`. Components use semantic references like `var(--spui-accent)`, **not** hard-coded “green theme” constants.
+
+Keep palette and scheme independent. Light and dark select their own background, surface, text and control tokens within the same approved palette. Match the root `color-scheme` to the effective scheme so native controls follow it. For a product that offers System, Light and Dark, apply the saved preference before first paint when the host allows it, and subscribe to system changes while System is selected. If storage is unavailable, keep the current selection usable for the session and use the product default on reload.
+
+Check first paint, refresh, a system change while in System mode, and a system change while an explicit choice is active. Keep focus, filters and selection intact when applying the theme. Use the [spatial continuity guide](spatial-motion-continuity.md#3-implementation-and-lifecycle) when a theme change includes motion.
 
 ## 7. Integrate with inherited theme architecture
 

@@ -9,7 +9,7 @@ its frame as it passes. the layered expedition example's mission log runs four s
 ## Markup
 
 ```html
-<section class="stage" id="log" style="height: 340svh" aria-labelledby="log-title">
+<section class="stage" id="log" style="--stage-travel: 340svh" aria-labelledby="log-title">
   <div class="stage__pin reel">
     <div class="reel__intro">
       <p class="eyebrow">Mission log</p>
@@ -30,21 +30,28 @@ its frame as it passes. the layered expedition example's mission log runs four s
 ```
 
 ```css
-.reel { display: flex; align-items: center; }
-.reel__intro { flex: none; width: 32vw; padding-left: 6vw; padding-right: 2.5rem; position: relative; z-index: 1; }
-.reel__track { display: flex; gap: 1.75rem; will-change: transform; list-style: none; margin: 0; padding: 0; }
-.reel__card { flex: none; width: clamp(16rem, 24vw, 23rem); transform-origin: bottom; }
+.reel__count { display: none; }
+.reel__track { margin: 0; }
+#log[data-scroll-active] .reel { display: flex; align-items: center; }
+#log[data-scroll-active] .reel__count { display: block; }
+#log[data-scroll-active] .reel__intro { flex: none; width: 32vw; padding: 0 2.5rem 0 6vw; position: relative; z-index: 1; }
+#log[data-scroll-active] .reel__track { display: flex; gap: 1.75rem; will-change: transform; list-style: none; padding: 0; }
+#log[data-scroll-active] .reel__card { flex: none; width: clamp(16rem, 24vw, 23rem); transform-origin: bottom; }
 .reel__frame { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 6px; }
-.reel__frame img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.reel__frame img { width: 100%; height: 100%; object-fit: cover; }
+#log[data-scroll-active] .reel__frame img { will-change: transform; }
 .bar { display: inline-block; position: relative; width: 8rem; height: 1px; background: rgb(255 255 255 / 0.15); vertical-align: middle; }
 .bar > span { position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(0); }
 @media (max-width: 767px) {
-  .reel { flex-direction: column; align-items: stretch; justify-content: center; }
-  .reel__intro { width: auto; padding: 0 1rem; }
-  .reel__track { margin-top: 2rem; padding-left: 1rem; gap: 1.25rem; }
-  .reel__card { width: 70vw; }
+  #log[data-scroll-active] .reel { flex-direction: column; align-items: stretch; justify-content: center; }
+  #log[data-scroll-active] .reel__intro { width: auto; padding: 0 1rem; }
+  #log[data-scroll-active] .reel__track { margin-top: 2rem; padding-left: 1rem; gap: 1.25rem; }
+  #log[data-scroll-active] .reel__card { width: 70vw; }
 }
 ```
+
+Use the [engine’s shared pin styles](engine.md#a-pinned-stage). Before enhancement and with
+reduced motion, the same figures form an ordinary ordered list.
 
 ## Drive it
 
@@ -60,7 +67,8 @@ const bar = stage.querySelector('.bar > span');
 const now = stage.querySelector('.now');
 const FOCUS = 0.62; // focus line, as a fraction of the viewport width (right of centre)
 
-drive(stage, (p) => {
+const staticCount = now.textContent;
+const stopReel = drive(stage, (p) => {
   const vw = innerWidth;
   const k = range(p, 0.04, 0.96);
   // offsetLeft is the untransformed layout position, so it stays stable while the track moves.
@@ -83,6 +91,10 @@ drive(stage, (p) => {
   });
   bar.style.transform = `scaleX(${k})`;
   now.textContent = String(nearest + 1).padStart(2, '0');
+}, () => {
+  for (const node of [track, bar, ...cards, ...imgs]) node.style.removeProperty('transform');
+  for (const card of cards) card.style.removeProperty('opacity');
+  now.textContent = staticCount;
 });
 ```
 
@@ -92,5 +104,5 @@ drive(stage, (p) => {
   340svh is the layered expedition example's pace.
 - The `scale(1.15)` on each picture gives it room to drift without showing an edge.
 - Real `alt` text on each still: these are content, not decoration.
-- Reduced motion: the slide stays (it's the scrollbar), the inner drift can go.
-- Keyboard and screen-reader users get a normal ordered list; nothing in the reel needs a pointer.
+- Call `stopReel` on teardown. Preference changes also remove pinning and drift and restore the ordered list.
+- If the reel contains links, ensure keyboard focus scrolls the active item fully into view. Use the ordinary list or a native scroll track when a transformed track would crop a focused target.
