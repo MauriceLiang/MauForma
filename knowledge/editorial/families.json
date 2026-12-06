@@ -652,7 +652,7 @@
         {
           "guide": "guide.scroll-patterns.film",
           "section": "s-6-start-with-an-accessible-poster",
-          "fingerprint": "02344a2134febc8eab732a2405b4389145761918837c91439bb5dcfd1634ed1b"
+          "fingerprint": "8db7be77c2e2893d20397880d8baa53abeb33174ca4eca20d42429acfe4288dd"
         },
         {
           "guide": "guide.scroll-patterns.reveals",
@@ -1658,55 +1658,55 @@
     {
       "guide": "guide.scroll-patterns.drawn",
       "scope": "Per-leg SVG paths, ordered progress, geometry lookup, live caption and itinerary semantics",
-      "findings": "Cached stable path lengths outside the per-frame painter and retained accessible static route content. Narrative counters stay scoped to the relevant leg, with controlled live announcement and real process/data context.",
+      "findings": "Cached stable path lengths outside the per-frame painter. Initial and restored layouts show the full path and total, with a readable itinerary alongside. Dynamic counters stay scoped to the relevant leg and live captions remain restrained.",
       "peers": [
         "guide.scroll-patterns.engine",
         "guide.scroll-scene-design",
         "guide.expressive-motion-vocabulary"
       ],
-      "fingerprint": "1daa5cfd612cf4885ed6e9df02528551fed53cd1c4b5ab670ada8a0d861f7c86"
+      "fingerprint": "bb0ae7ee1fd93f13bf79e92139f14bebc6a0e06c669475dfef7e1bc1a0ab49c9"
     },
     {
       "guide": "guide.scroll-patterns.engine",
       "scope": "Pinned progress, optional smoothing, frame subscriptions, windows, responsive and SSR caveats",
-      "findings": "Aligned the reduced-motion fallback with the scene owner. Keep native scrolling and content, disable strong spatial travel by default and clear active transforms when preferences change. Existing animation ownership remains authoritative.",
+      "findings": "Default to native scroll and inject already approved smoothing explicitly. Initial and runtime reduced motion keep static content in flow, cancel animation and restore scene-owned styles and text. Keep the existing driver and client lifecycle authoritative.",
       "peers": [
         "guide.scroll-scene-design",
         "guide.animation-integration-lifecycle"
       ],
-      "fingerprint": "1a2c45745f9f5d323be0a8552a7bff015b353d3f655858e71020da5214bf92be"
+      "fingerprint": "9e8aeb1e723993e20dfcc3deb999689acf516ce760924ea2297ce5e63eb05efe"
     },
     {
       "guide": "guide.scroll-patterns.film",
       "scope": "Frame preparation, decode order, cropping, monotone retime, resource budget, static fallback",
-      "findings": "Prevented a failed image decode from being treated as a usable frame and replaced a blocking preload with poster-first enhancement. Preserve normal controls and matched semantics on slow networks and no-canvas paths. The wiring mounts the pinned stage only after frames decode, leaves the poster and controls live during failure or reduction, and exposes teardown for route changes.",
+      "findings": "Prevented failed image decode from counting as ready and kept poster-first loading. The shared pin styles activate only with a ready frame driver. Initial or runtime reduced motion retains the poster and controls, and the film exposes teardown for route changes.",
       "peers": [
         "guide.scroll-scene-design",
         "guide.scroll-performance-evidence",
         "guide.scroll-patterns.engine"
       ],
-      "fingerprint": "feaaee5840677240047cf0cbb90e07e9e14294066c55fc01866e16ba0b0b7b9a"
+      "fingerprint": "cef405d163d80d6e63a93ae862bdff14d32eb9a954663c82d651bdfe94636cd8"
     },
     {
       "guide": "guide.scroll-patterns.layers",
       "scope": "Registered media layers, shared crop, near/far motion, text, static and accessibility handling",
-      "findings": "Use a static registered composition under reduced motion. Preserve consistent geometry across portrait/landscape and accessible content, with ornamental layers exempt from duplicate announcements only when truly decorative.",
+      "findings": "The ordinary flow has a registered still and readable title. Animated layers and inline updates are scoped to activation and restored on reduced motion or teardown. Preserve shared crop and omit duplicate announcements only for decorative layers.",
       "peers": [
         "guide.scroll-scene-design",
         "guide.scroll-patterns.film"
       ],
-      "fingerprint": "8bf2d5667c92e10a1dd42e138003b3308e10f1fa426b488cb0310c4448e15de2"
+      "fingerprint": "895c51f56c91fb6fcc79e9fd1ee0a7927e71648337e3ad5d3752f01a2458effb"
     },
     {
       "guide": "guide.scroll-patterns.reel",
       "scope": "Pinned ordered track, per-frame decoration, focus geometry, image and progress readability",
-      "findings": "Added ordinary ordered-list/gallery fallback for stronger movement and focus reliability. Preserve actual order and alternative text, and keep keyboard targets fully reachable rather than relying on transformed offscreen items.",
+      "findings": "The same ordered figures form a static list until the frame driver activates the reel. Preference changes and teardown clear transforms and the decorative counter. Preserve order, alternative text and reachable keyboard targets.",
       "peers": [
         "guide.scroll-patterns.engine",
         "guide.interaction-archetype-selection",
         "guide.scroll-scene-design"
       ],
-      "fingerprint": "aa194ebb833bb1f34e18de92ba295e4c71590eb857bed59b446783c362110c0d"
+      "fingerprint": "0ddc74f78a09483d738df6158131e51f335568588595fdb7cdcb26a3be32384a"
     },
     {
       "guide": "guide.scroll-patterns.reveals",
@@ -1721,13 +1721,13 @@
     {
       "guide": "guide.scroll-patterns.type",
       "scope": "Measured wordmark, controlled display animation, readout timing, contrast and editorial emphasis",
-      "findings": "Added the timer cleanup and distinguished decorative instrumentation from meaningful values. Keep wordmark sizing scoped, review contrast over real media and allow stable accessible data instead of per-frame announcements.",
+      "findings": "The scroll readout restores its baseline values and the independent clock timer has teardown. Keep wordmark sizing scoped, review contrast over real media and let stable accessible information carry meaningful values.",
       "peers": [
         "guide.typography-hierarchy",
         "guide.scroll-patterns.layers",
         "guide.contextual-visual-language"
       ],
-      "fingerprint": "af34790fbf0d201c14074dc1cd62a2d2bb29c3d1349d2e0ff4dfddfc0addd5e2"
+      "fingerprint": "30e877d1e19000debe62df994b50a0b3b3a3001139cd3495ced8e494ca5bf391"
     },
     {
       "guide": "guide.scroll-patterns.video-hero",

@@ -188,7 +188,7 @@ visitor scrolls from 0.25 to 0.39. That's where a product card or a line of copy
 ```css
 .stage--film { background: var(--ground, #171719) url('/media/film-poster.webp') center / cover no-repeat; }
 .stage--film:not(.has-film) .stage__pin { position: relative; height: auto; }
-.stage--film.has-film { height: 600svh; }
+.stage--film { --stage-travel: 600svh; }
 .film { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 [hidden].film { display: none; }
 ```
@@ -263,7 +263,7 @@ export function mountFilm(stage) {
 
 ## 6. Start with an accessible poster
 
-Keep a static poster, readable content and real controls available while frames decode. Use a dedicated poster independent of the frame requests in production. Mount once when the route is ready and call the returned stop function on unmount. When a useful spread of frames has arrived and the scroll position still permits the enhancement, enable the pinned scene. If the frame budget times out, call stop to retain the poster and normal document flow. Keep only the frames needed by the current scroll neighborhood on constrained devices.
+Use the [engine’s shared pin styles](engine.md#a-pinned-stage). Keep a static poster, readable content and real controls available while frames decode. Use a dedicated poster independent of the frame requests in production. Mount once when the route is ready and call the returned stop function on unmount. When a useful spread of frames has arrived and the scroll position still permits the enhancement, enable the pinned scene. If the frame budget times out, call stop to retain the poster and normal document flow. This example also retains the poster for the rest of the mount when reduced motion cancels loading or playback. Keep only the frames needed by the current scroll neighborhood on constrained devices.
 
 ## Keep the subject in view
 

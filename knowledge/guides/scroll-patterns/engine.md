@@ -2,10 +2,9 @@
 
 # The scroll engine
 
-Every other pattern in this folder sits on this one. It is how the layered expedition example and the product-film example run: **one
-`requestAnimationFrame` loop for the whole page**. Lenis advances first, then each scroll-driven
-section reads its own position and writes styles straight onto its elements. Nothing goes through
-framework state while scrolling, so the page never re-renders mid-scroll.
+Use one `requestAnimationFrame` loop to coordinate the approved scroll scenes. Document scrolling
+and links work natively by default. A scene reads its scroll position and writes continuous values
+to its elements without a framework render on each frame.
 
 ## Helpers
 
@@ -33,95 +32,152 @@ export function pinProgress(el) {
 
 ```js
 // scroll-engine.js
-import Lenis from 'lenis'; // npm i lenis
 import { pinProgress } from './scroll-math.js';
 
 const subscribers = new Set();
-let lenis = null;
+let smoother;
+let stopScroll;
 
-/** Start once, at app start. Returns a stop function. */
-export function startScroll() {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Smoothing is the only change to how the page scrolls, and reduced motion turns it off.
-  if (!reduced) lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9 });
+/** Start once after client mount. Supply a smoother only for an approved enhancement. */
+export function startScroll({ createSmoother } = {}) {
+  if (stopScroll) return stopScroll;
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf;
+  let running = false;
 
-  let raf = 0;
   const loop = (time) => {
-    lenis?.raf(time);
-    subscribers.forEach((fn) => fn(time));
     raf = requestAnimationFrame(loop);
+    smoother?.raf(time);
+    subscribers.forEach((subscription) => {
+      if (running) subscription.frame(time);
+    });
   };
-  raf = requestAnimationFrame(loop);
-  return () => {
+  const pause = () => {
+    if (!running) return;
+    running = false;
     cancelAnimationFrame(raf);
-    lenis?.destroy();
-    lenis = null;
+    smoother?.destroy();
+    smoother = undefined;
+    subscribers.forEach((subscription) => subscription.reset());
+  };
+  const syncPreference = () => {
+    if (preference.matches) {
+      pause();
+    } else if (!running) {
+      smoother = createSmoother?.();
+      running = true;
+      raf = requestAnimationFrame(loop);
+    }
+  };
+
+  const stop = () => {
+    if (stopScroll !== stop) return;
+    preference.removeEventListener('change', syncPreference);
+    pause();
+    stopScroll = undefined;
+  };
+  stopScroll = stop;
+  preference.addEventListener('change', syncPreference);
+  syncPreference();
+  return stop;
+}
+
+export function onFrame(render, restore = () => {}) {
+  let rendered = false;
+  const subscription = {
+    frame(time) {
+      rendered = true;
+      render(time);
+    },
+    reset() {
+      if (!rendered) return;
+      rendered = false;
+      restore();
+    },
+  };
+  subscribers.add(subscription);
+  return () => {
+    subscribers.delete(subscription);
+    subscription.reset();
   };
 }
 
-export function onFrame(fn) {
-  subscribers.add(fn);
-  return () => subscribers.delete(fn);
-}
-
-/**
- * Run render(p) for one pinned section, only while it's on screen and only when its
- * progress actually moved. This guard is what keeps a long page cheap.
- */
-export function drive(section, render) {
-  let last = -1;
+/** Render progress only near the viewport and restore the static view on pause or teardown. */
+export function drive(section, render, restore = () => {}) {
+  let enhanced = false;
+  let last;
   return onFrame(() => {
+    if (!enhanced) {
+      enhanced = true;
+      section.setAttribute('data-scroll-active', '');
+    }
     const { p, rect, vh } = pinProgress(section);
-    if (rect.bottom < 0 || rect.top > vh) return;
-    if (Math.abs(p - last) < 0.00005) return;
+    if (last === undefined && (rect.bottom < 0 || rect.top > vh)) return;
+    if (last !== undefined && Math.abs(p - last) < 0.00005) return;
     last = p;
     render(p, rect, vh);
+  }, () => {
+    enhanced = false;
+    last = undefined;
+    section.removeAttribute('data-scroll-active');
+    restore();
   });
 }
 
-/** In-page links go through Lenis so they glide instead of jumping. */
+/** Leave ordinary anchors native. Use this helper for programmatic scrolling when needed. */
 export function scrollToTarget(hashOrY) {
   const target = typeof hashOrY === 'number' ? hashOrY : document.querySelector(hashOrY);
   if (target == null) return;
-  if (lenis) lenis.scrollTo(target, { duration: 1.6 });
+  if (smoother) smoother.scrollTo(target, { duration: 1.6 });
   else if (typeof target === 'number') window.scrollTo({ top: target });
   else target.scrollIntoView();
 }
 ```
 
-No build step? Load Lenis from a pinned CDN build and use `window.Lenis`:
-`<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>`, plus its stylesheet
-`https://unpkg.com/lenis@1.3.11/dist/lenis.css`.
+With an approved, already integrated smoother, pass `startScroll({ createSmoother })`. The
+factory must return an adapter with `raf`, `destroy` and `scrollTo`. Configure that adapter to use
+this loop. The ordinary `startScroll()` entry point uses the platform scroll behavior.
 
 ## A pinned stage
 
 ```html
-<section class="stage" id="earthrise" style="height: 440svh">
+<section class="stage" id="earthrise" style="--stage-travel: 440svh">
   <div class="stage__pin">
-    <!-- layers, canvas, copy: everything the scroll moves -->
+    <h2 class="title">Earthrise</h2>
+    <p>See the Earth appear over the lunar horizon.</p>
   </div>
 </section>
 ```
 
 ```css
 .stage { position: relative; }
-.stage__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.stage[data-scroll-active] { height: var(--stage-travel, auto); }
+.stage[data-scroll-active] > .stage__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 ```
 
 ```js
 import { drive } from './scroll-engine.js';
-import { easeOutCubic, lerp, range } from './scroll-math.js';
+import { easeOutCubic, range } from './scroll-math.js';
 
 const stage = document.querySelector('#earthrise');
 const title = stage.querySelector('.title');
 
-drive(stage, (p) => {
+const stopScene = drive(stage, (p) => {
   const tIn = easeOutCubic(range(p, 0.08, 0.24));
   const tOut = range(p, 0.42, 0.52);
   title.style.opacity = String(tIn * (1 - tOut));
   title.style.transform = `translate3d(0, ${-p * 6}vh, 0)`;
+}, () => {
+  title.style.removeProperty('opacity');
+  title.style.removeProperty('transform');
 });
 ```
+
+The stage is in document flow with readable content before mount and with reduced motion. Add
+effect-only styles under `[data-scroll-active]`. The third argument to `drive` restores any inline
+styles or text changed by the scene. Preserve previous values where the scene edits existing
+inline styles. Combine coordinated tracks for a pinned section in one `drive` callback. Use the
+returned `stopScene` in the section's teardown.
 
 ## Write beats as windows
 
@@ -145,21 +201,25 @@ When scroll crosses into a new step (a new leg, a new chapter label), update the
 index changes**, not every frame:
 
 ```js
+const staticLabel = label.textContent;
 let current = -1;
-drive(section, (p) => {
+const stopSteps = drive(section, (p) => {
   const step = Math.min(STEPS.length - 1, Math.floor(range(p, 0.06, 0.92) * STEPS.length));
   if (step !== current) {
     current = step;
     label.textContent = STEPS[step].title;
   }
+}, () => {
+  current = -1;
+  label.textContent = staticLabel;
 });
 ```
 
 ## In React and Next.js
 
 - Call `startScroll()` once in a top-level `useEffect` and return its stop function.
-- Each section subscribes in its own `useEffect` with `drive(ref.current, …)` and returns the
-  unsubscribe. Elements are reached through refs; styles are written to `ref.current.style`.
+- Each section subscribes in its own `useEffect` with `drive(ref.current, render, restore)` and
+  returns its cleanup function. Use scoped refs for the stage and its animated elements.
 - `useState` only for discrete steps, set only when the index changes (as above).
 - Next.js App Router: the engine and every scroll section are client components (`'use client'`).
   Start the loop in a client component mounted once in the root layout.
@@ -173,4 +233,8 @@ drive(section, (p) => {
 - **Use `svh` for stage heights** (`440svh`), not `vh`, so mobile browser bars don't change the
   stage length mid-scroll. The pinned child uses `100svh`.
 - **Don't read layout inside a write.** Read every rect first, then write every style, within a frame.
-- **Reduced motion keeps native scrolling and all content.** Use static layouts for large pinned travel and scrubbed scenes by default. The sample reads the preference at initialization. In a live app, handle media-query changes by stopping the driver, clearing effect transforms and activating the matching static layout. Resume an authorized enhancement only when the preference allows it.
+- **Reduced motion keeps native scrolling and all content.** The sample pauses its frame loop,
+  destroys optional smoothing and restores active scenes when the preference changes. Scene
+  registrations remain available to resume the approved enhancement when motion is allowed.
+  Check the initial preference, runtime changes, unmount and native link/keyboard behavior on
+  the actual scroll container.

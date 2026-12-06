@@ -162,6 +162,7 @@ jobs:
           node --check verification/tools/browser_qa.mjs || failed=1
           node --check verification/tools/generate_creative_media.mjs || failed=1
           node --check verification/tools/audit_scroll_performance.mjs || failed=1
+          node --test tests/scroll_engine_contract.mjs || failed=1
           node --check tests/creative_scene_browser_smoke.mjs || failed=1
           node --check laboratory/examples/creative-scenes/shared/scene.js || failed=1
           exit "$failed"
