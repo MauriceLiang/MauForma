@@ -915,7 +915,7 @@
         "guide.motion-governance",
         "guide.design-discovery-interview"
       ],
-      "fingerprint": "4a303a9bcb6724d08923799d0840e616f78b3a4edc43202f652cd3ad5ded3198"
+      "fingerprint": "65475926d73ac26297f0312968a46ff967691ddce95da22149ef71b8c1895e4d"
     },
     {
       "guide": "guide.glisse-component-reference",
@@ -1620,7 +1620,7 @@
         "guide.motion-craft-and-continuity",
         "guide.component-craft-gate"
       ],
-      "fingerprint": "b4d70ec954d7a22d263a6f543f3f6be9380cc4abd1eb8810ae7e9c08b8204bff"
+      "fingerprint": "16f89a14642582ee0f1e3462cb2c2ed64a92bbe6601f56d92bc2bc616505888f"
     },
     {
       "guide": "guide.creative-component-libraries",
@@ -1828,7 +1828,7 @@
         "guide.interaction-archetype-selection",
         "guide.liquid-glass-optics"
       ],
-      "fingerprint": "d617e776e28606fcb5640011bc508e5c72f6077fd46db8245cba1d58edf6827c"
+      "fingerprint": "0bca92b73bb27fef0eca8513ecdd84f73bc56686931b5474284834e2345cf823"
     }
   ]
 }

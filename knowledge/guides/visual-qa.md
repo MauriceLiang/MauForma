@@ -194,7 +194,7 @@ See knowledge/guides/component-consistency-and-selection-gate.md; verification/t
 
 ## Operational page headings / AI template patterns
 
-- [ ] When an operational management, workbench, settings, data, list or edit page benefits from a visible H1, omit explanatory pretitles, fake categories, ornamental numbers and overlines. Apply the [visible title necessity test](semantic-copy-hygiene.md#information-necessity-before-composition--page-identity-is-not-a-mandatory-visual-header).
+- [ ] **Hard first-delivery gate:** When an operational management, workbench, settings, data, list or edit page benefits from a visible H1, omit explanatory pretitles, fake categories, ornamental numbers and overlines. Apply the [visible title necessity test](semantic-copy-hygiene.md#information-necessity-before-composition--page-identity-is-not-a-mandatory-visual-header).
 - [ ] Real breadcrumbs remain navigation. Put status, version, data range and explanatory help by the relevant task or control.
 - [ ] Small labels, English headings and subtitles provide distinct real information; unjustified ornament was removed.
 - [ ] Place the primary action where users start its task. Check that the actual list or form appears early in a supported viewport.
