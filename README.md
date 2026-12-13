@@ -4,8 +4,8 @@
 
 **Design with intent. Build with precision.**
 
-A design and frontend engineering skill for coding agents.<br>
-Distinctive interfaces, coherent interactions, purposeful motion.
+A knowledge-driven design engineering Skill for coding agents.<br>
+Distinctive interfaces. Coherent interactions. Purposeful motion.
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
@@ -15,9 +15,9 @@ Distinctive interfaces, coherent interactions, purposeful motion.
 
 ## Overview
 
-MauForma helps agents turn real product requirements into thoughtfully designed Web experiences. It brings together design judgment, frontend implementation and visual review in a single skill.
+MauForma connects product understanding, design judgment, knowledge retrieval, frontend implementation and rendered review in one Skill. It helps the coding agent turn actual requirements into distinctive Web experiences rather than reproduce a predetermined aesthetic.
 
-Content determines composition. Interaction determines motion. The product determines its own visual language. MauForma is neither a fixed aesthetic nor a component library: it adapts to the task, the existing system and the user's direction.
+Content determines composition. Interaction determines motion. The product determines its own visual language. The existing system and user direction define the boundaries.
 
 ## Capabilities
 
@@ -30,7 +30,23 @@ Content determines composition. Interaction determines motion. The product deter
 | **Frontend engineering** | Framework-aware implementation, component selection and authorized design fidelity. |
 | **Design verification** | Real-page critique, browser evidence, interaction regression and iterative refinement. |
 
-From focused workspaces and data applications to editorial experiences, brand websites and immersive storytelling. Supports React, Vue, Svelte, Angular, Solid, Astro and standard Web technologies, including Web interfaces in Electron and Tauri. Native UI frameworks are outside its direct implementation scope.
+For workspaces, data applications, editorial experiences, brand sites and immersive storytelling. Supports React, Vue, Svelte, Angular, Solid, Astro and standard Web technologies, including Web interfaces in Electron and Tauri. Native UI is outside its direct implementation scope.
+
+## How it works
+
+![MauForma architecture](docs/assets/architecture.svg)
+
+The single [Agent entrypoint](SKILL.md) identifies the task and its authority. Bilingual, multi-intent section retrieval connects the request to relevant knowledge and compatible resources. Focus suggests up to three guides, surfaces uncovered intentions and supports progressive reading. The optional work engine composes steps, preserves decisions and supports resumable delivery.
+
+| Path | When to use |
+| :--- | :--- |
+| Direct | Repair a bounded defect at its source. |
+| Focused | Resolve a component or feature decision. |
+| Design | Shape a new or substantially changed product surface. |
+| Review | Inspect and report; edits require authorization. |
+| Research | Run explicitly requested comparative studies separately. |
+
+Small tasks need no planning files. Longer tasks can use checkpoints and reading budgets. The host agent retains its own model, tools and workspace. See [architecture](docs/ARCHITECTURE.md) and [knowledge system](docs/KNOWLEDGE-SYSTEM.md).
 
 ## Quick start
 
@@ -40,42 +56,40 @@ Clone or copy MauForma into a subdirectory of your coding agent's configured Ski
 git clone https://github.com/MauriceLiang/MauForma.git mauforma
 ```
 
-Invoke `mauforma` using your agent's Skill mechanism. If it discovers no Skills, give the agent the actual path to [SKILL.md](SKILL.md) and ask it to read the relevant linked files. Both routes use the same entrypoint, the current workspace and its granted permissions. MauForma needs no separate account, API key, model, plugin or agent session. Your agent uses its own normal setup.
-
-For example:
+Invoke `mauforma` through the host's Skill mechanism. If discovery is unavailable, give the agent the actual path to [SKILL.md](SKILL.md). No extra account, API key, model, plugin or agent session is required. Python is optional for the local CLI; the guides remain usable without it.
 
 > Use mauforma to refine this interface. Preserve its functionality and visual identity, improve the composition, and verify the actual interactions.
 
-[SKILL.md](SKILL.md) is the single agent entrypoint. It selects relevant guidance and tools from the local library, without requiring a particular UI or animation library.
-
-## How it works
-
-**Match the work to its scope**
-
-Fix a bounded issue at its source or look up a specific chapter for a feature. For a new screen, make [product decisions](core/DESIGN.md), build one complete path and [critique the rendered result](core/REVIEW.md). Reviews preserve the original code. Comparative studies run separately.
-
-For longer tasks, the [optional workflow](core/WORKFLOW.md) supports `start` to open or resume a task, `progress` to record unfinished work and `--checkpoint` to save an update and see the next step.
+[Installation and task examples](docs/GETTING-STARTED.md) · [Workflow reference](core/WORKFLOW.md)
 
 ## Explore
 
-| Resource | |
+| Resource | What to explore |
 | :--- | :--- |
-| [Design craft](knowledge/guides/design-craft-loop.md) · [Advanced design](knowledge/guides/advanced-design-craft.md) | Design direction and composition |
-| [Component systems](knowledge/guides/component-library-first-gate.md) · [Figma fidelity](knowledge/guides/figma-fidelity-workflow.md) | Implementation guidance |
-| [Motion craft](knowledge/guides/motion-craft-and-continuity.md) · [Spatial continuity](knowledge/guides/spatial-motion-continuity.md) · [Motion vocabulary](knowledge/guides/expressive-motion-vocabulary.md) | Interaction and choreography |
-| [Design studies](laboratory/examples/design-studies/README.md) · [Creative scenes](laboratory/examples/creative-scenes/README.md) | Original runnable references |
-| [Motion Continuity Lab](laboratory/diagnostics/motion-continuity-lab.html) · [Liquid Glass](knowledge/guides/liquid-glass-optics.md) | Optional specialist exploration |
-| [Knowledge maps](maps/README.md) · [Workflow](core/WORKFLOW.md) · [Laboratory](laboratory/README.md) | Knowledge, task planning and runnable experiments |
-| [Reference routing](knowledge/guides/reference-routing.md) · [Execution handbook](knowledge/guides/execution-handbook.en.md) · [Tools](knowledge/guides/skill-gap-workflows.md) | Task-specific resources |
+| [Design craft](knowledge/guides/design-craft-loop.md) · [Figma fidelity](knowledge/guides/figma-fidelity-workflow.md) | Design decisions and authorized implementation |
+| [Original design studies](laboratory/examples/design-studies/README.md) | Product compositions and complete interactions |
+| [Spatial continuity](laboratory/examples/design-studies/continuity/index.html) · [Cross-document study](laboratory/examples/design-studies/continuity/documents/index.html) | Shared identity and transitions |
+| [Creative scenes](laboratory/examples/creative-scenes/README.md) | Scroll choreography, media and rendering |
+| [Glisse showcase](laboratory/examples/glisse-showcase/README.md) · [Motion Continuity Lab](laboratory/diagnostics/motion-continuity-lab.html) | Optical materials and motion diagnostics |
+| [Component systems](knowledge/guides/component-library-first-gate.md) · [Advanced design](knowledge/guides/advanced-design-craft.md) | Component selection and art direction |
+| [Motion craft](knowledge/guides/motion-craft-and-continuity.md) · [Spatial continuity guide](knowledge/guides/spatial-motion-continuity.md) · [Motion vocabulary](knowledge/guides/expressive-motion-vocabulary.md) | Interaction and choreography |
+| [Optical liquid glass](knowledge/guides/liquid-glass-optics.md) · [Motion rehearsal](knowledge/guides/motion-rehearsal-and-evidence.md) | Optional optics and motion evidence |
+| [Reference routing](knowledge/guides/reference-routing.md) · [Execution handbook](knowledge/guides/execution-handbook.en.md) · [Tools](knowledge/guides/skill-gap-workflows.md) | Task-specific guidance |
+
+[Launch the laboratory](laboratory/README.md) · [Full capability guide](docs/CAPABILITIES.md) · [Knowledge maps](maps/README.md)
 
 ## Quality assurance
 
-[Browser QA](knowledge/guides/browser-qa-protocol.md) and [motion rehearsal](knowledge/guides/motion-rehearsal-and-evidence.md) support evidence-based refinement. [Repository checks](.github/workflows/skill-quality.yml) verify the Skill's contracts and example behavior; actual product quality still requires real product review.
+[Repository CI](.github/workflows/skill-quality.yml) checks knowledge ownership, retrieval, workflow contracts and runnable examples. [Product review](core/REVIEW.md) requires evidence from the actual target. Independent visual review and controlled Agent comparisons are distinct from repository checks; see the [evaluation protocol](verification/evaluation/README.md). [Browser QA](knowledge/guides/browser-qa-protocol.md) supports evidence-based refinement. No unmeasured efficacy or token savings are claimed.
+
+## Documentation
+
+[Architecture](docs/ARCHITECTURE.md) · [Getting started](docs/GETTING-STARTED.md) · [Knowledge system](docs/KNOWLEDGE-SYSTEM.md) · [Capabilities](docs/CAPABILITIES.md) · [Contributing](docs/CONTRIBUTING.md)
 
 [Execution boundaries](knowledge/guides/semantic-boundaries.en.md) · [中文规范](knowledge/guides/semantic-boundaries.zh-CN.md) · [Structured contract](resources/data/semantic-boundary-contract.json)
 
 ## Acknowledgments
 
-Inspired by the work of Stageshow, Scrolltide, the broader design community and open Web standards. Full [credits and third-party notices](ACKNOWLEDGMENTS.md).
+Inspired by Stageshow, Scrolltide, the broader design community and open Web standards. Full [credits and third-party notices](ACKNOWLEDGMENTS.md).
 
 [GitHub Releases](https://github.com/MauriceLiang/MauForma/releases)
