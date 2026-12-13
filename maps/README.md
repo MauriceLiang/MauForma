@@ -16,3 +16,5 @@ This is a human navigation entrypoint; the Agent uses the generated graph and ta
 | [Quality](quality.md) | [nodes](../knowledge/quality/nodes.json) | [Visual QA](../knowledge/guides/visual-qa.md) |
 
 Generate a linked domain map from the canonical nodes with `python3 engine/mauforma.py map motion`. The checked-in maps are generated views and CI checks them against the graph; the map uses relative links from maps/. Generate all indexes using `python3 engine/mauforma.py build-index /path/to/output`. Reverse relations and exact resources are available through `node ID`; all graph data through `index`. Do not edit generated indexes as knowledge sources.
+
+For the human-facing overview, see [knowledge system](../docs/KNOWLEDGE-SYSTEM.md) and [architecture](../docs/ARCHITECTURE.md). For multi-intent retrieval use the section-search and Focus commands documented in [WORKFLOW.md](../core/WORKFLOW.md); the maps remain generated navigation views rather than a second rule source.
