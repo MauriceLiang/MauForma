@@ -56,7 +56,7 @@ MauForma 将产品理解、设计决策、知识检索、前端实现与实际�
 git clone https://github.com/MauriceLiang/MauForma.git mauforma
 ```
 
-通过宿主的 Skill 机制调用 `mauforma`。若宿主不能自动发现 Skill，提供 [SKILL.md](SKILL.md) 的实际路径即可。无需额外账户、API Key、模型、插件或 Agent 会话。Python 用于可选的本地 CLI，不具备该环境时仍可阅读指南执行。
+通过宿主的 Skill 机制调用 `mauforma`。若宿主不能自动发现 Skill，提供 [SKILL.md](SKILL.md) 的实际路径即可。无需额外账户、API Key、模型、插件或 Agent 会话。Python 用于可选的本地 CLI，不具备该环境时仍可阅读指南执行。中文 README 用于项目介绍，不是另一份执行指令。
 
 > 使用 mauforma 优化当前界面，在保留功能和视觉身份的基础上改善构图、交互和转场，并验证真实操作效果。
 
@@ -71,12 +71,16 @@ git clone https://github.com/MauriceLiang/MauForma.git mauforma
 | [空间连续性](laboratory/examples/design-studies/continuity/index.html) · [跨文档研究](laboratory/examples/design-studies/continuity/documents/index.html) | 共享身份与空间转场 |
 | [创意场景](laboratory/examples/creative-scenes/README.md) | 滚动编排、媒体与渲染 |
 | [Glisse 展示](laboratory/examples/glisse-showcase/README.md) · [动效实验室](laboratory/diagnostics/motion-continuity-lab.html) | 光学材质与动效诊断 |
+| [组件系统](knowledge/guides/component-library-first-gate.md) · [高级设计创作](knowledge/guides/advanced-design-craft.md) | 组件选型与艺术指导 |
+| [动效工艺](knowledge/guides/motion-craft-and-continuity.md) · [空间连续性指南](knowledge/guides/spatial-motion-continuity.md) · [动效词汇](knowledge/guides/expressive-motion-vocabulary.md) | 交互与转场编排 |
+| [光学液态玻璃](knowledge/guides/liquid-glass-optics.md) · [动效逐帧检查](knowledge/guides/motion-rehearsal-and-evidence.md) | 可选光学效果与动效证据 |
+| [参考索引](knowledge/guides/reference-routing.md) · [执行手册](knowledge/guides/execution-handbook.en.md) · [工具](knowledge/guides/skill-gap-workflows.md) | 专项指导与资源 |
 
 [启动统一实验室](laboratory/README.md) · [完整能力说明](docs/CAPABILITIES.md) · [知识地图](maps/README.md)
 
 ## 质量保障
 
-[仓库 CI](.github/workflows/skill-quality.yml) 检查知识归属、检索、工作流契约与可运行示例。[产品验收](core/REVIEW.md) 需要真实目标产品的证据。独立视觉评审与 Agent 对照实验不同于仓库测试，参见[评估协议](verification/evaluation/README.md)。不宣称未经测量的效果提升或 Token 节省。
+[仓库 CI](.github/workflows/skill-quality.yml) 检查知识归属、检索、工作流契约与可运行示例。[产品验收](core/REVIEW.md) 需要真实目标产品的证据。独立视觉评审与 Agent 对照实验不同于仓库测试，参见[评估协议](verification/evaluation/README.md)。[浏览器验收](knowledge/guides/browser-qa-protocol.md)支持基于证据的精修。不宣称未经测量的效果提升或 Token 节省。
 
 ## 文档导航
 
