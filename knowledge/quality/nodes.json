@@ -11,7 +11,14 @@
       "aliases": [],
       "relations": {},
       "role": "specialist-guide",
-      "authority": "read-in-linked-context"
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-required-acceptance-matrix-only-within-the-product-s-actual-scope": [
+          "focus-visible",
+          "keyboard accessibility",
+          "键盘可访问性"
+        ]
+      }
     },
     {
       "id": "guide.good-vs-bad",

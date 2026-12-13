@@ -123,7 +123,13 @@ def order_specialists(seq,links):
 
 def validate_catalogs(graph,root=ROOT):
     templates,steps,modules=catalogs(root)
+    modes = set(read(root / "core/architecture.json")["modes"])
     for key,s in steps.items():
+        if "mode_actions" in s:
+            actions = s["mode_actions"]
+            if (not isinstance(actions, dict) or set(actions) != modes
+                    or any(not isinstance(line, str) or not line.strip() for line in actions.values())):
+                raise ValueError("Invalid product mode guidance: " + key)
         if not s.get("actions") or not s.get("completion"):raise ValueError("Step must explain execution and completion: "+key)
         if not s["produces"] or len(set(s["produces"]))!=len(s["produces"]):raise ValueError("Missing/duplicate outputs: "+key)
         if any("topic."+t not in graph["nodes"] for t in s["topics"]):raise ValueError("Unknown step topic: "+key)
@@ -204,6 +210,10 @@ def make_plan(raw,graph,root=ROOT):
         if key=="investigate":ids=["policy.authority","policy.evidence"]
         elif step["kind"]=="verification":ids=retrieval["active_rules"]+retrieval["verification"]
         elif key=="report":ids=["policy.evidence"]
+        elif key=="locate" and task["template"]=="localized-fix":
+            # Diagnose with confirmed topics. Implementation still requires every
+            # active rule, even when there is no separate resource-selection step.
+            ids=["policy.authority","policy.evidence",*retrieval["topics"]]
         elif key in {"locate","design","resources","implement","reference"}:ids=retrieval["active_rules"]+retrieval["topics"]
         else:ids=[k for k in retrieval["topics"] if k[6:] in step["topics"]]
         # Default topics are step-specific; no implicit permission expansion.
@@ -236,8 +246,12 @@ def make_plan(raw,graph,root=ROOT):
             while j>=0 and seq[j] in specialist_steps:j-=1
             deps=seq[j+1:i]
         deps=list(dict.fromkeys(deps+[e["before"] for e in task["work_links"] if e["after"]==key]))
+        actions = list(step["actions"])
+        mode_action = step.get("mode_actions", {}).get(task["mode"])
+        if mode_action:
+            actions.append(mode_action)
         plan.append({"id":key,"title":step["title"],"depends_on":deps,"produces":step["produces"],
-                     "actions":step["actions"],"completion":step["completion"],"kind":step["kind"],"knowledge":list(dict.fromkeys(ids)),
+                     "actions":actions,"completion":step["completion"],"kind":step["kind"],"knowledge":list(dict.fromkeys(ids)),
                      "obligations":retrieval["verification"] if step["kind"]=="verification" else []})
         sections = step.get("reading_sections")
         if key in {"design", "implement", "resources"} and task["broad"]:
@@ -362,8 +376,19 @@ def validate_state(plan,state,graph=None):
     if not isinstance(complete,dict):raise ValueError("Invalid completed state")
     steps={s["id"]:s for s in plan["steps"]}
     if set(complete)-steps.keys():raise ValueError("Unknown completed step")
+    notes = state.get("in_progress", {})
+    if not isinstance(notes, dict):
+        raise ValueError("Invalid work notes")
+    for key, note in notes.items():
+        if key not in steps or key in complete or set(steps[key]["depends_on"]) - complete.keys():
+            raise ValueError("Work note requires a ready step: " + key)
+        if (not isinstance(note, dict) or set(note) != {"saved", "next"}
+                or any(not isinstance(value, str) or not value.strip() or len(value) > 600 for value in note.values())):
+            raise ValueError("Work notes need saved and next descriptions of 1 to 600 characters")
     if not isinstance(state.get("loaded"),list) or not all(isinstance(k,str) for k in state["loaded"]):raise ValueError("Invalid loaded state")
     if len(set(state["loaded"]))!=len(state["loaded"]):raise ValueError("Duplicate read records")
+    if "reading_target" in state and (type(state["reading_target"]) is not int or state["reading_target"] < 4):
+        raise ValueError("Invalid saved reading target")
     log = state.get("reading_log", [])
     if (not isinstance(log, list) or any(
             not isinstance(event, dict) or event.get("basis") not in ("host-declared", "page-coverage")
@@ -493,7 +518,11 @@ def next_step(plan,state,graph,step_id=None):
         if records and "required_sections" not in item:
             reviewed = [section for section in graph["sections"][item["id"]] if section["id"] in records]
             item["reviewed_sections"] = [{k: section[k] for k in ("id", "start", "end")} for section in reviewed]
-    return {"status":"ready","step":step,"ready_steps":[s["id"] for s in ready],"active_rules":plan["retrieval"]["rule_details"],"inputs":{k:complete[k]["outputs"] for k in step["depends_on"]},"resources":resources,"delivery_status":delivery,"automatic_verification":False}
+    if step["id"] in state.get("in_progress", {}):
+        progress = {"work_note": state["in_progress"][step["id"]]}
+    else:
+        progress = {}
+    return {**progress,"status":"ready","step":step,"ready_steps":[s["id"] for s in ready],"active_rules":plan["retrieval"]["rule_details"],"inputs":{k:complete[k]["outputs"] for k in step["depends_on"]},"resources":resources,"delivery_status":delivery,"automatic_verification":False}
 
 
 def remaining_reading(plan, state, graph, guide, step_id=None, root=ROOT, *, section=None):
@@ -515,7 +544,7 @@ def receipt_context(plan, step, guide, section=None):
             "step": step, "guide": guide, "section": section}
 
 
-def budget_reading(resources, text_budget, root=ROOT):
+def budget_reading(resources, text_budget, root=ROOT, *, split_chapters=False):
     """Narrow the offered batch in order, keeping an oversized first item reachable."""
     if text_budget < 4:
         raise ValueError("Use a reading budget of at least four UTF-8 bytes")
@@ -526,7 +555,17 @@ def budget_reading(resources, text_budget, root=ROOT):
         path = root / row["path"]
         if sections := row.get("required_sections"):
             lines = path.read_text(encoding="utf-8").splitlines()
-            cost = sum(len(section_text(lines, section).encode("utf-8")) for section in sections)
+            cost = 0
+            for index, section in enumerate(sections):
+                size = len(section_text(lines, section).encode("utf-8"))
+                # Keep a guide with required source files together. Splitting it
+                # would ask for (and charge for) the same accompanying files twice.
+                if (split_chapters and index and not batch and not row["source_files"]
+                        and cost + size > text_budget):
+                    row = {**row, "required_sections": sections[:index],
+                           "pending_sections": len(sections) - index}
+                    break
+                cost += size
         elif reviewed := row.get("reviewed_sections"):
             cost = len(unread_text(path.read_text(encoding="utf-8"), reviewed).encode("utf-8"))
         else:
@@ -537,7 +576,7 @@ def budget_reading(resources, text_budget, root=ROOT):
         batch.append({**row, "text_bytes": cost, "source_bytes": source_cost})
         total += cost
         source_total += source_cost
-        if total + source_total >= text_budget:
+        if total + source_total >= text_budget or row.get("pending_sections"):
             break
     return {**resources, "read_now": batch,
             "pending": resources["read_now"][len(batch):] + resources["pending"],
@@ -558,7 +597,7 @@ def reading_totals(state, *, target=None):
             "model_tokens": "UNAVAILABLE"}
 
 
-def apply_reading_limits(result, state, *, batch_limit=None, target=None):
+def apply_reading_limits(result, state, *, batch_limit=None, target=None, split_chapters=False):
     """Keep required reading reachable when either requested limit is small."""
     resources = result.get("resources")
     if batch_limit is not None and batch_limit < 4:
@@ -571,13 +610,32 @@ def apply_reading_limits(result, state, *, batch_limit=None, target=None):
         limit = max(4, remaining)
         batch_limit = limit if batch_limit is None else min(batch_limit, limit)
     if resources is not None and batch_limit is not None:
-        result["resources"] = budget_reading(resources, batch_limit)
+        result["resources"] = budget_reading(resources, batch_limit, split_chapters=split_chapters)
         if target is not None:
             first = next(iter(result["resources"]["read_now"]), {})
             next_bytes = first.get("text_bytes", 0) + first.get("source_bytes", 0)
             totals["minimum_target_increase_bytes"] = max(0, next_bytes - remaining)
             totals["next_batch_status"] = "MANDATORY_OVER_BUDGET" if first and next_bytes > remaining else "WITHIN_TARGET"
     return result
+
+def record_progress(plan, state, graph, step_id, saved, next_action):
+    """Replace a ready step's handoff without granting reading or completion credit."""
+    next_step(plan, state, graph, step_id)
+    notes = state.get("in_progress", {}).copy()
+    notes.pop(step_id, None)
+    notes[step_id] = {"saved": saved.strip(), "next": next_action.strip()}
+    updated = {**state, "in_progress": notes}
+    validate_state(plan, updated)
+    return updated
+
+
+def _forget_progress(state, invalidated):
+    result = state.copy()
+    notes = {k: v for k, v in result.pop("in_progress", {}).items() if k not in invalidated}
+    if notes:
+        result["in_progress"] = notes
+    return result
+
 
 def advance(plan,state,graph,step_id,evidence):
     item=next_step(plan,state,graph,step_id)
@@ -596,7 +654,7 @@ def advance(plan,state,graph,step_id,evidence):
         if any(graph["nodes"][k].get("path") not in loaded_paths for k in chosen):raise ValueError("Inspect selected implementation sources before completing implementation")
     if step["kind"]=="delivery" and evidence["status"]!=item["delivery_status"]:raise ValueError("Delivery must disclose incomplete verification")
     if step["kind"]=="verification" and evidence["assessment"]=="failed":raise ValueError("Failed verification: repair or rewind; record incomplete if blocked")
-    state={**state,"completed":{**state["completed"],step_id:evidence}}
+    state={**_forget_progress(state, {step_id}),"completed":{**state["completed"],step_id:evidence}}
     return state
 
 def rewind(plan,state,step_id):
@@ -606,7 +664,7 @@ def rewind(plan,state,step_id):
     invalid={step_id}
     for s in plan["steps"]:
         if set(s["depends_on"])&invalid:invalid.add(s["id"])
-    return {**state,"completed":{k:v for k,v in state["completed"].items() if k not in invalid}}
+    return {**_forget_progress(state, invalid),"completed":{k:v for k,v in state["completed"].items() if k not in invalid}}
 
 def mark_read(plan,state,graph,ids,step_id=None,sections=(), *, receipts=None, require_bound=False, sources=(), root=ROOT):
     validate_state(plan,state)
@@ -648,7 +706,17 @@ def mark_read(plan,state,graph,ids,step_id=None,sections=(), *, receipts=None, r
     elif sections:
         text_bytes = sum(len(body.encode("utf-8")) for body in section_bodies)
     else:
-        text_bytes = sum((root / graph["nodes"][key]["path"]).stat().st_size for key in set(ids))
+        # Match the offered cost for whole guides with previously credited sections.
+        # A declaration without section IDs on a scoped offer still claims the whole file.
+        offered = {item["id"]: item for item in available["read_now"]}
+        text_bytes = 0
+        for key in set(ids):
+            path = root / graph["nodes"][key]["path"]
+            reviewed = offered[key].get("reviewed_sections")
+            if reviewed:
+                text_bytes += len(unread_text(path.read_text(encoding="utf-8"), reviewed).encode("utf-8"))
+            else:
+                text_bytes += path.stat().st_size
     event = {"step": current["step"]["id"], "resources": list(ids), "sections": list(sections),
              "basis": "page-coverage" if receipts is not None else "host-declared",
              "text_bytes": text_bytes, "source_bytes": sum((root / path).stat().st_size for path in set(sources))}
@@ -669,6 +737,8 @@ def replan(old,state,raw,graph,root=ROOT):
     a=dict(old["task"]);b=dict(fresh["task"])
     for item in (a,b):item.pop("selected",None);item.pop("observed",None);item.pop("declined",None)
     new=initial_state(fresh)
+    if "reading_target" in state:
+        new["reading_target"] = state["reading_target"]
     if old["graph_revision"]==fresh["graph_revision"] and old.get("workflow_revision")==fresh["workflow_revision"]:
         validate_state(old,state,graph)
         if old["plan_id"] == fresh["plan_id"]:

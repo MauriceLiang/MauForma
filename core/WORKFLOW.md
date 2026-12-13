@@ -1,8 +1,20 @@
-# Knowledge-first task execution
+# Deliver a change with MauForma
 
 Start from [SKILL.md](../SKILL.md) for user authority, design decisions and acceptance. The local Python CLI builds the plan and records evidence supplied by the coding agent already handling the task. That agent inspects, implements and verifies the product with its current tools and permissions. A separate research session is optional and outside the normal workflow.
 
 Resolve `SKILL_ROOT` from the actual installed `SKILL.md`. Call the script by absolute path from the project or other authorized working directory. The examples below use local shell variables for file paths and adapt to equivalent shell syntax. Write task, plan, evidence and state files in the authorized project workspace or private scratch directory. Replace state serially only after successful commands. If Python or a script call is unavailable, use the existing maps and guides to execute the same workflow manually and record any check that could not run as `NOT_TESTED` or `BLOCKED`.
+
+## Choose how much structure helps
+
+A direct fix needs the real owner and the applicable rules. A focused feature may need a specific chapter or implementation. Neither requires task files. For example, use a single read-only lookup from the project directory.
+
+```sh
+python3 "$SKILL_ROOT/engine/mauforma.py" search-sections "Restore selection on browser back while keeping keyboard focus visible" --focus
+```
+
+Use the returned guide and section IDs with `excerpt GUIDE_ID SECTION_ID`. Compare the proposed clauses with the original request, especially exclusions. Up to three chapter suggestions fit in one response. Check `unrepresented` for clauses without a slot or compatible hit. A match never marks a guide read or activates a capability.
+
+For a new design use [product decisions](DESIGN.md). For a review use [critique and evidence](REVIEW.md). The optional recorded workflow below helps with long tasks, dependencies and handoffs. Its design branches are decisions within the same task. They require no extra sessions or alternate builds.
 
 ## Confirm the task
 
@@ -12,11 +24,45 @@ Save the task as JSON. This example reviews existing navigation and form behavio
 {"intent":"review","scope":"page","query":"Inspect keyboard navigation and errors on the settings form","framework":"react","mode":"Operate","signals":["navigation","forms"],"work_modules":["navigation-review","form-review"],"work_links":[{"before":"navigation-audit","after":"form-audit"}]}
 ```
 
-Run `python3 "$SKILL_ROOT/engine/mauforma.py" search "$TASK_JSON"`. Inspect the suggested template, applicable rules, candidate and blocked capabilities, and product verification obligations. Confirm the intent and scope against the actual request, then add the chosen `template` (here `design-audit`) to the task before planning.
+Run `python3 "$SKILL_ROOT/engine/mauforma.py" search "$TASK_JSON" --focus`. Omit `--focus` for complete rule and resource metadata. Inspect the suggested template, applicable rules, candidate and blocked capabilities, and product verification obligations. Confirm the intent and scope against the actual request, then add the chosen `template` (here `design-audit`) to the task before planning.
 
 Record granted permissions in `permissions`, chosen capabilities in `selected`, existing capabilities under review in `observed` and rejected candidates in `declined`. An unresolved confirmed candidate blocks completion of resource selection, implementation and all verification steps, including audits. Search hints and permission alone leave the selection open.
 
-## Execute a plan
+## Start or resume delivery
+
+For a confirmed task use a dedicated writable directory outside the Skill. Keep one writer per directory. Use the same command after interruption.
+
+```sh
+CLI="$SKILL_ROOT/engine/mauforma.py"
+PLAN_JSON="$RUN_DIR/plan.json"
+STATE_JSON="$RUN_DIR/state.json"
+python3 "$CLI" start "$TASK_JSON" "$RUN_DIR"
+```
+
+This creates the plan and initial state once and returns the current step. A different task or revision requires explicit replanning. Check the actual working files before resuming. A checkpoint records workflow decisions and evidence, so save product edits in their own files first. If an update lost its reply, inspect the current step before repeating it.
+
+- Use the current actions, inputs, obligations and required resources. Compact output shows rule IDs and outstanding section IDs. Use the full plan for rule details. Open optional references only for a specific unresolved decision.
+- After inspection, append `--checkpoint` to the `read`, `complete` or `rewind` commands below. This replaces the state atomically and returns the next compact step. Never redirect that response into the state file. Use `next PLAN.json STATE.json --compact` for a read-only view.
+- When a task has a reading limit, pass `--task-byte-target N` at creation. Compact delivery pauses the suggested reading queue at `paused-reading` when the next required item exceeds the remaining allowance. Keep completed work, report the pending requirement and avoid repeated calls. A checkpoint rejects a read beyond the saved target. An explicit target on a successful checkpoint changes the saved limit. Use `--reading-budget N` to size a single batch. These counts cover recorded guide and source bytes only. They cannot measure or cap provider usage.
+- When testing is deferred, save implementation progress and leave verification pending. Resume it when requested. Reopen only affected decisions after a change. Do not start maintainer studies or repeat development to obtain missing measurements.
+
+### Save a partial step
+
+When a step spans several working changes, save the product files first. Record the actual ready step and a short private handoff. For an implementation step, for example,
+
+```sh
+python3 "$CLI" progress "$PLAN_JSON" "$STATE_JSON" implement \
+  --saved "OrderEditor now retains unsaved values on validation failure" \
+  --next "Connect the retry action to the existing save handler"
+```
+
+This replaces that step's previous note, with up to 600 characters per field. It grants no reading, completion or verification credit. On resume, `start` prefers the last annotated ready branch. Inspect `work_note` and the named files. At implementation, verification and delivery, `decision_context` carries forward earlier decisions. Follow any `state_path` in the state JSON for the complete text of a long decision. For a different branch in `in_progress_steps`, use `next PLAN.json STATE.json --compact --step ID`. Completion clears the note. Rewind clears notes on invalidated steps. A changed plan discards unfinished notes, so retain relevant facts separately before replanning. Keep secrets and user data out of notes.
+
+Compact reads can offer the first outstanding chapters that fit a batch. `pending_sections` counts additional chapters of the same guide. Record only the returned chapter IDs using `--section`. Guides tied to accompanying source files stay together.
+
+## Full output and manual state management
+
+The following commands remain available for integrations and environments without hard links. For a new task only, the three commands below are the expanded equivalent of `start`. Never initialize over saved progress.
 
 ```sh
 python3 "$SKILL_ROOT/engine/mauforma.py" plan "$TASK_JSON" > "$PLAN_JSON"
@@ -40,9 +86,9 @@ For a bound section read, use `remaining PLAN.json STATE.json GUIDE_ID --step ID
 
 Use a discovery brief for a genuinely new design or a task explicitly asking for it. The investigation step loads the decision procedure. Example walkthroughs remain available when needed. Broad design branches handle composition, interaction and direction decisions. A page refinement keeps inherited navigation with a focus on destination and state continuity. If the confirmed task expands to navigation strategy or a conversational workspace, replan with the applicable signal. At verification, `verification_tools` lists executables to run for the applicable obligations. Open a tool's source when diagnosing or modifying that tool.
 
-Pass `--task-byte-target N` to `next` to size the next batch against a task-wide byte target. The totals show guide text, accompanying source and page-covered bytes. If the next required item exceeds the remaining target, the CLI returns `MANDATORY_OVER_BUDGET` and the minimum increase for that item. It still offers the required item for paged reading or a higher target.
+Pass `--task-byte-target N` to `next` to size the next batch against a task-wide byte target. The totals show guide text, accompanying source and page-covered bytes. If the next required item exceeds the remaining target, the CLI returns `MANDATORY_OVER_BUDGET` and the minimum increase for that item. The full output still offers the required item for paged reading or a higher target. This diagnostic mode does not enforce the compact delivery pause.
 
-Each successful `read`, `complete` or `rewind` returns the **whole new state** on stdout. Use a new file and replace the previous state only on success. For example, after reading an offered guide:
+Without `--checkpoint`, each successful `read`, `complete` or `rewind` returns the **whole new state** on stdout. Use a new file and replace the previous state only on success. For example, after reading an offered guide:
 
 ```sh
 python3 "$SKILL_ROOT/engine/mauforma.py" read "$PLAN_JSON" "$STATE_JSON" "$GUIDE_ID" --step "$STEP_ID" > "$STATE_JSON.next" && mv "$STATE_JSON.next" "$STATE_JSON"

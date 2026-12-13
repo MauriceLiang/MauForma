@@ -6,10 +6,15 @@ import sys
 from pathlib import Path
 from graph import compile_graph, read, retrieve, find_resources, lookup_knowledge, ROOT
 from indexing import bundle, audit, render_map
-from section_search import search_intents, search_sections, suggest_intents
+from section_search import build_section_index, focus_sections, search_intents, search_sections, suggest_intents
 from sections import excerpt_page, find_section, section_text
 from editorial import governance
-from workflow import apply_reading_limits, receipt_context, remaining_reading, task_search, replan, make_plan, initial_state, next_step, advance, rewind, mark_read, validate_catalogs, workflow_revision
+from delivery import execution_view, open_task, save_state
+from workflow import (
+    advance, apply_reading_limits, initial_state, make_plan, mark_read, next_step,
+    receipt_context, record_progress, remaining_reading, replan, rewind, task_search,
+    validate_catalogs, workflow_revision,
+)
 
 
 def add_paging(parser):
@@ -47,6 +52,7 @@ def main():
     for cmd in ("resource","lookup","search-sections"):
         resource=sub.add_parser(cmd);resource.add_argument("query");resource.add_argument("--framework");resource.add_argument("--mode");resource.add_argument("--allow",action="append",default=[]);resource.add_argument("--media",action="append",default=[]);resource.add_argument("--gpu",action="store_true")
         if cmd=="search-sections":
+            resource.add_argument("--focus", action="store_true", help="suggest up to three chapters across issues")
             resource.add_argument("--intent", action="append", default=[], help="add a separately phrased issue to the compound retrieval")
             resource.add_argument("--auto-intents", action="store_true", help="propose query clauses for review")
             resource.add_argument("--explain", action="store_true", help="include ranking contributions")
@@ -56,11 +62,22 @@ def main():
     add_paging(excerpt)
     for cmd in ("search","plan"):
         pl=sub.add_parser(cmd);pl.add_argument("task",type=Path)
+        if cmd == "search":
+            pl.add_argument("--focus", action="store_true", help="combine task routing with compact chapter suggestions")
+    start = sub.add_parser("start", help="open a confirmed task or resume its saved progress")
+    start.add_argument("task", type=Path)
+    start.add_argument("directory", type=Path)
+    start.add_argument("--reading-budget", type=int)
+    start.add_argument("--task-byte-target", type=int)
     st=sub.add_parser("init");st.add_argument("plan",type=Path)
     rp=sub.add_parser("replan");rp.add_argument("plan",type=Path);rp.add_argument("state",type=Path);rp.add_argument("task",type=Path)
-    for cmd in ("next","complete","rewind","read","remaining"):
+    for cmd in ("next","complete","rewind","read","remaining","progress"):
         s=sub.add_parser(cmd);s.add_argument("plan",type=Path);s.add_argument("state",type=Path)
-        if cmd in {"complete","rewind"}:s.add_argument("step")
+        if cmd in {"complete","rewind","progress"}:s.add_argument("step")
+        if cmd == "progress":
+            s.add_argument("--saved", required=True, help="what is already on disk")
+            s.add_argument("--next", required=True, dest="next_action", help="first unfinished action")
+            s.set_defaults(checkpoint=True, task_byte_target=None, reading_budget=None)
         if cmd=="complete":s.add_argument("evidence",type=Path)
         if cmd=="read":
             s.add_argument("ids",nargs="+")
@@ -74,12 +91,22 @@ def main():
             s.add_argument("--section", help="read one currently required section instead of the remaining whole guide")
             add_paging(s)
         if cmd in {"next","read","remaining"}:s.add_argument("--step",dest="ready_step")
+        if cmd in {"read", "complete", "rewind"}:
+            s.add_argument("--checkpoint", action="store_true",
+                           help="atomically replace the state file and return a compact next step")
         if cmd=="next":
+            s.add_argument("--compact", action="store_true", help="show current work and pause at the task byte target")
+        if cmd in {"next", "read", "complete", "rewind"}:
             s.add_argument("--reading-budget", type=int, help="offer a reading batch sized in UTF-8 bytes")
             s.add_argument("--task-byte-target", type=int, help="compare reading recorded so far with a task-wide byte target")
     a=p.parse_args()
+    if a.cmd in {"read", "complete", "rewind"} and not a.checkpoint and (
+            a.reading_budget is not None or a.task_byte_target is not None):
+        p.error("reading limits on state updates require --checkpoint")
     try:
-        graph=compile_graph(check_compatibility=a.cmd!="legacy-index")
+        focus = getattr(a, "focus", False)
+        lines = {} if focus or a.cmd=="search-sections" else None
+        graph=compile_graph(check_compatibility=a.cmd!="legacy-index", guide_lines=lines)
         if a.cmd=="validate":
             validate_catalogs(graph)
             governance(graph)
@@ -98,11 +125,15 @@ def main():
             task={"framework":a.framework,"mode":a.mode,"permissions":a.allow,"media":a.media,"gpu":a.gpu}
             if a.cmd=="search-sections":
                 intents = a.intent or (suggest_intents(a.query) if a.auto_intents else [])
-                if intents:
-                    result=search_intents(graph,a.query,intents,task,explain=a.explain)
-                    result["intents_need_confirmation"] = not a.intent
+                if focus:
+                    result = focus_sections(graph, a.query, task, guide_lines=lines, intents=a.intent, explain=a.explain)
                 else:
-                    result=search_sections(graph,a.query,task,explain=a.explain)
+                    index = build_section_index(graph, guide_lines=lines)
+                    if intents:
+                        result=search_intents(graph,a.query,intents,task,explain=a.explain,index=index)
+                        result["intents_need_confirmation"] = not a.intent
+                    else:
+                        result=search_sections(graph,a.query,task,explain=a.explain,index=index)
             else:
                 result=finder(graph,a.query,task)
         elif a.cmd=="sections":result=graph["sections"][a.id]
@@ -113,7 +144,17 @@ def main():
         elif a.cmd=="map":
             print(render_map(graph,a.domain),end="")
             return 0
-        elif a.cmd=="search":result=task_search(read(a.task),graph)
+        elif a.cmd=="search":
+            raw = read(a.task)
+            result = task_search(raw,graph)
+            if focus:
+                constraints = {"permissions": raw.get("permissions", []), "framework": raw.get("framework"),
+                               "mode": raw.get("mode"), "gpu": raw.get("gpu", False), "media": raw.get("media", [])}
+                result = {k: v for k,v in result.items() if k not in {"rule_details","candidate_details","repository_checks"}}
+                result["discovery"] = focus_sections(graph,raw["query"],constraints,guide_lines=lines)
+        elif a.cmd=="start":
+            result = open_task(make_plan(read(a.task),graph), a.directory, graph,
+                               batch=a.reading_budget, target=a.task_byte_target)
         elif a.cmd=="plan":result=make_plan(read(a.task),graph)
         else:
             plan=read(a.plan)
@@ -125,9 +166,15 @@ def main():
             if a.cmd=="init":result=initial_state(plan)
             else:
                 state=read(a.state)
-                if a.cmd=="next":
+                if a.cmd=="next" and a.compact:
+                    result=execution_view(plan,state,graph,a.ready_step,
+                                          batch=a.reading_budget,target=a.task_byte_target)
+                elif a.cmd=="next":
                     result=apply_reading_limits(next_step(plan,state,graph,a.ready_step), state,
                                                 batch_limit=a.reading_budget,target=a.task_byte_target)
+                elif a.cmd=="progress":
+                    result = record_progress(plan,state,graph,a.step,a.saved,a.next_action)
+                    a.ready_step = a.step
                 elif a.cmd=="complete":result=advance(plan,state,graph,a.step,read(a.evidence))
                 elif a.cmd=="rewind":result=rewind(plan,state,a.step)
                 elif a.cmd=="replan":result=replan(plan,state,read(a.task),graph)
@@ -141,7 +188,17 @@ def main():
                         raise ValueError("--pages expects a JSON array of page receipts")
                     result=mark_read(plan,state,graph,a.ids,a.ready_step,a.section,receipts=receipts,
                                      require_bound=a.require_bound_receipts,sources=a.source)
-        print(json.dumps(result,ensure_ascii=False,indent=2))
+                if getattr(a, "checkpoint", False):
+                    if a.task_byte_target is not None:
+                        result = {**result, "reading_target": a.task_byte_target}
+                    view = execution_view(plan, result, graph, getattr(a, "ready_step", None),
+                                          batch=a.reading_budget, target=a.task_byte_target)
+                    if a.cmd == "read" and view.get("task_reading", {}).get("target_exceeded"):
+                        raise ValueError("Reading exceeds task byte target. State unchanged")
+                    save_state(a.state, state, result)
+                    result = {**view, "checkpoint_saved": True}
+        compact = focus or a.cmd == "start" or getattr(a, "compact", False) or getattr(a, "checkpoint", False)
+        print(json.dumps(result,ensure_ascii=False,indent=None if compact else 2))
         if a.cmd == "audit-knowledge":
             reviews = result["governance"]["guide_review"]
             if a.require_full_review:

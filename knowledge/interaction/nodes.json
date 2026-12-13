@@ -11,7 +11,16 @@
       "aliases": [],
       "relations": {},
       "role": "specialist-guide",
-      "authority": "read-in-linked-context"
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-4-implement-complete-states-and-test-task-outcomes": [
+          "error recovery",
+          "failed submission",
+          "保存失败",
+          "重试入口",
+          "错误恢复"
+        ]
+      }
     },
     {
       "id": "guide.navigation-architecture",
@@ -23,7 +32,17 @@
       "aliases": [],
       "relations": {},
       "role": "specialist-guide",
-      "authority": "read-in-linked-context"
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-3-cross-screen-conservation-of-identity-and-state": [
+          "browser back",
+          "deep link",
+          "history navigation",
+          "返回列表",
+          "保留筛选",
+          "历史导航"
+        ]
+      }
     },
     {
       "id": "guide.sidebar-color-discovery",

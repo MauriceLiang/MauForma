@@ -432,7 +432,12 @@
           "cross-document transition",
           "cross-document transitions",
           "跨文档转场",
-          "跨文档过渡"
+          "跨文档过渡",
+          "preserve velocity",
+          "spring retargeting",
+          "速度继承",
+          "打断动画",
+          "中途反向"
         ]
       },
       "relations": {},

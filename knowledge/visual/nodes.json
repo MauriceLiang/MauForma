@@ -217,7 +217,27 @@
       ],
       "relations": {},
       "role": "specialist-guide",
-      "authority": "read-in-linked-context"
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-5-contrast-wcag-2-2-aa-baseline": [
+          "color contrast",
+          "颜色对比度",
+          "文字对比度",
+          "focus ring",
+          "focus visible",
+          "visible focus",
+          "focus indicator",
+          "焦点环",
+          "焦点可见",
+          "焦点对比度"
+        ],
+        "s-7-integrate-with-inherited-theme-architecture": [
+          "theme tokens",
+          "existing theme",
+          "主题变量",
+          "已有主题"
+        ]
+      }
     },
     {
       "id": "reference.external-design-cases",

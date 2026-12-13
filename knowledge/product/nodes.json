@@ -23,7 +23,20 @@
       "aliases": [],
       "relations": {},
       "role": "specialist-guide",
-      "authority": "read-in-linked-context"
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-five-design-decisions-before-implementation": [
+          "art direction",
+          "brand identity",
+          "美术指导",
+          "视觉风格"
+        ],
+        "s-critique-after-coding": [
+          "looks generic",
+          "廉价感",
+          "千篇一律"
+        ]
+      }
     },
     {
       "id": "guide.composition-first-design",
@@ -124,7 +137,17 @@
       "aliases": [],
       "relations": {},
       "role": "specialist-guide",
-      "authority": "read-in-linked-context"
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-4-conversation-and-evidence-patterns-only-when-relevant": [
+          "answer citation",
+          "conversation evidence",
+          "对话引用",
+          "回答来源",
+          "问答出处",
+          "引用原文"
+        ]
+      }
     },
     {
       "id": "guide.product-experience-routing-gate",

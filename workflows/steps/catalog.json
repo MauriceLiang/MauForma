@@ -12,9 +12,9 @@
       ],
       "kind": "work",
       "actions": [
-        "Read actual code, routes, dependencies, constraints and supported environment.",
-        "Capture actual affected states or disclose missing browser access.",
-        "Confirm task scope and identify approved/inherited design."
+        "Trace the requested outcome to a real route, source owner and data contract. Identify scope, authorization and inherited decisions.",
+        "Record one representative input, the current visible result and the intended outcome. For new work use available content and explain missing baselines.",
+        "Capture affected states when allowed. Disclose missing access or deferred checks."
       ],
       "completion": [
         "Context and baseline evidence identify actual product and limitations."
@@ -47,8 +47,8 @@
       ],
       "kind": "work",
       "actions": [
-        "Integrate layout, interaction and art direction; resolve conflicts before implementation.",
-        "Record selected, declined and inherited optional capabilities; replan if changed."
+        "Resolve conflicts in the chosen composition, task path and visual language. Describe the first usable screen and the part that must reflow.",
+        "Record selected, declined and inherited optional capabilities. Replan only when scope or decisions change."
       ],
       "completion": [
         "Design decision is coherent and approved or delegated; optional features have explicit selection."
@@ -73,9 +73,8 @@
       ],
       "kind": "work",
       "actions": [
-        "Inventory actual component stack and reuse mature accessible implementations.",
-        "Compare compatible implementation and study resources; select only what the design needs.",
-        "Resolve dependency, license and fallback boundaries."
+        "Inspect existing primitives and tokens at their import sites. Reuse accessible controls that support the required states.",
+        "For a genuine gap, compare compatible sources and identify the owner, license, dependency cost and fallback before adoption."
       ],
       "completion": [
         "Resource decision identifies actual source paths, stack and alternatives."
@@ -103,8 +102,9 @@
       "topics": [],
       "kind": "work",
       "actions": [
-        "Edit real target source only within scope, preserving existing contracts.",
-        "Implement selected design, shared tokens, states and actual components; build and test."
+        "Edit authorized product source. Connect one real entry point to its data, action and visible outcome before repeating the pattern.",
+        "Keep one owner for shared state. Preserve public contracts and user input. Handle applicable empty, pending, failure and recovery paths.",
+        "Apply the chosen hierarchy and responsive rules to actual components. Save the working change and record affected paths. Leave verification to its own step."
       ],
       "completion": [
         "Source change is traceable to design and actual behavior."
@@ -118,7 +118,8 @@
       "topics": [],
       "kind": "work",
       "actions": [
-        "Identify actual defects from source and rendered evidence; preserve unaffected regions."
+        "Trace a concrete symptom from input through state and layout to its owner. Distinguish a data or interaction defect from a presentation defect.",
+        "Name the smallest affected boundary and what adjacent behavior must survive. On review, report uncertainty rather than changing code."
       ],
       "completion": [
         "Defect evidence names cause, affected scope and expected behavior."
@@ -153,8 +154,8 @@
       ],
       "kind": "work",
       "actions": [
-        "Map identities and state handoff; choose motion, interruption and reduced-motion behavior.",
-        "Specify actual trigger, intermediate state, payoff and reversal."
+        "Identify the persistent object and measure its source and destination in the same coordinates. On interruption continue from the displayed position and current velocity.",
+        "Define focus, cancellation, reversal and reduced-motion behavior. Keep the final state reachable if animation is unavailable."
       ],
       "completion": [
         "Motion plan describes actual state ownership and measurable continuity."
@@ -262,8 +263,8 @@
       ],
       "kind": "verification",
       "actions": [
-        "Independently critique matched whole-page and local captures.",
-        "Repair weak composition/interaction and recapture; rewind when necessary."
+        "Critique hierarchy, interaction and legibility using matched captures. Isolate one visible cause before editing.",
+        "If a change is needed, rewind to its owner before editing so dependent verification cannot survive stale source. Otherwise record the review."
       ],
       "completion": [
         "Final review records actual improvements and limitations."
@@ -295,8 +296,9 @@
       ],
       "kind": "work",
       "actions": [
-        "Map content ownership, focal subject, scanning order and actual data.",
-        "Compare an open/weak-boundary alternative against a credible composition."
+        "Use real names, numbers and media. Order the first screen around the user’s decision and place supporting detail where it becomes useful.",
+        "Compare two arrangements of the same content, including an open layout. Keep a boundary when it clarifies ownership, comparison or manipulation.",
+        "Specify what moves, wraps or collapses first at the narrowest supported width."
       ],
       "completion": [
         "Composition uses actual content and explains the chosen alternative."
@@ -323,6 +325,12 @@
           "s-gate-sr2-spacing-rhythm-and-optical-review",
           "s-gate-sr4-browser-geometry-and-perceptual-qa-both-required"
         ]
+      },
+      "mode_actions": {
+        "Operate": "Anchor the work surface on the active record or selection. Keep scope, current status and the frequent action visible together.",
+        "Read": "Give the text or evidence a stable reading column. Place source, date and qualifications near the claim they explain.",
+        "Persuade": "Pair a specific benefit with credible evidence. Expose important price or eligibility constraints before commitment.",
+        "Experience": "Give the subject a clear stage. Keep orientation and essential controls outside its critical content area."
       }
     },
     "interaction-design": {
@@ -337,7 +345,8 @@
       ],
       "kind": "work",
       "actions": [
-        "Map task paths, state transitions, action ownership, frequency, risk and recovery."
+        "Trace entry, primary action, progress, outcome and return. Assign each state to the URL, server or local component according to its lifetime.",
+        "For failure or interruption, name what survives, where focus goes and which action is safe to repeat."
       ],
       "completion": [
         "Interaction plan covers actual operation and supported devices."
@@ -363,6 +372,12 @@
           "s-5-information-lifecycle-and-notices",
           "s-6-verify-integrated-experience"
         ]
+      },
+      "mode_actions": {
+        "Operate": "Preserve selection across refresh and drill-down. Make destructive scope explicit and provide recovery where possible.",
+        "Read": "Support heading links and a return path from citations. Preserve the reader’s place across detail views.",
+        "Persuade": "Connect the primary action to the promised next step. Let users compare, revise or decline before committing.",
+        "Experience": "Provide a direct route to the content if media fails. Preserve native input and navigation when motion is reduced."
       }
     },
     "art-direction": {
@@ -376,8 +391,8 @@
       ],
       "kind": "work",
       "actions": [
-        "Choose product-specific type, color, shape, spacing, material and expression.",
-        "Distinguish hard usability limits from discretionary visual choices."
+        "Derive a visual decision from a real product artifact, such as a specimen, invoice or passage. Carry it through type, alignment, spacing and material.",
+        "Choose the strongest point of contrast and quiet competing accents. Preserve brand and accessible focus across themes."
       ],
       "completion": [
         "Art direction is coherent with product, content and user authority."
@@ -396,6 +411,12 @@
           "s-4-select-original-references-by-content-not-style-labels",
           "s-5-evidence-and-iteration"
         ]
+      },
+      "mode_actions": {
+        "Operate": "Use consistent baselines and tabular numbers for comparisons. Reserve accent for actions and meaningful status.",
+        "Read": "Set line length, line height and heading intervals using a representative dense passage and the target script.",
+        "Persuade": "Let a real product image or result carry the promise. Keep the offer, evidence and action legible at small sizes.",
+        "Experience": "Derive scale, crop and palette from the subject. Choose a legible static composition before adding movement."
       }
     },
     "navigation-design": {
@@ -408,7 +429,8 @@
         "navigation-plan"
       ],
       "actions": [
-        "Map task paths, navigation ownership and current/future states; compare plausible alternatives."
+        "Map frequent destinations and their URLs. Preserve selection, filters and return position on history navigation.",
+        "Decide what stays reachable when space runs out. Keep keyboard order coherent when navigation moves."
       ],
       "completion": [
         "Record selected navigation pattern, rationale, responsive and keyboard behavior."
@@ -434,7 +456,8 @@
         "form-plan"
       ],
       "actions": [
-        "Map field groups, dependencies, validation, error recovery and actual control ownership."
+        "Choose immediate or explicit commit by reversibility and dependency. Group fields that succeed together and identify the validation owner.",
+        "Retain unsaved values after errors, connect messages to fields and prevent duplicate submission while pending."
       ],
       "completion": [
         "Record field geometry, interaction states, validation and recovery."
@@ -458,7 +481,8 @@
         "chart-plan"
       ],
       "actions": [
-        "Map actual data, user question, chart encoding, empty/missing data and accessible alternatives."
+        "State the question, units, denominator and time window. Distinguish zero, missing and excluded values in the data model and encoding.",
+        "Keep comparisons aligned, expose values without hover and provide an equivalent text or table view."
       ],
       "completion": [
         "Record chart selection, data mapping, hierarchy, failure states and interaction."

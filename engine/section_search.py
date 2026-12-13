@@ -8,7 +8,11 @@ from graph import ROOT, incompatibilities, match, normalized
 STOP = set("a an the of to on and or i in at for how do does this that is are as with while it what when which who me my we our".split())
 WORDS = re.compile(r"[a-z0-9]+|[\u3400-\u9fff]+")
 LINK_LABEL = re.compile(r"\[([^\]\n]+)\]\([^\s)]+\)")
-INTENT_BREAK = re.compile(r"(?=\b(?:but|while|then)\b|[。；;]|(?:，|,\s*)(?:但|还要|并且|同时|然后|also\b))", re.IGNORECASE)
+INTENT_BREAK = re.compile(
+    r"(?=\b(?:but|while|then|also)\b|[。；;！？\n]|[.!?](?=\s)|"
+    r"(?:，|,\s*)(?:但|还要|并且|同时|然后|另外|而且|以及|还需|并保留|并支持|and\b))",
+    re.IGNORECASE,
+)
 BILINGUAL_TERMS = {
     "标签": ("label",), "控件": ("control",), "按钮": ("button",),
     "焦点": ("focus",), "键盘": ("keyboard",), "菜单": ("menu",), "弹层": ("popup",),
@@ -19,6 +23,15 @@ BILINGUAL_TERMS = {
     "动画": ("animation",), "动效": ("motion",), "过渡": ("transition",),
     "对齐": ("align", "alignment"), "数据": ("data",), "缺失": ("missing",),
     "加载": ("loading",), "错误": ("error",), "来源": ("source",),
+    "焦点恢复": ("restore", "focus"), "返回": ("back",), "筛选": ("filter",),
+    "选中": ("selected",), "历史记录": ("history",), "原生": ("native",),
+    "缩放": ("zoom",), "遮挡": ("overlap",), "裁切": ("clipping",), "窄屏": ("narrow",),
+    "手机": ("mobile",), "行高": ("line", "height"), "字号": ("font", "size"),
+    "排版": ("typography",), "字重": ("weight",), "层级": ("hierarchy",),
+    "引用": ("citation", "evidence"), "表头": ("header",),
+    "验证": ("validation",), "失败": ("failure",), "恢复": ("recovery",),
+    "打断": ("interruption",), "速度": ("velocity",), "位移": ("position",),
+    "重叠": ("overlap",), "对话框": ("dialog",), "读屏": ("screen", "reader"),
     "导航": ("navigation",), "侧栏": ("sidebar",), "路由": ("route",), "重试": ("retry",),
 }
 
@@ -66,18 +79,19 @@ def matching_concepts(graph, query):
 
 def suggest_intents(query):
     """Preserve contrast and protection wording in tentative query clauses."""
-    parts = [part.strip(" ，,。；;") for part in INTENT_BREAK.split(query.strip())]
+    parts = [part.strip(" ，,。；;.!?！？\n") for part in INTENT_BREAK.split(query.strip())]
     parts = [part for part in parts if part]
-    if 2 <= len(parts) <= 6 and all(len(tokens(part)) >= 3 for part in parts):
+    if 2 <= len(parts) <= 6 and all(len(tokens(part)) >= 2 for part in parts):
         return parts
     return []
 
 
-def build_section_index(graph, root=ROOT):
+def build_section_index(graph, root=ROOT, *, guide_lines=None):
     """Build the reusable lexical view of one compiled graph in this process."""
     entries = {}
     for key, sections in graph["sections"].items():
-        lines = (root / graph["nodes"][key]["path"]).read_text(encoding="utf-8").splitlines()
+        lines = (guide_lines[key] if guide_lines is not None else
+                 (root / graph["nodes"][key]["path"]).read_text(encoding="utf-8").splitlines())
         line_terms = [tokens(LINK_LABEL.sub(r"\1", line)) for line in lines]
         entries[key] = (lines, [(section, tokens(section["title"]),
                                 [(n, line_terms[n - 1]) for n in range(section["start"] + 1, section["direct_end"] + 1)])
@@ -152,7 +166,15 @@ def search_sections(graph, query, task, root=ROOT, limit=12, *, explain=False, l
                                    "concepts": [{"id": name, "cues": cues} for name, cues, _ in concepts.get(key, [])]}
     # Show the best matching section of each guide before returning additional
     # sections from a guide, so a single long document cannot fill the result.
-    ranked = sorted(hits, key=lambda row: (not row["compatible"], -row["score"], row["id"], row["start"]))
+    def priority(row):
+        # Break lexical ties using guide ownership and local precision before
+        # falling back to a stable ID. Examples often repeat general UI terms.
+        links = graph.get("backlinks", {}).get(row["id"], ())
+        owned = any(edge["relation"] in {"primary", "requires"} for edge in links)
+        return (not row["compatible"], -row["score"], not owned,
+                len(row["sample"]), row["id"], row["start"])
+
+    ranked = sorted(hits, key=priority)
     seen = set()
     primary, secondary = [], []
     for hit in ranked:
@@ -163,9 +185,10 @@ def search_sections(graph, query, task, root=ROOT, limit=12, *, explain=False, l
     return sorted(primary + secondary, key=lambda row: not row["compatible"])[:limit]
 
 
-def search_intents(graph, query, intents, task, root=ROOT, limit=12, *, explain=False):
+def search_intents(graph, query, intents, task, root=ROOT, limit=12, *, explain=False, index=None):
     """Keep independently phrased intents visible alongside the original request."""
-    index = build_section_index(graph, root)
+    if index is None or index[0] != graph["revision"]:
+        index = build_section_index(graph, root)
     groups = [{"query": text, "sections": search_sections(graph, text, task, root, limit=3, index=index, explain=explain)}
               for text in dict.fromkeys(intents)]
     full_request = search_sections(graph, query, task, root, limit, index=index, explain=explain)
@@ -181,3 +204,46 @@ def search_intents(graph, query, intents, task, root=ROOT, limit=12, *, explain=
         combined.setdefault(row["id"], row)
     ranked = sorted(combined.values(), key=lambda row: not row["compatible"])
     return {"query": query, "intents": groups, "combined": ranked[:limit]}
+
+
+def focus_sections(graph, query, task, *, guide_lines=None, intents=(), explain=False):
+    """Offer at most three chapters. Keep unrepresented clauses visible to the caller."""
+    index = build_section_index(graph, guide_lines=guide_lines)
+    clauses = list(dict.fromkeys(intents or suggest_intents(query)))
+    if clauses:
+        results = search_intents(graph, query, clauses, task, index=index, explain=explain)
+        groups = results["intents"]
+        candidates = results["combined"]
+    else:
+        candidates = search_sections(graph, query, task, index=index, explain=explain)
+        groups = [{"query": query, "sections": candidates[:3]}]
+
+    # A heading within a guide can answer a different question than its sibling.
+    # Preserve those distinctions before filling spare slots from the request.
+    chosen = {}
+    unmatched = []
+    blocked = {}
+    for group in groups:
+        hits = group["sections"]
+        for hit in hits:
+            if not hit["compatible"]:
+                blocked[hit["id"]] = hit["blocked_reasons"]
+        best = next((hit for hit in hits if hit["compatible"]), None)
+        if best is None:
+            unmatched.append(group["query"])
+            continue
+        key = best["id"], best["section"]
+        if len(chosen) >= 3 and key not in chosen:
+            unmatched.append(group["query"])
+            continue
+        chosen.setdefault(key, best)
+    for row in candidates:
+        if len(chosen) >= 3:
+            break
+        if row["compatible"] and all(key[0] != row["id"] for key in chosen):
+            chosen[row["id"], row["section"]] = row
+
+    fields = ("id", "section", "title", "path", "matched_line", "ranking")
+    return {"query": query, "proposed_clauses": [] if intents else clauses,
+            "selection_required": True, "unrepresented": unmatched, "blocked_guides": blocked,
+            "suggestions": [{key: row[key] for key in fields if key in row} for row in chosen.values()]}

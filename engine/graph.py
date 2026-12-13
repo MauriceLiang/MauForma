@@ -24,7 +24,8 @@ def legacy_projection(nodes,config):
         routes.append(route)
     return {"version":c["version"],"stages":c["stages"],"routes":routes,"lookup_only":c["lookup_only"],"frameworks":c["frameworks"],"stage_defaults":c["stage_defaults"]}
 
-def compile_graph(root=ROOT,check_compatibility=True):
+def compile_graph(root=ROOT,check_compatibility=True, *, guide_lines=None):
+    resolved_root = root.resolve()
     config=read(root/"core/architecture.json")
     nodes={}
     sources=sorted((root/"knowledge").glob("*/nodes.json"))
@@ -50,11 +51,11 @@ def compile_graph(root=ROOT,check_compatibility=True):
                 raise ValueError("Section aliases belong to guide nodes: " + key)
             if n.get("path"):
                 p=root/n["path"]
-                if not p.resolve().is_relative_to(root.resolve()) or not p.is_file():
+                if not p.resolve().is_relative_to(resolved_root) or not p.is_file():
                     raise ValueError("Missing/unsafe resource: "+n["path"])
             for relpath in n.get("source_files",[]):
                 p=root/relpath
-                if not p.resolve().is_relative_to(root.resolve()) or not p.is_file():raise ValueError("Missing/unsafe source file: "+relpath)
+                if not p.resolve().is_relative_to(resolved_root) or not p.is_file():raise ValueError("Missing/unsafe source file: "+relpath)
             if n["type"] in {"policy","principle","rule"} and n.get("scope") not in {"global","ui","broad","conditional","capability"}:
                 raise ValueError("Invalid activation scope: "+key)
             nodes[key]=n
@@ -103,8 +104,14 @@ def compile_graph(root=ROOT,check_compatibility=True):
     # Extract actual headings and ordinary local links; citations do not imply authority.
     guides={n["path"]:key for key,n in nodes.items() if n["type"]=="guide"}
     sections={};document_links=[]
+    guide_digests = {}
     for path,key in sorted(guides.items()):
-        lines=(root/path).read_text(encoding="utf-8").splitlines()
+        # Derive searchable sections and the revision from the same file snapshot.
+        content = (root / path).read_bytes()
+        guide_digests[path] = hashlib.sha256(content).hexdigest()
+        lines = content.decode("utf-8").splitlines()
+        if guide_lines is not None:
+            guide_lines[key] = lines
         headings=[];fence=None
         for i,line in enumerate(lines,1):
             marker=re.match(r"^\s{0,3}(`{3,}|~{3,})",line)
@@ -119,9 +126,9 @@ def compile_graph(root=ROOT,check_compatibility=True):
             for target in re.findall(r"\]\(([^)\s]+)\)",line):
                 target=target.split("#",1)[0]
                 if not target or "://" in target or target.startswith(("mailto:","/")):continue
-                p=(root/path).parent/target
-                if not p.resolve().is_relative_to(root.resolve()):continue
-                relative=p.resolve().relative_to(root.resolve()).as_posix()
+                p = ((root / path).parent / target).resolve()
+                if not p.is_relative_to(resolved_root):continue
+                relative=p.relative_to(resolved_root).as_posix()
                 if relative in guides and guides[relative]!=key:
                     document_links.append({"source":key,"relation":"links_to","target":guides[relative],"line":i})
         address_sections(headings, lines)
@@ -154,7 +161,8 @@ def compile_graph(root=ROOT,check_compatibility=True):
                 raise ValueError("Invalid retrieval concept: " + name)
     for e in document_links:backlinks[e["target"]].append(e)
     source_paths={p for n in nodes.values() for p in ([n["path"]] if n.get("path") else [])+n.get("source_files",[])}
-    fingerprints={p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in sorted(source_paths)}
+    fingerprints = {p: guide_digests[p] if p in guide_digests else hashlib.sha256((root/p).read_bytes()).hexdigest()
+                    for p in sorted(source_paths)}
     payload={"schema":1,"nodes":nodes,"relations":edges,"document_links":document_links,"sections":sections,"backlinks":backlinks,"resource_digests":fingerprints,"legacy_projection":projection,"retrieval_concepts":concepts}
     payload["revision"]=hashlib.sha256(json.dumps(payload,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     return payload

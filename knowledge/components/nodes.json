@@ -26,7 +26,22 @@
       ],
       "relations": {},
       "role": "specialist-guide",
-      "authority": "read-in-linked-context"
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-gate-c4-explicit-control-and-popup-closure": [
+          "dropdown keyboard",
+          "open dropdown",
+          "popup focus",
+          "下拉框展开",
+          "弹层焦点",
+          "下拉菜单"
+        ],
+        "s-gate-c5-co-row-form-composition": [
+          "same row",
+          "同一行",
+          "同行控件"
+        ]
+      }
     },
     {
       "id": "guide.component-craft-gate",
@@ -56,7 +71,15 @@
         ]
       },
       "role": "component-architecture",
-      "authority": "read-in-linked-context"
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-suggested-state-matrix": [
+          "keyboard focus",
+          "键盘焦点",
+          "control states",
+          "控件状态"
+        ]
+      }
     },
     {
       "id": "guide.component-library-first-gate",
@@ -68,7 +91,14 @@
       "aliases": [],
       "relations": {},
       "role": "component-selection-contract",
-      "authority": "read-in-linked-context"
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-gate-0-inventory-and-selection-before-the-first-business-page": [
+          "existing component library",
+          "组件库选型",
+          "复用组件库"
+        ]
+      }
     },
     {
       "id": "guide.control-geometry-gate",
@@ -117,7 +147,21 @@
       ],
       "relations": {},
       "role": "specialist-guide",
-      "authority": "read-in-linked-context"
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-sf0-identify-save-and-interaction-units-before-r1-r2": [
+          "save immediately",
+          "save semantics",
+          "即时保存",
+          "保存语义"
+        ],
+        "s-sf2-multi-field-submitted-forms": [
+          "form validation",
+          "submit together",
+          "表单校验",
+          "统一提交"
+        ]
+      }
     },
     {
       "id": "topic.components",

@@ -50,11 +50,11 @@ For example:
 
 ## How it works
 
-**Understand → Retrieve → Plan → Execute → Verify → Refine**
+**Match the work to its scope**
 
-Inspect the actual product, retrieve applicable knowledge and candidate capabilities, create a task-specific workflow, then execute its steps. Selected capabilities bring their own implementation resources and verification requirements. Refine actual rendered results.
+Fix a bounded issue at its source or look up a specific chapter for a feature. For a new screen, make [product decisions](core/DESIGN.md), build one complete path and [critique the rendered result](core/REVIEW.md). Reviews preserve the original code. Comparative studies run separately.
 
-The workflow applies to both new designs and existing products; a review does not automatically authorize implementation.
+For longer tasks, the [optional workflow](core/WORKFLOW.md) supports `start` to open or resume a task, `progress` to record unfinished work and `--checkpoint` to save an update and see the next step.
 
 ## Explore
 
