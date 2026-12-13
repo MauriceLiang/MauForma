@@ -4,7 +4,7 @@
 
 **让设计有依据，让实现有品质。**
 
-面向 Coding Agent 的设计与前端工程 Skill。<br>
+面向 Coding Agent 的知识驱动型设计工程 Skill。<br>
 独特的视觉表达，连贯的交互体验，细腻的动效。
 
 [English](README.md) · [简体中文](README.zh-CN.md)
@@ -15,9 +15,9 @@
 
 ## 项目介绍
 
-MauForma 将产品体验、视觉创作、前端实现与设计验收融入同一个 Skill，帮助 Agent 从真实的产品需求出发，构建具有完整设计意图的 Web 界面。
+MauForma 将产品理解、设计决策、知识检索、前端实现与实际界面验收连接在同一个 Skill 中，帮助编码 Agent 从真实需求出发，形成具有产品辨识度的 Web 体验，而非套用预设风格。
 
-让内容决定构图，让交互决定动效，让产品形成自己的视觉语言。不预设固定风格，不依赖统一模板，也不强制绑定某套组件库或动画引擎。
+让内容决定构图，让交互决定动效，让产品形成自己的视觉语言。以现有系统及用户方向为边界。
 
 ## 核心能力
 
@@ -30,7 +30,23 @@ MauForma 将产品体验、视觉创作、前端实现与设计验收融入同�
 | **前端工程** | 框架适配、组件选型、可复用实现与授权设计还原。 |
 | **设计验收** | 真实页面审查、浏览器取证、交互回归与迭代精修。 |
 
-适用于业务工作台、数据分析、阅读与学习平台、品牌官网、产品展示及沉浸式体验。支持 React、Vue、Svelte、Angular、Solid、Astro 与原生 Web 技术，以及 Electron、Tauri 中的 Web 界面；不直接生成原生系统 UI。
+适用于业务工作台、数据分析、阅读平台、品牌官网与沉浸式体验。支持 React、Vue、Svelte、Angular、Solid、Astro 与原生 Web 技术，以及 Electron、Tauri 中的 Web 界面；不直接生成原生系统 UI。
+
+## 工作方式
+
+![MauForma 系统架构](docs/assets/architecture.svg)
+
+唯一的 [Agent 入口](SKILL.md) 识别任务与权限。双语、多意图章节检索将需求关联到知识和兼容资源；Focus 推荐最多三个指南，指出尚未覆盖的意图，并支持渐进式阅读。可选工作引擎负责组合步骤、保留决策与恢复交付进度。
+
+| 路径 | 适用任务 |
+| :--- | :--- |
+| Direct | 从问题归属处修复局部缺陷。 |
+| Focused | 解决单个组件或功能的专项决策。 |
+| Design | 创建或大幅改造产品界面。 |
+| Review | 审查并报告；修改需要授权。 |
+| Research | 按明确要求独立进行对照研究。 |
+
+简单任务无需规划文件，长任务可使用检查点与阅读预算。宿主 Agent 始终使用自身的模型、工具与工作空间。详见[系统架构](docs/ARCHITECTURE.md)与[知识体系](docs/KNOWLEDGE-SYSTEM.md)。
 
 ## 快速开始
 
@@ -40,39 +56,32 @@ MauForma 将产品体验、视觉创作、前端实现与设计验收融入同�
 git clone https://github.com/MauriceLiang/MauForma.git mauforma
 ```
 
-通过当前 Agent 的 Skill 机制调用 `mauforma`。如果宿主没有 Skill 发现功能，提供 [SKILL.md](SKILL.md) 的实际路径，让 Agent 读取入口和适用的引用文件。两种方式使用同一份入口，并沿用当前工作区和已授予的权限。MauForma 无需额外账户、API Key、模型、插件或 Agent 会话。当前 Agent 使用自身常规配置。
-
-例如：
+通过宿主的 Skill 机制调用 `mauforma`。若宿主不能自动发现 Skill，提供 [SKILL.md](SKILL.md) 的实际路径即可。无需额外账户、API Key、模型、插件或 Agent 会话。Python 用于可选的本地 CLI，不具备该环境时仍可阅读指南执行。
 
 > 使用 mauforma 优化当前界面，在保留功能和视觉身份的基础上改善构图、交互和转场，并验证真实操作效果。
 
-[SKILL.md](SKILL.md) 是唯一执行入口，按任务检索本地知识、案例与工具。中文 README 用于项目介绍，不是另一份执行指令。
-
-## 工作方式
-
-**根据任务选择工作深度**
-
-局部修复从实际组件入手，单项功能按需查找章节。全新页面从[产品决策](core/DESIGN.md)出发，先完成一条用户能走通的真实路径，再根据[实际界面](core/REVIEW.md)精修。仅审查时保留原代码，批量对照研究单独进行。
-
-长任务可使用[工作流命令](core/WORKFLOW.md)保存进度。`start` 打开或恢复任务，`progress` 记录未完成步骤的现场，`--checkpoint` 保存更新并返回下一步。
+[安装与任务示例](docs/GETTING-STARTED.md) · [工作流规范](core/WORKFLOW.md)
 
 ## 探索资源
 
-| 资源 | |
+| 资源 | 探索方向 |
 | :--- | :--- |
-| [设计方法](knowledge/guides/design-craft-loop.md) · [高级设计创作](knowledge/guides/advanced-design-craft.md) | 构图、艺术指导与视觉表达 |
-| [组件系统](knowledge/guides/component-library-first-gate.md) · [Figma 还原](knowledge/guides/figma-fidelity-workflow.md) | 前端工程与设计实现 |
-| [动效工艺](knowledge/guides/motion-craft-and-continuity.md) · [空间连续性](knowledge/guides/spatial-motion-continuity.md) · [动效词汇](knowledge/guides/expressive-motion-vocabulary.md) | 交互与转场编排 |
-| [原创设计研究](laboratory/examples/design-studies/README.md) · [创意场景](laboratory/examples/creative-scenes/README.md) | 可运行参考作品 |
-| [动效实验室](laboratory/diagnostics/motion-continuity-lab.html) · [液态玻璃](knowledge/guides/liquid-glass-optics.md) | 按需探索专项技术 |
-| [知识地图](maps/README.md) · [工作流](core/WORKFLOW.md) · [统一实验室](laboratory/README.md) | 知识、任务规划及可运行实验 |
-| [参考索引](knowledge/guides/reference-routing.md) · [执行手册](knowledge/guides/execution-handbook.en.md) · [工具](knowledge/guides/skill-gap-workflows.md) | 专项资料与工作流 |
+| [原创设计研究](laboratory/examples/design-studies/README.md) | 产品构图与完整交互 |
+| [空间连续性](laboratory/examples/design-studies/continuity/index.html) · [跨文档研究](laboratory/examples/design-studies/continuity/documents/index.html) | 共享身份与空间转场 |
+| [创意场景](laboratory/examples/creative-scenes/README.md) | 滚动编排、媒体与渲染 |
+| [Glisse 展示](laboratory/examples/glisse-showcase/README.md) · [动效实验室](laboratory/diagnostics/motion-continuity-lab.html) | 光学材质与动效诊断 |
+
+[启动统一实验室](laboratory/README.md) · [完整能力说明](docs/CAPABILITIES.md) · [知识地图](maps/README.md)
 
 ## 质量保障
 
-通过[浏览器验收](knowledge/guides/browser-qa-protocol.md)与[动效逐帧检查](knowledge/guides/motion-rehearsal-and-evidence.md)辅助设计精修。[仓库测试](.github/workflows/skill-quality.yml)验证 Skill 契约及示例行为，最终设计品质仍需在真实产品中验证。
+[仓库 CI](.github/workflows/skill-quality.yml) 检查知识归属、检索、工作流契约与可运行示例。[产品验收](core/REVIEW.md) 需要真实目标产品的证据。独立视觉评审与 Agent 对照实验不同于仓库测试，参见[评估协议](verification/evaluation/README.md)。不宣称未经测量的效果提升或 Token 节省。
 
-[中文执行边界](knowledge/guides/semantic-boundaries.zh-CN.md) · [英文规范](knowledge/guides/semantic-boundaries.en.md) · [结构化契约](resources/data/semantic-boundary-contract.json)
+## 文档导航
+
+[系统架构](docs/ARCHITECTURE.md) · [使用指南](docs/GETTING-STARTED.md) · [知识体系](docs/KNOWLEDGE-SYSTEM.md) · [能力说明](docs/CAPABILITIES.md) · [贡献指南](docs/CONTRIBUTING.md)
+
+[英文执行边界](knowledge/guides/semantic-boundaries.en.md) · [中文规范](knowledge/guides/semantic-boundaries.zh-CN.md) · [结构化契约](resources/data/semantic-boundary-contract.json)
 
 ## 开源参考与致谢
 
