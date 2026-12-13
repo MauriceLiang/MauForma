@@ -34,7 +34,7 @@ MauForma 将产品理解、设计决策、知识检索、前端实现与实际�
 
 ## 工作方式
 
-![MauForma 系统架构](docs/assets/architecture.svg)
+![MauForma 系统架构](docs/assets/architecture.zh-CN.svg)
 
 唯一的 [Agent 入口](SKILL.md) 识别任务与权限。双语、多意图章节检索将需求关联到知识和兼容资源；Focus 推荐最多三个指南，指出尚未覆盖的意图，并支持渐进式阅读。可选工作引擎负责组合步骤、保留决策与恢复交付进度。
 
