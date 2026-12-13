@@ -159,11 +159,33 @@ def compile_graph(root=ROOT,check_compatibility=True, *, guide_lines=None):
                     or any(not isinstance(group, list) or not group
                            or any(not isinstance(cue, str) or not cue.strip() for cue in group) for group in cues)):
                 raise ValueError("Invalid retrieval concept: " + name)
+    facets = read(root / "core/search-facets.json")
+    if not isinstance(facets, dict):
+        raise ValueError("Invalid search facet catalog")
+    vocabulary = facets.get("vocabulary")
+    profiles = facets.get("profiles")
+    if facets.get("schema") != 1 or not isinstance(vocabulary, dict) or not isinstance(profiles, dict):
+        raise ValueError("Invalid search facet catalog")
+    for name, values in vocabulary.items():
+        if (not name or not isinstance(values, list) or not values
+                or any(not isinstance(v, str) or not normalized(v) for v in values)
+                or len(set(map(normalized, values))) != len(values)):
+            raise ValueError("Invalid facet vocabulary: " + name)
+    for key, profile in profiles.items():
+        if (key not in sections or not isinstance(profile, dict) or set(profile) - {"primary", "context", "requires_context"}
+                or not isinstance(profile.get("primary"), list) or not profile["primary"]
+                or not isinstance(profile.get("context"), list)
+                or not isinstance(profile.get("requires_context", False), bool)
+                or (profile.get("requires_context") and not profile["context"])):
+            raise ValueError("Invalid guide facet profile: " + key)
+        names = profile["primary"] + profile["context"]
+        if any(not isinstance(n, str) or n not in vocabulary for n in names) or len(set(names)) != len(names):
+            raise ValueError("Unknown or repeated facet in " + key)
     for e in document_links:backlinks[e["target"]].append(e)
     source_paths={p for n in nodes.values() for p in ([n["path"]] if n.get("path") else [])+n.get("source_files",[])}
     fingerprints = {p: guide_digests[p] if p in guide_digests else hashlib.sha256((root/p).read_bytes()).hexdigest()
                     for p in sorted(source_paths)}
-    payload={"schema":1,"nodes":nodes,"relations":edges,"document_links":document_links,"sections":sections,"backlinks":backlinks,"resource_digests":fingerprints,"legacy_projection":projection,"retrieval_concepts":concepts}
+    payload={"schema":1,"nodes":nodes,"relations":edges,"document_links":document_links,"sections":sections,"backlinks":backlinks,"resource_digests":fingerprints,"legacy_projection":projection,"retrieval_concepts":concepts,"search_facets":facets}
     payload["revision"]=hashlib.sha256(json.dumps(payload,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     return payload
 

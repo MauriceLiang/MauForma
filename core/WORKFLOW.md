@@ -12,7 +12,9 @@ A direct fix needs the real owner and the applicable rules. A focused feature ma
 python3 "$SKILL_ROOT/engine/mauforma.py" search-sections "Restore selection on browser back while keeping keyboard focus visible" --focus
 ```
 
-Use the returned guide and section IDs with `excerpt GUIDE_ID SECTION_ID`. Compare the proposed clauses with the original request, especially exclusions. Up to three chapter suggestions fit in one response. Check `unrepresented` for clauses without a slot or compatible hit. A match never marks a guide read or activates a capability.
+Use the returned guide and section IDs with `excerpt GUIDE_ID SECTION_ID`. Focus suggests up to three distinct compatible guides. Check the proposed clauses and `excluded_effects` against the original wording. A refusal to add an effect can suppress that suggestion. A requirement to keep existing behavior remains relevant.
+
+Review `coverage` as a proposed match for each clause. A second decision in the same guide can point to another chapter. Check that chapter before relying on it. For any `unrepresented` clause, check `unrepresented_reasons` for a missing or weak match, incompatibility or a full three-guide batch. A match never marks a guide read, proves acceptance or activates a capability.
 
 For a new design use [product decisions](DESIGN.md). For a review use [critique and evidence](REVIEW.md). The optional recorded workflow below helps with long tasks, dependencies and handoffs. Its design branches are decisions within the same task. They require no extra sessions or alternate builds.
 
@@ -113,9 +115,19 @@ Both revisions and the plan identity are checked at the CLI boundary. The host o
 
 Use `node ID` for a node and its incoming links, `map DOMAIN` for a [domain map](../maps/README.md), and `resource QUERY` for concrete source. `search-sections QUERY` ranks bilingual topic and text matches and shows the best section from each matching guide first within each compatibility group. For a task with distinct issues, query each issue when the first results leave one uncovered. Use `excerpt GUIDE_ID SECTION_ID --direct` for the returned line range or omit `--direct` to include subheadings. `sections GUIDE_ID` lists headings, current ranges and subtree fingerprints. Named section addresses survive unrelated heading insertions. Older ordinal addresses such as `section-2` resolve against the current guide order.
 
-For a compound request, use `search-sections QUERY --intent "short labels wrap vertically" --intent "the last row is unreachable"`. Each intent gets its own candidates and the combined list brings distinct guides together. Preserve the original request, conditions and authorizations when phrasing the issues.
+For complex requests, first identify each independent user outcome and the behavior that must survive. Keep related conditions together. For example, a customer may say “I had to start over after the connection dropped, and there was no way to tell if it went through.” Preserve the original request and translate those symptoms into separate decisions.
 
-Use `--auto-intents` to propose clauses when the request contains distinct issues. The result retains the original query and marks the clauses for confirmation. Use `--explain` to see which heading, body coverage and design concepts contributed to a section's rank. The concept catalog in `core/retrieval-concepts.json` links recurring bilingual design cues to guide IDs. These results feed knowledge discovery. Rule activation and capability adoption still use the confirmed task and its permissions.
+```sh
+python3 "$SKILL_ROOT/engine/mauforma.py" search-sections "$REQUEST" --focus \
+  --intent "recover unsaved form input after a disconnect" \
+  --intent "show submission status and prevent duplicate retries"
+```
+
+Both default and Focus search combine the whole request with proposed clauses. Supplying `--intent` replaces automatic splitting and gives those goals more weight. Use the same flags with `search "$TASK_JSON" --focus` to keep the task constraints. Omit Focus from `search-sections` for deeper candidates. Use `--auto-intents` to inspect the groups when automatic splitting finds multiple clauses. If the best chapters leave a decision open, look up just that decision using its trigger, expected behavior and relevant constraint. Avoid repeating an unchanged search.
+
+With `--explain`, the first three selections show their relevance and the extra coverage they contribute. `score` measures the section alone. `selection_score` also reflects the other guides already chosen. These are ranking signals, not confidence estimates. Check the original scope and permissions before acting.
+
+Maintain bilingual cue combinations in `core/retrieval-concepts.json`. In `core/search-facets.json`, associate reusable vocabulary with guide responsibilities. A primary match supplies evidence and separate context can strengthen it. Set `requires_context` for specialist guides that also need independent supporting evidence. Keep example requests and evaluation labels out of both catalogs. Search metadata affects discovery only.
 
 For maintainers, `validate` checks the graph, ownership, maps and workflow contracts. `audit-knowledge` lists editorial coverage and duplicate candidates. CI uses `audit-knowledge --require-full-review` to require current whole-guide coverage and attaches the JSON audit to `workflow-coverage`. `build-index OUT` generates disposable indexes outside canonical sources. The [legacy router](../knowledge/guides/reference-routing.md) remains available to older integrations.
 

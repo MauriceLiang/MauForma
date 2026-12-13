@@ -23,7 +23,7 @@ Implement one usable path through real data before repeating patterns. Preserve 
 
 ## Efficient on-demand reference routing
 
-Start with one primary guide and at most two supporting guides per batch. A loading budget never waives required checks. Use [maps](maps/README.md) or `python3 engine/mauforma.py search-sections "issue" --focus` from the Skill root. See [core/WORKFLOW.md](core/WORKFLOW.md) for optional plans and recovery. Search results cannot grant permission. Save working changes before expanding scope. When blocked, preserve progress and name the next specific action. Avoid retries without new evidence.
+Start with one primary guide and at most two supporting guides per batch. A loading budget never waives required checks. Use [maps](maps/README.md) or `python3 engine/mauforma.py search-sections "issue" --focus` from the Skill root. For compound requests, keep the original wording and use one `--intent` per independent outcome when the split is ambiguous. Check each suggestion against what must change and what must survive. See [core/WORKFLOW.md](core/WORKFLOW.md) for optional plans and recovery. Search results cannot grant permission. Save working changes before expanding scope. When blocked, preserve progress and name the next specific action. Avoid retries without new evidence.
 
 ### Opt-in tools
 

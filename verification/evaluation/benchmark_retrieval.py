@@ -18,7 +18,10 @@ def main():
     parser.add_argument("--min-guide-hits-at-3", type=int, help="require the given number of guide hits and every resource expectation")
     parser.add_argument("--diagnostic-depth", type=int, default=12, help="guide candidate range for diagnosing ranking and recall")
     parser.add_argument("--lexical-only", action="store_true", help="disable concept and section-coverage ranking")
+    parser.add_argument("--focus", action="store_true", help="score the actual compact suggestions at depth three")
     args = parser.parse_args()
+    if args.focus and args.lexical_only:
+        parser.error("--focus and --lexical-only are separate retrieval paths")
     root = args.skill_root.resolve()
     sys.path.insert(0, str(root / "engine"))
     from graph import compile_graph, find_resources
@@ -40,15 +43,26 @@ def main():
         index_ms = round((perf_counter() - start) * 1000, 1)
     elif args.lexical_only:
         parser.error("the selected checkout does not expose this ablation")
+    if args.focus:
+        import inspect
+        if not hasattr(section_search, "focus_sections"):
+            parser.error("the selected checkout does not provide Focus")
+        focus_options = {}
+        if "index" in inspect.signature(section_search.focus_sections).parameters:
+            focus_options["index"] = kwargs["index"]
     rows = []
     for number, case in enumerate(cases, 1):
         task = {"permissions": case.get("permissions", []), "framework": case.get("framework", "react"), "mode": "Operate"}
         start = perf_counter()
         if "guides" in case:
             # Several sections of one guide count as a single destination.
-            hits = section_search.search_sections(graph, case["query"], task, root=root,
-                                                  limit=args.diagnostic_depth, **kwargs)
-            ids = list(dict.fromkeys(hit["id"] for hit in hits if hit["compatible"]))
+            if args.focus:
+                result = section_search.focus_sections(graph, case["query"], task, **focus_options)
+                ids = list(dict.fromkeys(hit["id"] for hit in result["suggestions"]))
+            else:
+                hits = section_search.search_sections(graph, case["query"], task, root=root,
+                                                      limit=args.diagnostic_depth, **kwargs)
+                ids = list(dict.fromkeys(hit["id"] for hit in hits if hit["compatible"]))
             groups = [case["guides"], *case.get("also_requires", [])]
             ranks = [min((ids.index(key) + 1 for key in group if key in ids), default=None) for group in groups]
             rank = max(ranks) if None not in ranks else None
@@ -70,6 +84,8 @@ def main():
         samples = sorted(r["milliseconds"] for r in rows if field in r)
         if samples:
             timings[kind] = {"n": len(samples), "median": round(median(samples), 2), "p95": samples[ceil(.95 * len(samples)) - 1]}
+    intents = [rank for row in rows for rank in row.get("intent_ranks", [])]
+    empty = sum(not group for row in rows for group in row.get("expected_intents", []))
     guide_ranks = [r["rank"] for r in rows if "rank" in r]
     if args.min_guide_hits_at_3 is not None and not 0 <= args.min_guide_hits_at_3 <= len(guide_ranks):
         parser.error("--min-guide-hits-at-3 must fit the guide case count")
@@ -81,9 +97,12 @@ def main():
         counters["pass"] += row.get("top3", row.get("resource_correct", False))
     print(json.dumps({"revision": graph["revision"], "case_sha256": hashlib.sha256(args.cases.read_bytes()).hexdigest(),
                       "graph_compile_ms": round(compile_ms, 1), "index_build_ms": index_ms, "query_ms": timings,
-                      "candidate_depth": args.diagnostic_depth, "by_kind": by_kind,
+                      "mode": "focus" if args.focus else "lexical" if args.lexical_only else "default",
+                      "candidate_depth": 3 if args.focus else args.diagnostic_depth, "by_kind": by_kind,
+                      "intent_count": len(intents), "empty_intent_groups": empty,
+                      "intent_hits_at_3": sum(rank is not None and rank <= 3 for rank in intents),
                       "guide_queries": len(guide_ranks),
-                      **{f"guide_hits_at_{k}": sum(r is not None and r <= k for r in guide_ranks) for k in (1, 3, 5)},
+                      **{f"guide_hits_at_{k}": sum(r is not None and r <= k for r in guide_ranks) for k in ((1, 3) if args.focus else (1, 3, 5))},
                       "all_intent_mrr": round(mean(1 / r if r else 0 for r in guide_ranks), 4) if guide_ranks else None,
                       "resource_queries": sum("resource_correct" in r for r in rows),
                       "resource_matches": sum(r.get("resource_correct", False) for r in rows),

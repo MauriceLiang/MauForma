@@ -64,6 +64,8 @@ def main():
         pl=sub.add_parser(cmd);pl.add_argument("task",type=Path)
         if cmd == "search":
             pl.add_argument("--focus", action="store_true", help="combine task routing with compact chapter suggestions")
+            pl.add_argument("--intent", action="append", default=[], help="supply a design concern for focused retrieval")
+            pl.add_argument("--explain", action="store_true", help="include discovery ranking contributions")
     start = sub.add_parser("start", help="open a confirmed task or resume its saved progress")
     start.add_argument("task", type=Path)
     start.add_argument("directory", type=Path)
@@ -100,6 +102,8 @@ def main():
             s.add_argument("--reading-budget", type=int, help="offer a reading batch sized in UTF-8 bytes")
             s.add_argument("--task-byte-target", type=int, help="compare reading recorded so far with a task-wide byte target")
     a=p.parse_args()
+    if a.cmd == "search" and (a.intent or a.explain) and not a.focus:
+        p.error("task discovery options --intent and --explain require --focus")
     if a.cmd in {"read", "complete", "rewind"} and not a.checkpoint and (
             a.reading_budget is not None or a.task_byte_target is not None):
         p.error("reading limits on state updates require --checkpoint")
@@ -130,7 +134,8 @@ def main():
                 else:
                     index = build_section_index(graph, guide_lines=lines)
                     if intents:
-                        result=search_intents(graph,a.query,intents,task,explain=a.explain,index=index)
+                        result=search_intents(graph, a.query, intents, task, explain=a.explain, index=index,
+                                              explicit=bool(a.intent))
                         result["intents_need_confirmation"] = not a.intent
                     else:
                         result=search_sections(graph,a.query,task,explain=a.explain,index=index)
@@ -151,7 +156,8 @@ def main():
                 constraints = {"permissions": raw.get("permissions", []), "framework": raw.get("framework"),
                                "mode": raw.get("mode"), "gpu": raw.get("gpu", False), "media": raw.get("media", [])}
                 result = {k: v for k,v in result.items() if k not in {"rule_details","candidate_details","repository_checks"}}
-                result["discovery"] = focus_sections(graph,raw["query"],constraints,guide_lines=lines)
+                result["discovery"] = focus_sections(graph, raw["query"], constraints, guide_lines=lines,
+                                                     intents=a.intent, explain=a.explain)
         elif a.cmd=="start":
             result = open_task(make_plan(read(a.task),graph), a.directory, graph,
                                batch=a.reading_budget, target=a.task_byte_target)
