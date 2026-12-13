@@ -70,13 +70,17 @@ Invoke `mauforma` through the host's Skill mechanism. If discovery is unavailabl
 | [Original design studies](laboratory/examples/design-studies/README.md) | Product compositions and complete interactions |
 | [Spatial continuity](laboratory/examples/design-studies/continuity/index.html) · [Cross-document study](laboratory/examples/design-studies/continuity/documents/index.html) | Shared identity and transitions |
 | [Creative scenes](laboratory/examples/creative-scenes/README.md) | Scroll choreography, media and rendering |
-| [Glisse showcase](laboratory/examples/glisse-showcase/README.md) · [Motion lab](laboratory/diagnostics/motion-continuity-lab.html) | Optical materials and motion diagnostics |
+| [Glisse showcase](laboratory/examples/glisse-showcase/README.md) · [Motion Continuity Lab](laboratory/diagnostics/motion-continuity-lab.html) | Optical materials and motion diagnostics |
+| [Component systems](knowledge/guides/component-library-first-gate.md) · [Advanced design](knowledge/guides/advanced-design-craft.md) | Component selection and art direction |
+| [Motion craft](knowledge/guides/motion-craft-and-continuity.md) · [Spatial continuity guide](knowledge/guides/spatial-motion-continuity.md) · [Motion vocabulary](knowledge/guides/expressive-motion-vocabulary.md) | Interaction and choreography |
+| [Optical liquid glass](knowledge/guides/liquid-glass-optics.md) · [Motion rehearsal](knowledge/guides/motion-rehearsal-and-evidence.md) | Optional optics and motion evidence |
+| [Reference routing](knowledge/guides/reference-routing.md) · [Execution handbook](knowledge/guides/execution-handbook.en.md) · [Tools](knowledge/guides/skill-gap-workflows.md) | Task-specific guidance |
 
 [Launch the laboratory](laboratory/README.md) · [Full capability guide](docs/CAPABILITIES.md) · [Knowledge maps](maps/README.md)
 
 ## Quality assurance
 
-[Repository CI](.github/workflows/skill-quality.yml) checks knowledge ownership, retrieval, workflow contracts and runnable examples. [Product review](core/REVIEW.md) requires evidence from the actual target. Independent visual review and controlled Agent comparisons are distinct from repository checks; see the [evaluation protocol](verification/evaluation/README.md). No unmeasured efficacy or token savings are claimed.
+[Repository CI](.github/workflows/skill-quality.yml) checks knowledge ownership, retrieval, workflow contracts and runnable examples. [Product review](core/REVIEW.md) requires evidence from the actual target. Independent visual review and controlled Agent comparisons are distinct from repository checks; see the [evaluation protocol](verification/evaluation/README.md). [Browser QA](knowledge/guides/browser-qa-protocol.md) supports evidence-based refinement. No unmeasured efficacy or token savings are claimed.
 
 ## Documentation
 
