@@ -1,6 +1,22 @@
-# Knowledge-first task execution
+# Deliver a change with MauForma
 
-Start from [SKILL.md](../SKILL.md) for user authority, design decisions and acceptance. The local Python CLI builds a plan and records the evidence the host supplies. The host inspects the product and executes the work. Write state serially in the target project's private scratch directory. Use a script path relative to the installed Skill.
+Start from [SKILL.md](../SKILL.md) for user authority, design decisions and acceptance. The local Python CLI builds the plan and records evidence supplied by the coding agent already handling the task. That agent inspects, implements and verifies the product with its current tools and permissions. A separate research session is optional and outside the normal workflow.
+
+Resolve `SKILL_ROOT` from the actual installed `SKILL.md`. Call the script by absolute path from the project or other authorized working directory. The examples below use local shell variables for file paths and adapt to equivalent shell syntax. Write task, plan, evidence and state files in the authorized project workspace or private scratch directory. Replace state serially only after successful commands. If Python or a script call is unavailable, use the existing maps and guides to execute the same workflow manually and record any check that could not run as `NOT_TESTED` or `BLOCKED`.
+
+## Choose how much structure helps
+
+A direct fix needs the real owner and the applicable rules. A focused feature may need a specific chapter or implementation. Neither requires task files. For example, use a single read-only lookup from the project directory.
+
+```sh
+python3 "$SKILL_ROOT/engine/mauforma.py" search-sections "Restore selection on browser back while keeping keyboard focus visible" --focus
+```
+
+Use the returned guide and section IDs with `excerpt GUIDE_ID SECTION_ID`. Focus suggests up to three distinct compatible guides. Check the proposed clauses and `excluded_effects` against the original wording. A refusal to add an effect can suppress that suggestion. A requirement to keep existing behavior remains relevant.
+
+Review `coverage` as a proposed match for each clause. A second decision in the same guide can point to another chapter. Check that chapter before relying on it. For any `unrepresented` clause, check `unrepresented_reasons` for a missing or weak match, incompatibility or a full three-guide batch. A match never marks a guide read, proves acceptance or activates a capability.
+
+For a new design use [product decisions](DESIGN.md). For a review use [critique and evidence](REVIEW.md). The optional recorded workflow below helps with long tasks, dependencies and handoffs. Its design branches are decisions within the same task. They require no extra sessions or alternate builds.
 
 ## Confirm the task
 
@@ -10,28 +26,74 @@ Save the task as JSON. This example reviews existing navigation and form behavio
 {"intent":"review","scope":"page","query":"Inspect keyboard navigation and errors on the settings form","framework":"react","mode":"Operate","signals":["navigation","forms"],"work_modules":["navigation-review","form-review"],"work_links":[{"before":"navigation-audit","after":"form-audit"}]}
 ```
 
-Run `python3 engine/mauforma.py search TASK.json`. Inspect the suggested template, applicable rules, candidate and blocked capabilities, and product verification obligations. Confirm the intent and scope against the actual request, then add the chosen `template` (here `design-audit`) to the task before planning.
+Run `python3 "$SKILL_ROOT/engine/mauforma.py" search "$TASK_JSON" --focus`. Omit `--focus` for complete rule and resource metadata. Inspect the suggested template, applicable rules, candidate and blocked capabilities, and product verification obligations. Confirm the intent and scope against the actual request, then add the chosen `template` (here `design-audit`) to the task before planning.
 
 Record granted permissions in `permissions`, chosen capabilities in `selected`, existing capabilities under review in `observed` and rejected candidates in `declined`. An unresolved confirmed candidate blocks completion of resource selection, implementation and all verification steps, including audits. Search hints and permission alone leave the selection open.
 
-## Execute a plan
+## Start or resume delivery
+
+For a confirmed task use a dedicated writable directory outside the Skill. Keep one writer per directory. Use the same command after interruption.
 
 ```sh
-python3 engine/mauforma.py plan TASK.json > PLAN.json
-python3 engine/mauforma.py init PLAN.json > STATE.json
-python3 engine/mauforma.py next PLAN.json STATE.json
+CLI="$SKILL_ROOT/engine/mauforma.py"
+PLAN_JSON="$RUN_DIR/plan.json"
+STATE_JSON="$RUN_DIR/state.json"
+python3 "$CLI" start "$TASK_JSON" "$RUN_DIR"
+```
+
+This creates the plan and initial state once and returns the current step. A different task or revision requires explicit replanning. Check the actual working files before resuming. A checkpoint records workflow decisions and evidence, so save product edits in their own files first. If an update lost its reply, inspect the current step before repeating it.
+
+- Use the current actions, inputs, obligations and required resources. Compact output shows rule IDs and outstanding section IDs. Use the full plan for rule details. Open optional references only for a specific unresolved decision.
+- After inspection, append `--checkpoint` to the `read`, `complete` or `rewind` commands below. This replaces the state atomically and returns the next compact step. Never redirect that response into the state file. Use `next PLAN.json STATE.json --compact` for a read-only view.
+- When a task has a reading limit, pass `--task-byte-target N` at creation. Compact delivery pauses the suggested reading queue at `paused-reading` when the next required item exceeds the remaining allowance. Keep completed work, report the pending requirement and avoid repeated calls. A checkpoint rejects a read beyond the saved target. An explicit target on a successful checkpoint changes the saved limit. Use `--reading-budget N` to size a single batch. These counts cover recorded guide and source bytes only. They cannot measure or cap provider usage.
+- When testing is deferred, save implementation progress and leave verification pending. Resume it when requested. Reopen only affected decisions after a change. Do not start maintainer studies or repeat development to obtain missing measurements.
+
+### Save a partial step
+
+When a step spans several working changes, save the product files first. Record the actual ready step and a short private handoff. For an implementation step, for example,
+
+```sh
+python3 "$CLI" progress "$PLAN_JSON" "$STATE_JSON" implement \
+  --saved "OrderEditor now retains unsaved values on validation failure" \
+  --next "Connect the retry action to the existing save handler"
+```
+
+This replaces that step's previous note, with up to 600 characters per field. It grants no reading, completion or verification credit. On resume, `start` prefers the last annotated ready branch. Inspect `work_note` and the named files. At implementation, verification and delivery, `decision_context` carries forward earlier decisions. Follow any `state_path` in the state JSON for the complete text of a long decision. For a different branch in `in_progress_steps`, use `next PLAN.json STATE.json --compact --step ID`. Completion clears the note. Rewind clears notes on invalidated steps. A changed plan discards unfinished notes, so retain relevant facts separately before replanning. Keep secrets and user data out of notes.
+
+Compact reads can offer the first outstanding chapters that fit a batch. `pending_sections` counts additional chapters of the same guide. Record only the returned chapter IDs using `--section`. Guides tied to accompanying source files stay together.
+
+## Full output and manual state management
+
+The following commands remain available for integrations and environments without hard links. For a new task only, the three commands below are the expanded equivalent of `start`. Never initialize over saved progress.
+
+```sh
+python3 "$SKILL_ROOT/engine/mauforma.py" plan "$TASK_JSON" > "$PLAN_JSON"
+python3 "$SKILL_ROOT/engine/mauforma.py" init "$PLAN_JSON" > "$STATE_JSON"
+python3 "$SKILL_ROOT/engine/mauforma.py" next "$PLAN_JSON" "$STATE_JSON"
 ```
 
 1. Choose a step from `ready_steps`. Inspect its inputs, outputs and `resources.read_now`. Use `next PLAN.json STATE.json --step ID` to work on a particular ready branch. A `work_links` edge joins two explicitly selected specialist steps. In the example `form-audit` waits for `navigation-audit`. Editing templates use design steps that feed `resources`. Audits gather findings that feed `verify`.
-2. Read up to three offered resources per batch. After inspection run `read PLAN.json STATE.json GUIDE_ID --step ID`. When a resource lists `required_sections`, use `excerpt GUIDE_ID SECTION_ID` and record the exact reading with `read PLAN.json STATE.json GUIDE_ID --step ID --section SECTION_ID`. Several `--section` options may be supplied for one guide. A complete guide read uses its ID alone. Continue until the step has all its required knowledge. Optional links can inform a decision.
+2. Read up to three offered resources per batch. After inspection run `read PLAN.json STATE.json GUIDE_ID --step ID`. When a resource lists `required_sections`, use `excerpt GUIDE_ID SECTION_ID` and record the exact reading with `read PLAN.json STATE.json GUIDE_ID --step ID --section SECTION_ID`. For any indexed section, `excerpt GUIDE_ID SECTION_ID --token-budget 1200` emits a page of text plus its UTF-8 byte count. Pass the returned `next_cursor` with `--cursor` and the same budget until it is null. Count only completed sections toward this step. The byte cap conservatively bounds the excerpt text for byte-level tokenizers. JSON framing, prompt history, tools and completions consume additional host tokens. Several `--section` options may be supplied for one guide. A complete guide read uses its ID alone. Continue until the step has all its required knowledge. Optional links can inform a decision.
 3. For `resources`, supply one `capability_resources` entry per selected capability. Give its mode (`adopt`, `adapt` or `original`), a reason and the actual source IDs for adoption or adaptation. Inspect chosen sources during implementation. A guide excerpt covers only the explicitly mapped source and its common requirements. Independent rule requirements still take precedence.
 4. Record meaningful evidence under every key in the step's `produces` list. Write these under `outputs` in an evidence JSON file. Run `complete PLAN.json STATE.json STEP EVIDENCE.json`.
 5. For verification, record an `assessment` and a `checks` entry with status and concrete evidence for each obligation. PASS, FAIL, NOT_TESTED, BLOCKED and NOT_APPLICABLE describe individual checks. An `accepted` assessment requires every applicable check to pass. `mandatory_obligations` identifies checks whose applicability the plan has already established. Elsewhere explain any NOT_APPLICABLE with the actual product condition. Record a nonempty blocker for an `incomplete` assessment. Repair failed work and repeat verification, including final refinement when the plan contains it. Delivery records REPORTED or INCOMPLETE.
 
-Each successful `read`, `complete` or `rewind` returns the **whole new state** on stdout. Use a new file and replace the previous state only on success. For example, after reading an offered guide:
+For a smaller batch run `next PLAN.json STATE.json --reading-budget 6000`. This counts bytes in the offered resource paths or outstanding sections and reports accompanying `source_files` separately under `source_bytes`. The engine preserves reading order and includes both counts in the cap. If the first item alone exceeds the budget, the response sets `oversize_item` and offers that item by itself. Read each listed source before recording the resource, passing its exact path as a separate `read --source PATH` option.
+
+When a later step requires the full guide, `next` lists previously read ranges under `reviewed_sections`. Run `remaining PLAN.json STATE.json GUIDE_ID --step ID --token-budget 1200` to read only the remaining text. Follow `next_cursor` through the last page, then run `read PLAN.json STATE.json GUIDE_ID --step ID` to record complete coverage. The reading budget counts only the remaining text for that guide.
+
+Use `--byte-budget` on `excerpt` and `remaining` for the byte cap. The older `--token-budget` spelling has the same byte semantics. To check paginated coverage, save each page's `receipt` in order in a JSON array outside the Skill. Pass `--pages RECEIPTS.json` to the corresponding `read` command. For a scoped read, include its single `--section SECTION_ID`. The engine checks the body fingerprint, UTF-8 offsets and complete coverage before recording it. A short `--direct` excerpt cannot credit a longer subtree. Ordinary `read` records the host's declaration. Receipt validation establishes text coverage from the supplied records. Host behavior and actual model usage require separate observation.
+
+For a bound section read, use `remaining PLAN.json STATE.json GUIDE_ID --step ID --section SECTION_ID --byte-budget 1200`. For a whole guide, omit `--section`. Page through the text, then pass the receipts to `read --pages RECEIPTS.json --require-bound-receipts` with the same step and section. The context includes the plan, graph revision, step, guide and section. Standalone `excerpt` receipts remain available for unbound coverage. Host observation is a separate source of evidence.
+
+Use a discovery brief for a genuinely new design or a task explicitly asking for it. The investigation step loads the decision procedure. Example walkthroughs remain available when needed. Broad design branches handle composition, interaction and direction decisions. A page refinement keeps inherited navigation with a focus on destination and state continuity. If the confirmed task expands to navigation strategy or a conversational workspace, replan with the applicable signal. At verification, `verification_tools` lists executables to run for the applicable obligations. Open a tool's source when diagnosing or modifying that tool.
+
+Pass `--task-byte-target N` to `next` to size the next batch against a task-wide byte target. The totals show guide text, accompanying source and page-covered bytes. If the next required item exceeds the remaining target, the CLI returns `MANDATORY_OVER_BUDGET` and the minimum increase for that item. The full output still offers the required item for paged reading or a higher target. This diagnostic mode does not enforce the compact delivery pause.
+
+Without `--checkpoint`, each successful `read`, `complete` or `rewind` returns the **whole new state** on stdout. Use a new file and replace the previous state only on success. For example, after reading an offered guide:
 
 ```sh
-python3 engine/mauforma.py read PLAN.json STATE.json "$GUIDE_ID" --step "$STEP_ID" > STATE.next.json && mv STATE.next.json STATE.json
+python3 "$SKILL_ROOT/engine/mauforma.py" read "$PLAN_JSON" "$STATE_JSON" "$GUIDE_ID" --step "$STEP_ID" > "$STATE_JSON.next" && mv "$STATE_JSON.next" "$STATE_JSON"
 ```
 
 ## Correct or resume work
@@ -51,6 +113,22 @@ Both revisions and the plan identity are checked at the CLI boundary. The host o
 
 ## Locate knowledge
 
-Use `node ID` for a node and its incoming links, `map DOMAIN` for a [domain map](../maps/README.md), and `resource QUERY` for concrete source. `search-sections QUERY` ranks bilingual topic and text matches. It returns the section's own line range. Use `excerpt GUIDE_ID SECTION_ID --direct` for those lines or omit `--direct` to include subheadings. `sections GUIDE_ID` lists headings, current ranges and subtree fingerprints. Named section addresses survive unrelated heading insertions. Older ordinal addresses such as `section-2` resolve against the current guide order.
+Use `node ID` for a node and its incoming links, `map DOMAIN` for a [domain map](../maps/README.md), and `resource QUERY` for concrete source. `search-sections QUERY` ranks bilingual topic and text matches and shows the best section from each matching guide first within each compatibility group. For a task with distinct issues, query each issue when the first results leave one uncovered. Use `excerpt GUIDE_ID SECTION_ID --direct` for the returned line range or omit `--direct` to include subheadings. `sections GUIDE_ID` lists headings, current ranges and subtree fingerprints. Named section addresses survive unrelated heading insertions. Older ordinal addresses such as `section-2` resolve against the current guide order.
 
-For maintainers, `validate` checks the graph, ownership, maps and workflow contracts. `audit-knowledge` lists editorial coverage and duplicate candidates. `build-index OUT` generates disposable indexes outside canonical sources. The [legacy router](../knowledge/guides/reference-routing.md) remains available to older integrations.
+For complex requests, first identify each independent user outcome and the behavior that must survive. Keep related conditions together. For example, a customer may say “I had to start over after the connection dropped, and there was no way to tell if it went through.” Preserve the original request and translate those symptoms into separate decisions.
+
+```sh
+python3 "$SKILL_ROOT/engine/mauforma.py" search-sections "$REQUEST" --focus \
+  --intent "recover unsaved form input after a disconnect" \
+  --intent "show submission status and prevent duplicate retries"
+```
+
+Both default and Focus search combine the whole request with proposed clauses. Supplying `--intent` replaces automatic splitting and gives those goals more weight. Use the same flags with `search "$TASK_JSON" --focus` to keep the task constraints. Omit Focus from `search-sections` for deeper candidates. Use `--auto-intents` to inspect the groups when automatic splitting finds multiple clauses. If the best chapters leave a decision open, look up just that decision using its trigger, expected behavior and relevant constraint. Avoid repeating an unchanged search.
+
+With `--explain`, the first three selections show their relevance and the extra coverage they contribute. `score` measures the section alone. `selection_score` also reflects the other guides already chosen. These are ranking signals, not confidence estimates. Check the original scope and permissions before acting.
+
+Maintain bilingual cue combinations in `core/retrieval-concepts.json`. In `core/search-facets.json`, associate reusable vocabulary with guide responsibilities. A primary match supplies evidence and separate context can strengthen it. Set `requires_context` for specialist guides that also need independent supporting evidence. Keep example requests and evaluation labels out of both catalogs. Search metadata affects discovery only.
+
+For maintainers, `validate` checks the graph, ownership, maps and workflow contracts. `audit-knowledge` lists editorial coverage and duplicate candidates. CI uses `audit-knowledge --require-full-review` to require current whole-guide coverage and attaches the JSON audit to `workflow-coverage`. `build-index OUT` generates disposable indexes outside canonical sources. The [legacy router](../knowledge/guides/reference-routing.md) remains available to older integrations.
+
+For a phrase that should lead to a particular chapter, maintain its bilingual search terms under the guide's `section_aliases` in the domain's `nodes.json`. Key the list by the stable section ID from `sections GUIDE_ID`. These phrases affect search ranking. Plans still derive permissions and required reading from graph rules and user decisions.

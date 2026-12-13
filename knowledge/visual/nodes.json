@@ -40,6 +40,14 @@
       "path": "knowledge/guides/chart-interior-alignment.md",
       "maturity": "legacy-unreviewed",
       "aliases": [],
+      "section_aliases": {
+        "s-alignment-does-not-mean-forcing-every-canvas-to-the-same-height": [
+          "chart axes align",
+          "plot baseline",
+          "图表内轴对齐",
+          "绘图区基线"
+        ]
+      },
       "relations": {},
       "role": "specialist-guide",
       "authority": "read-in-linked-context"
@@ -63,7 +71,23 @@
       "title": "comparison page design",
       "path": "knowledge/guides/comparison-page-design.md",
       "maturity": "legacy-unreviewed",
-      "aliases": [],
+      "aliases": [
+        "comparison page",
+        "compare repositories",
+        "仓库比较",
+        "项目比较",
+        "对比缺失值"
+      ],
+      "section_aliases": {
+        "s-gate-c2-data-contract-truth-outranks-three-colored-lines": [
+          "missing values",
+          "no data vs zero",
+          "missing time bucket",
+          "缺失值",
+          "空值当零",
+          "共同统计窗口"
+        ]
+      },
       "relations": {},
       "role": "specialist-guide",
       "authority": "read-in-linked-context"
@@ -183,10 +207,37 @@
       "title": "theme design",
       "path": "knowledge/guides/theme-design.md",
       "maturity": "legacy-unreviewed",
-      "aliases": [],
+      "aliases": [
+        "dark color scheme",
+        "light and dark palette",
+        "深色方案",
+        "主题色",
+        "品牌色",
+        "语义色"
+      ],
       "relations": {},
       "role": "specialist-guide",
-      "authority": "read-in-linked-context"
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-5-contrast-wcag-2-2-aa-baseline": [
+          "color contrast",
+          "颜色对比度",
+          "文字对比度",
+          "focus ring",
+          "focus visible",
+          "visible focus",
+          "focus indicator",
+          "焦点环",
+          "焦点可见",
+          "焦点对比度"
+        ],
+        "s-7-integrate-with-inherited-theme-architecture": [
+          "theme tokens",
+          "existing theme",
+          "主题变量",
+          "已有主题"
+        ]
+      }
     },
     {
       "id": "reference.external-design-cases",

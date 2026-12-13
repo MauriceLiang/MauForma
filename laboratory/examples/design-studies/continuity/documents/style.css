@@ -1,0 +1,52 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  [data-accession="field-optic-07"] { view-transition-name: mf-field-optic-07; }
+
+  ::view-transition-group(mf-field-optic-07) {
+    animation-duration: 240ms;
+    animation-timing-function: cubic-bezier(.23, .8, .36, 1);
+  }
+
+  ::view-transition-old(root) { display: none; }
+  ::view-transition-new(root) { animation: none; }
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: #f7f6f1;
+  --ink: #212522;
+  --subtle: #505b52;
+  --line: #c9c9bf;
+  --label: #e7dbbd;
+  --focus: #285c95;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c1e1f;
+    --ink: #ecebe4;
+    --subtle: #babdb6;
+    --line: #545753;
+    --label: #524735;
+    --focus: #accfff;
+  }
+}
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); margin: 0; font: 1rem/1.55 system-ui, sans-serif; }
+main { width: min(100% - 3rem, 42rem); margin: clamp(2rem, 8vw, 6rem) auto; }
+h1 { font: 600 clamp(2rem, 6vw, 3.75rem)/1.1 Georgia, serif; margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.collection { padding: 0; list-style: none; margin-block: 2.5rem; }
+.record-link { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; padding-block: 1rem; border-block: 1px solid var(--line); text-decoration: none; }
+.record-link:hover, .back-link:hover { text-decoration: underline; }
+.accession { display: grid; place-items: center; padding: .5rem .75rem; min-width: 2.75rem; min-height: 2.75rem; border-radius: .375rem; background: var(--label); color: var(--ink); font-variant-numeric: tabular-nums; }
+.summary { display: block; color: var(--subtle); font-size: .9rem; }
+.record-header { display: flex; align-items: center; gap: 1rem; margin-block: 2rem; }
+.record-header .accession { min-width: 4rem; min-height: 4rem; }
+dl { margin: 2rem 0; border-top: 1px solid var(--line); }
+dl div { display: grid; grid-template-columns: minmax(7rem, 1fr) 2fr; gap: .5rem; padding-block: .75rem; border-bottom: 1px solid var(--line); }
+dt { color: var(--subtle); }
+dd { margin: 0; }

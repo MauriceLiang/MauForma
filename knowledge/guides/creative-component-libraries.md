@@ -135,7 +135,9 @@ Home https://inspira-ui.com/docs/ ; getting started https://inspira-ui.com/docs/
 9. **Licenses:** Verify license for each component/font/media and commercial entitlements. "Free" on a landing site does **not mean every template, component and business-use license is identical**.
 10. **Evidence:** List actual effect inventory, installed libraries, measured performance, narrow-screen/accessibility/SSR tests and unverified cases.
 
-## 6. Selection scorecard — five criteria scored 0–2, consider only if total ≥8
+## 6. Optional selection scorecard
+
+If using the original comparison rubric, record 0–2 for each criterion and shortlist candidates with a total ≥8. Use actual product evidence for each judgment.
 
 - User task value: helps understanding, orientation or hierarchy?
 - Brand fit: matches existing Tokens, type and palette?
@@ -143,7 +145,7 @@ Home https://inspira-ui.com/docs/ ; getting started https://inspira-ui.com/docs/
 - Accessibility: usable without mouse; reduced motion supported?
 - Maintenance: can existing components/engines achieve it more simply? Is source/dependency supportable?
 
-**Immediate veto:** Unclear legal rights; hidden critical content; blocked primary interactions; scroll hijacking; no accessible fallback; clear frame-rate failure; or a second uncontrolled base component skin fragmenting an existing product. **A numerical 8 does not override these blockers.**
+**Immediate veto:** Unclear rights, hidden essential content, blocked interactions, scroll hijacking, missing accessible fallback, measured performance failure or a competing uncontrolled component skin. A numerical 8 does not override these blockers.
 
 ## Official references
 

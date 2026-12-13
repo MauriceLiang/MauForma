@@ -55,7 +55,7 @@ Nuxt projects should follow Nuxt's `pages/`, `components/`, `composables/`, `ser
 
 ## 6. Component-first acceptance
 
-- Start with `UiButton`, `UiField`, `UiPageHeader`; demonstrate disabled/loading/focus/error/long-text/dark states.
+- Start from the installed controls required by the task. Check applicable disabled, loading, focus, error, long-text and dark states on their real call sites.
 - Compare the example `laboratory/examples/vue3-web-components.md`; adapt implementation to actual installed components.
 - Business pages compose shared UI with real logic; copying one-off button styles into each page is an anti-pattern.
 

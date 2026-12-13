@@ -4,7 +4,7 @@
 
 **Design with intent. Build with precision.**
 
-A design and frontend engineering skill for AI agents.  
+A design and frontend engineering skill for coding agents.<br>
 Distinctive interfaces, coherent interactions, purposeful motion.
 
 [English](README.md) · [简体中文](README.zh-CN.md)
@@ -34,13 +34,13 @@ From focused workspaces and data applications to editorial experiences, brand we
 
 ## Quick start
 
-From the skills root configured by your agent, clone MauForma into its own subdirectory.
+Clone or copy MauForma into a subdirectory of your coding agent's configured Skill root.
 
 ```bash
 git clone https://github.com/MauriceLiang/MauForma.git mauforma
 ```
 
-Then invoke `mauforma` in a design or frontend task using your agent's supported Skill mechanism.
+Invoke `mauforma` using your agent's Skill mechanism. If it discovers no Skills, give the agent the actual path to [SKILL.md](SKILL.md) and ask it to read the relevant linked files. Both routes use the same entrypoint, the current workspace and its granted permissions. MauForma needs no separate account, API key, model, plugin or agent session. Your agent uses its own normal setup.
 
 For example:
 
@@ -50,11 +50,11 @@ For example:
 
 ## How it works
 
-**Understand → Retrieve → Plan → Execute → Verify → Refine**
+**Match the work to its scope**
 
-Inspect the actual product, retrieve applicable knowledge and candidate capabilities, create a task-specific workflow, then execute its steps. Selected capabilities bring their own implementation resources and verification requirements. Refine actual rendered results.
+Fix a bounded issue at its source or look up a specific chapter for a feature. For a new screen, make [product decisions](core/DESIGN.md), build one complete path and [critique the rendered result](core/REVIEW.md). Reviews preserve the original code. Comparative studies run separately.
 
-The workflow applies to both new designs and existing products; a review does not automatically authorize implementation.
+For longer tasks, the [optional workflow](core/WORKFLOW.md) supports `start` to open or resume a task, `progress` to record unfinished work and `--checkpoint` to save an update and see the next step.
 
 ## Explore
 

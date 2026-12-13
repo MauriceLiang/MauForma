@@ -8,10 +8,40 @@
       "title": "component consistency and selection gate",
       "path": "knowledge/guides/component-consistency-and-selection-gate.md",
       "maturity": "legacy-unreviewed",
-      "aliases": [],
+      "aliases": [
+        "control family",
+        "same family",
+        "inconsistent controls",
+        "mixed controls",
+        "控件不统一",
+        "组件一致性",
+        "控件统一",
+        "下拉框展开",
+        "弹层越界",
+        "keyboard dropdown",
+        "popup covers content",
+        "键盘展开选项",
+        "筛选下拉菜单",
+        "选项弹层"
+      ],
       "relations": {},
       "role": "specialist-guide",
-      "authority": "read-in-linked-context"
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-gate-c4-explicit-control-and-popup-closure": [
+          "dropdown keyboard",
+          "open dropdown",
+          "popup focus",
+          "下拉框展开",
+          "弹层焦点",
+          "下拉菜单"
+        ],
+        "s-gate-c5-co-row-form-composition": [
+          "same row",
+          "同一行",
+          "同行控件"
+        ]
+      }
     },
     {
       "id": "guide.component-craft-gate",
@@ -41,7 +71,15 @@
         ]
       },
       "role": "component-architecture",
-      "authority": "read-in-linked-context"
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-suggested-state-matrix": [
+          "keyboard focus",
+          "键盘焦点",
+          "control states",
+          "控件状态"
+        ]
+      }
     },
     {
       "id": "guide.component-library-first-gate",
@@ -53,7 +91,14 @@
       "aliases": [],
       "relations": {},
       "role": "component-selection-contract",
-      "authority": "read-in-linked-context"
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-gate-0-inventory-and-selection-before-the-first-business-page": [
+          "existing component library",
+          "组件库选型",
+          "复用组件库"
+        ]
+      }
     },
     {
       "id": "guide.control-geometry-gate",
@@ -62,7 +107,13 @@
       "title": "control geometry gate",
       "path": "knowledge/guides/control-geometry-gate.md",
       "maturity": "legacy-unreviewed",
-      "aliases": [],
+      "aliases": [
+        "vertical characters",
+        "crushed button labels",
+        "短标签竖排",
+        "行操作",
+        "按钮逐字换行"
+      ],
       "relations": {},
       "role": "specialist-guide",
       "authority": "read-in-linked-context"
@@ -86,10 +137,31 @@
       "title": "settings form layout gate",
       "path": "knowledge/guides/settings-form-layout-gate.md",
       "maturity": "legacy-unreviewed",
-      "aliases": [],
+      "aliases": [
+        "inline form row",
+        "settings form alignment",
+        "label and control alignment",
+        "设置表单布局",
+        "表单同一行",
+        "标签和控件对齐"
+      ],
       "relations": {},
       "role": "specialist-guide",
-      "authority": "read-in-linked-context"
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-sf0-identify-save-and-interaction-units-before-r1-r2": [
+          "save immediately",
+          "save semantics",
+          "即时保存",
+          "保存语义"
+        ],
+        "s-sf2-multi-field-submitted-forms": [
+          "form validation",
+          "submit together",
+          "表单校验",
+          "统一提交"
+        ]
+      }
     },
     {
       "id": "topic.components",

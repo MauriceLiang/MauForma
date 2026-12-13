@@ -3,8 +3,8 @@
 ## Selection workflow
 
 1. What did the user do, and what state changed? Which **causality, direction, hierarchy, feedback or progress** should motion communicate?
-2. Does native platform behavior or a CSS transition already suffice? If yes, do not introduce Anime.js.
-3. Choose candidate effects by A/B/C tier in [animejs-motion-recipes.md](animejs-motion-recipes.md): prefer A, use B for a matching real situation and C only where expressive benefit is justified.
+2. Check the [motion direction and consent](motion-consent-experience-gate.md) for this change. Immediate state updates are valid and should retain clear feedback.
+3. For approved motion, choose the simplest suitable mechanism with [Animation Engine Selection](animation-engine-selection.md). The A/B/C tiers in [Anime.js motion recipes](animejs-motion-recipes.md) help assess candidate effects. Expressive effects require a justified product benefit and the applicable approval.
 4. Record a **motion contract**: trigger, target, start/end, duration, curve, repetition conditions, interruption/cancellation, reduced motion, fallback, truthful data and keyboard behavior.
 5. Put motion in shared components or standalone hooks/composables. Avoid divergent one-off interaction animations across pages.
 

@@ -119,13 +119,12 @@ If “interval sequence” and “adjacent release interval” are repetitive fo
   min-height: 0;
   min-width: 0;
   overflow-y: auto;
-  overflow-x: clip; /* Only when horizontal content is adapted and no overlays must escape */
   padding-block-end: calc(var(--space-page-end, 32px) + env(safe-area-inset-bottom, 0px));
 }
 .chart { width: 100%; max-width: 100%; min-width: 0; }
 ```
 
-**Caution:** `overflow-x:clip` can also clip Popover/Tooltip outside the scroll area. Use Portals, correctly positioned layers or different component structure when necessary. Do **not** globally set `overflow:hidden`; test the architecture in the actual product.
+Give unusually wide data an intentional inner scroller, then verify that keyboard and touch users can reach the full range. Keep overlays in an appropriate portal or positioned layer when they need to escape the main scroll container. Check the last item and open overlays in the actual product.
 
 ### Fixed bottom bar clearance
 

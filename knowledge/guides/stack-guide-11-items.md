@@ -145,7 +145,7 @@
 
 - Before installing/copying anything, check **official license, commercial rights, dependencies, maintenance and component-specific authorization**. Do not assume that every block of every copy-paste creative library is free for commercial use.
 - Follow docs for **installed lockfile versions**, not fresh web examples that would break old APIs.
-- Recheck fast-changing package names, setup paths, component contracts, branches and SSR compatibility after **three months**.
+- Recheck package names, setup paths, component contracts and SSR compatibility when the installed version changes or before copying a version-specific example. A catalog reviewed every three months still needs this project-level check.
 
 ## v5 extension — Beyond Magic UI and Aceternity UI
 

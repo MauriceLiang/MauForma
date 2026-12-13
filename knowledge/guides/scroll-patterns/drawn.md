@@ -12,10 +12,10 @@ Draw each leg as its own path, with `pathLength="1"` so every leg is dashed in t
 matter how long it really is. A faint dashed ghost of the whole route sits underneath.
 
 ```html
-<section class="stage" id="route" style="height: 380svh" aria-labelledby="route-title">
+<section class="stage" id="route" style="--stage-travel: 380svh" aria-labelledby="route-title">
   <div class="stage__pin">
     <h2 id="route-title">Four days, one line</h2>
-    <p class="readout" aria-live="off">Distance flown <span class="km">0</span> km</p>
+    <p class="readout" aria-live="off">Distance flown <span class="km">384,400</span> km</p>
 
     <svg viewBox="0 0 1200 600" role="img" aria-label="The flight path, drawn in four legs.">
       <g class="ghost" fill="none" stroke="#fff" stroke-opacity="0.08" stroke-width="1.5" stroke-dasharray="3 6">
@@ -23,8 +23,8 @@ matter how long it really is. A faint dashed ghost of the whole route sits under
         <path d="M336 249 C 520 40, 820 70, 965 216" />
       </g>
       <g class="legs" fill="none" stroke-width="2" stroke-linecap="round">
-        <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="var(--line)" d="M230 192 a128 128 0 1 1 -0.1 0" />
-        <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="var(--accent)" d="M336 249 C 520 40, 820 70, 965 216" />
+        <path pathLength="1" stroke-dasharray="1 1" stroke="var(--line)" d="M230 192 a128 128 0 1 1 -0.1 0" />
+        <path pathLength="1" stroke-dasharray="1 1" stroke="var(--accent)" d="M336 249 C 520 40, 820 70, 965 216" />
       </g>
       <g class="rider"><circle r="11" fill="var(--accent)" opacity="0.25" /><circle r="4.5" fill="#fff" /></g>
     </svg>
@@ -33,6 +33,10 @@ matter how long it really is. A faint dashed ghost of the whole route sits under
   </div>
 </section>
 ```
+
+Use the [engine’s shared pin styles](engine.md#a-pinned-stage). The full route and total distance
+are visible in the ordinary flow. Put the itinerary or step list in readable HTML alongside the
+diagram.
 
 ## Drive it
 
@@ -49,13 +53,15 @@ const DISTANCE = 384400;
 
 const stage = document.querySelector('#route');
 const legs = [...stage.querySelectorAll('.legs path')];
+const lengths = legs.map(path => path.getTotalLength());
 const rider = stage.querySelector('.rider');
 const km = stage.querySelector('.km');
 const stepTitle = stage.querySelector('.step-title');
 const stepBody = stage.querySelector('.step-body');
+const staticDistance = km.textContent;
 let current = -1;
 
-drive(stage, (p) => {
+const stopRoute = drive(stage, (p) => {
   const u = range(p, ...WINDOW) * legs.length;          // 0 → number of legs
   const active = clamp(Math.floor(u), 0, legs.length - 1);
 
@@ -64,7 +70,7 @@ drive(stage, (p) => {
     path.style.strokeDashoffset = String(1 - k);
     if (i === active) {
       // getTotalLength() is the real length, whatever pathLength says.
-      const pt = path.getPointAtLength(path.getTotalLength() * k);
+      const pt = path.getPointAtLength(lengths[i] * k);
       rider.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
     }
   });
@@ -76,12 +82,21 @@ drive(stage, (p) => {
     stepTitle.textContent = STEPS[active].title;
     stepBody.textContent = STEPS[active].body;
   }
+}, () => {
+  for (const path of legs) path.style.removeProperty('stroke-dashoffset');
+  rider.removeAttribute('transform');
+  km.textContent = staticDistance;
+  stepTitle.textContent = '';
+  stepBody.textContent = '';
+  current = -1;
 });
 ```
 
 ```css
 .readout { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.14em; }
 .km { font-variant-numeric: tabular-nums; }
+#route .ghost, #route .rider, #route .step { display: none; }
+#route[data-scroll-active] :is(.ghost, .rider, .step) { display: revert; }
 ```
 
 ## Notes
@@ -93,3 +108,4 @@ drive(stage, (p) => {
   much is left. Colour it with the page's one accent.
 - The same pattern draws a process timeline, a supply route, a signature or a floor plan: anything
   with a path and an order.
+- Call `stopRoute` on teardown. Recompute cached lengths if the actual path data changes.

@@ -1,0 +1,10 @@
+[
+  {"kind":"ambiguous","query":"The first screen reads as a wall of equally loud metrics. I need a primary reading path.","guides":["guide.perceptual-hierarchy-gate","guide.page-density-and-content-priority"]},
+  {"kind":"negative","query":"深色方案沿用现有品牌色，功能按钮的色彩不必铺满页面。保留状态颜色。","guides":["guide.theme-design","guide.palette-art-direction"]},
+  {"kind":"compound","query":"表格行操作缩成了竖排汉字，缩窄窗口后用户也点不到末尾内容","guides":["guide.control-geometry-gate"],"also_requires":[["guide.grid-alignment-and-viewport-safety","guide.visual-overlap-and-legibility-gate"]]},
+  {"kind":"compound","query":"The detail transition jumps on reverse. Preserve the scroll position and focus after browser Back.","guides":["guide.spatial-motion-continuity"],"also_requires":[["guide.motion-rehearsal-and-evidence","guide.motion-craft-and-continuity"]]},
+  {"kind":"cross-domain","query":"同一排筛选控件看着对齐，键盘展开选项时却盖住旁边的说明","guides":["guide.component-consistency-and-selection-gate","guide.settings-form-layout-gate","guide.visual-overlap-and-legibility-gate"]},
+  {"kind":"cross-domain","query":"The sticky comparison header and chart axes align, but rows with missing values read as zeros.","guides":["guide.comparison-page-design","guide.comparison-ux-case"],"also_requires":[["guide.grid-alignment-and-viewport-safety","guide.chart-interior-alignment"]]},
+  {"kind":"conflict","query":"Glisse Combobox on React with no optical effects permission","framework":"react","resource":"implementation.glisse.combobox","compatible":false,"reasons":["authorization:optics"]},
+  {"kind":"conflict","query":"Glisse Select for Vue with approved optics","framework":"vue","permissions":["optics"],"resource":"implementation.glisse.select","compatible":false,"reasons":["framework"]}
+]

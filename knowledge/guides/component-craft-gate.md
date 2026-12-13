@@ -47,7 +47,7 @@ Decide `reuse / wrap / add / do not componentize`. Remove redundant outer Cards,
 ## 3. Component composition determines page quality
 
 - An excellent isolated Button can still form a weak page when paired with incoherent Tabs/Table/Badge dimensions, baselines, icon gaps, row density and status tones.
-- Gallery should show base treatment + at least two legitimate variants, important interaction states, P0/P1 copy, long Chinese/English, numbers with units, empty/error/loading, narrow window and zoom. **Not every tiny control needs 30 variants.**
+- When the work calls for a gallery, show the base treatment and variants that the product uses, important interaction states, P0/P1 copy, long Chinese/English, numbers with units, empty/error/loading, narrow window and zoom. One treatment is enough for a control with one genuine use.
 - Fix existing tokens/shared components first; do not produce N route-local “premium Button” styles. A scoped patch is fine when it preserves established behavior.
 - Reuse **does not** imply identical appearance: Button has primary/quiet/danger; data lists may prioritize price, stock or failure differently by task.
 
@@ -59,7 +59,7 @@ Repair order: **task semantics → information hierarchy → component purpose �
 
 ## 5. Delivery and verification
 
-**Gate A:** Identify actual product type, necessary components and confirmed visual direction. **Gate B:** Provide at least one shared component gallery and contract (purpose, states, tokens, edge cases). **Gate D:** Inspect the component *and its real composed page* in screenshots and interactive states. Different products may choose different shapes; never treat synthetic examples as actual source. Without real browser evidence report **RULE REVIEW ONLY / NOT VISUALLY VERIFIED**, not a finished quality claim.
+**Gate A:** Identify actual product type, necessary components and confirmed visual direction. **Gate B:** For new or substantially revised shared controls, record purpose, states, tokens and edge cases in the existing component gallery or equivalent local fixture. A scoped fix can use the affected shared control and its real call sites. **Gate D:** Inspect the component and its composed page in interactive states. Without real browser evidence report **RULE REVIEW ONLY / NOT VISUALLY VERIFIED**.
 
 Use with `knowledge/guides/component-first.md`, `knowledge/guides/workspace-component-refinement.md`, `knowledge/guides/perceptual-hierarchy-gate.md`, `knowledge/guides/visual-qa.md`.
 

@@ -114,6 +114,39 @@ class TaskCenterTests(unittest.TestCase):
         d["review"].update({"browser_status":"PASS","viewports":["1440x900","390x844"],"evidence":["images/one.png"]})
         self.rejects(d,"filters, actions")
 
+    def browser_pass(self, viewports, supported=None):
+        doc = copy.deepcopy(self.sample)
+        doc["review"].update(browser_status="PASS", viewports=viewports,
+                             evidence=["browser/report.json"], filters_verified=True,
+                             actions_verified=True, scrolled_to_end=True)
+        if supported is not None:
+            doc["view"]["supported_viewports"] = supported
+        return doc
+
+    def test_pass_supports_declared_single_viewport(self):
+        doc = self.browser_pass(["390x844"], supported=["390x844"])
+        self.assertEqual(validate_task_model(doc), [])
+
+    def test_pass_requires_all_declared_viewports(self):
+        doc = self.browser_pass(["1440x900", "1280x720"], supported=["1440x900", "390x844"])
+        self.rejects(doc, "cover every declared viewport")
+
+    def test_pass_rejects_duplicate_tested_viewports(self):
+        doc = self.browser_pass(["390x844", "390x844"])
+        self.rejects(doc, "distinct tested viewports")
+
+    def test_pass_preserves_existing_multiviewport_records(self):
+        self.assertEqual(validate_task_model(self.browser_pass(["1440x900", "390x844"])), [])
+
+    def test_pass_checks_declared_viewports_are_distinct(self):
+        doc = self.browser_pass(["390x844", "1440x900"], supported=["390x844", " 390x844 "])
+        self.rejects(doc, "distinct supported viewports")
+
+    def test_pass_requires_a_real_evidence_reference(self):
+        doc = self.browser_pass(["1440x900", "390x844"])
+        doc["review"]["evidence"] = [""]
+        self.rejects(doc, "nonempty evidence references")
+
     def test_catalog_covers_workflow_tools(self):
         names={r["id"] for r in self.catalog["sources"]}
         self.assertTrue({"github-actions","gitlab-pipelines","trigger-runs","inngest","linear"}.issubset(names))

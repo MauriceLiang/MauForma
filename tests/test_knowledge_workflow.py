@@ -91,15 +91,30 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         while batch := next_step(p,state,self.graph)["resources"]["read_now"]:
             row = batch[0]
             if row["id"] == guide:
+                from sections import excerpt_page
+                from workflow import receipt_context, remaining_reading
                 section = row["required_sections"][0]["id"]
                 with self.assertRaises(ValueError):
                     mark_read(p,state,self.graph,[guide],sections=["s-choice-and-navigation"])
-                state = mark_read(p,state,self.graph,[guide],sections=[section])
+                with self.assertRaisesRegex(ValueError, "Context-bound"):
+                    mark_read(p, state, self.graph, [guide], sections=[section], require_bound=True)
+                body = remaining_reading(p, state, self.graph, guide, "implement", section=section)
+                receipt = excerpt_page(body, max(4, len(body.encode("utf-8"))))["receipt"]
+                with self.assertRaisesRegex(ValueError, "Context-bound"):
+                    mark_read(p, state, self.graph, [guide], sections=[section], receipts=[receipt], require_bound=True)
+                receipt["context"] = receipt_context(p, "implement", guide, "s-choice-and-navigation")
+                with self.assertRaisesRegex(ValueError, "different reading context"):
+                    mark_read(p, state, self.graph, [guide], sections=[section], receipts=[receipt], require_bound=True)
+                receipt["context"] = receipt_context(p, "implement", guide, section)
+                state = mark_read(p, state, self.graph, [guide], sections=[section], receipts=[receipt], require_bound=True)
+                self.assertTrue(state["page_reads"][-1]["context_bound"])
                 read.append(section)
             else:
                 if row["id"] == source:
                     with self.assertRaises(ValueError):advance(p,state,self.graph,"implement",self.evidence(step))
-                state = mark_read(p,state,self.graph,[row["id"]])
+                    with self.assertRaisesRegex(ValueError, "accompanying source"):
+                        mark_read(p,state,self.graph,[source])
+                state = mark_read(p,state,self.graph,[row["id"]],sources=row["source_files"])
         self.assertEqual(set(read), {"s-adoption-and-state","s-menus-and-overlays","s-material-and-theme"})
         self.assertNotIn(guide,state["loaded"])
         self.assertIn(source,state["loaded"])
@@ -107,6 +122,135 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         state["section_reads"][guide][read[0]] = "stale"
         with self.assertRaises(ValueError):validate_state(p,state,self.graph)
         self.assertEqual(p,make_plan(p["task"],self.graph))
+
+    def test_budgeted_excerpt_reassembles_exact_unicode_and_detects_drift(self):
+        from sections import excerpt_page
+        body = "布局\nMéthode 🎛️ 123\n" * 3
+        cursor = None
+        result = []
+        while True:
+            page = excerpt_page(body, 8, cursor)
+            self.assertEqual(page["text_bytes"], len(page["text"].encode()))
+            self.assertLessEqual(page["text_bytes"], 8)
+            result.append(page["text"])
+            cursor = page["next_cursor"]
+            if cursor is None:
+                break
+            with self.assertRaises(ValueError):
+                excerpt_page(body + "changed", 8, cursor)
+        self.assertEqual("".join(result), body)
+        with self.assertRaises(ValueError):
+            excerpt_page(body, 3)
+
+    def test_receipts_require_complete_current_subtree_in_order(self):
+        from sections import excerpt_page, verify_page_coverage
+        body = "## 🎛️ 中文\ntext\n### Child\nRequired rule\n"
+        receipts = []
+        cursor = None
+        while True:
+            page = excerpt_page(body, 10, cursor)
+            receipts.append(page["receipt"])
+            cursor = page["next_cursor"]
+            if cursor is None:
+                break
+        self.assertEqual(verify_page_coverage(body, receipts)["text_bytes"], len(body.encode()))
+        for wrong in (receipts[:-1], receipts[::-1], [*receipts, receipts[-1]]):
+            with self.assertRaises(ValueError):
+                verify_page_coverage(body, wrong)
+        with self.assertRaises(ValueError):
+            verify_page_coverage(body + "changed", receipts)
+        direct = excerpt_page(body.split("###")[0], 1200)["receipt"]
+        with self.assertRaises(ValueError):
+            verify_page_coverage(body, [direct])
+
+    def test_bound_receipt_refuses_reuse_in_a_different_plan(self):
+        from sections import excerpt_page
+        from workflow import receipt_context, remaining_reading
+        first = self.plan(query="Improve the sales page")
+        second = self.plan(query="Improve the activity page")
+        state = initial_state(second)
+        item = next_step(second, state, self.graph)
+        guide = item["resources"]["read_now"][0]["id"]
+        phase = item["step"]["id"]
+        body = remaining_reading(second, state, self.graph, guide)
+        receipt = excerpt_page(body, len(body.encode("utf-8")))["receipt"]
+        receipt["context"] = receipt_context(first, phase, guide)
+        with self.assertRaisesRegex(ValueError, "different reading context"):
+            mark_read(second, state, self.graph, [guide], receipts=[receipt])
+        receipt["context"] = receipt_context(second, phase, guide)
+        result = mark_read(second, state, self.graph, [guide], receipts=[receipt])
+        self.assertTrue(result["page_reads"][0]["context_bound"])
+
+    def test_independent_rule_retains_full_guide_during_section_scoping(self):
+        from workflow import step_resources
+        plan = self.plan()
+        choice = next(s for s in plan["steps"] if s["id"] == "resources")
+        resources = step_resources(plan, initial_state(plan), self.graph, choice)
+        batch = {r["id"]: r for r in resources["read_now"] + resources["pending"]}
+        self.assertIn("rule.components", choice["knowledge"])
+        self.assertNotIn("required_sections", batch["guide.component-library-first-gate"])
+        self.assertIn("required_sections", batch["guide.layout-archetype-selection"])
+
+    def test_partial_planning_keeps_navigation_state_and_restores_full_strategy_for_a_confirmed_change(self):
+        guide = "guide.navigation-architecture"
+        def reading(plan):
+            phase = next(step for step in plan["steps"] if step["id"] == "interaction-design")
+            return phase["reading_sections"][guide]
+
+        baseline = self.plan(signals=["layout"])
+        confirmed = self.plan(signals=["layout", "navigation", "workspace"])
+        preserve_state = "s-3-cross-screen-conservation-of-identity-and-state"
+        compare_ia = "s-2-real-ia-choices-not-three-skins-of-one-component"
+        self.assertIn(preserve_state, reading(baseline))
+        self.assertNotIn(compare_ia, reading(baseline))
+        self.assertIn(compare_ia, reading(confirmed))
+        phase = next(step for step in confirmed["steps"] if step["id"] == "interaction-design")
+        self.assertNotIn("guide.product-experience-integration", phase["reading_sections"])
+
+    def test_design_step_excerpts_do_not_satisfy_whole_guide_later(self):
+        from workflow import step_resources
+        plan = self.plan()
+        step = next(s for s in plan["steps"] if s["id"] == "composition-design")
+        guide, ids = next(iter(step["reading_sections"].items()))
+        locate = next(s for s in plan["steps"] if s["id"] == "locate")
+        implement = next(s for s in plan["steps"] if s["id"] == "implement")
+        self.assertEqual(set(implement["reading_sections"][guide]), set(ids))
+        state = initial_state(plan)
+        early = step_resources(plan, state, self.graph, locate)
+        self.assertNotIn(guide, [r["id"] for r in early["read_now"] + early["pending"]])
+        rows = step_resources(plan, state, self.graph, step)
+        offered = next(r for r in rows["read_now"] + rows["pending"] if r["id"] == guide)
+        self.assertEqual({s["id"] for s in offered["required_sections"]}, set(ids))
+        state["section_reads"][guide] = {s["id"]: s["fingerprint"] for s in self.graph["sections"][guide] if s["id"] in ids}
+        rows = step_resources(plan, state, self.graph, step)
+        self.assertNotIn(guide, [r["id"] for r in rows["read_now"] + rows["pending"]])
+        full = step_resources(plan, state, self.graph, {"id": "verify", "knowledge": [guide]})
+        self.assertEqual(full["read_now"][0]["id"], guide)
+
+    def test_scoped_reading_reuses_parent_coverage_for_a_required_child(self):
+        from workflow import scoped_resources
+        graph = self.graph
+        guide = "guide.liquid-glass-optics"
+        headings = graph["sections"][guide]
+        parent = next(h for h in headings if h["title"].startswith("2. Implementation paths"))
+        child = next(h for h in headings if parent["start"] < h["start"] <= parent["end"])
+        task = {"permissions": ["optics"], "framework": "react", "mode": "Operate"}
+        state = {"loaded": [], "section_reads": {}}
+        both = scoped_resources(graph, task, [guide], state, {guide: [parent["id"], child["id"]]})
+        self.assertEqual([s["id"] for s in both["read_now"][0]["required_sections"]], [parent["id"]])
+        state["section_reads"] = {guide: {parent["id"]: parent["fingerprint"]}}
+        child_only = scoped_resources(graph, task, [guide], state, {guide: [child["id"]]})
+        self.assertEqual(child_only["read_now"], [])
+
+    def test_verification_tools_preserve_obligations_without_reading_their_source(self):
+        from workflow import step_resources
+        plan = self.plan()
+        verify = next(step for step in plan["steps"] if step["id"] == "verify")
+        resources = step_resources(plan, initial_state(plan), self.graph, verify)
+        tools = {row["id"] for row in resources["verification_tools"]}
+        self.assertIn("resource.scripts.audit-page-design", tools)
+        self.assertIn("resource.scripts.audit-page-design", verify["obligations"])
+        self.assertTrue(tools.isdisjoint(row["id"] for row in resources["read_now"] + resources["pending"]))
 
     def test_explicit_specialist_links_and_cycles(self):
         task=dict(signals=["navigation","forms"],work_modules=["navigation-review","form-review"])
@@ -143,6 +287,66 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         results=search_sections(self.graph,"reduced motion",{"permissions":[],"framework":"react","mode":"Operate"})
         self.assertTrue(results)
         self.assertTrue(all(row["selection_required"] and row["start"]<=row["matched_line"]<=row["end"] for row in results))
+
+    def test_compound_section_search_keeps_both_issues_in_view(self):
+        from section_search import search_sections
+        hits = search_sections(self.graph, "设置页同一行的下拉框展开后超出视口，同时说明文字和标签也错位",
+                               {"permissions": [], "framework": "vue", "mode": "Operate"}, limit=3)
+        guides = {hit["id"] for hit in hits}
+        self.assertEqual(len(guides), 3)
+        self.assertIn("guide.settings-form-layout-gate", guides)
+        self.assertIn("guide.component-consistency-and-selection-gate", guides)
+
+    def test_concept_search_explains_cues_without_enabling_capabilities(self):
+        from section_search import search_sections, suggest_intents
+        query = "Keep keyboard focus visible but do not add optical effects."
+        self.assertTrue(any("do not add" in clause for clause in suggest_intents(query)))
+        task = {"permissions": [], "framework": "vue", "mode": "Operate"}
+        hits = search_sections(self.graph, "后台异步失败需要一个可信的重试入口", task, explain=True)
+        self.assertEqual(hits[0]["id"], "guide.task-center-run-monitor-design")
+        self.assertIn("run-state", {c["id"] for c in hits[0]["ranking"]["concepts"]})
+        plan = self.plan(query=query)
+        self.assertNotIn("capability.optics", plan["retrieval"]["selected"])
+
+    def test_budget_narrows_batch_without_discarding_reading(self):
+        from workflow import apply_reading_limits, budget_reading, reading_totals
+        plan = self.plan()
+        state = initial_state(plan)
+        step = next_step(plan, state, self.graph)
+        resources = step["resources"]
+        sized = budget_reading(resources, 4)
+        self.assertTrue(sized["reading_budget"]["oversize_item"])
+        self.assertEqual(len(sized["read_now"]), 1)
+        self.assertEqual([r["id"] for r in sized["read_now"] + sized["pending"]],
+                         [r["id"] for r in resources["read_now"] + resources["pending"]])
+        with self.assertRaises(ValueError):
+            advance(plan, state, self.graph, step["step"]["id"], self.evidence(step["step"]))
+        recorded = mark_read(plan, state, self.graph, [sized["read_now"][0]["id"]])
+        accounting = reading_totals(recorded, target=4)
+        self.assertEqual(accounting["recorded_text_bytes"], sized["read_now"][0]["text_bytes"])
+        self.assertEqual(accounting["model_tokens"], "UNAVAILABLE")
+        self.assertTrue(accounting["target_exceeded"])
+        task_sized = apply_reading_limits(step, state, target=4)
+        self.assertEqual(task_sized["task_reading"]["next_batch_status"], "MANDATORY_OVER_BUDGET")
+        self.assertGreater(task_sized["task_reading"]["minimum_target_increase_bytes"], 0)
+        self.assertEqual(task_sized["resources"]["read_now"][0]["id"], sized["read_now"][0]["id"])
+
+    def test_remaining_reading_preserves_unread_text_around_subtree(self):
+        from sections import address_sections, unread_text
+        lines = ["Intro", "# Guide", "Context", "## Known", "Previously read", "### Child", "Read with parent",
+                 "## Unread", "Still required"]
+        headings = [{"level": level, "title": title, "start": start}
+                    for level, title, start in [(1,"Guide",2),(2,"Known",4),(3,"Child",6),(2,"Unread",8)]]
+        address_sections(headings, lines)
+        self.assertEqual(unread_text("\n".join(lines), headings[1:3]), "Intro\n# Guide\nContext\n## Unread\nStill required")
+
+    def test_section_alias_resolves_data_contract_and_plot_guidance(self):
+        from section_search import search_sections
+        task = {"permissions": [], "framework": "react", "mode": "Operate"}
+        rows = search_sections(self.graph, "The chart axes align but missing values look like zeros", task, limit=3)
+        chapters = {row["id"]: row["section"] for row in rows}
+        self.assertEqual(chapters["guide.comparison-page-design"], "s-gate-c2-data-contract-truth-outranks-three-colored-lines")
+        self.assertEqual(chapters["guide.chart-interior-alignment"], "s-alignment-does-not-mean-forcing-every-canvas-to-the-same-height")
 
     def test_compound_retrieval_and_compatibility_reasons(self):
         from graph import find_resources,lookup_knowledge
@@ -211,6 +415,42 @@ class KnowledgeWorkflowTests(unittest.TestCase):
         section = next(s for s in g["sections"][source["guide"]] if s["id"] == source["section"])
         section["fingerprint"] = "changed"
         self.assertEqual(governance(g)["guide_review"][source["guide"]]["status"], "needs-recheck")
+
+    def test_strict_editorial_audit_writes_report_when_a_review_is_stale(self):
+        import io
+        import json
+        from contextlib import redirect_stderr, redirect_stdout
+        from unittest.mock import patch
+        from editorial import governance
+        from mauforma import main
+
+        graph = copy.deepcopy(self.graph)
+        rows = governance(graph)["guide_review"]
+        guide = next(key for key, row in rows.items() if row["status"] == "full-reviewed")
+        deferred = next(key for key, row in rows.items()
+                        if key != guide and not row["families"] and not row["decisions"])
+        ledger = json.loads((ROOT / "knowledge/editorial/families.json").read_text(encoding="utf-8"))
+        ledger["full_reviews"] = [record for record in ledger["full_reviews"] if record["guide"] != deferred]
+
+        def run_audit(flag, expected):
+            stdout, stderr = io.StringIO(), io.StringIO()
+            with (patch("mauforma.compile_graph", return_value=graph),
+                  patch("editorial.read", return_value=ledger),
+                  patch.object(sys, "argv", ["mauforma.py", "audit-knowledge", flag]),
+                  redirect_stdout(stdout), redirect_stderr(stderr)):
+                self.assertEqual(main(), expected)
+            return json.loads(stdout.getvalue())["governance"]["guide_review"], stderr.getvalue()
+
+        for expected in (0, 1):
+            if expected:
+                graph["resource_digests"][rows[guide]["path"]] = "changed"
+            reported, error = run_audit("--fail-on-stale-review", expected)
+            self.assertEqual(reported[deferred]["status"], "pending")
+            self.assertEqual(reported[guide]["status"], "needs-recheck" if expected else "full-reviewed")
+            self.assertEqual(guide in error, bool(expected))
+        reported, error = run_audit("--require-full-review", 1)
+        self.assertIn("Current whole-guide review required", error)
+        self.assertEqual(reported[deferred]["status"], "pending")
 
     def test_studies_and_implementations_are_optional(self):
         p=self.plan(signals=["optics"],permissions=["optics"],selected=["capability.optics"])
@@ -312,7 +552,8 @@ class KnowledgeWorkflowTests(unittest.TestCase):
             ids=[x["id"] for x in n["resources"]["read_now"]]
             if not ids:return state
             self.assertLessEqual(len(ids),3)
-            state=mark_read(p,state,self.graph,ids)
+            sources = [path for row in n["resources"]["read_now"] for path in row["source_files"]]
+            state=mark_read(p,state,self.graph,ids,sources=sources)
 
     def evidence(self,step,assessment="accepted"):
         e={"outputs":{k:"concrete test fixture evidence" for k in step["produces"]}}

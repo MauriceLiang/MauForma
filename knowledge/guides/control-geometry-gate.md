@@ -45,8 +45,9 @@ Diagnose in this order:
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) max-content;
 }
+.data-list { container: action-list / inline-size; } /* Put .data-row inside this wrapper. */
 /* When the entire row no longer fits, change the row layout */
-@container (max-width: 38rem) {
+@container action-list (max-width: 38rem) {
   .data-row { grid-template-columns: minmax(0, 1fr); }
   .action-group { justify-content: flex-start; }
 }

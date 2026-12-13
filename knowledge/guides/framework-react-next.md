@@ -2,7 +2,7 @@
 
 ## 1. React and Next.js responsibilities
 
-React is the UI component/state model built with TSX and hooks; Next.js is a React Web framework providing routing, server rendering and data-loading capabilities. Implement within the **existing routing strategy** (Next App Router, React Router or Vite). Do not force every React application into Next.js.
+React supplies the UI component and state model. Next.js adds framework routing, server rendering and data-loading capabilities. Follow the project's actual router and build setup. A Vite build can use React Router, another router or a route-free application.
 
 ## 2. Components and UI primitives
 

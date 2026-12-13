@@ -59,7 +59,7 @@ The repository provides a newly authored **Motion Continuity Lab** at laboratory
 ~~~bash
 python3 -m http.server 8000
 node verification/tools/motion_rehearsal.mjs \
-  --url http://127.0.0.1:8000/assets/motion-continuity-lab.html \
+  --url http://127.0.0.1:8000/laboratory/diagnostics/motion-continuity-lab.html \
   --scenario laboratory/diagnostics/motion-continuity-lab.scenario.json \
   --out ./artifacts/motion-lab
 ~~~
@@ -95,4 +95,4 @@ Minimum delivery summary:
 
 This tool/report targets real products across frameworks. Promotional demo choreography must not be passed off as verified business interactions. Open-source credits and upstream references remain in repository README.
 
-For material route/subject/theme transitions use [spatial motion continuity](spatial-motion-continuity.md). Capture actual endpoints, history return, rapid A→B→C→A, preference/resize interruption and absent-source fallback. Position continuity is not proof of velocity continuity; inspect actual normal-speed playback.
+For material route, subject and theme transitions, use the [spatial continuity acceptance checklist](spatial-motion-continuity.md#5-evidence-and-acceptance). If the implementation promises velocity inheritance, record the model velocity before and after retarget and estimate visible velocity from consecutive DOM geometry samples on each side. Report sample intervals and gaps so readers can judge the estimate. Inspect normal-speed playback alongside the geometry trace.

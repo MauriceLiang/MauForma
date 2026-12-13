@@ -39,7 +39,7 @@ The authoritative control-library selection, authority, reuse and native-excepti
 1. **Consume the control implementation decision:** Apply the inventory, authority and selection procedure in [Component Library First](component-library-first-gate.md); carry its recorded strategy into component architecture.
 2. **Freeze tokens:** Establish typographic roles, semantic colors, density, radius, shadows and motion in one real shared token source.
 3. **Minimum needed set:** Build only required Button, Select, DropdownMenu, Input/Field, Checkbox, Dialog, Panel and Status with the chosen library/primitives. Stable props/events/slots API; no direct per-page `style` as the only variant control.
-4. **Gallery / QA:** Maintain a working component gallery/story for applicable normal, hover, focus, disabled, error and loading; use long Chinese/English, numbers and empty examples to test layout.
+4. **Gallery / QA:** For a new shared UI layer or substantial shared-component work, maintain a working component gallery/story for applicable normal, hover, focus, disabled, error and loading; use long Chinese/English, numbers and empty examples to test layout. For a scoped repair, reuse applicable fixtures and verify the affected control on its real routes.
 5. **Business composition:** Compose pages from shared components. Grid/Flex layouts may be custom, but per-route `.settings button` or `<style scoped>` must not re-author foundational colors/radius/shadows.
 6. **Regression:** Fix a shared component once for all callers. New needs should first consider a semantic variant, not per-page `!important` patching.
 
@@ -95,7 +95,7 @@ Paths/names can vary by framework. **Stable layering and one owner per component
 
 ## Page titles are also a reusable component pattern
 
-For multiple admin/list/settings/detail pages, prefer a shared `UiPageHeader` with direct task title, optional incremental help, authentic breadcrumbs and actions. It is **not a marketing Hero** and must not auto-generate English eyebrows, gradient headlines, slogans or huge whitespace.
+When multiple task pages benefit from a visible title, reuse a shared `UiPageHeader` with a direct heading, optional incremental help, authentic breadcrumbs and actions. Apply the [visible title necessity test](semantic-copy-hygiene.md#information-necessity-before-composition--page-identity-is-not-a-mandatory-visual-header) before rendering its slots. Preserve document orientation on task pages that start directly with controls or content.
 
 ```vue
 <UiPageHeader title="User Management" density="compact">
@@ -148,10 +148,10 @@ For cases and exceptions see [page-header-antipatterns.md](page-header-antipatte
 
 - [ ] Every item has a reuse/adapt/build decision.
 - [ ] Equivalent controls have one visual owner, not redundant unexplained variants.
-- [ ] Gallery contains actual copy and states with at least one visual review.
+- [ ] A new shared UI layer or substantial shared-component work has a gallery with actual copy, applicable states and visual review. Scoped repairs use affected routes and available fixtures.
 - [ ] Components reference tokens and support keyboard/error/disabled/dynamic content.
 - [ ] Pages avoid `!important` patches to “save” one attractive local control.
-- [ ] Operational headers share PageHeader and do not make giant marketing Heros/empty English prefixes universal.
+- [ ] Where equivalent operational pages need a visible header, reuse a shared PageHeader or existing equivalent. Direct task content can provide orientation when a standalone header adds no information.
 
 ## Desktop workbench components (v6.3)
 

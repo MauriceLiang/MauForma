@@ -106,14 +106,19 @@ def validate_contract(data):
         pids=[p.get("bucket") for p in pts if isinstance(p,dict)]
         if len(pids)!=len(pts) or len(set(pids))!=len(pids):
             errors.append(f"{entity}: duplicate/malformed time buckets")
+        if status == "partial" and set(pids) != set(buckets):
+            errors.append(f"{entity}: partial series must list each shared bucket, using null for missing observations")
         for p in pts:
             if not isinstance(p,dict):errors.append(f"{entity}: malformed point");continue
             if p.get("bucket") not in buckets:errors.append(f"{entity}: point outside shared timeline")
             value=p.get("value")
             if value is not None and (isinstance(value,bool) or not isinstance(value,(int,float))):
                 errors.append(f"{entity}: invalid numeric chart point")
-            if value is None and not str(p.get("missing_reason","")).strip():
+            reason = p.get("missing_reason")
+            if value is None and (not isinstance(reason, str) or not reason.strip()):
                 errors.append(f"{entity}: missing value requires explicit reason; never coerce to zero")
+            if value is not None and reason not in (None, ""):
+                errors.append(f"{entity}: a point marked missing must have a null value")
         numerical=sum(1 for p in pts if isinstance(p,dict) and p.get("value") is not None)
         if status=="no_data" and numerical:errors.append(f"{entity}: no_data status cannot have numeric points")
         if status=="available" and numerical!=len(buckets):

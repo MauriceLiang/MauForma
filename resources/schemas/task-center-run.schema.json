@@ -96,6 +96,16 @@
             "websocket"
           ]
         },
+        "supported_viewports": {
+          "description": "Optional declared browser matrix. Browser PASS must cover these viewport IDs. Existing plans without a declaration retain the two-distinct-viewport requirement.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
         "last_synced_at": {
           "type": [
             "string",
@@ -191,9 +201,11 @@
             ]
           },
           "retryable": {
+            "description": "For this example lifecycle, only partial or failed runs may be retryable. A true value requires retry in allowed_actions.",
             "type": "boolean"
           },
           "allowed_actions": {
+            "description": "Example lifecycle actions. The validator accepts retry only for partial or failed runs with retryable true.",
             "type": "array",
             "uniqueItems": true,
             "items": {
@@ -237,16 +249,20 @@
         "evidence": {
           "type": "array",
           "items": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           }
         },
         "notes": {
           "type": "string"
         },
         "viewports": {
+          "description": "Distinct viewport IDs actually tested. Match the declared supported_viewports IDs where present.",
           "type": "array",
+          "uniqueItems": true,
           "items": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           }
         },
         "filters_verified": {

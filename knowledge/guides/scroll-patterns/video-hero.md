@@ -2,17 +2,13 @@
 
 # The looping video hero
 
-The simplest page in the library: one full-bleed looping film behind a hero, copy anchored to a
-calm part of the frame, a staggered entrance. a video-hero example, a video-hero example, a video-hero example and a video-hero example are this shape
-(a video-hero example does its entrance in plain CSS, as below); Visor holds its film in a rounded 16:9 frame
-instead. Use it when the page is a single screen, or when the film is ambient rather than something
-the visitor drives (for a film the visitor drives, see `film.md`).
+Use this pattern for an authorized ambient film behind a hero. Anchor the copy to a quiet part of the frame. A wide contained film can use the same pattern. For a film the visitor drives, see [scroll film](film.md).
 
 ## Markup
 
 ```html
 <section class="hero">
-  <video class="hero__film" autoplay muted loop playsinline preload="auto" poster="/media/hero-poster.webp" aria-hidden="true">
+  <video id="hero-film" class="hero__film" muted loop playsinline preload="none" poster="/media/hero-poster.webp" aria-hidden="true">
     <source src="/media/hero.webm" type="video/webm" />
     <source src="/media/hero.mp4" type="video/mp4" />
   </video>
@@ -21,17 +17,17 @@ the visitor drives (for a film the visitor drives, see `film.md`).
     <h1 class="hero__title rise" style="--d: 0.2s">Technology crafted for all.<br />Not <em class="serif">machines</em>.</h1>
     <p class="hero__sub rise" style="--d: 0.35s">…</p>
     <div class="hero__cta rise" style="--d: 0.5s"><a class="btn" href="#contact">Book a call</a></div>
+    <button class="hero__playback" type="button" aria-controls="hero-film" hidden>Play background video</button>
   </div>
 </section>
 ```
 
 ## The film fades in once it can play
 
-Start the video invisible over the ground colour and fade it in when it can actually play, so the
-first paint is never a black box or a half-loaded frame.
+Use the poster as the initial surface. Reveal the film when playback actually starts. Keep a playback control available while looping is enabled.
 
 ```css
-.hero { position: relative; min-height: 100svh; overflow: clip; background: var(--ground); }
+.hero { position: relative; min-height: 100svh; overflow: clip; background: var(--ground) url('/media/hero-poster.webp') center / cover no-repeat; }
 .hero__film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
 .hero__film.is-ready { opacity: 1; }
 .hero__copy { position: relative; z-index: 1; }
@@ -39,10 +35,26 @@ first paint is never a black box or a half-loaded frame.
 
 ```js
 const film = document.querySelector('.hero__film');
-const ready = () => film.classList.add('is-ready');
-if (film.readyState >= 3) ready();
-else film.addEventListener('canplay', ready, { once: true });
+const button = document.querySelector('.hero__playback');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const update = () => {
+  button.hidden = reduced.matches;
+  button.textContent = film.paused ? 'Play background video' : 'Pause background video';
+  film.classList.toggle('is-ready', !reduced.matches && !film.paused);
+};
+const play = () => film.play().catch(update);
+button.addEventListener('click', () => film.paused ? play() : film.pause());
+film.addEventListener('playing', update);
+film.addEventListener('pause', update);
+reduced.addEventListener('change', () => {
+  if (reduced.matches) film.pause();
+  update();
+});
+update();
+if (!reduced.matches) play();
 ```
+
+In a component, remove the listeners and pause playback on unmount. Preserve the poster on a blocked autoplay or unavailable video.
 
 ## The entrance
 

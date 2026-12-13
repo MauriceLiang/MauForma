@@ -120,7 +120,7 @@ For each issue: **specific component/page → violated rule → user-facing or m
 
 - **Good:** Management/settings/lists/edit pages use one clear H1 (for example a real Account Management task), an optional brief explanation of a genuine constraint/scope, primary action adjacent to the title and toolbar/table close behind. Breadcrumbs represent real navigation.
 - **Bad:** Decorative category label above a huge 80px account title and verbose gray filler; or USER MANAGEMENT merely translates the next heading; every task page repeats English pretitle + giant title + slogan + 180px empty space.
-- **Fix:** Determine page purpose, then use UiPageHeader or an established equivalent; remove labels lacking new information, forced translations and giant decorative wrappers.
+- **Fix:** Determine whether a visible title adds orientation using [the information-necessity test](semantic-copy-hygiene.md#information-necessity-before-composition--page-identity-is-not-a-mandatory-visual-header). When needed, use UiPageHeader or an established equivalent. Remove labels lacking new information, forced translations and giant decorative wrappers.
 - **Exceptions:** Brand/marketing/portfolio Heroes may legitimately use intentional eyebrows, English and large headings. Breadcrumb terminal label may match H1 without redundancy.
 - **Verify:** Core action and at least some real working content visible in typical supported first screen. Every pretitle has an explainable purpose.
 - See page-header-antipatterns.md and laboratory/diagnostics/page-header-antipattern-gallery.html.

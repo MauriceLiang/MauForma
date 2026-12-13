@@ -1,4 +1,4 @@
-# Anime.js Composable Motion Recipes — 114 Existing Patterns (v3 Catalog)
+# Anime.js Composable Motion Recipes — 114 Existing Patterns
 
 These **114 named design recipes were independently curated by MauForma from official API capabilities**, not official "built-in effects" supplied by Anime.js. No finite complete catalog of every possible Anime.js motion exists: properties, curves and timelines can compose infinitely many behaviors. The searchable extended catalog in resources/data/motion-effects.json has **123 recipes**: the original 114 retained here plus 9 newer mechanisms, including text shimmer/morph, image sequence, horizontal scrolling and scroll snap, **which need not use Anime.js**. Consult expressive-motion-vocabulary.md for purposeful expressive composition, not a required effect checklist.
 
@@ -86,7 +86,7 @@ These **114 named design recipes were independently curated by MauForma from off
 | `line-reveal` / Line reveal | Text lines rise in sequence | Brand or editorial storytelling | Not lengthy operational instruction | `splitText lines + stagger` | C |
 | `word-reveal` / Word reveal | Words arrive one after another | English tagline or brand text | Do not slowly reveal long Chinese prose word by word | `splitText words + stagger` | C |
 | `char-reveal` / Character reveal | Short text reveals character by character | Very short title or slogan | Never tables or long paragraphs | `splitText chars + stagger` | C |
-| `text-scramble` / Text decode | Temporary random glyphs resolve to original | Fictional tech promo heading | Never sensitive data or real numeric values | `scrambleText innerHTML` | C |
+| `text-scramble` / Text decode | Temporary random glyphs resolve to original | Fictional tech promo heading | Use a text target for authored copy, preserve its stable accessible meaning and keep sensitive or real numeric values out of the effect | `scrambleText` on a text target | C |
 | `typewriter` / Typewriter | Characters append in order | Chat mock or code teaching | Do not slow text users need immediately | `splitText` or text updates + `timer` | B |
 | `headline-color` / Headline color transition | Heading changes brand color smoothly | Marketing Hero | Not operational PageTitle | `animate color` | C |
 | `split-words-rise` / Staggered word rise | Words rise with opacity in short phrase | Portfolio introductory text | Avoid replaying operational instructions | `splitText words + animate y` | C |

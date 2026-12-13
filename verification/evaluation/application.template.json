@@ -1,0 +1,21 @@
+{
+  "kind": "application",
+  "schema": 1,
+  "status": "INCOMPLETE",
+  "intent": "implementation",
+  "task": "",
+  "scope": "",
+  "baseline_commit": "",
+  "skill_revision": "",
+  "artifacts": {},
+  "checks": {},
+  "metrics": {
+    "elapsed_seconds": "UNAVAILABLE",
+    "tokens": "UNAVAILABLE",
+    "tool_calls": "UNAVAILABLE",
+    "rework_cycles": "UNAVAILABLE"
+  },
+  "blockers": [
+    "Actual project checks and artifacts have not been recorded"
+  ]
+}

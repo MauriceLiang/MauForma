@@ -8,8 +8,7 @@ The numbers in this file are measured, not invented: on 23 November 2026 we read
 317 published Scrolltide builds (155 templates, 124 components, 24 sections, 14 UI screens) and
 counted what they actually use. Where a rule is a house decision rather than a measurement, it says so.
 
-Use these as the defaults for anything you build or change. The library build you start from
-outranks this file: if its prompt sets a value on purpose, keep it.
+The source used these as house defaults within its own library. In a target product, use the observations as comparison candidates when they fit an authorized scene.
 
 ## The idea
 

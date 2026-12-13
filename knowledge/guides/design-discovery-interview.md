@@ -62,7 +62,7 @@ If a user's existing decision conflicts with a technical accessibility issue, ex
 
 After an authorized decision, capture a concise **design direction record** in the target project, not this public Skill:
 - Audience/task/first-screen focus and current page mode (`Operate / Read / Persuade / Experience`);
-- Approved/inherited constraints, real resources/data/data and exclusions;
+- Approved or inherited constraints, real assets and data, and exclusions;
 - Structural composition, navigation strategy, density and accessibility;
 - Primary UI library/primitive stack and token roles consistent with actual framework;
 - Motion authority and components needing continuity;

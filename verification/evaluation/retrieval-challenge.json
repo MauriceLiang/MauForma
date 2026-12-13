@@ -1,0 +1,14 @@
+[
+  {"kind":"ambiguous","query":"页面上每块东西都像一样重要，打开后我不知道该先看哪里", "guides":["guide.perceptual-hierarchy-gate","guide.page-density-and-content-priority"]},
+  {"kind":"ambiguous","query":"It looks like three dashboards stitched together. How do I tell which controls belong to the same family?", "guides":["guide.component-consistency-and-selection-gate","guide.component-first"]},
+  {"kind":"negative","query":"不要新增侧栏选中项左侧色条，但键盘焦点仍然需要清晰", "guides":["guide.sidebar-selection-indicator-gate","guide.surface-edge-accent-gate"]},
+  {"kind":"negative","query":"Keep essential status feedback while disabling decorative motion for reduced motion users", "guides":["guide.motion-governance","guide.motion-consent-experience-gate"]},
+  {"kind":"compound","query":"设置页同一行的下拉框展开后超出视口，同时说明文字和标签也错位", "guides":["guide.settings-form-layout-gate"],"also_requires":[["guide.component-consistency-and-selection-gate","guide.grid-alignment-and-viewport-safety","guide.control-geometry-gate"]]},
+  {"kind":"compound","query":"On the comparison page align metric labels across repositories and preserve the empty and partial-data cases", "guides":["guide.comparison-page-design","guide.comparison-ux-case"],"also_requires":[["guide.grid-alignment-and-viewport-safety","guide.chart-interior-alignment","guide.grid-alignment-case"]]},
+  {"kind":"cross-domain","query":"Return from detail to a filtered list and recover focus. Capture what happens when back is pressed mid-transition", "guides":["guide.spatial-motion-continuity"],"also_requires":[["guide.motion-rehearsal-and-evidence","guide.browser-qa-protocol"]]},
+  {"kind":"cross-domain","query":"中文表单切成英文后，字号放大时标签和图标互相遮挡", "guides":["guide.visual-overlap-and-legibility-gate","guide.settings-form-layout-gate","guide.typography-hierarchy"]},
+  {"kind":"conflict","query":"Reuse Glisse Sheet in our Vue app with optics approved", "framework":"vue","permissions":["optics"],"resource":"implementation.glisse.sheet","compatible":false,"reasons":["framework"]},
+  {"kind":"conflict","query":"React Glisse Toolbar without permission to adopt optical effects", "framework":"react","resource":"implementation.glisse.toolbar","compatible":false,"reasons":["authorization:optics"]},
+  {"kind":"conflict","query":"Glisse Menu in Vue without optics permission", "framework":"vue","resource":"implementation.glisse.menu","compatible":false,"reasons":["authorization:optics","framework"]},
+  {"kind":"positive-control","query":"React Glisse Sheet for a share album with approved optics", "framework":"react","permissions":["optics"],"resource":"implementation.glisse.sheet","compatible":true,"reasons":[]}
+]

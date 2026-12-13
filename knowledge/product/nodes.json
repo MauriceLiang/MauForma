@@ -23,7 +23,20 @@
       "aliases": [],
       "relations": {},
       "role": "specialist-guide",
-      "authority": "read-in-linked-context"
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-five-design-decisions-before-implementation": [
+          "art direction",
+          "brand identity",
+          "美术指导",
+          "视觉风格"
+        ],
+        "s-critique-after-coding": [
+          "looks generic",
+          "廉价感",
+          "千篇一律"
+        ]
+      }
     },
     {
       "id": "guide.composition-first-design",
@@ -98,7 +111,18 @@
       "title": "perceptual hierarchy gate",
       "path": "knowledge/guides/perceptual-hierarchy-gate.md",
       "maturity": "legacy-unreviewed",
-      "aliases": [],
+      "aliases": [
+        "where to look first",
+        "everything looks equally important",
+        "visual priority",
+        "视觉优先级",
+        "不知道该先看哪里",
+        "都一样重要",
+        "一样重要",
+        "主次不分",
+        "reading path",
+        "information salience"
+      ],
       "relations": {},
       "role": "specialist-guide",
       "authority": "read-in-linked-context"
@@ -113,7 +137,17 @@
       "aliases": [],
       "relations": {},
       "role": "specialist-guide",
-      "authority": "read-in-linked-context"
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-4-conversation-and-evidence-patterns-only-when-relevant": [
+          "answer citation",
+          "conversation evidence",
+          "对话引用",
+          "回答来源",
+          "问答出处",
+          "引用原文"
+        ]
+      }
     },
     {
       "id": "guide.product-experience-routing-gate",

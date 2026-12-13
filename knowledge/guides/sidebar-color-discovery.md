@@ -8,7 +8,7 @@
 
 Inspect brand assets, real colors across Main/Topbar/Sidebar/Panel, logo accents, existing design tokens, dark/light variants, **previously explicit user instructions**, and screenshots. Only when the choice genuinely remains unknown and materially affects work, ask **one** question: “What color would you like as the sidebar's primary color? A name or HEX is enough; if you're undecided, I can offer two or three complete whole-page directions.”
 
-- **Already specified** “black sidebar,” “white navigation,” “I like green,” or `#30414C`: adopt this **color requirement** immediately; do not force three options and demand reconfirmation, or silently restore blue/purple.
+- **Already specified for this sidebar**, such as “black sidebar,” “white navigation” or `#30414C`: apply the requirement within its stated scope. If the user chose a hue family, choose candidate tones within it. Record a fixed HEX exactly when provided.
 - **Only says color looks wrong** with no desired choice: inspect product type, main UI and brand. Present 2–3 **meaningfully different whole-page palettes**, concise reasons and tradeoffs; let user select or give another color. A recommendation is **not** approved.
 - **“You decide” explicitly delegates color direction:** choose a suitable scheme, record `delegated`. Delegating coding or layout alone does **not** authorize changing inherited colors. Explicitly provided colors outrank general autonomy.
 - **Approved brand/design:** Continue as `inherited` or `confirmed`, without re-running the vote. Scoped bugs/functional edits do not require a complete color interview.
@@ -18,7 +18,7 @@ Inspect brand assets, real colors across Main/Topbar/Sidebar/Panel, logo accents
 
 Read `knowledge/guides/sidebar-color-reference-cases.md` and `resources/data/sidebar-color-directions.json`. Compare at least **two distinct methodologies** from evidence, e.g., Linear's reduced navigation noise, Carbon's distinct semantic states, Primer's sidebar/main division, shadcn's sidebar roles or Atlassian's single token source. MauForma example palettes are original concepts, **not screenshots or sampled official brand HEX values**.
 
-Offer 2–3 candidates matching this project, explaining:
+When the color choice remains with the user, offer 2–3 candidates. When choosing under delegation, document the selected candidate against the same considerations:
 
 1. **Sidebar canvas** (dark/light/neutral/user-selected) and how Main and Topbar relate to it.
 2. Selected/default/hover text, icons, edges and focus contrast; where the brand accent is and **is not** used.
@@ -29,7 +29,8 @@ Offer 2–3 candidates matching this project, explaining:
 
 ### C. User approval and actual implementation
 
-- Offer “Recommended A (reason), B (tradeoffs), custom color (Chinese/name/HEX/screenshot).” **Agent recommendation is not user confirmation.**
+- For an open user decision, present the recommended option, the alternatives and their tradeoffs. Update the proposal with the user's selected name, HEX or reference.
+- **Agent recommendation is not user confirmation.** Record the user's response or the existing delegation as the decision source.
 - Save project decision as `design-system/sidebar-color-decision.json` using `resources/schemas/sidebar-color-decision.schema.json`. While `status=pending`, a palette has **not** been approved; never apply it as the final site theme.
 - After selection record `status=approved`, `source=confirmed`, selected candidate/custom value and the user's actual words. Explicit delegation permits `delegated`; previously approved retained setup can be `inherited`. Never invent a user quotation.
 - Integrate through existing theme variables or unified `MASTER`—do not establish a detached second brand palette for the sidebar. Sidebar may have separate semantic roles but derives from the same project theme.

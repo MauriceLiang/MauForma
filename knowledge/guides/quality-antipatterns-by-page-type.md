@@ -30,7 +30,7 @@
 | 15 | Huge data table without filter/paging/empty states | Hard to locate and work with data | Real toolbar, paging and state feedback | Tiny static table |
 | 16 | Mobile webpage hides core work | Users cannot complete task | Responsive task-preserving layout | Explicit desktop-only support, not fake mobile compatibility |
 | 17 | React components pasted directly into Vue | Compile/runtime breakage | Framework-specific component and adapter | None |
-| 18 | No reduced-motion path | Motion-sensitive users lose access | prefers-reduced-motion or controllable loop | None |
+| 18 | No reduced-motion path | Motion-sensitive users lose access | Honor `prefers-reduced-motion` and keep content and actions usable; offer pause/stop for applicable autoplay loops | No separate variant is needed when the existing behavior already provides the reduced-motion experience |
 | 19 | Charts omit units or use misleading truncated axes | Wrong interpretation | Units, range, labels, source | Specialized analysis with explicit disclosure |
 | 20 | Pretty components replace keyboard behavior | Mouse-only interaction | Semantics, ARIA, keyboard/focus and proven primitives | None |
 | 21 | Excess Magic UI/Aceternity effects | Large bundle and attention theft | A few approved brand-fit effects | Art experiments/portfolio showcase |

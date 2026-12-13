@@ -49,7 +49,7 @@ Compare the user-approved direction with **actual browser rendering** at the sam
 - Reflow at supported breakpoints, long Chinese/English copy, light/dark mode and font-load failures;
 - Component hover/focus/disabled/error/loading and actual business operations;
 - Access to primary content under reduced motion and low-performance conditions;
-- **Three aesthetic decisions to preserve and three problems to repair**.
+- The effective decisions to preserve and the evidenced problems to repair. Three aesthetic decisions may give a broad review useful coverage. Record the issues actually found and order them by effect on the task.
 
 Static review is not screenshot verification. For failures, record exact route/code position, screenshot if available, and resulting fix status.
 

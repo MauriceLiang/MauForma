@@ -45,6 +45,18 @@
         "onValueChange",
         "玻璃组件库"
       ],
+      "section_aliases": {
+        "s-menus-and-overlays": [
+          "glisse 更多",
+          "glisse 菜单越界",
+          "glisse menu placement"
+        ],
+        "s-scrolling-under-a-toolbar": [
+          "scrollarea bar",
+          "full toolbar depth",
+          "玻璃工具栏下面滚动"
+        ]
+      },
       "relations": {},
       "role": "specialist-guide",
       "authority": "read-in-linked-context",

@@ -35,7 +35,7 @@ Confirm each icon name **actually exists in the installed library version**; ill
 
 ## Gate I2 — Choose a coherent *family*, not isolated winners
 
-**Review a group of 6–12 actual icons**, not one impressive isolated screenshot.
+Review the icons in their actual peer group. For a larger family, sample 6–12 actual icons together. For a smaller control group, review its existing icons and their states without adding extra glyphs for the sample.
 
 Prefer **one inherited main UI family**: Lucide (restrained outlines), Tabler (structured outlines), Phosphor (varied weights), Heroicons, Remix, Carbon, etc. Compare as a group:
 

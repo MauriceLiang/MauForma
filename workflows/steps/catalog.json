@@ -12,13 +12,26 @@
       ],
       "kind": "work",
       "actions": [
-        "Read actual code, routes, dependencies, constraints and supported environment.",
-        "Capture actual affected states or disclose missing browser access.",
-        "Confirm task scope and identify approved/inherited design."
+        "Trace the requested outcome to a real route, source owner and data contract. Identify scope, authorization and inherited decisions.",
+        "Record one representative input, the current visible result and the intended outcome. For new work use available content and explain missing baselines.",
+        "Capture affected states when allowed. Disclose missing access or deferred checks."
       ],
       "completion": [
         "Context and baseline evidence identify actual product and limitations."
-      ]
+      ],
+      "reading_sections": {
+        "guide.design-discovery-interview": [
+          "s-grounding-rule-user-intent-outranks-the-design-questionnaire",
+          "s-gate-dd0-minimal-product-discovery-brief",
+          "s-gate-dd1-diagnose-the-actual-unknown-before-proposing-style",
+          "s-gate-dd2-present-design-options-with-real-tradeoffs",
+          "s-gate-dd3-ownership-of-approval",
+          "s-gate-dd4-convert-choice-into-an-implementable-brief",
+          "s-gate-dd5-acceptance-and-feedback",
+          "s-source-parity-restoration-explicit-content-first-priority-and-two-stage-conversation",
+          "s-source-anti-patterns-and-plain-language-glossary"
+        ]
+      }
     },
     "design": {
       "title": "Decide content, layout, interaction and art direction",
@@ -34,12 +47,20 @@
       ],
       "kind": "work",
       "actions": [
-        "Integrate layout, interaction and art direction; resolve conflicts before implementation.",
-        "Record selected, declined and inherited optional capabilities; replan if changed."
+        "Resolve conflicts in the chosen composition, task path and visual language. Describe the first usable screen and the part that must reflow.",
+        "Record selected, declined and inherited optional capabilities. Replan only when scope or decisions change."
       ],
       "completion": [
         "Design decision is coherent and approved or delegated; optional features have explicit selection."
-      ]
+      ],
+      "reading_sections": {
+        "guide.advanced-design-craft": [
+          "s-1-make-a-real-choice-before-skin",
+          "s-2-twelve-craft-capabilities-apply-only-what-matters",
+          "s-4-select-original-references-by-content-not-style-labels",
+          "s-5-evidence-and-iteration"
+        ]
+      }
     },
     "resources": {
       "title": "Choose compatible components and implementation resources",
@@ -52,13 +73,26 @@
       ],
       "kind": "work",
       "actions": [
-        "Inventory actual component stack and reuse mature accessible implementations.",
-        "Compare compatible implementation and study resources; select only what the design needs.",
-        "Resolve dependency, license and fallback boundaries."
+        "Inspect existing primitives and tokens at their import sites. Reuse accessible controls that support the required states.",
+        "For a genuine gap, compare compatible sources and identify the owner, license, dependency cost and fallback before adoption."
       ],
       "completion": [
         "Resource decision identifies actual source paths, stack and alternatives."
-      ]
+      ],
+      "reading_sections": {
+        "guide.component-library-first-gate": [
+          "s-authority-and-exception-boundaries-b04-en-zh-equivalent",
+          "s-core-rule-reuse-mature-controls-instead-of-recreating-interaction-primitives",
+          "s-gate-0-inventory-and-selection-before-the-first-business-page",
+          "s-gate-a-build-necessary-shared-controls-before-multiplying-business-pages",
+          "s-gate-b-unified-theme-and-component-ownership",
+          "s-gate-c-first-delivery-acceptance-before-the-user-reports-defects"
+        ],
+        "guide.framework-support-matrix": [
+          "s-web-implementation-scope",
+          "s-decision-conditions"
+        ]
+      }
     },
     "implement": {
       "title": "Implement actual authorized change",
@@ -68,8 +102,9 @@
       "topics": [],
       "kind": "work",
       "actions": [
-        "Edit real target source only within scope, preserving existing contracts.",
-        "Implement selected design, shared tokens, states and actual components; build and test."
+        "Edit authorized product source. Connect one real entry point to its data, action and visible outcome before repeating the pattern.",
+        "Keep one owner for shared state. Preserve public contracts and user input. Handle applicable empty, pending, failure and recovery paths.",
+        "Apply the chosen hierarchy and responsive rules to actual components. Save the working change and record affected paths. Leave verification to its own step."
       ],
       "completion": [
         "Source change is traceable to design and actual behavior."
@@ -83,7 +118,8 @@
       "topics": [],
       "kind": "work",
       "actions": [
-        "Identify actual defects from source and rendered evidence; preserve unaffected regions."
+        "Trace a concrete symptom from input through state and layout to its owner. Distinguish a data or interaction defect from a presentation defect.",
+        "Name the smallest affected boundary and what adjacent behavior must survive. On review, report uncertainty rather than changing code."
       ],
       "completion": [
         "Defect evidence names cause, affected scope and expected behavior."
@@ -118,12 +154,20 @@
       ],
       "kind": "work",
       "actions": [
-        "Map identities and state handoff; choose motion, interruption and reduced-motion behavior.",
-        "Specify actual trigger, intermediate state, payoff and reversal."
+        "Identify the persistent object and measure its source and destination in the same coordinates. On interruption continue from the displayed position and current velocity.",
+        "Define focus, cancellation, reversal and reduced-motion behavior. Keep the final state reachable if animation is unavailable."
       ],
       "completion": [
         "Motion plan describes actual state ownership and measurable continuity."
-      ]
+      ],
+      "reading_sections": {
+        "guide.spatial-motion-continuity": [
+          "s-1-discover-relationships-before-choosing-effects",
+          "s-2-positive-vocabulary",
+          "s-3-implementation-and-lifecycle",
+          "s-5-evidence-and-acceptance"
+        ]
+      }
     },
     "optics-design": {
       "title": "Choose material roles, readable media and fallback",
@@ -219,8 +263,8 @@
       ],
       "kind": "verification",
       "actions": [
-        "Independently critique matched whole-page and local captures.",
-        "Repair weak composition/interaction and recapture; rewind when necessary."
+        "Critique hierarchy, interaction and legibility using matched captures. Isolate one visible cause before editing.",
+        "If a change is needed, rewind to its owner before editing so dependent verification cannot survive stale source. Otherwise record the review."
       ],
       "completion": [
         "Final review records actual improvements and limitations."
@@ -252,12 +296,42 @@
       ],
       "kind": "work",
       "actions": [
-        "Map content ownership, focal subject, scanning order and actual data.",
-        "Compare an open/weak-boundary alternative against a credible composition."
+        "Use real names, numbers and media. Order the first screen around the user’s decision and place supporting detail where it becomes useful.",
+        "Compare two arrangements of the same content, including an open layout. Keep a boundary when it clarifies ownership, comparison or manipulation.",
+        "Specify what moves, wraps or collapses first at the narrowest supported width."
       ],
       "completion": [
         "Composition uses actual content and explains the chosen alternative."
-      ]
+      ],
+      "reading_sections": {
+        "guide.layout-archetype-selection": [
+          "s-1-choose-the-task-before-the-container",
+          "s-content-driven-composition-a-buildable-counterfactual",
+          "s-2-card-decision-content-independence-is-necessary-but-not-sufficient",
+          "s-3-prioritize-and-disclose",
+          "s-5-make-and-verify-the-layout-decision"
+        ],
+        "guide.advanced-design-craft": [
+          "s-1-make-a-real-choice-before-skin",
+          "s-2-twelve-craft-capabilities-apply-only-what-matters",
+          "s-4-select-original-references-by-content-not-style-labels",
+          "s-5-evidence-and-iteration"
+        ],
+        "guide.semantic-spacing-rhythm-gate": [
+          "s-v6-20-discover-inherited-bad-spacing-before-protecting-good-spacing",
+          "s-v6-19-do-not-unintentionally-collapse-inherited-spacing",
+          "s-gate-sr0-spatial-relationship-map-before-choosing-numbers",
+          "s-gate-sr1-five-spacing-roles-not-fixed-site-wide-pixels",
+          "s-gate-sr2-spacing-rhythm-and-optical-review",
+          "s-gate-sr4-browser-geometry-and-perceptual-qa-both-required"
+        ]
+      },
+      "mode_actions": {
+        "Operate": "Anchor the work surface on the active record or selection. Keep scope, current status and the frequent action visible together.",
+        "Read": "Give the text or evidence a stable reading column. Place source, date and qualifications near the claim they explain.",
+        "Persuade": "Pair a specific benefit with credible evidence. Expose important price or eligibility constraints before commitment.",
+        "Experience": "Give the subject a clear stage. Keep orientation and essential controls outside its critical content area."
+      }
     },
     "interaction-design": {
       "title": "Design task paths, state and recovery",
@@ -271,11 +345,40 @@
       ],
       "kind": "work",
       "actions": [
-        "Map task paths, state transitions, action ownership, frequency, risk and recovery."
+        "Trace entry, primary action, progress, outcome and return. Assign each state to the URL, server or local component according to its lifetime.",
+        "For failure or interruption, name what survives, where focus goes and which action is safe to repeat."
       ],
       "completion": [
         "Interaction plan covers actual operation and supported devices."
-      ]
+      ],
+      "reading_sections": {
+        "guide.interaction-archetype-selection": [
+          "s-1-identify-the-real-task-and-its-cost",
+          "s-2-choose-interaction-patterns-by-context",
+          "s-3-responsive-interaction-not-only-reflow"
+        ],
+        "guide.navigation-architecture": [
+          "s-0-fact-first-six-tradeoff-questions",
+          "s-1-strategy-map-not-a-rigid-numeric-formula",
+          "s-2-real-ia-choices-not-three-skins-of-one-component",
+          "s-3-cross-screen-conservation-of-identity-and-state",
+          "s-4-when-to-remove-navigation",
+          "s-5-coordinate-with-approved-color-and-design-system"
+        ],
+        "guide.product-experience-integration": [
+          "s-1-learn-the-experience-not-the-skin",
+          "s-2-map-cross-region-roles-and-capability-integration",
+          "s-3-composite-component-craft",
+          "s-5-information-lifecycle-and-notices",
+          "s-6-verify-integrated-experience"
+        ]
+      },
+      "mode_actions": {
+        "Operate": "Preserve selection across refresh and drill-down. Make destructive scope explicit and provide recovery where possible.",
+        "Read": "Support heading links and a return path from citations. Preserve the reader’s place across detail views.",
+        "Persuade": "Connect the primary action to the promised next step. Let users compare, revise or decline before committing.",
+        "Experience": "Provide a direct route to the content if media fails. Preserve native input and navigation when motion is reduced."
+      }
     },
     "art-direction": {
       "title": "Choose product-specific hierarchy, typography, palette and material",
@@ -288,12 +391,33 @@
       ],
       "kind": "work",
       "actions": [
-        "Choose product-specific type, color, shape, spacing, material and expression.",
-        "Distinguish hard usability limits from discretionary visual choices."
+        "Derive a visual decision from a real product artifact, such as a specimen, invoice or passage. Carry it through type, alignment, spacing and material.",
+        "Choose the strongest point of contrast and quiet competing accents. Preserve brand and accessible focus across themes."
       ],
       "completion": [
         "Art direction is coherent with product, content and user authority."
-      ]
+      ],
+      "reading_sections": {
+        "guide.contextual-visual-language": [
+          "s-1-three-levels-of-constraints",
+          "s-2-shape-system-not-one-radius",
+          "s-3-color-and-gradient-as-positive-tools",
+          "s-4-material-selection",
+          "s-5-auxiliary-visual-elements-and-typography"
+        ],
+        "guide.advanced-design-craft": [
+          "s-1-make-a-real-choice-before-skin",
+          "s-2-twelve-craft-capabilities-apply-only-what-matters",
+          "s-4-select-original-references-by-content-not-style-labels",
+          "s-5-evidence-and-iteration"
+        ]
+      },
+      "mode_actions": {
+        "Operate": "Use consistent baselines and tabular numbers for comparisons. Reserve accent for actions and meaningful status.",
+        "Read": "Set line length, line height and heading intervals using a representative dense passage and the target script.",
+        "Persuade": "Let a real product image or result carry the promise. Keep the offer, evidence and action legible at small sizes.",
+        "Experience": "Derive scale, crop and palette from the subject. Choose a legible static composition before adding movement."
+      }
     },
     "navigation-design": {
       "title": "Navigation architecture",
@@ -305,11 +429,22 @@
         "navigation-plan"
       ],
       "actions": [
-        "Map task paths, navigation ownership and current/future states; compare plausible alternatives."
+        "Map frequent destinations and their URLs. Preserve selection, filters and return position on history navigation.",
+        "Decide what stays reachable when space runs out. Keep keyboard order coherent when navigation moves."
       ],
       "completion": [
         "Record selected navigation pattern, rationale, responsive and keyboard behavior."
-      ]
+      ],
+      "reading_sections": {
+        "guide.navigation-architecture": [
+          "s-0-fact-first-six-tradeoff-questions",
+          "s-1-strategy-map-not-a-rigid-numeric-formula",
+          "s-2-real-ia-choices-not-three-skins-of-one-component",
+          "s-3-cross-screen-conservation-of-identity-and-state",
+          "s-4-when-to-remove-navigation",
+          "s-5-coordinate-with-approved-color-and-design-system"
+        ]
+      }
     },
     "form-design": {
       "title": "Form architecture",
@@ -321,11 +456,20 @@
         "form-plan"
       ],
       "actions": [
-        "Map field groups, dependencies, validation, error recovery and actual control ownership."
+        "Choose immediate or explicit commit by reversibility and dependency. Group fields that succeed together and identify the validation owner.",
+        "Retain unsaved values after errors, connect messages to fields and prevent duplicate submission while pending."
       ],
       "completion": [
         "Record field geometry, interaction states, validation and recovery."
-      ]
+      ],
+      "reading_sections": {
+        "guide.settings-form-layout-gate": [
+          "s-sf0-identify-save-and-interaction-units-before-r1-r2",
+          "s-sf1-independent-setting-rows",
+          "s-sf2-multi-field-submitted-forms",
+          "s-sf3-spacing-surface-and-responsive-acceptance"
+        ]
+      }
     },
     "chart-design": {
       "title": "Data visualization",
@@ -337,11 +481,17 @@
         "chart-plan"
       ],
       "actions": [
-        "Map actual data, user question, chart encoding, empty/missing data and accessible alternatives."
+        "State the question, units, denominator and time window. Distinguish zero, missing and excluded values in the data model and encoding.",
+        "Keep comparisons aligned, expose values without hover and provide an equivalent text or table view."
       ],
       "completion": [
         "Record chart selection, data mapping, hierarchy, failure states and interaction."
-      ]
+      ],
+      "reading_sections": {
+        "guide.chart-interior-alignment": [
+          "s-alignment-does-not-mean-forcing-every-canvas-to-the-same-height"
+        ]
+      }
     },
     "copy-design": {
       "title": "Semantic content",
@@ -357,7 +507,20 @@
       ],
       "completion": [
         "Record keep/merge/move/split/delete decisions and semantic headings."
-      ]
+      ],
+      "reading_sections": {
+        "guide.semantic-copy-hygiene": [
+          "s-title-self-sufficiency-a-stronger-default-than-decorative-explanation",
+          "s-universal-title-copy-gate-inherited-content-is-not-exempt",
+          "s-title-prefix-versus-real-section-heading-classify-the-relationship-first",
+          "s-four-tests-of-necessity",
+          "s-semantic-heading-roles",
+          "s-container-level-content-audit",
+          "s-product-facing-data-versus-implementation-identifiers",
+          "s-information-necessity-before-composition-page-identity-is-not-a-mandatory-visual-header",
+          "s-local-data-composition-and-ownership"
+        ]
+      }
     },
     "spacing-design": {
       "title": "Spatial rhythm",
@@ -373,7 +536,17 @@
       ],
       "completion": [
         "Record spacing ownership, responsive behavior and intentional exceptions."
-      ]
+      ],
+      "reading_sections": {
+        "guide.semantic-spacing-rhythm-gate": [
+          "s-v6-20-discover-inherited-bad-spacing-before-protecting-good-spacing",
+          "s-v6-19-do-not-unintentionally-collapse-inherited-spacing",
+          "s-gate-sr0-spatial-relationship-map-before-choosing-numbers",
+          "s-gate-sr1-five-spacing-roles-not-fixed-site-wide-pixels",
+          "s-gate-sr2-spacing-rhythm-and-optical-review",
+          "s-gate-sr4-browser-geometry-and-perceptual-qa-both-required"
+        ]
+      }
     },
     "navigation-audit": {
       "title": "Navigation paths",
@@ -389,7 +562,17 @@
       ],
       "completion": [
         "Record the observed behavior, its location and any untested states."
-      ]
+      ],
+      "reading_sections": {
+        "guide.navigation-architecture": [
+          "s-0-fact-first-six-tradeoff-questions",
+          "s-1-strategy-map-not-a-rigid-numeric-formula",
+          "s-2-real-ia-choices-not-three-skins-of-one-component",
+          "s-3-cross-screen-conservation-of-identity-and-state",
+          "s-4-when-to-remove-navigation",
+          "s-5-coordinate-with-approved-color-and-design-system"
+        ]
+      }
     },
     "form-audit": {
       "title": "Form behavior",
@@ -405,7 +588,17 @@
       ],
       "completion": [
         "Record the observed behavior, its location and any untested states."
-      ]
+      ],
+      "reading_sections": {
+        "guide.settings-form-layout-gate": [
+          "s-sf0-identify-save-and-interaction-units-before-r1-r2",
+          "s-sf1-independent-setting-rows",
+          "s-sf2-multi-field-submitted-forms",
+          "s-sf3-spacing-surface-and-responsive-acceptance",
+          "s-sf4-integration-with-mauforma-phases-gates",
+          "s-sf5-scenario-matrix-complements-source-scans"
+        ]
+      }
     },
     "chart-audit": {
       "title": "Chart interpretation",
@@ -421,7 +614,13 @@
       ],
       "completion": [
         "Record the observed behavior, its location and any untested states."
-      ]
+      ],
+      "reading_sections": {
+        "guide.chart-interior-alignment": [
+          "s-alignment-does-not-mean-forcing-every-canvas-to-the-same-height",
+          "s-automated-audit-boundaries"
+        ]
+      }
     },
     "copy-audit": {
       "title": "Copy and meaning",
@@ -437,7 +636,21 @@
       ],
       "completion": [
         "Record the observed behavior, its location and any untested states."
-      ]
+      ],
+      "reading_sections": {
+        "guide.semantic-copy-hygiene": [
+          "s-title-self-sufficiency-a-stronger-default-than-decorative-explanation",
+          "s-universal-title-copy-gate-inherited-content-is-not-exempt",
+          "s-title-prefix-versus-real-section-heading-classify-the-relationship-first",
+          "s-four-tests-of-necessity",
+          "s-semantic-heading-roles",
+          "s-container-level-content-audit",
+          "s-verification",
+          "s-product-facing-data-versus-implementation-identifiers",
+          "s-information-necessity-before-composition-page-identity-is-not-a-mandatory-visual-header",
+          "s-local-data-composition-and-ownership"
+        ]
+      }
     },
     "spacing-audit": {
       "title": "Spacing relationships",
@@ -453,7 +666,17 @@
       ],
       "completion": [
         "Record the observed behavior, its location and any untested states."
-      ]
+      ],
+      "reading_sections": {
+        "guide.semantic-spacing-rhythm-gate": [
+          "s-v6-20-discover-inherited-bad-spacing-before-protecting-good-spacing",
+          "s-v6-19-do-not-unintentionally-collapse-inherited-spacing",
+          "s-gate-sr0-spatial-relationship-map-before-choosing-numbers",
+          "s-gate-sr1-five-spacing-roles-not-fixed-site-wide-pixels",
+          "s-gate-sr2-spacing-rhythm-and-optical-review",
+          "s-gate-sr4-browser-geometry-and-perceptual-qa-both-required"
+        ]
+      }
     }
   }
 }

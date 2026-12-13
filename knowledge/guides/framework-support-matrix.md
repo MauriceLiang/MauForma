@@ -16,7 +16,7 @@ MauForma directly implements Web frontends. Legacy SwiftUI/AppKit references may
 | Astro | Native Astro components + React/Vue/Svelte/Solid Islands | SVG / Lucide for the specific Island framework | CSS, Web Animations, Anime.js | Avoid global client state if unnecessary | Astro data fetching / per-Island tools | ECharts with client hydration when needed |
 | HTML/CSS/JS | Semantic native controls, Web Components, limited headless primitives | `lucide` / SVG | CSS, Web Animations, Anime.js | Native module state | Fetch + local caching | ECharts / Canvas/SVG |
 
-> **Implementation priority:** When actual Select, Dropdown, Button, Checkbox and other basic interactive controls are required, start from the **library already used by the current framework/project**. If none is available, proactively select **and actually use** a suitable styled library or accessible mature headless primitives. The matrix is **not permission to handwrite every complex control**. See `knowledge/guides/component-library-first-gate.md`.
+> Start with the compatible library or primitives already used for the required control. The matrix is **not permission to handwrite every complex control**. When a control is missing, follow [Component Library First](component-library-first-gate.md#authority-and-exception-boundaries-b04-enzh-equivalent) for dependency authority, mature alternatives and eligible native controls.
 
 ## Decision conditions
 

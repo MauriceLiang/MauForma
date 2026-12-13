@@ -31,8 +31,34 @@ try{
      return {width:w,scrollWidth:root.scrollWidth,offenders:[...document.querySelectorAll('body *')].map(e=>({tag:e.tagName,cls:typeof e.className==='string'?e.className:'',rect:e.getBoundingClientRect()})).filter(o=>o.rect.right>w+1||o.rect.left< -1).slice(0,20).map(o=>({tag:o.tag,cls:o.cls,left:Math.round(o.rect.left),right:Math.round(o.rect.right),width:Math.round(o.rect.width)}))};
    });
    assert.ok(overflow.scrollWidth<=overflow.width+1,item.id+' '+view.name+' overflow '+JSON.stringify(overflow));
-   if(item.id==='cinematic-product'){const c=page.locator('canvas');await page.waitForFunction(()=>document.querySelector('canvas').dataset.frame!==undefined);if(view.name!=='reduced'){await page.evaluate(()=>window.scrollTo(0,document.querySelector('[data-stage]').offsetTop+innerHeight));await page.waitForTimeout(150);assert.ok(Number(await c.getAttribute('data-frame'))>0);await page.evaluate(()=>window.scrollTo(0,0));await page.waitForTimeout(150);assert.equal(await c.getAttribute('data-frame'),'0')}else assert.ok(await page.locator('.static-story').isVisible())}
-   if(item.id==='layered-storytelling'){if(view.name==='desktop'){await page.evaluate(()=>{const e=document.querySelector('[data-reel-stage]');window.scrollTo(0,e.offsetTop+innerHeight*.7)});await page.waitForTimeout(150);assert.ok(Number(await page.locator('[data-reel-stage]').getAttribute('data-progress'))>0)}else if(view.name==='reduced')assert.ok(await page.locator('.static-story').isVisible())}
+   if (item.id === 'cinematic-product') {
+    const canvas = page.locator('canvas');
+    await page.waitForFunction(() => document.querySelector('canvas').dataset.frame === '0');
+    if (view.name === 'reduced') {
+     assert.ok(await page.locator('.static-story').isVisible());
+    } else {
+     await page.locator('[data-stage]').evaluate((stage) => {
+      window.scrollTo(0, scrollY + stage.getBoundingClientRect().top + innerHeight);
+     });
+     await page.waitForFunction(() => Number(document.querySelector('canvas').dataset.frame) > 0);
+     assert.ok(Number(await canvas.getAttribute('data-frame')) > 0);
+     await page.evaluate(() => window.scrollTo(0, 0));
+     await page.waitForFunction(() => scrollY === 0 && document.querySelector('canvas').dataset.frame === '0');
+     assert.equal(await canvas.getAttribute('data-frame'), '0');
+    }
+   }
+   if (item.id === 'layered-storytelling') {
+    if (view.name === 'desktop') {
+     const reel = page.locator('[data-reel-stage]');
+     await reel.evaluate((stage) => {
+      window.scrollTo(0, scrollY + stage.getBoundingClientRect().top + innerHeight * .7);
+     });
+     await page.waitForFunction(() => Number(document.querySelector('[data-reel-stage]').dataset.progress) > 0);
+     assert.ok(Number(await reel.getAttribute('data-progress')) > 0);
+    } else if (view.name === 'reduced') {
+     assert.ok(await page.locator('.static-story').isVisible());
+    }
+   }
    if(item.id==='hardware-launch'){await page.getByRole('button',{name:'02 / Space'}).click();assert.match(await page.locator('[data-feature-detail]').textContent(),/wider soundstage/)}
    if(item.id==='elastic-interaction'||item.id==='shader-contact'){const wrap=page.locator('[data-renderer]');await wrap.scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.querySelector('[data-renderer]').dataset.renderer!=='pending');assert.equal(await wrap.getAttribute('data-renderer'),'webgl2',item.id+' '+view.name);if(item.id==='elastic-interaction'){const c=page.locator('canvas');await c.focus();await c.press('ArrowRight');await page.waitForFunction(()=>Number(document.querySelector('canvas').dataset.drag.split(',')[0])>.05);await c.press('Escape');await page.waitForFunction(()=>Math.abs(Number(document.querySelector('canvas').dataset.drag.split(',')[0]))<.025);await page.getByRole('button',{name:'Cool'}).click();await page.waitForFunction(()=>document.querySelector('canvas').dataset.variant==='1')}}
    await page.screenshot({path:join(out,item.id+'-'+view.name+'.png')});

@@ -4,7 +4,7 @@
 
 **让设计有依据，让实现有品质。**
 
-面向 AI Agent 的设计与前端工程 Skill。  
+面向 Coding Agent 的设计与前端工程 Skill。<br>
 独特的视觉表达，连贯的交互体验，细腻的动效。
 
 [English](README.md) · [简体中文](README.zh-CN.md)
@@ -34,13 +34,13 @@ MauForma 将产品体验、视觉创作、前端实现与设计验收融入同�
 
 ## 快速开始
 
-在 Agent 配置的 Skills 根目录中执行以下命令，创建独立的 mauforma 子目录（具体安装位置以客户端为准）：
+将 MauForma 克隆或复制到当前 Coding Agent 配置的 Skill 根目录下，单独放入一个子目录。
 
 ```bash
 git clone https://github.com/MauriceLiang/MauForma.git mauforma
 ```
 
-将仓库放入对应 Skill 目录后，通过客户端支持的方式调用 `mauforma`。
+通过当前 Agent 的 Skill 机制调用 `mauforma`。如果宿主没有 Skill 发现功能，提供 [SKILL.md](SKILL.md) 的实际路径，让 Agent 读取入口和适用的引用文件。两种方式使用同一份入口，并沿用当前工作区和已授予的权限。MauForma 无需额外账户、API Key、模型、插件或 Agent 会话。当前 Agent 使用自身常规配置。
 
 例如：
 
@@ -50,9 +50,11 @@ git clone https://github.com/MauriceLiang/MauForma.git mauforma
 
 ## 工作方式
 
-**理解任务 → 知识检索 → 工作流规划 → 执行 → 验收与精修**
+**根据任务选择工作深度**
 
-先理解真实内容与产品约束，检索适用知识与候选能力，创建任务专属工作流。按节点选择设计、组件与实现资源，只有已选能力才激活专项规范，再依据实际渲染结果精修与验证。既支持从零设计，也支持既有产品的改造与审查；仅审查不自动授权修改。
+局部修复从实际组件入手，单项功能按需查找章节。全新页面从[产品决策](core/DESIGN.md)出发，先完成一条用户能走通的真实路径，再根据[实际界面](core/REVIEW.md)精修。仅审查时保留原代码，批量对照研究单独进行。
+
+长任务可使用[工作流命令](core/WORKFLOW.md)保存进度。`start` 打开或恢复任务，`progress` 记录未完成步骤的现场，`--checkpoint` 保存更新并返回下一步。
 
 ## 探索资源
 

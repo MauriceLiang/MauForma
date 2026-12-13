@@ -24,12 +24,14 @@
 - **inOut:** Ease-in-out: slow → fast → slow.
 - **outIn:** Ease-out then ease-in: changes cadence around the middle.
 
-## Six official extended easing functions and generators
+## Six official extended easing functions and configuration examples
+
+The last two rows configure the same spring generator in different ways.
 
 | API | Visual effect | Caution |
 | --- | --- | --- |
 | cubicBezier(x1,y1,x2,y2) | Custom curve shaped by two control points | Reuse intentional curves instead of random control points |
-| `linear`(...) | Piecewise-`linear` easing fitted through multiple points | Distinguish the function from the built-`in` string `linear` |
+| `linear`(...) | Piecewise-linear easing fitted through multiple points | Distinguish the function from the built-in string `linear` |
 | steps(count, …) | Discrete stepped jumps/frame changes | Unsuitable for an interface transition that must be continuous |
 | irregular(...) | Irregular micro-jitter and random-seeming rhythm | Must not produce error-like flicker or affect large amounts of body text |
 | spring({bounce,duration}) | Physical elasticity controlled through perceived duration | spring affects final settling duration |

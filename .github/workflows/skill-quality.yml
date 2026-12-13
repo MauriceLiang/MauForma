@@ -1,9 +1,12 @@
 name: MauForma Skill Quality
 on:
   push:
-    branches: [main, 'feat/**']
+    branches: [main, 'feat/**', 'codex/**']
   pull_request:
     branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -113,11 +116,44 @@ jobs:
           python3 verification/tools/preview_design_variants.py --help || failed=1
           python3 verification/tools/plan_ui_hardening.py --help || failed=1
           python3 engine/mauforma.py validate || failed=1
-          python3 engine/mauforma.py audit-knowledge > /tmp/mauforma-knowledge-audit.json || failed=1
-          python3 -c 'import json; d=json.load(open("/tmp/mauforma-knowledge-audit.json")); print(json.dumps(d, ensure_ascii=False))' || failed=1
+          python3 engine/mauforma.py audit-knowledge --require-full-review > "$RUNNER_TEMP/mauforma-knowledge-audit.json" || failed=1
           python3 engine/mauforma.py build-index /tmp/mauforma-index || failed=1
+          python3 verification/evaluation/workflow_matrix.py > "$RUNNER_TEMP/mauforma-workflow-matrix.json" || failed=1
+          python3 verification/evaluation/validate_experiment.py verification/evaluation/application.template.json || failed=1
+          python3 verification/evaluation/validate_experiment.py verification/evaluation/experiment.template.json || failed=1
+          # Discovery includes installed-Skill portability and neutral evidence contracts. No agent CLI is needed.
           python3 -m unittest discover -s tests -v || failed=1
           exit "$failed"
+      - name: Upload workflow coverage matrix
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: workflow-coverage
+          path: |
+            ${{ runner.temp }}/mauforma-workflow-matrix.json
+            ${{ runner.temp }}/mauforma-knowledge-audit.json
+          if-no-files-found: error
+      - name: Check retrieval regressions
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/retrieval"
+          failed=0
+          for suite in retrieval-cases retrieval-challenge retrieval-generalization; do
+            python3 verification/evaluation/benchmark_retrieval.py --strict \
+              --cases "verification/evaluation/$suite.json" \
+              > "$RUNNER_TEMP/retrieval/$suite.json" || failed=1
+          done
+          python3 verification/evaluation/benchmark_retrieval.py --strict \
+            --cases verification/evaluation/retrieval-expanded.json \
+            > "$RUNNER_TEMP/retrieval/retrieval-expanded.json" || failed=1
+          exit "$failed"
+      - name: Upload retrieval results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-results
+          path: ${{ runner.temp }}/retrieval/*.json
+          if-no-files-found: error
       - name: Syntax check browser QA script
         if: ${{ !cancelled() }}
         run: |
@@ -126,6 +162,7 @@ jobs:
           node --check verification/tools/browser_qa.mjs || failed=1
           node --check verification/tools/generate_creative_media.mjs || failed=1
           node --check verification/tools/audit_scroll_performance.mjs || failed=1
+          node --test tests/scroll_engine_contract.mjs || failed=1
           node --check tests/creative_scene_browser_smoke.mjs || failed=1
           node --check laboratory/examples/creative-scenes/shared/scene.js || failed=1
           exit "$failed"
@@ -153,6 +190,9 @@ jobs:
       - name: Validate shared-subject route continuity and interruption
         if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
         run: node tests/continuity_browser_smoke.mjs
+      - name: Validate native navigation across separate documents
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: node tests/cross_document_browser_smoke.mjs
       - name: Validate original creative scenes, media and WebGL
         if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
         run: node tests/creative_scene_browser_smoke.mjs
@@ -239,6 +279,7 @@ jobs:
           name: product-design-browser-screenshots
           path: |
             continuity-browser-artifacts/
+            cross-document-browser-artifacts/
             design-study-browser-artifacts/
             creative-scene-browser-artifacts/
             comparison-browser-artifacts/

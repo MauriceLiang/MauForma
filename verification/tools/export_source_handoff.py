@@ -38,7 +38,9 @@ def export(root, names, brief=""):
     return "\n".join(result)+"\n"
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--root",required=True,type=Path);p.add_argument("--file",action="append",required=True);p.add_argument("--brief",type=Path);p.add_argument("--output",required=True,type=Path)
+    p.add_argument("--root",required=True,type=Path);p.add_argument("--file",action="append",required=True)
+    p.add_argument("--brief",type=Path,help="Approved and reviewed UTF-8 Markdown inserted as supplied outside the source manifest")
+    p.add_argument("--output",required=True,type=Path)
     a=p.parse_args()
     try:
         root=a.root.resolve()

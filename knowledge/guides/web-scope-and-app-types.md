@@ -17,7 +17,5 @@ MauForma is a browser-frontend Skill, not a fixed enterprise-dashboard skin. Rou
 
 ## Framework and shell boundaries
 
-- Browser-rendered Web interfaces built with Vue, React, Svelte, Angular and similar technologies are in scope.
-- Web interfaces hosted within Electron/Tauri can follow these rules at the DOM/CSS/component level; they do **not** replace native OS UI standards.
-- Do not treat MauForma as a direct implementation guide for native SwiftUI/AppKit/Jetpack Compose controls. For cross-platform branding, transfer the **semantics** of design tokens only.
-- Existing detailed anti-pattern references concentrate on admin products; use this document to decide which restrictions should be relaxed for other page types.
+- Use the [framework scope](framework-support-matrix.md#web-implementation-scope) for browser-rendered implementations and cross-platform design semantics. In Electron/Tauri, apply this guidance to the Web-rendered interface. Follow the native platform's conventions for chrome and dialogs. Share semantic design roles with SwiftUI/AppKit or other native stacks within the approved design scope.
+- The detailed admin examples are most applicable to frequent operational tasks. Use the page's own content, primary action and usage frequency to decide its density, layout and motion.

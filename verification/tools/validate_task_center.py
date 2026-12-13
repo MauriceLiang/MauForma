@@ -69,6 +69,13 @@ def validate_catalog(data=None):
     return issues
 
 
+def viewport_ids(values):
+    if not isinstance(values,list) or any(not isinstance(value,str) or not value.strip() for value in values):
+        return None
+    ids={value.strip().casefold() for value in values}
+    return ids if len(ids)==len(values) else None
+
+
 def validate_task_model(doc):
     issues=[]
     if not isinstance(doc,dict) or doc.get("schema_version")!="1.0":
@@ -77,6 +84,10 @@ def validate_task_model(doc):
     if not isinstance(view,dict):return ["View missing"]
     if view.get("page_type") not in {"run_monitor","human_tasks","mixed"}:
         issues.append("View role missing")
+    scope_declared="supported_viewports" in view
+    supported=viewport_ids(view["supported_viewports"]) if scope_declared else None
+    if scope_declared and not supported:
+        issues.append("Declare nonempty, distinct supported viewports")
     if view.get("decision_source") in ("confirmed","delegated") and not view.get("user_statement"):
         issues.append("Cannot claim confirmed/delegated style without user evidence")
     filters=view.get("status_filters",[])
@@ -158,8 +169,18 @@ def validate_task_model(doc):
     if not isinstance(review,dict) or review.get("browser_status") not in {"NOT RUN","PASS","FAIL"}:
         issues.append("Browser review status missing")
     elif review["browser_status"]=="PASS":
-        if len(review.get("viewports",[]))<2 or not review.get("evidence"):
-            issues.append("Browser PASS requires real multi-viewport evidence")
+        tested=viewport_ids(review.get("viewports",[]))
+        if tested is None:
+            issues.append("Browser PASS requires distinct tested viewports")
+        elif supported and not supported.issubset(tested):
+            issues.append("Browser PASS must cover every declared viewport")
+        elif not scope_declared and len(tested)<2:
+            issues.append("Browser PASS requires real multi-viewport evidence when support is undeclared")
+        evidence=review.get("evidence")
+        if not isinstance(evidence,list) or not evidence or any(
+            not isinstance(reference,str) or not reference.strip() for reference in evidence
+        ):
+            issues.append("Browser PASS requires nonempty evidence references")
         if review.get("filters_verified") is not True or review.get("actions_verified") is not True or review.get("scrolled_to_end") is not True:
             issues.append("Browser PASS requires filters, actions, and end scroll verified")
     return issues

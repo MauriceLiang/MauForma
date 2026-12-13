@@ -4,7 +4,7 @@ MauForma does not infer layout solely from labels (“Dashboard/Home/Table”) o
 
 ## PX0 — Scope, evidence and decision precedence
 
-- New site, whole-site redesign or structurally broken core page: run PX1 → PX2 → PX3 → PX4 before choosing composition, tokens and components.
+- For an authorized new site or broad redesign, run PX1 → PX2 → PX3 → PX4 before choosing composition, tokens and components. If a scoped task reveals a structural problem outside the approved change, record its impact and ask before expanding implementation.
 - Small component, bug or spacing fix in an approved design: inherit the design and gather only necessary context; do not independently redesign information architecture.
 - Review/document only: provide grounded findings and recommendations, **without editing source**.
 - Decision order: explicit user requirements and approved design > verifiable research/running evidence > actual business materials > Agent proposals. A recommendation is not confirmation.
