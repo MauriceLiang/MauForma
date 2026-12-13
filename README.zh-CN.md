@@ -66,6 +66,7 @@ git clone https://github.com/MauriceLiang/MauForma.git mauforma
 
 | 资源 | 探索方向 |
 | :--- | :--- |
+| [设计方法](knowledge/guides/design-craft-loop.md) · [Figma 还原](knowledge/guides/figma-fidelity-workflow.md) | 设计决策与授权实现 |
 | [原创设计研究](laboratory/examples/design-studies/README.md) | 产品构图与完整交互 |
 | [空间连续性](laboratory/examples/design-studies/continuity/index.html) · [跨文档研究](laboratory/examples/design-studies/continuity/documents/index.html) | 共享身份与空间转场 |
 | [创意场景](laboratory/examples/creative-scenes/README.md) | 滚动编排、媒体与渲染 |
