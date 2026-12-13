@@ -66,6 +66,7 @@ Invoke `mauforma` through the host's Skill mechanism. If discovery is unavailabl
 
 | Resource | What to explore |
 | :--- | :--- |
+| [Design craft](knowledge/guides/design-craft-loop.md) · [Figma fidelity](knowledge/guides/figma-fidelity-workflow.md) | Design decisions and authorized implementation |
 | [Original design studies](laboratory/examples/design-studies/README.md) | Product compositions and complete interactions |
 | [Spatial continuity](laboratory/examples/design-studies/continuity/index.html) · [Cross-document study](laboratory/examples/design-studies/continuity/documents/index.html) | Shared identity and transitions |
 | [Creative scenes](laboratory/examples/creative-scenes/README.md) | Scroll choreography, media and rendering |
