@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from chapters import chapter_catalog, reading_brief
 from outcomes import direct_choices
-from evidence import contrast, mark_partial
+from evidence import contrast, mark_partial, project_checks
 from graph import compile_graph, read, retrieve, find_resources, lookup_knowledge, ROOT
 from indexing import bundle, audit, render_map
 from section_search import build_section_index, decision_catalog, focus_sections, search_intents, search_sections, suggest_intents
@@ -195,6 +195,7 @@ def main():
                         mark_partial(result, a.partial)
                     if a.cue:
                         contrast(result, graph, lines, task, a.cue)
+                    project_checks(result)
             else:
                 result=finder(graph,a.query,task)
         elif a.cmd=="sections":result=graph["sections"][a.id]

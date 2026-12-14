@@ -31,7 +31,7 @@ Run `search-sections "original request" --focus --brief` with one `--goal KEY "e
 
 For indirect, translated or compound goals, add `--cue N "trigger object expected behavior"` in the same call. Paraphrase in a few English guide terms. Number goals from 1. Compare up to three at once.
 
-Find the concrete action each passage supports. Check leftover constraints. Keep useful guidance even if it covers only part of the goal. For missing details, inspect one alternative or adjacent chapter. Replace a choice only for stronger support. Mark residual gaps with `--partial N` when rereading. Resolve product-specific behavior from project code, data and requirements. A match grants no permission. Apply guidance at the owner and verify each requested state.
+Find the concrete action each passage supports. Check leftover constraints. Keep useful guidance even if it covers only part of the goal. For missing details, inspect one alternative or adjacent chapter. Replace a choice only for stronger support. Mark residual gaps with `--partial N` when rereading. When a guide runs out, [trace the missing rule](core/WORKFLOW.md#resolve-a-knowledge-gap) from the request through project state to one observable check. Continue independent work. A match grants no permission. Apply guidance at the owner and verify each requested state.
 
 See [workflow](core/WORKFLOW.md) for optional plans and recovery. Save progress before expanding scope. When blocked, name the next action. Avoid retries without new evidence.
 

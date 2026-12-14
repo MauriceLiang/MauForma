@@ -79,6 +79,22 @@ def _best_passages(rows, weights, wanted):
     return best
 
 
+def project_checks(brief):
+    """Route unresolved goals to project evidence without changing retrieval."""
+    pending = []
+    for goal in brief["goals"]:
+        if goal.get("ambiguous_span"):
+            continue
+        if goal.get("partial") or goal["status"] in ("unassigned", "weak-evidence", "no-local-evidence"):
+            pending.append(goal["number"])
+    if pending:
+        brief["project_checks"] = {
+            "goals": pending,
+            "source": "core/WORKFLOW.md#resolve-a-knowledge-gap",
+            "check": "Trace the missing rule to its owner. Verify the requested change and one preserved state.",
+        }
+
+
 def mark_partial(brief, numbers):
     """Preserve useful source addresses and record the reader's remaining uncertainty."""
     review = set(brief["needs_review"])

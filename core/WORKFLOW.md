@@ -18,6 +18,17 @@ Review `coverage` as a proposed match for each clause. A second decision in the 
 
 For a new design use [product decisions](DESIGN.md). For a review use [critique and evidence](REVIEW.md). The optional recorded workflow below helps with long tasks, dependencies and handoffs. Its design branches are decisions within the same task. They require no extra sessions or alternate builds.
 
+## Resolve a knowledge gap
+
+Stop searching when a second source adds no actionable detail. A brief groups open goal numbers under `project_checks` for this step. Keep any supported part. A missing reference does not block an authorized change or establish a new product rule.
+
+1. **Find the missing decision.** State what should happen under one concrete condition and what must stay unchanged. Use the original request for intended behavior. Inspect the nearest working interaction, the state writer and the code or data that renders its result. For a new product, start from confirmed requirements and a minimal representative example. Separate proposed defaults from real service behavior.
+2. **Choose the owner.** For a data change, trace one stable identity through the event, validation, write and resulting view. For a presentation change, derive the view from the same source without mutating domain data. For a visual direction, isolate the property that creates the effect, apply it at the smallest reusable layer and inspect it with actual content. For time-dependent behavior, choose one clock or event source and decide what happens on interruption, resumption and disposal.
+3. **Build the smallest real path.** Prefer existing primitives and reversible local choices. If an absent service, permission or business rule would change a consequential outcome, keep that part open and complete the independent path. Never simulate a successful external action. Ask only for a decision the available evidence cannot settle.
+4. **Test the contrast.** Exercise the condition and its nearest counterexample. Check the visible result and preserved state through the real interaction. Report what was observed and what remains uncertain. No extra plan, score, model call or project scan is required.
+
+For example, a scheduler may need to show an unsaved proposal alongside a published schedule. Find which values the publish action actually consumes. Render a separate draft projection from the confirmed record and pending edits. Verify that cancel restores the published view and that a failed publish keeps the proposal editable. If no publish operation exists, deliver the authorized preview and identify the missing operation explicitly.
+
 ## Confirm the task
 
 Save the task as JSON. This example reviews existing navigation and form behavior.

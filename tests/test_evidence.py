@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "engine"))
 
 import graph
 from chapters import reading_brief
-from evidence import contrast, mark_partial, _windows
+from evidence import contrast, mark_partial, project_checks, _windows
 from outcomes import direct_choices
 
 OWNER = "guide.upload-and-attachments"
@@ -102,9 +102,22 @@ class EvidenceTests(unittest.TestCase):
                "search-sections", "send files", "--focus", "--brief", "--goal", QUEUE, "files"]
         before = json.loads(subprocess.check_output(cmd))
         after = json.loads(subprocess.check_output(cmd + ["--partial", "1"]))
+        self.assertNotIn("project_checks", before)
+        self.assertEqual(after["project_checks"]["goals"], [1])
         self.assertEqual(before["reading"], after["reading"])
         self.assertEqual(after["needs_review"], [1])
         self.assertEqual(after["goals"], [dict(before["goals"][0], partial=True)])
+
+    def test_project_checks_only_route_open_goals(self):
+        statuses = ["unassigned", "weak-evidence", "no-local-evidence", "located",
+                    "incompatible", "check-exclusion", "deferred", "unassigned"]
+        brief = {"goals": [{"number": n, "status": status} for n, status in enumerate(statuses, 1)]}
+        brief["goals"][-1]["ambiguous_span"] = True
+        project_checks(brief)
+        checks = brief["project_checks"]
+        self.assertEqual(checks["goals"], [1, 2, 3])
+        path, anchor = checks["source"].split("#")
+        self.assertIn("## " + anchor.replace("-", " "), (ROOT / path).read_text().lower())
 
     def test_utf8_windows(self):
         line = "测试🙂" * 100 + " end of line"
