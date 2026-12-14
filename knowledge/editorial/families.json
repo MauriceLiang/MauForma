@@ -1829,6 +1829,60 @@
         "guide.liquid-glass-optics"
       ],
       "fingerprint": "0bca92b73bb27fef0eca8513ecdd84f73bc56686931b5474284834e2345cf823"
+    },
+    {
+      "guide": "guide.entry-and-commit",
+      "scope": "Input and transaction behavior",
+      "findings": "Covers incomplete edits, validation timing, preview, confirmation and amendment. Form layout still owns save units. Keep authorization and actual service results authoritative. Covers conditional payloads, time semantics and capacity changes.",
+      "peers": [
+        "guide.settings-form-layout-gate"
+      ],
+      "fingerprint": "b8ad3910b512146c56dcf1d0f342c1a4aea566761cbd2ce8c16861ddef4a0fd4"
+    },
+    {
+      "guide": "guide.collection-operations",
+      "scope": "Collection changes",
+      "findings": "Covers stable selection, filter history, import mapping and partial results. Comparable measures stay with the comparison guide. Avoid promises of service-side bulk rollback. Covers multilingual matching and repeated capture identity.",
+      "peers": [
+        "guide.comparison-page-design"
+      ],
+      "fingerprint": "46822326bf14ed753016fecd75d5f1d65251050d63de84634128e5eb7691fc94"
+    },
+    {
+      "guide": "guide.durable-work",
+      "scope": "Work across interruptions",
+      "findings": "Distinguishes acknowledged changes from local state, conflict handling and recovery. Separate from the run monitor UI. Resuming depends on real storage and server support. Includes shared-session cleanup, undo and lock recovery.",
+      "peers": [
+        "guide.task-center-run-monitor-design"
+      ],
+      "fingerprint": "e26e847211b5ff75026cc4fd5ad1ef4fa34229c732181f9f8114fd530d2376cd"
+    },
+    {
+      "guide": "guide.direct-manipulation",
+      "scope": "Continuous control input",
+      "findings": "Owns pointer capture, keyboard alternatives, cancellation and coordinate transforms once an interaction has been chosen. Preserves existing native controls. Includes keyboard command scope, two-ended values and non-gesture controls.",
+      "peers": [
+        "guide.interaction-archetype-selection"
+      ],
+      "fingerprint": "4923ff14bd76c9e1411587d395186306a6cb88bb52c2470c173826ae51cbe7f6"
+    },
+    {
+      "guide": "guide.linked-reading",
+      "scope": "Reading position and synchronization",
+      "findings": "Keeps record identity, updates and timeline selection coherent across views. The workspace guide owns the page structure. Manual reading and unavailable counterparts are explicit exceptions. Includes timed sequences and long-form fragment targets.",
+      "peers": [
+        "guide.product-experience-integration"
+      ],
+      "fingerprint": "a6bf1757d37af25f0ba7cfe1981d671d842d77c45f3a3a15e2fbb43775bccf7c"
+    },
+    {
+      "guide": "guide.output-fidelity",
+      "scope": "Alternate output formats",
+      "findings": "Addresses glyph coverage, previews, asset sizes and printed pagination. Type roles stay with the hierarchy guide. Check actual output before claiming fidelity. Covers physical completion space and explicit sharing outcomes.",
+      "peers": [
+        "guide.typography-hierarchy"
+      ],
+      "fingerprint": "730b415e7acaec629a39e7d4416595f1a303f745722994310af5e5a5f53afd1b"
     }
   ]
 }

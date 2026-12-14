@@ -1,0 +1,25 @@
+# Accessible direct manipulation
+
+Use for dragging, reordering, drawing, resizing and continuous values. Prefer the project's existing accessible controls. Preserve normal scrolling and zoom outside the active interaction.
+
+## Offer equivalent actions
+
+Start with a labeled native control where feasible. Expose name, role, current value, bounds and units. For custom scales provide meaningful spoken values such as elapsed time or a named step. Keep visible and spoken values derived from the same state. Provide precise keyboard increments, endpoint shortcuts and a direct numeric or menu alternative. Preserve visible focus and usable targets at zoom. Allow a reachable alternative placement for frequently used tools when the workspace permits.
+
+## Handle pointer and keyboard input
+
+Track the active pointer and capture it for the gesture. Reject incidental touches while a pen stroke owns the canvas where device signals allow it. Apply a movement threshold before starting a drag. Constrain movement to valid bounds. For angular controls unwrap angle across the origin and supply an equivalent linear control. For split views or comparison wipes keep both sides aligned and offer discrete positions.
+
+During reordering, show the intended insertion point. Scroll the owning container near its edges using bounded speed, recompute targets after scroll and stop on drop, cancellation or lost capture. Offer move before, move after or move to destination without dragging. Keep focus on the moved item and announce the result. Escape or interruption should cancel uncommitted changes.
+
+## Keep coordinates stable
+
+Store annotations relative to the source, including orientation, rather than the display pixels. Invert pan, crop and scale transforms when interpreting input. Offer undo and an accessible list of marks with labels and locations. Verify resize, device rotation, pointer exit, accidental multitouch, keyboard-only operation and cancellation mid-gesture.
+
+## Keep commands reachable across input methods
+
+Make a hover or long-press action reachable from an ordinary control and keyboard. Describe available shortcuts where users discover actions. Scope them to the active region, respect composition and text editing, avoid overriding platform commands and allow single-character shortcuts to be disabled or remapped. A roving focus group has one tab stop and a predictable local movement order. Maintain an accessible name and distinguish focus, tentative movement and committed selection. Check touch cancellation and keyboard escape from every nested mode.
+
+## Support precise changes without continuous input
+
+Provide an editable value, coarse and fine steps, a reset to the recorded default and an understandable boundary response. Expose equivalent controls for zoom, pan, rotation and range endpoints. Keep the inspected point stable through scale changes. For two-ended ranges name each endpoint separately and enforce the allowed ordering without unexpectedly moving the other handle. Check directionality, rounding and returning to the original value.

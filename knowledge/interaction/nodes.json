@@ -317,6 +317,168 @@
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}
+    },
+    {
+      "id": "guide.entry-and-commit",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "Entry and commit",
+      "path": "knowledge/guides/entry-and-commit.md",
+      "maturity": "reviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "guide.settings-form-layout-gate"
+        ]
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-preserve-incomplete-input": [
+          "paste",
+          "pasted",
+          "粘贴",
+          "黏贴"
+        ],
+        "s-preview-authorize-and-submit": [
+          "confirmation screen",
+          "review before",
+          "撤回授权",
+          "收件人"
+        ]
+      }
+    },
+    {
+      "id": "guide.collection-operations",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "Collection operations",
+      "path": "knowledge/guides/collection-operations.md",
+      "maturity": "reviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "guide.comparison-page-design"
+        ]
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-find-and-retain-a-working-set": [
+          "pagination",
+          "search results",
+          "分页",
+          "翻页"
+        ],
+        "s-preview-bulk-changes": [
+          "bulk",
+          "import csv",
+          "批量",
+          "导入"
+        ]
+      }
+    },
+    {
+      "id": "guide.durable-work",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "Durable work",
+      "path": "knowledge/guides/durable-work.md",
+      "maturity": "reviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "guide.task-center-run-monitor-design"
+        ]
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-separate-local-pending-and-confirmed-state": [
+          "offline",
+          "unsynced",
+          "离线",
+          "断网"
+        ],
+        "s-resume-safely": [
+          "caret",
+          "resumable",
+          "断点续传",
+          "恢复光标"
+        ],
+        "s-reconcile-differences": [
+          "version history",
+          "conflicting edits",
+          "版本冲突",
+          "历史版本"
+        ]
+      }
+    },
+    {
+      "id": "guide.direct-manipulation",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "Direct manipulation",
+      "path": "knowledge/guides/direct-manipulation.md",
+      "maturity": "reviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "guide.interaction-archetype-selection"
+        ]
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-handle-pointer-and-keyboard-input": [
+          "drag",
+          "dragging",
+          "拖拽",
+          "拖动"
+        ],
+        "s-offer-equivalent-actions": [
+          "slider",
+          "keyboard equivalent",
+          "滑块",
+          "键盘替代"
+        ]
+      }
+    },
+    {
+      "id": "guide.linked-reading",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "Linked reading",
+      "path": "knowledge/guides/linked-reading.md",
+      "maturity": "reviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "guide.product-experience-integration"
+        ]
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-coordinate-views-by-identity": [
+          "synchronized views",
+          "linked views",
+          "联动",
+          "未读"
+        ],
+        "s-synchronize-text-and-playback": [
+          "playback",
+          "captions",
+          "字幕",
+          "播放进度"
+        ],
+        "s-keep-live-updates-optional": [
+          "unread messages",
+          "live updates",
+          "未读",
+          "实时更新"
+        ]
+      }
     }
   ]
 }

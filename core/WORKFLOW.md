@@ -115,6 +115,33 @@ Both revisions and the plan identity are checked at the CLI boundary. The host o
 
 Use `node ID` for a node and its incoming links, `map DOMAIN` for a [domain map](../maps/README.md), and `resource QUERY` for concrete source. `search-sections QUERY` ranks bilingual topic and text matches and shows the best section from each matching guide first within each compatibility group. For a task with distinct issues, query each issue when the first results leave one uncovered. Use `excerpt GUIDE_ID SECTION_ID --direct` for the returned line range or omit `--direct` to include subheadings. `sections GUIDE_ID` lists headings, current ranges and subtree fingerprints. Named section addresses survive unrelated heading insertions. Older ordinal addresses such as `section-2` resolve against the current guide order.
 
+### Automatic retrieval
+
+Start with the original wording. The default engine uses only the Python standard library. It searches bilingual descriptions in [guide topics](guide-topics.json), chapter text, concepts and aliases. Each guide needs at least one English and Chinese description pair. Append an optional stable section ID as the third element to anchor that pair to a specific chapter. The index validates each address. Rebuild the optional vectors after changing a pair or address. Describe its responsibility in product language. Keep evaluation prompts and labels out of the catalog. Review `--explain` for contributions and check each user outcome independently. A matching phrase or similarity score alone cannot establish that a guide solves the problem.
+
+An optional CPU index can recover candidates missing literal terms. Enable it explicitly on a trusted local directory outside the Skill. It costs memory and startup time and can also introduce irrelevant matches. Set it up once if suitable. The CLI never fetches models. In an isolated Python environment install `numpy`, `tokenizers` and `onnxruntime`. Place the pinned [quantized model](https://huggingface.co/Xenova/multilingual-e5-small/resolve/761b726dd34fb83930e26aab4e9ac3899aa1fa78/onnx/model_quantized.onnx) as `model.onnx` and [tokenizer](https://huggingface.co/Xenova/multilingual-e5-small/resolve/761b726dd34fb83930e26aab4e9ac3899aa1fa78/tokenizer.json) as `tokenizer.json` in `$MODEL_DIR`. Both files are checked against pinned SHA-256 digests before loading.
+
+```sh
+python3 "$SKILL_ROOT/engine/mauforma.py" semantic-index "$MODEL_DIR"
+python3 "$SKILL_ROOT/engine/mauforma.py" search-sections "$REQUEST" --focus --semantic-index "$MODEL_DIR" --explain
+```
+
+Rebuild `topics.npz` when the descriptions change. Use the same option on `search TASK --focus`. Explicitly configured missing or stale indexes raise an error. Omit the option to use default retrieval. Only the topic vectors are persisted. Query vectors stay in memory.
+
+### Matching user outcomes
+
+For requests expressed as symptoms or multiple goals, use the current agent's understanding of the user and project. Use `decisions --outcomes` for one key per guide, including responsibilities without literal triggers. Each line describes the change or behavior it owns. `decisions` without this flag retains the shorter list of named design decisions. Both lists are accepted by Focus. Read the relevant list once per revision. A single judgment by the current agent is enough. Reuse the selected keys with the same query and constraints for a reproducible reading order. No other model, network call or separate session is required.
+
+```sh
+python3 "$SKILL_ROOT/engine/mauforma.py" decisions --outcomes
+python3 "$SKILL_ROOT/engine/mauforma.py" search-sections "$REQUEST" --focus \
+  --decision read-settings-form-layout-gate --decision read-interaction-archetype-selection
+```
+
+Identify what needs to change, what must keep working, and where failure would matter. Choose up to three different decisions from the decisions list, ordered by importance. Prefer one per independent outcome before adding a supporting decision. Resolve implied needs from the actual context. Do not select a feature merely because the user ruled it out. Leave unrelated choices out.
+
+Use `search "$TASK_JSON" --focus` with the same options to apply confirmed task constraints. Each named decision prioritizes its primary guide if compatible. Repeated destinations share a slot and search fills remaining places. Check `decisions` for unresolved choices (null), then inspect `blocked_guides` and `excluded_effects`. For more than three independent outcomes, carry the remaining ones to the next reading batch. Always check the suggested chapter before relying on a match. Selection here is only a reading preference.
+
 For complex requests, first identify each independent user outcome and the behavior that must survive. Keep related conditions together. For example, a customer may say “I had to start over after the connection dropped, and there was no way to tell if it went through.” Preserve the original request and translate those symptoms into separate decisions.
 
 ```sh
@@ -125,9 +152,9 @@ python3 "$SKILL_ROOT/engine/mauforma.py" search-sections "$REQUEST" --focus \
 
 Both default and Focus search combine the whole request with proposed clauses. Supplying `--intent` replaces automatic splitting and gives those goals more weight. Use the same flags with `search "$TASK_JSON" --focus` to keep the task constraints. Omit Focus from `search-sections` for deeper candidates. Use `--auto-intents` to inspect the groups when automatic splitting finds multiple clauses. If the best chapters leave a decision open, look up just that decision using its trigger, expected behavior and relevant constraint. Avoid repeating an unchanged search.
 
-With `--explain`, the first three selections show their relevance and the extra coverage they contribute. `score` measures the section alone. `selection_score` also reflects the other guides already chosen. These are ranking signals, not confidence estimates. Check the original scope and permissions before acting.
+With `--explain`, the first three selections show their relevance and the extra coverage they contribute. `score` measures the section alone. `selection_score` also reflects the other guides already chosen. The engine checks combinations of up to three guides in a shortlist, counting each shared signal once. Scores describe reading priority, without estimating confidence. Check the original scope and permissions before acting.
 
-Maintain bilingual cue combinations in `core/retrieval-concepts.json`. In `core/search-facets.json`, associate reusable vocabulary with guide responsibilities. A primary match supplies evidence and separate context can strengthen it. Set `requires_context` for specialist guides that also need independent supporting evidence. Keep example requests and evaluation labels out of both catalogs. Search metadata affects discovery only.
+Maintain bilingual cue combinations in `core/retrieval-concepts.json`. A `purpose` exposes a decision to callers. Keep the first guide responsible for that choice. Use `terms` for distinctive anchors and `facets` for pairs of independent signals within a sentence. In `core/search-facets.json`, associate reusable vocabulary with guide responsibilities. A primary match supplies evidence and separate context can strengthen it. Set `requires_context` for specialist guides that also need independent supporting evidence. Keep example requests and evaluation labels out of both catalogs. Search metadata affects discovery only.
 
 For maintainers, `validate` checks the graph, ownership, maps and workflow contracts. `audit-knowledge` lists editorial coverage and duplicate candidates. CI uses `audit-knowledge --require-full-review` to require current whole-guide coverage and attaches the JSON audit to `workflow-coverage`. `build-index OUT` generates disposable indexes outside canonical sources. The [legacy router](../knowledge/guides/reference-routing.md) remains available to older integrations.
 

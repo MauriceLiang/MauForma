@@ -84,7 +84,13 @@
       "knowledge/guides/semantic-boundaries.en.md",
       "knowledge/guides/semantic-boundaries.zh-CN.md",
       "knowledge/guides/web-scope-and-app-types.md",
-      "knowledge/guides/reference-routing.md"
+      "knowledge/guides/reference-routing.md",
+      "knowledge/guides/entry-and-commit.md",
+      "knowledge/guides/collection-operations.md",
+      "knowledge/guides/durable-work.md",
+      "knowledge/guides/direct-manipulation.md",
+      "knowledge/guides/linked-reading.md",
+      "knowledge/guides/output-fidelity.md"
     ],
     "frameworks": {
       "vue": "framework-vue-nuxt",

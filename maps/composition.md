@@ -121,6 +121,14 @@ guide.layout-archetype-selection · layout archetype selection · guide · legac
 Source: [guide.layout-archetype-selection](../knowledge/guides/layout-archetype-selection.md)
 
 
+## guide-output-fidelity
+
+guide.output-fidelity · Output fidelity · guide · reviewed
+
+Source: [guide.output-fidelity](../knowledge/guides/output-fidelity.md)
+
+- related_to: [guide.typography-hierarchy](../knowledge/guides/typography-hierarchy.md)
+
 ## guide-overview-density-case
 
 guide.overview-density-case · overview density case · guide · legacy-unreviewed

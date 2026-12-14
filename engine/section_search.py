@@ -1,11 +1,12 @@
 """Rank direct guide sections using their text and the graph's bilingual vocabulary."""
 import math
 import re
-from collections import defaultdict
+from collections import defaultdict, namedtuple
 from functools import lru_cache
 
 from graph import ROOT, incompatibilities, normalized
-from relevance import FacetIndex, clauses, cover, separate_effects
+from topic_search import TopicIndex
+from relevance import FacetIndex, clauses, rerank, separate_effects
 
 STOP = set("a an the of to on and or i in at for how do does this that is are as with while it what when which who me my we our you your can could would should please help need want".split())
 WORDS = re.compile(r"[a-z0-9]+|[\u3400-\u9fff]+")
@@ -68,14 +69,58 @@ def guide_aliases(graph, query):
     return matches
 
 
-def matching_concepts(graph, query):
-    """Surface design vocabulary without inferring permission or applicability."""
-    matched = {}
-    for concept, entry in graph.get("retrieval_concepts", {}).items():
-        cues = next((group for group in entry["cues"] if all(_pattern(term, True).search(query) for term in group)), None)
-        if cues:
-            matched[concept] = cues
-    return matched
+def decision_catalog(graph):
+    """Compact meanings for the caller. Guide IDs and ranking stay internal."""
+    return {key: entry["purpose"] for key, entry in sorted(graph["retrieval_concepts"].items())
+            if "purpose" in entry}
+
+
+SectionIndex = namedtuple("SectionIndex", "revision documents postings facets chapter_aliases concepts topics")
+SENTENCE = re.compile(r"[。；;！？!?\n]|\.\s")
+
+
+class ConceptIndex:
+    """Index cue candidates by first character. Only catalog text is cached."""
+
+    def __init__(self, graph):
+        self.entries = {key: entry for key, entry in graph.get("retrieval_concepts", {}).items()
+                        if not entry.get("manual")}
+        self.starts = defaultdict(dict)
+        for entry in self.entries.values():
+            for group in [*entry["cues"], entry.get("terms", [])]:
+                for term in group:
+                    self.starts[normalized(term)[0]][term] = _pattern(term, True)
+
+    def find(self, query, matches):
+        parts = SENTENCE.split(query)
+        positions = defaultdict(set)
+        for index, part in enumerate(parts):
+            for char in set(part) & self.starts.keys():
+                for term, pattern in self.starts[char].items():
+                    if pattern.search(part):
+                        positions[term].add(index)
+        for name, entry in self.entries.items():
+            # Require a joint cue to occur in the same sentence, without
+            # accidentally joining unrelated goals across a refusal.
+            cues = next((group for group in entry["cues"]
+                         if all(term in positions for term in group)
+                         and set.intersection(*(positions[term] for term in group))), None)
+            if cues:
+                yield name, cues, "cue"
+                continue
+            anchor = next((term for term in entry.get("terms", ()) if term in positions), None)
+            if anchor:
+                yield name, [anchor], "term"
+                continue
+            for left, right in entry.get("facets", ()):
+                if left not in matches or right not in matches:
+                    continue
+                # An ambiguous occurrence cannot corroborate itself.
+                pair = next(((x, y) for x in sorted(matches[left]) for y in sorted(matches[right])
+                             if x != y and any(x in part and y in part for part in parts)), None)
+                if pair:
+                    yield name, list(pair), "pair"
+                    break
 
 
 def suggest_intents(query):
@@ -83,7 +128,7 @@ def suggest_intents(query):
     return clauses(query)
 
 
-def build_section_index(graph, root=ROOT, *, guide_lines=None):
+def build_section_index(graph, root=ROOT, *, guide_lines=None, semantic=None):
     """Build the reusable lexical view of one compiled graph in this process."""
     entries = {}
     for key, sections in graph["sections"].items():
@@ -101,37 +146,47 @@ def build_section_index(graph, root=ROOT, *, guide_lines=None):
                 chapter_aliases.append((key, i, section["aliases"]))
             for term in heading.union(*(words for _, words in lines)):
                 postings[term].append((key, i))
-    return graph["revision"], entries, postings, FacetIndex(graph), chapter_aliases
+    return SectionIndex(graph["revision"], entries, postings, FacetIndex(graph), chapter_aliases, ConceptIndex(graph), TopicIndex(graph, semantic))
 
 
-def _rank(graph, query, task, index, *, explain, lexical_only=False):
+def _rank(graph, query, task, index, *, explain, lexical_only=False, decisions=(), vectors=None):
     query = normalized(query)
     if not query:
         raise ValueError("Query required")
     terms = tokens(query)
-    if not terms:
+    if not terms and not decisions:
         return [], {}
     aliases = guide_aliases(graph, query)
     concepts = defaultdict(list)
+    documents, postings, facets = index.documents, index.postings, index.facets
+    matches, profiles = ({}, {}) if lexical_only else facets.evidence(query)
     if not lexical_only:
-        for concept, cues in matching_concepts(graph, query).items():
+        for concept, cues, kind in index.concepts.find(query, matches):
             for order, key in enumerate(graph["retrieval_concepts"][concept]["guides"]):
-                concepts[key].append((concept, cues, order))
+                concepts[key].append((concept, cues, order, kind))
+    decision_terms = defaultdict(set)
+    for name in decisions:
+        entry = graph["retrieval_concepts"][name]
+        key = entry["guides"][0]
+        decision_terms[key].update(tokens(entry["purpose"]))
+        concepts[key].append((name, [], 0, "decision"))
     translated = {term for phrase, words in BILINGUAL_TERMS.items() if phrase in query for term in words} - terms
     terms.update(translated)
-    _, documents, postings, facets, chapter_aliases = index
-    matches, profiles = ({}, {}) if lexical_only else facets.evidence(query)
+    # Score chapter-specific evidence only at the chapter it describes.
+    # Multiple correlated descriptions cannot stack votes for their parent.
+    topics = {} if lexical_only else index.topics.search(query, vectors)
+    topic_guides = {address.partition("#")[0] for address in topics}
     pool = defaultdict(set)
     for term in terms:
         for key, number in postings.get(term, ()):
             pool[key].add(number)
     matched_sections = {}
-    for key, number, labels in chapter_aliases:
+    for key, number, labels in index.chapter_aliases:
         matched = [label for label in labels if _pattern(label).search(query)]
         if matched:
             pool[key].add(number)
             matched_sections[key, number] = matched
-    for key in aliases.keys() | concepts.keys() | profiles.keys():
+    for key in aliases.keys() | concepts.keys() | profiles.keys() | topic_guides:
         if key in documents:
             # A conceptual match may have no literal words in the English text.
             pool[key].update(range(len(documents[key][1])))
@@ -166,17 +221,31 @@ def _rank(graph, query, task, index, *, explain, lexical_only=False):
         alias_weight = max(map(len, distinct), default=0)
         # Prefer the guide introduction if only its topic alias matched.
         alias_score = 12 + min(alias_weight, 16) + (4 if len(distinct) > 1 else 0) if distinct else 0
-        concept_score = max((28 - min(12, 8 * order) + min(7, 2 * len(cues))
-                             for _, cues, order in concepts.get(key, [])), default=0)
+        # A single anchor already present as an alias is not a second strong
+        # signal. A joint cue is stronger than an inferred pair of facets.
+        concept_score = 0
+        for _, cues, order, kind in concepts.get(key, []):
+            if kind == "cue":
+                weight = 42 + min(16, 8 * len(cues))
+            elif kind == "term":
+                weight = 10 if distinct else 21
+            elif kind == "pair":
+                weight = 12
+            else:
+                weight = 10  # A caller decision with no literal match.
+            concept_score = max(concept_score, weight / (1 + order))
         strength, direct, supporting = profiles.get(key, (0, set(), set()))
         # An identified concept or precise API name carries more information than
         # several correlated topic hints (e.g. layout + row + column).
         if not lexical_only:
             concept_score *= 1.2
             alias_score += max(0, min(alias_weight - 5, 10))
-        evidence = {("facet", k): 7 / math.sqrt(len(direct)) for k in sorted(direct)}
-        evidence.update({("concept", name): 14 if order == 0 else 7
-                         for name, _, order in concepts.get(key, [])})
+        # Different facets may be aliases of a single mention. Share its
+        # contribution among guides, even when their facet names differ.
+        anchors = sorted({term for name in direct for term in matches[name]})
+        evidence = {("signal", term): 9 / math.sqrt(len(anchors)) for term in anchors}
+        evidence.update({("concept", name): (7 if kind == "pair" else 14) / (order + 1)
+                         for name, _, order, kind in concepts.get(key, [])})
         features[key] = evidence
         signals[key] = matched_aliases, alias_score, concept_score, strength, direct, supporting
 
@@ -184,7 +253,15 @@ def _rank(graph, query, task, index, *, explain, lexical_only=False):
         start, end = section["start"], section["direct_end"]
         matched_aliases, alias_score, concept_score, strength, direct, supporting = signals[key]
         bonus = facets.heading_bonus(key, section, direct, supporting) if direct else 0
-        if not heading and not body and not bonus and not section_aliases and section["level"] != 1:
+        chapter = topics.get(key + "#" + section["id"])
+        topical, aligned, similarity = max(topics.get(key, (0, (), 0)),
+                                           chapter or (0, (), 0), key=lambda item: item[0])
+        if (alias_score or concept_score) and aligned and not similarity:
+            # Avoid paying twice for the same dictionary match.
+            topical *= .65
+        heading_match = min(5, 2 * len(index.topics.titles[key, section["id"]].intersection(aligned)))
+        decision_bonus = min(9, 3 * len(title_terms & decision_terms[key])) if key in decision_terms else 0
+        if not chapter and not heading and not body and not bonus and not decision_bonus and not heading_match and not section_aliases and section["level"] != 1:
             continue
         title_weight = sum(weights[t] for t in sorted(heading))
         line_weight, line = max(
@@ -197,8 +274,18 @@ def _rank(graph, query, task, index, *, explain, lexical_only=False):
         if not lexical_only:
             # Bound the vote from incidental words in long requests.
             lexical = 34 * math.tanh(lexical / 34)
-        score = alias_score + lexical + concept_score + strength + bonus
+        score = alias_score + lexical + concept_score + strength + bonus + decision_bonus + topical + heading_match
         section_bonus = 16 + min(12, max(map(len, section_aliases))) if section_aliases else 0
+        if not lexical_only and any(re.search(r"[a-z][A-Z]|[a-z]_[a-z]", label) for label in matched_aliases + section_aliases):
+            # A specifically named API is stronger than its surrounding framework.
+            section_bonus += 15
+        # A chapter alias can be the same evidence as a decision anchor.
+        # Keep the chapter preference, but do not add two full votes.
+        if section_bonus and not lexical_only:
+            matched = {normalized(alias) for alias in section_aliases}
+            if any(kind == "term" and normalized(cues[0]) in matched
+                   for _, cues, _, kind in concepts.get(key, [])):
+                section_bonus = max(2, section_bonus - concept_score)
         score += section_bonus
         hits.append({"id": key, "section": section["id"], "title": section["title"], "path": graph["nodes"][key]["path"],
                      "start": start, "end": end, "score": round(score, 3), "matched_line": line,
@@ -207,11 +294,14 @@ def _rank(graph, query, task, index, *, explain, lexical_only=False):
         if explain:
             hits[-1]["ranking"] = {"heading": round(2 * title_weight, 3),
                                    "lexical": round(lexical, 3), "alias_bonus": alias_score + section_bonus,
-                                   "facet_bonus": strength + bonus,
+                                   "topic_evidence": {"terms": aligned, "similarity_bonus": similarity,
+                                                      "total": round(topical + heading_match, 3)},
+                                   "facet_bonus": strength + bonus, "decision_heading": decision_bonus,
                                    "responsibilities": sorted(direct), "context": sorted(supporting),
                                    "cues": {k: sorted(matches[k]) for k in sorted(direct | supporting)}, "best_line": round(line_weight, 3),
                                    "section_coverage": round(spread, 3), "concept_bonus": concept_score,
-                                   "concepts": [{"id": name, "cues": cues} for name, cues, _ in concepts.get(key, [])]}
+                                   "concepts": [{"id": name, "cues": cues, "source": kind}
+                                                for name, cues, _, kind in concepts.get(key, [])]}
     # Show the best matching section of each guide before returning additional
     # sections from a guide, so a single long document cannot fill the result.
     def priority(row):
@@ -239,13 +329,18 @@ def _representatives(hits):
     return [hit for hit in hits if hit["compatible"] and hit["score"] >= max(6, .60 * hits[0]["score"])]
 
 
-def _retrieve(graph, query, task, index, intents, limit, explain, lexical_only=False, *, explicit=False):
+def _retrieve(graph, query, task, index, intents, limit, explain, lexical_only=False, *, explicit=False, decisions=()):
     if not query.strip():
         raise ValueError("Query required")
     positive, guards = (query, []) if lexical_only else separate_effects(query)
     if not tokens(positive) and guards:
         return [], [], guards
-    full, features = _rank(graph, positive, task, index, explain=explain, lexical_only=lexical_only)
+    vectors = {}
+    if not lexical_only and index.topics.semantic is not None:
+        texts = [positive] + [separate_effects(text)[0] for text in intents]
+        vectors = index.topics.semantic.search(list(dict.fromkeys(texts)))
+    full, features = _rank(graph, positive, task, index, explain=explain, lexical_only=lexical_only,
+                           decisions=decisions, vectors=vectors.get(positive))
     if lexical_only:
         return full[:limit], [], guards
     # Whole-request evidence remains authoritative for cross-clause relationships.
@@ -267,7 +362,7 @@ def _retrieve(graph, query, task, index, intents, limit, explain, lexical_only=F
         if normalized(intent) == normalized(positive):
             top = full[:3]
         else:
-            ranked, _ = _rank(graph, intent, task, index, explain=explain)
+            ranked, _ = _rank(graph, intent, task, index, explain=explain, vectors=vectors.get(intent))
             top = ranked[:3]
         group = {"query": text, "sections": top}
         groups.append(group)
@@ -281,10 +376,20 @@ def _retrieve(graph, query, task, index, intents, limit, explain, lexical_only=F
                 first[key] = hit
                 relevance[key] = hit["score"] * weight
             # A supplied goal is more informative than a punctuation split.
-            vote = min(40, peak) if explicit else min(20, peak * .35)
-            features.setdefault(key, {})[("clause", text)] = vote * hit["score"] / peak
+            vote = min(40, peak) if explicit else min(24, max(0, peak - 12) * .55)
+            features.setdefault(key, {})[("clause", text)] = vote * (hit["score"] / peak) ** 2
+    if not explicit:
+        # Fragment count is not intent count. Bound aggregate support from
+        # clauses and avoid giving repeated descriptions independent seats.
+        for aspects in features.values():
+            total = sum(v for (kind, _), v in aspects.items() if kind == "clause")
+            if total > 28:
+                for aspect in aspects:
+                    if aspect[0] == "clause":
+                        aspects[aspect] *= 28 / total
     diagnostics = {} if explain else None
-    selected = cover(first, relevance, features, min(3, limit), diagnostics)
+    preferred = [graph["retrieval_concepts"][name]["guides"][0] for name in decisions]
+    selected = rerank(first, relevance, features, min(3, limit), diagnostics, preferred=preferred)
     result = [first[key] for key in selected]
     if explain:
         for hit in result:
@@ -293,7 +398,10 @@ def _retrieve(graph, query, task, index, intents, limit, explain, lexical_only=F
             hit["ranking"]["covered_clauses"] = [k[1] for k in features[hit["id"]] if k[0] == "clause"]
     # Keep alternate chapters behind distinct guides even after substitution.
     seen = {(hit["id"], hit["section"]) for hit in result}
-    extra = [hit for hit in full if (hit["id"], hit["section"]) not in seen]
+    # A local-only candidate outside the reading budget stays discoverable.
+    seen_guides = {row["id"] for row in full}
+    extra = [row for key, row in first.items() if key not in selected and key not in seen_guides]
+    extra.extend(hit for hit in full if (hit["id"], hit["section"]) not in seen)
     result.extend(sorted(extra, key=lambda h: (not h["compatible"], h["id"] in selected)))
     return result[:limit], groups, guards
 
@@ -316,12 +424,37 @@ def search_intents(graph, query, intents, task, root=ROOT, limit=12, *, explain=
             "excluded_effects": guards}
 
 
-def focus_sections(graph, query, task, *, guide_lines=None, intents=(), explain=False, index=None):
+def focus_sections(graph, query, task, *, guide_lines=None, intents=(), decisions=(), explain=False, index=None):
     """Project the shared ranking into a small, auditable reading queue."""
     if index is None or index[0] != graph["revision"]:
         index = build_section_index(graph, guide_lines=guide_lines)
+    decisions = list(dict.fromkeys(decisions))
+    if decisions:
+        unknown = set(decisions) - decision_catalog(graph).keys()
+        if unknown:
+            raise ValueError("Unknown decision: " + ", ".join(sorted(unknown)))
+        if len(decisions) > 3:
+            raise ValueError("Focus accepts at most three distinct decisions per batch")
+    excluded = set()
+    if decisions:
+        positive, refusals = separate_effects(query)
+        if refusals:
+            def detected(text):
+                clean = normalized(text)
+                matches = index.facets.extract(clean)
+                return {name for name, _, _ in index.concepts.find(clean, matches)}
+            entries = graph["retrieval_concepts"]
+            refused = detected(" ; ".join(refusals))
+            allowed = detected(positive)
+            excluded = refused - allowed
+            # A different label for the same responsibility must not reopen
+            # a refused effect. Keep distinct positive tasks in that guide.
+            denied = {entries[name]["guides"][0] for name in refused}
+            denied -= {entries[name]["guides"][0] for name in allowed}
+            excluded.update(name for name in decisions if entries[name]["guides"][0] in denied)
     parts = list(dict.fromkeys(intents or suggest_intents(query)))
-    rows, groups, guards = _retrieve(graph, query, task, index, parts, 12, explain, explicit=bool(intents))
+    rows, groups, guards = _retrieve(graph, query, task, index, parts, 12, explain,
+                                     explicit=bool(intents), decisions=[d for d in decisions if d not in excluded])
     if not groups and (rows or not guards):
         groups = [{"query": query, "sections": rows[:3]}]
     chosen = {}
@@ -331,6 +464,13 @@ def focus_sections(graph, query, task, *, guide_lines=None, intents=(), explain=
             blocked[row["id"]] = row["blocked_reasons"]
         elif len(chosen) < 3 and row["score"] >= 6:
             chosen.setdefault(row["id"], row)
+    resolved = {}
+    for name in decisions:
+        key = graph["retrieval_concepts"][name]["guides"][0]
+        reasons = incompatibilities(graph["nodes"][key], task)
+        if reasons:
+            blocked[key] = reasons
+        resolved[name] = key if key in chosen and name not in excluded else None
     unmatched, coverage, reasons = [], [], {}
     for group in groups:
         hits = group["sections"]
@@ -353,7 +493,8 @@ def focus_sections(graph, query, task, *, guide_lines=None, intents=(), explain=
         else:
             coverage.append({"clause": group["query"], "id": match_row["id"], "section": match_row["section"]})
     fields = ("id", "section", "title", "path", "matched_line", "ranking")
-    return {"query": query, "proposed_clauses": [] if intents else parts, "coverage": coverage,
+    return {"query": query, **({"decisions": resolved} if decisions else {}),
+            "proposed_clauses": [] if intents else parts, "coverage": coverage,
             "excluded_effects": guards, "unrepresented_reasons": reasons,
             "selection_required": True, "unrepresented": unmatched, "blocked_guides": blocked,
             "suggestions": [{key: row[key] for key in fields if key in row} for row in chosen.values()]}

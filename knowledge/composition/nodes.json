@@ -617,6 +617,40 @@
       "maturity": "review-required",
       "authority": "optional-resource",
       "relations": {}
+    },
+    {
+      "id": "guide.output-fidelity",
+      "type": "guide",
+      "domain": "composition",
+      "title": "Output fidelity",
+      "path": "knowledge/guides/output-fidelity.md",
+      "maturity": "reviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "guide.typography-hierarchy"
+        ]
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context",
+      "section_aliases": {
+        "s-fonts-and-language": [
+          "missing glyph",
+          "font fallback",
+          "字体回退",
+          "缺字"
+        ],
+        "s-print-and-export": [
+          "printing",
+          "printable",
+          "打印",
+          "分页符"
+        ],
+        "s-preview-the-delivered-representation": [
+          "favicon",
+          "输出预览"
+        ]
+      }
     }
   ]
 }

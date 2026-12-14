@@ -155,10 +155,21 @@ def compile_graph(root=ROOT,check_compatibility=True, *, guide_lines=None):
             cues = concept.get("cues")
             if (not isinstance(targets, list) or not targets or not all(isinstance(k, str) for k in targets)
                     or len(set(targets)) != len(targets) or set(targets) - sections.keys()
-                    or not isinstance(cues, list) or not cues
+                    or not isinstance(cues, list) or not (cues or concept.get("terms"))
                     or any(not isinstance(group, list) or not group
                            or any(not isinstance(cue, str) or not cue.strip() for cue in group) for group in cues)):
                 raise ValueError("Invalid retrieval concept: " + name)
+    topics = read(root / "core/guide-topics.json")
+    if not isinstance(topics, dict) or set(topics) != sections.keys():
+        raise ValueError("Guide topics must cover the current guide set")
+    for key, pairs in topics.items():
+        ids = {section["id"] for section in sections[key]}
+        if (not isinstance(pairs, list) or not pairs
+                or any(not isinstance(pair, list) or len(pair) not in (2, 3)
+                       or any(not isinstance(t, str) or not normalized(t) for t in pair)
+                       or (len(pair) == 3 and pair[2] not in ids)
+                       for pair in pairs)):
+            raise ValueError("Invalid guide topic pair: " + key)
     facets = read(root / "core/search-facets.json")
     if not isinstance(facets, dict):
         raise ValueError("Invalid search facet catalog")
@@ -171,6 +182,27 @@ def compile_graph(root=ROOT,check_compatibility=True, *, guide_lines=None):
                 or any(not isinstance(v, str) or not normalized(v) for v in values)
                 or len(set(map(normalized, values))) != len(values)):
             raise ValueError("Invalid facet vocabulary: " + name)
+    for name, concept in concepts.items():
+        purpose = concept.get("purpose", name)
+        anchors = concept.get("terms", [])
+        combinations = concept.get("facets", [])
+        if (not isinstance(purpose, str) or not purpose.strip()
+                or not isinstance(anchors, list)
+                or any(not isinstance(v, str) or not normalized(v) for v in anchors)
+                or len(set(map(normalized, anchors))) != len(anchors)
+                or not isinstance(combinations, list)
+                or any(not isinstance(pair, list) or len(pair) != 2
+                       or any(not isinstance(v, str) or v not in vocabulary for v in pair)
+                       or pair[0] == pair[1] for pair in combinations)):
+            raise ValueError("Invalid retrieval decision: " + name)
+    # Give every responsibility a stable handle, including guides with no
+    # literal cue. These decisions never activate from text by themselves.
+    for key, pairs in topics.items():
+        handle = "read-" + key.removeprefix("guide.")
+        if handle in concepts:
+            raise ValueError("Reserved retrieval decision: " + handle)
+        concepts[handle] = {"guides": [key], "cues": [], "manual": True,
+                            "purpose": " / ".join(pair[0] for pair in pairs)}
     for key, profile in profiles.items():
         if (key not in sections or not isinstance(profile, dict) or set(profile) - {"primary", "context", "requires_context"}
                 or not isinstance(profile.get("primary"), list) or not profile["primary"]
@@ -185,7 +217,7 @@ def compile_graph(root=ROOT,check_compatibility=True, *, guide_lines=None):
     source_paths={p for n in nodes.values() for p in ([n["path"]] if n.get("path") else [])+n.get("source_files",[])}
     fingerprints = {p: guide_digests[p] if p in guide_digests else hashlib.sha256((root/p).read_bytes()).hexdigest()
                     for p in sorted(source_paths)}
-    payload={"schema":1,"nodes":nodes,"relations":edges,"document_links":document_links,"sections":sections,"backlinks":backlinks,"resource_digests":fingerprints,"legacy_projection":projection,"retrieval_concepts":concepts,"search_facets":facets}
+    payload={"schema":1,"nodes":nodes,"relations":edges,"document_links":document_links,"sections":sections,"backlinks":backlinks,"resource_digests":fingerprints,"legacy_projection":projection,"retrieval_concepts":concepts,"search_facets":facets,"guide_topics":topics}
     payload["revision"]=hashlib.sha256(json.dumps(payload,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     return payload
 

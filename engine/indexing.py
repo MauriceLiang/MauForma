@@ -35,6 +35,7 @@ def bundle(graph,out):
         domains[n["domain"]].append(key)
         search[key]={"title":n["title"],"aliases":n.get("aliases",[]),"type":n["type"],"domain":n["domain"],"facets":n.get("facets",[]),"permission":n.get("permission"),"path":n.get("path"),"sections":[{"id":s["id"],"title":s["title"],"aliases":s.get("aliases",[])} for s in graph["sections"].get(key,[])]}
     parts={"nodes":nodes,"relations":graph["relations"],"backlinks":graph["backlinks"],"sections":graph["sections"],"search":search,"domains":dict(domains),"document-links":graph["document_links"]}
+    parts["guide-topics"] = graph["guide_topics"]
     parts["search-facets"] = graph["search_facets"]
     parts["retrieval-concepts"]={"schema":1,"concepts":graph.get("retrieval_concepts", {})}
     for name,value in parts.items():

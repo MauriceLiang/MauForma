@@ -1,0 +1,73 @@
+"""The same topic index drives direct lookup and focused discovery."""
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import Mock, patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))
+
+import graph
+from section_search import build_section_index, focus_sections, search_sections
+from semantic_search import SemanticIndex, fingerprint
+from topic_search import TopicIndex, features, topic_rows
+
+
+class TopicSearchTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.graph = graph.compile_graph()
+
+    def test_language_pairs_and_repetition_are_one_vote(self):
+        topics = {str(i): [["sample", "示例"]] for i in range(10)}
+        topics["0"] = [["arrange", "整体安排"]]
+        index = TopicIndex({"guide_topics": topics, "sections": {}})
+        score, terms, _ = index.search("整体安排")["0"]
+        self.assertEqual(terms, ["整体安排"])
+        self.assertEqual(index.search("整体安排，整体安排")["0"][0], score)
+        self.assertEqual(features("arranged arranged"), features("arranged"))
+        self.assertEqual(index.search("arrange")["0"][0], score)
+        self.assertFalse(index.search("the and or"))
+
+    def test_topics_change_index_identity_and_have_complete_coverage(self):
+        rows = list(topic_rows(self.graph))
+        self.assertNotEqual(fingerprint(rows), fingerprint(rows[1:]))
+        original = graph.read
+
+        def read(path):
+            obj = original(path)
+            if path.name == "guide-topics.json":
+                obj.pop(next(iter(obj)))
+            return obj
+
+        with patch.object(graph, "read", read), self.assertRaisesRegex(ValueError, "Guide topics"):
+            graph.compile_graph()
+
+    def test_vector_only_match_and_permission_boundary(self):
+        task = {"permissions": []}
+        key = "guide.durable-work"
+        text = "xxyy rrttoo"
+        provider = Mock()
+        provider.search.return_value = {text: {key: 22}}
+        index = build_section_index(self.graph, semantic=provider)
+        hits = search_sections(self.graph, text, task, index=index, explain=True)
+        self.assertEqual(hits[0]["id"], key)
+        self.assertEqual(hits[0]["ranking"]["topic_evidence"]["similarity_bonus"], 22)
+        result = focus_sections(self.graph, text, task, index=index)
+        self.assertEqual(result["suggestions"][0]["id"], key)
+        self.assertTrue(result["selection_required"])
+        with patch.dict(self.graph["nodes"][key], permission="unavailable"):
+            result = focus_sections(self.graph, text, task, index=index)
+            self.assertFalse(result["suggestions"])
+            self.assertIn(key, result["blocked_guides"])
+        self.assertEqual(task, {"permissions": []})
+        provider.reset_mock()
+        self.assertFalse(search_sections(self.graph, "No glass", task, index=index))
+        search_sections(self.graph, text, task, lexical_only=True, index=index)
+        provider.search.assert_not_called()
+
+    def test_reject_wrong_model_before_importing_optional_runtime(self):
+        with TemporaryDirectory() as directory:
+            (Path(directory) / "model.onnx").write_bytes(b"other revision")
+            with self.assertRaisesRegex(ValueError, "model.onnx"):
+                SemanticIndex(self.graph, directory)

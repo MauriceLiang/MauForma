@@ -1,0 +1,25 @@
+# Follow linked content without losing the reader
+
+Use for messages, timelines, media and linked views. [Workspace composition](product-experience-integration.md) covers region ownership.
+
+## Coordinate views by identity
+
+Keep one selected object or time range across list, map, chart, detail and inspector. Pass stable IDs and event origin. Avoid reciprocal update loops. On explicit selection reveal the corresponding record, scrolling just enough to make it visible once rendering settles. Do not move keyboard focus on hover. Explain filtered, missing or unavailable counterparts and preserve the way back. Use a shared textual identifier and state cue beyond color. For observed, estimated and forecast segments mark the boundary, units, uncertainty and source in the chart and accessible data view.
+
+## Keep live updates optional
+
+Anchor a reader who has moved away from the latest item. Insert older results without shifting their visible anchor. Show a count and direct jump to the first unread or latest entry. Follow automatically only while the reader remains at the live edge or has opted in. For long reply chains limit visual indentation while keeping the author, addressee, parent excerpt and jump to context. Keep an accessible reading order and announce meaningful updates without reading every partial token. For subscriptions expose event type, affected object, audience and ways to mute or revise them.
+
+## Synchronize text and playback
+
+Provide timed captions for speech and meaningful non-speech sounds, speakers and an accessible transcript. Link segments to the media clock, seek on explicit activation, highlight the active segment and expose duration and current time in words. Let readers pause following without stopping playback and resume following explicitly. Preserve manual focus and reduced motion preferences. Provide a play or pause control and a useful static alternative when media fails.
+
+Test seeking near boundaries, delayed loading, incoming content during manual reading, empty links, keyboard activation and returning from detail.
+
+## Control timed sequences
+
+Keep an explicit current item, total when known, play state, elapsed time and next destination. Make wrapping, stopping and replay deliberate choices. Provide previous, next, pause and direct selection with names and keyboard access. Pause automatic advancement during interaction, on focus or when hidden. Respect reduced motion and a user's explicit pause. Changing items must not steal focus or announce every automatic transition. Recover from a missing item without an endless retry loop.
+
+## Navigate long content
+
+Provide a heading outline with meaningful destinations. Keep fragment links shareable, account for sticky headers when revealing a target and preserve a route back from footnotes or references. Mark the current location without forcing focus on scroll. When entries are virtualized, locate the target by identity, load the surrounding window, then restore focus to the rendered item. Offer a stable reading path when scrolling or highlighting is unavailable.

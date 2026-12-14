@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from graph import compile_graph, read, retrieve, find_resources, lookup_knowledge, ROOT
 from indexing import bundle, audit, render_map
-from section_search import build_section_index, focus_sections, search_intents, search_sections, suggest_intents
+from section_search import build_section_index, decision_catalog, focus_sections, search_intents, search_sections, suggest_intents
 from sections import excerpt_page, find_section, section_text
 from editorial import governance
 from delivery import execution_view, open_task, save_state
@@ -38,6 +38,8 @@ def print_reading(body, args, context=None):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest="cmd",required=True)
+    decisions = sub.add_parser("decisions", help="list design decisions for focused reading")
+    decisions.add_argument("--outcomes", action="store_true", help="one selectable responsibility per guide")
     sub.add_parser("index")
     sub.add_parser("legacy-index")
     knowledge_audit = sub.add_parser("audit-knowledge")
@@ -46,12 +48,16 @@ def main():
     knowledge_audit.add_argument("--require-full-review", action="store_true",
                                  help="require a current whole-guide review for every guide")
     build=sub.add_parser("build-index");build.add_argument("out",type=Path)
+    prepare = sub.add_parser("semantic-index", help="encode local bilingual guide topics with a pinned offline model")
+    prepare.add_argument("directory", type=Path)
     sub.add_parser("validate")
     n=sub.add_parser("node");n.add_argument("id")
     m=sub.add_parser("map");m.add_argument("domain")
     for cmd in ("resource","lookup","search-sections"):
         resource=sub.add_parser(cmd);resource.add_argument("query");resource.add_argument("--framework");resource.add_argument("--mode");resource.add_argument("--allow",action="append",default=[]);resource.add_argument("--media",action="append",default=[]);resource.add_argument("--gpu",action="store_true")
         if cmd=="search-sections":
+            resource.add_argument("--semantic-index", type=Path, help="use a prepared local semantic directory")
+            resource.add_argument("--decision", action="append", default=[], help="prioritize a named design decision in Focus")
             resource.add_argument("--focus", action="store_true", help="suggest up to three chapters across issues")
             resource.add_argument("--intent", action="append", default=[], help="add a separately phrased issue to the compound retrieval")
             resource.add_argument("--auto-intents", action="store_true", help="propose query clauses for review")
@@ -63,6 +69,8 @@ def main():
     for cmd in ("search","plan"):
         pl=sub.add_parser(cmd);pl.add_argument("task",type=Path)
         if cmd == "search":
+            pl.add_argument("--semantic-index", type=Path, help="use a prepared local semantic directory")
+            pl.add_argument("--decision", action="append", default=[], help="prioritize a named design decision in Focus")
             pl.add_argument("--focus", action="store_true", help="combine task routing with compact chapter suggestions")
             pl.add_argument("--intent", action="append", default=[], help="supply a design concern for focused retrieval")
             pl.add_argument("--explain", action="store_true", help="include discovery ranking contributions")
@@ -102,8 +110,10 @@ def main():
             s.add_argument("--reading-budget", type=int, help="offer a reading batch sized in UTF-8 bytes")
             s.add_argument("--task-byte-target", type=int, help="compare reading recorded so far with a task-wide byte target")
     a=p.parse_args()
-    if a.cmd == "search" and (a.intent or a.explain) and not a.focus:
-        p.error("task discovery options --intent and --explain require --focus")
+    if getattr(a, "decision", None) and not a.focus:
+        p.error("--decision requires --focus")
+    if a.cmd == "search" and (a.intent or a.explain or a.semantic_index) and not a.focus:
+        p.error("task discovery options --intent, --semantic-index and --explain require --focus")
     if a.cmd in {"read", "complete", "rewind"} and not a.checkpoint and (
             a.reading_budget is not None or a.task_byte_target is not None):
         p.error("reading limits on state updates require --checkpoint")
@@ -111,12 +121,26 @@ def main():
         focus = getattr(a, "focus", False)
         lines = {} if focus or a.cmd=="search-sections" else None
         graph=compile_graph(check_compatibility=a.cmd!="legacy-index", guide_lines=lines)
-        if a.cmd=="validate":
+        semantic = None
+        if a.cmd == "semantic-index" or getattr(a, "semantic_index", None):
+            from semantic_search import SemanticIndex
+            prepare_index = a.cmd == "semantic-index"
+            semantic = SemanticIndex(graph, a.directory if prepare_index else a.semantic_index, build=prepare_index)
+        if lines is not None:
+            index = build_section_index(graph, guide_lines=lines, semantic=semantic)
+        if a.cmd == "semantic-index":
+            result = {"revision": semantic.revision, "topic_pairs": len(semantic.keys)}
+        elif a.cmd=="validate":
             validate_catalogs(graph)
             governance(graph)
             for domain in {n["domain"] for n in graph["nodes"].values()}:
                 if (ROOT/"maps"/(domain+".md")).read_text(encoding="utf-8")!=render_map(graph,domain):raise ValueError("Stale generated domain map: "+domain)
             result={"nodes":len(graph["nodes"]),"relations":len(graph["relations"]),"status":"PASS","scope":"graph and workflow contracts only"}
+        elif a.cmd=="decisions":
+            for name, purpose in decision_catalog(graph).items():
+                if bool(graph["retrieval_concepts"][name].get("manual")) == a.outcomes:
+                    print(f"{name} — {purpose}")
+            return 0
         elif a.cmd=="index":result=graph
         elif a.cmd=="legacy-index":result=graph["legacy_projection"]
         elif a.cmd=="build-index":result=bundle(graph,a.out)
@@ -130,9 +154,8 @@ def main():
             if a.cmd=="search-sections":
                 intents = a.intent or (suggest_intents(a.query) if a.auto_intents else [])
                 if focus:
-                    result = focus_sections(graph, a.query, task, guide_lines=lines, intents=a.intent, explain=a.explain)
+                    result = focus_sections(graph, a.query, task, index=index, intents=a.intent, decisions=a.decision, explain=a.explain)
                 else:
-                    index = build_section_index(graph, guide_lines=lines)
                     if intents:
                         result=search_intents(graph, a.query, intents, task, explain=a.explain, index=index,
                                               explicit=bool(a.intent))
@@ -156,8 +179,8 @@ def main():
                 constraints = {"permissions": raw.get("permissions", []), "framework": raw.get("framework"),
                                "mode": raw.get("mode"), "gpu": raw.get("gpu", False), "media": raw.get("media", [])}
                 result = {k: v for k,v in result.items() if k not in {"rule_details","candidate_details","repository_checks"}}
-                result["discovery"] = focus_sections(graph, raw["query"], constraints, guide_lines=lines,
-                                                     intents=a.intent, explain=a.explain)
+                result["discovery"] = focus_sections(graph, raw["query"], constraints, index=index,
+                                                     intents=a.intent, decisions=a.decision, explain=a.explain)
         elif a.cmd=="start":
             result = open_task(make_plan(read(a.task),graph), a.directory, graph,
                                batch=a.reading_budget, target=a.task_byte_target)

@@ -65,12 +65,52 @@ resource.assets.sidebar-refinement-gallery · sidebar-refinement-gallery.html ·
 Source: [resource.assets.sidebar-refinement-gallery](../laboratory/diagnostics/sidebar-refinement-gallery.html)
 
 
+## guide-collection-operations
+
+guide.collection-operations · Collection operations · guide · reviewed
+
+Source: [guide.collection-operations](../knowledge/guides/collection-operations.md)
+
+- related_to: [guide.comparison-page-design](../knowledge/guides/comparison-page-design.md)
+
+## guide-direct-manipulation
+
+guide.direct-manipulation · Direct manipulation · guide · reviewed
+
+Source: [guide.direct-manipulation](../knowledge/guides/direct-manipulation.md)
+
+- related_to: [guide.interaction-archetype-selection](../knowledge/guides/interaction-archetype-selection.md)
+
+## guide-durable-work
+
+guide.durable-work · Durable work · guide · reviewed
+
+Source: [guide.durable-work](../knowledge/guides/durable-work.md)
+
+- related_to: [guide.task-center-run-monitor-design](../knowledge/guides/task-center-run-monitor-design.md)
+
+## guide-entry-and-commit
+
+guide.entry-and-commit · Entry and commit · guide · reviewed
+
+Source: [guide.entry-and-commit](../knowledge/guides/entry-and-commit.md)
+
+- related_to: [guide.settings-form-layout-gate](../knowledge/guides/settings-form-layout-gate.md)
+
 ## guide-interaction-archetype-selection
 
 guide.interaction-archetype-selection · interaction archetype selection · guide · legacy-unreviewed
 
 Source: [guide.interaction-archetype-selection](../knowledge/guides/interaction-archetype-selection.md)
 
+
+## guide-linked-reading
+
+guide.linked-reading · Linked reading · guide · reviewed
+
+Source: [guide.linked-reading](../knowledge/guides/linked-reading.md)
+
+- related_to: [guide.product-experience-integration](../knowledge/guides/product-experience-integration.md)
 
 ## guide-navigation-architecture
 

@@ -176,7 +176,7 @@ class FacetIndex:
                    + sum(2 for k in supporting if words & self.headings[k]))
 
 
-def cover(candidates, relevance, features, count, diagnostics=None):
+def cover(candidates, relevance, features, count, diagnostics=None, *, preferred=()):
     """Diminishing returns for covering the same intent twice, with stable tie breaks."""
     selected = []
     remaining = list(candidates)
@@ -185,7 +185,11 @@ def cover(candidates, relevance, features, count, diagnostics=None):
         def gain(key):
             return relevance[key] + sum(max(0, weight - covered[aspect])
                                         for aspect, weight in features.get(key, {}).items())
-        best = max(remaining, key=gain)
+        # Resolve explicit decisions in order. Their evidence counts toward
+        # coverage so that any remaining seats still add new information.
+        best = next((key for key in preferred if key in remaining), None)
+        if best is None:
+            best = max(remaining, key=gain)
         if diagnostics is not None:
             diagnostics[best] = {"relevance": round(relevance[best], 3),
                                  "added_coverage": round(gain(best) - relevance[best], 3),
@@ -195,3 +199,40 @@ def cover(candidates, relevance, features, count, diagnostics=None):
         for aspect, weight in features.get(best, {}).items():
             covered[aspect] = max(covered[aspect], weight)
     return selected
+
+
+def rerank(candidates, relevance, features, count, diagnostics=None, *, preferred=()):
+    """Choose a small reading set jointly, then order it by marginal benefit.
+
+    Two broad choices can overlap each other and crowd out a distinct need.
+    An optimistic bound on independent gain keeps the search local. Supplied
+    decisions keep their priority. Use the greedy order to break equal scores.
+    """
+    from itertools import combinations
+
+    initial = cover(candidates, relevance, features, count, preferred=preferred)
+    fixed = [key for key in initial if key in preferred]
+    slots = len(initial) - len(fixed)
+    if slots < 2 or len(initial) == len(candidates):
+        return cover(initial, relevance, features, count, diagnostics, preferred=preferred)
+
+    def value(keys):
+        maxima = {}
+        for key in keys:
+            for signal, weight in features.get(key, {}).items():
+                maxima[signal] = max(maxima.get(signal, 0), weight)
+        return sum(relevance[key] for key in keys) + sum(maxima.values())
+
+    best, score = initial, value(initial)
+    base = value(fixed)
+    potential = {key: value(fixed + [key]) - base for key in candidates if key not in fixed}
+    # Inspect at most 220 triples even for a very broad query.
+    pool = sorted(potential, key=potential.get, reverse=True)[:12]
+    for subset in combinations(pool, slots):
+        if base + sum(potential[key] for key in subset) <= score:
+            continue
+        proposal = fixed + list(subset)
+        total = value(proposal)
+        if total > score + 1e-8:
+            best, score = proposal, total
+    return cover(best, relevance, features, count, diagnostics, preferred=preferred)
