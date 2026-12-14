@@ -73,6 +73,22 @@ Source: [guide.collection-operations](../knowledge/guides/collection-operations.
 
 - related_to: [guide.comparison-page-design](../knowledge/guides/comparison-page-design.md)
 
+## guide-conversation-workflows
+
+guide.conversation-workflows · Compose, deliver and revisit messages · guide · reviewed
+
+Source: [guide.conversation-workflows](../knowledge/guides/conversation-workflows.md)
+
+- related_to: [guide.linked-reading](../knowledge/guides/linked-reading.md)
+
+## guide-data-exploration
+
+guide.data-exploration · Explore linked visual data · guide · reviewed
+
+Source: [guide.data-exploration](../knowledge/guides/data-exploration.md)
+
+- related_to: [guide.comparison-page-design](../knowledge/guides/comparison-page-design.md)
+
 ## guide-direct-manipulation
 
 guide.direct-manipulation · Direct manipulation · guide · reviewed
@@ -89,6 +105,14 @@ Source: [guide.durable-work](../knowledge/guides/durable-work.md)
 
 - related_to: [guide.task-center-run-monitor-design](../knowledge/guides/task-center-run-monitor-design.md)
 
+## guide-editorial-and-image-layout
+
+guide.editorial-and-image-layout · Compose photographs, illustrations and editorial text · guide · reviewed
+
+Source: [guide.editorial-and-image-layout](../knowledge/guides/editorial-and-image-layout.md)
+
+- related_to: [guide.advanced-design-craft](../knowledge/guides/advanced-design-craft.md)
+
 ## guide-entry-and-commit
 
 guide.entry-and-commit · Entry and commit · guide · reviewed
@@ -104,6 +128,14 @@ guide.interaction-archetype-selection · interaction archetype selection · guid
 Source: [guide.interaction-archetype-selection](../knowledge/guides/interaction-archetype-selection.md)
 
 
+## guide-interactive-widgets
+
+guide.interactive-widgets · Accessible choices and transient surfaces · guide · reviewed
+
+Source: [guide.interactive-widgets](../knowledge/guides/interactive-widgets.md)
+
+- related_to: [guide.component-consistency-and-selection-gate](../knowledge/guides/component-consistency-and-selection-gate.md)
+
 ## guide-linked-reading
 
 guide.linked-reading · Linked reading · guide · reviewed
@@ -112,12 +144,60 @@ Source: [guide.linked-reading](../knowledge/guides/linked-reading.md)
 
 - related_to: [guide.product-experience-integration](../knowledge/guides/product-experience-integration.md)
 
+## guide-links-and-destinations
+
+guide.links-and-destinations · Reach, share and return to a destination · guide · reviewed
+
+Source: [guide.links-and-destinations](../knowledge/guides/links-and-destinations.md)
+
+- related_to: [guide.navigation-architecture](../knowledge/guides/navigation-architecture.md)
+
+## guide-live-feedback
+
+guide.live-feedback · Communicate changing and asynchronous state · guide · reviewed
+
+Source: [guide.live-feedback](../knowledge/guides/live-feedback.md)
+
+- related_to: [guide.page-design-review-gate](../knowledge/guides/page-design-review-gate.md)
+
+## guide-media-capture-and-playback
+
+guide.media-capture-and-playback · Record, play and edit timed media · guide · reviewed
+
+Source: [guide.media-capture-and-playback](../knowledge/guides/media-capture-and-playback.md)
+
+- related_to: [guide.linked-reading](../knowledge/guides/linked-reading.md)
+
 ## guide-navigation-architecture
 
 guide.navigation-architecture · navigation architecture · guide · legacy-unreviewed
 
 Source: [guide.navigation-architecture](../knowledge/guides/navigation-architecture.md)
 
+
+## guide-personal-settings
+
+guide.personal-settings · Preferences, identity and shared access · guide · reviewed
+
+Source: [guide.personal-settings](../knowledge/guides/personal-settings.md)
+
+- related_to: [guide.settings-form-layout-gate](../knowledge/guides/settings-form-layout-gate.md)
+
+## guide-quantities-and-comparisons
+
+guide.quantities-and-comparisons · Quantities, totals and meaningful differences · guide · reviewed
+
+Source: [guide.quantities-and-comparisons](../knowledge/guides/quantities-and-comparisons.md)
+
+- related_to: [guide.comparison-page-design](../knowledge/guides/comparison-page-design.md)
+
+## guide-responsive-collections
+
+guide.responsive-collections · Browse and act on dense collections · guide · reviewed
+
+Source: [guide.responsive-collections](../knowledge/guides/responsive-collections.md)
+
+- related_to: [guide.collection-operations](../knowledge/guides/collection-operations.md)
 
 ## guide-sidebar-color-discovery
 
@@ -146,6 +226,30 @@ guide.sidebar-selection-indicator-gate · sidebar selection indicator gate · gu
 
 Source: [guide.sidebar-selection-indicator-gate](../knowledge/guides/sidebar-selection-indicator-gate.md)
 
+
+## guide-structured-input
+
+guide.structured-input · Structured entry and branching forms · guide · reviewed
+
+Source: [guide.structured-input](../knowledge/guides/structured-input.md)
+
+- related_to: [guide.entry-and-commit](../knowledge/guides/entry-and-commit.md)
+
+## guide-temporal-interfaces
+
+guide.temporal-interfaces · Time, scheduling and progress · guide · reviewed
+
+Source: [guide.temporal-interfaces](../knowledge/guides/temporal-interfaces.md)
+
+- related_to: [guide.entry-and-commit](../knowledge/guides/entry-and-commit.md)
+
+## guide-upload-and-attachments
+
+guide.upload-and-attachments · Select, validate and transfer files · guide · reviewed
+
+Source: [guide.upload-and-attachments](../knowledge/guides/upload-and-attachments.md)
+
+- related_to: [guide.durable-work](../knowledge/guides/durable-work.md)
 
 ## guide-workspace-component-refinement
 

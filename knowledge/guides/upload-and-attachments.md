@@ -1,0 +1,13 @@
+# Select, validate and transfer files
+
+## Choose and inspect files
+
+Provide an ordinary labeled file input alongside optional drag or paste. State count, size and format limits before selection. Preserve valid files when others fail, show each rejected item's reason and make removal keyboard accessible. Use stable local identities independent of filenames. Handle duplicate names explicitly and retain the intended order through asynchronous preview generation. Revoke temporary preview URLs after use. Treat client checks as early feedback and show authoritative validation failures.
+
+## Manage the transfer queue
+
+Separate queued, transferring, remote processing, ready, failed and canceled states. Limit parallel work to a supported level. Distinguish counted bytes from completed files. Retry only unresolved transfers and verify resumable offsets with the service. Keep cancellation local to the intended item and ignore late progress after removal. Warn about unsent work before abandoning a queue. Verify a mixed batch, offline transition and a rejected finalization.
+
+## Use an existing attachment
+
+Expose a meaningful name, version, type and size alongside an accessible preview or download. Distinguish detaching a reference from deleting a shared source. Preview a replacement before committing and retain the working version until the new one is accepted. Check stale links, missing permission, concurrent replacement and rollback after failure.

@@ -130,13 +130,22 @@ Rebuild `topics.npz` when the descriptions change. Use the same option on `searc
 
 ### Matching user outcomes
 
-For requests expressed as symptoms or multiple goals, use the current agent's understanding of the user and project. Use `decisions --outcomes` for one key per guide, including responsibilities without literal triggers. Each line describes the change or behavior it owns. `decisions` without this flag retains the shorter list of named design decisions. Both lists are accepted by Focus. Read the relevant list once per revision. A single judgment by the current agent is enough. Reuse the selected keys with the same query and constraints for a reproducible reading order. No other model, network call or separate session is required.
+For indirect requests or several independent outcomes, let the agent handling the task identify the desired changes and what must keep working. Inspect `decisions --outcomes` once per revision. Each key names a guide's responsibility. Choose the most specific actionable owner of each outcome. Preserve the request and quote its exact supporting words with each choice. No other agent, model service or network connection is required.
 
 ```sh
+REQUEST='Restore the draft after a reload. Keep the preview in sync.'
 python3 "$SKILL_ROOT/engine/mauforma.py" decisions --outcomes
 python3 "$SKILL_ROOT/engine/mauforma.py" search-sections "$REQUEST" --focus \
-  --decision read-settings-form-layout-gate --decision read-interaction-archetype-selection
+  --goal read-durable-work 'Restore the draft after a reload' \
+  --goal read-output-fidelity 'Keep the preview in sync'
 ```
+
+The same flags work with `search "$TASK_JSON" --focus`. Use `--goal '?' "exact phrase"` for outcomes without a clear owner. Multiple outcomes can share a guide. Focus checks each quote independently without the reading preference boost. Review each entry in `goals` against its chapter using `excerpt GUIDE_ID SECTION_ID`. A located section is a reading suggestion. Check whether its instructions actually address the outcome before relying on it.
+
+- `unassigned_text` gives remaining source spans including context. Inspect them for missed constraints. Offsets count Unicode code points and the end is exclusive.
+- `needs_review` lists one-based goal numbers. Lengthen ambiguous repeated quotes. For weak or absent local evidence, inspect the guide’s `chapter_options`. Read the most relevant entry with `excerpt GUIDE_ID SECTION_ID`. Use `sections GUIDE_ID` for nested headings. These choices do not certify coverage. Keep genuine gaps visible and inspect the product's own implementation and requirements.
+- Keep refused or incompatible choices out of the work. Revisit deferred goals in a later batch with the original query. Each batch offers at most three compatible guides. No decision grants permission.
+- `--goal` is separate from `--decision`, `--intent` and `--auto-intents`. Use plain `decisions` for the shorter legacy decision list. For a known reading preference without a source quote, pass `--decision KEY` instead.
 
 Identify what needs to change, what must keep working, and where failure would matter. Choose up to three different decisions from the decisions list, ordered by importance. Prefer one per independent outcome before adding a supporting decision. Resolve implied needs from the actual context. Do not select a feature merely because the user ruled it out. Leave unrelated choices out.
 

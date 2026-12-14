@@ -1,0 +1,13 @@
+# Quantities, totals and meaningful differences
+
+## Represent measured values
+
+Keep the source quantity, scale, currency and rounding policy. Format only for display. Keep comparable values at the same precision where the source permits. Align decimal separators in separate integer and fraction tracks when precision varies. Provide one intact spoken value and preserve plain text copying. Distinguish zero, missing, suppressed and approximate values. Name a negative adjustment by its actual cause and retain a visible sign. Never infer a business meaning from the sign alone.
+
+## Explain the total
+
+Place quantity, basis and unit value beside each line. Show the subtotal, deductions, additions, rounding adjustment and confirmed total in calculation order. Separate due now, upcoming and recurring amounts. Keep each affected line in sync while editing, mark provisional totals and explain a changed quote before acceptance. Test a removed item, a zero balance, adjustments and rounding boundaries against the authoritative result.
+
+## Compare records fairly
+
+Align rows by attribute identity and normalize units before declaring two values equal. Keep unknowns visible when filtering to differences. Retain object labels and pinned choices through scrolling and reordering. For relative changes show baseline, direction, period and denominator. Define tie handling explicitly. Display the shared rank and size of the tied group, use a stable secondary sort for display and keep primary ranks unchanged. Offer a table or textual summary with the same information as the graphic.

@@ -797,7 +797,20 @@
     "knowledge/guides/durable-work.md",
     "knowledge/guides/direct-manipulation.md",
     "knowledge/guides/linked-reading.md",
-    "knowledge/guides/output-fidelity.md"
+    "knowledge/guides/output-fidelity.md",
+    "knowledge/guides/temporal-interfaces.md",
+    "knowledge/guides/quantities-and-comparisons.md",
+    "knowledge/guides/structured-input.md",
+    "knowledge/guides/interactive-widgets.md",
+    "knowledge/guides/media-capture-and-playback.md",
+    "knowledge/guides/responsive-collections.md",
+    "knowledge/guides/editorial-and-image-layout.md",
+    "knowledge/guides/live-feedback.md",
+    "knowledge/guides/links-and-destinations.md",
+    "knowledge/guides/upload-and-attachments.md",
+    "knowledge/guides/personal-settings.md",
+    "knowledge/guides/data-exploration.md",
+    "knowledge/guides/conversation-workflows.md"
   ],
   "frameworks": {
     "vue": "framework-vue-nuxt",

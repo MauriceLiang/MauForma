@@ -31,11 +31,15 @@ def main():
     parser.add_argument("--semantic-index", type=Path, help="prepared offline topic index directory")
     parser.add_argument("--lexical-only", action="store_true", help="disable concept and section-coverage ranking")
     parser.add_argument("--focus", action="store_true", help="score the actual compact suggestions at depth three")
-    parser.add_argument("--decisions", type=Path,
+    assistance = parser.add_mutually_exclusive_group()
+    assistance.add_argument("--goals", type=Path, help="replay lists of key and source quote pairs with Focus")
+    assistance.add_argument("--decisions", type=Path,
                         help="replay independently recorded query-to-decision lists with --focus")
     args = parser.parse_args()
     if args.semantic_index and args.lexical_only:
         parser.error("--semantic-index cannot be combined with --lexical-only")
+    if args.goals and not args.focus:
+        parser.error("--goals requires --focus")
     if args.decisions and not args.focus:
         parser.error("--decisions requires --focus")
     if args.focus and args.lexical_only:
@@ -87,6 +91,14 @@ def main():
                        or any(not isinstance(item, str) or item not in options for item in items)
                        or len(items) != len(set(items)) for items in predictions.values())):
             parser.error("expected exactly one list of up to three distinct decisions per guide query")
+    goals = None
+    if args.goals:
+        goal_bytes = args.goals.read_bytes()
+        goals = json.loads(goal_bytes)
+        queries = [case["query"] for case in cases if "guides" in case]
+        if (not isinstance(goals, dict) or set(goals) != set(queries) or len(queries) != len(goals)
+                or any(not isinstance(entries, list) or not entries for entries in goals.values())):
+            parser.error("expected a list of goal pairs for each distinct guide query")
     rows = []
     for number, case in enumerate(cases, 1):
         task = {"permissions": case.get("permissions", []), "framework": case.get("framework", "react"), "mode": "Operate"}
@@ -96,6 +108,8 @@ def main():
             if args.focus:
                 if predictions is not None:
                     focus_options["decisions"] = predictions[case["query"]]
+                if goals is not None:
+                    focus_options["goals"] = goals[case["query"]]
                 result = section_search.focus_sections(graph, case["query"], task, **focus_options)
                 ids = list(dict.fromkeys(hit["id"] for hit in result["suggestions"]))
             else:
@@ -110,6 +124,8 @@ def main():
                    "intent_ranks": ranks, "expected_intents": groups,
                    "missing_intents": [i for i, v in enumerate(ranks, 1) if v is None],
                    "returned_top3": ids[:3], "returned_guides": ids}
+            if goals is not None:
+                row.update({key: result[key] for key in ("goals", "needs_review", "unassigned_text")})
         else:
             hits = find_resources(graph, case["query"], task)
             hit = next((hit for hit in hits if hit["id"] == case["resource"]), None)
@@ -138,8 +154,9 @@ def main():
     print(json.dumps({"revision": graph["revision"], "case_sha256": hashlib.sha256(case_bytes).hexdigest(),
                       "graph_compile_ms": round(compile_ms, 1), "index_build_ms": index_ms, "query_ms": timings,
                       **({"semantic_revision": options["semantic"].revision} if args.semantic_index else {}),
-                      "mode": ("semantic-" if args.semantic_index else "") + ("assisted-focus" if predictions is not None else "focus" if args.focus
+                      "mode": ("semantic-" if args.semantic_index else "") + ("goal-focus" if goals is not None else "assisted-focus" if predictions is not None else "focus" if args.focus
                                else "lexical" if args.lexical_only else "default"),
+                      **({"goals_sha256": hashlib.sha256(goal_bytes).hexdigest()} if goals is not None else {}),
                       **({"decisions_sha256": hashlib.sha256(decision_bytes).hexdigest()} if predictions is not None else {}),
                       "guide_hit_rate_at_3_wilson95": wilson_interval(
                           sum(r is not None and r <= 3 for r in guide_ranks), len(guide_ranks)),

@@ -1883,6 +1883,123 @@
         "guide.typography-hierarchy"
       ],
       "fingerprint": "730b415e7acaec629a39e7d4416595f1a303f745722994310af5e5a5f53afd1b"
+    },
+    {
+      "guide": "guide.temporal-interfaces",
+      "scope": "Time, scheduling and progress",
+      "findings": "Covers place events on a calendar, choose a valid range, track time without drift. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "peers": [
+        "guide.entry-and-commit"
+      ],
+      "fingerprint": "420fd560089b25ad129173aa27e2d831879ad030119e13fc82d378e68be5d99e"
+    },
+    {
+      "guide": "guide.quantities-and-comparisons",
+      "scope": "Quantities, totals and meaningful differences",
+      "findings": "Covers represent measured values, explain the total, compare records fairly. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "peers": [
+        "guide.comparison-page-design"
+      ],
+      "fingerprint": "6356bbb7a6611dd893be9f5be7cf199e1d8fae7094ee06061cc703aceed69bc1"
+    },
+    {
+      "guide": "guide.structured-input",
+      "scope": "Structured entry and branching forms",
+      "findings": "Covers edit repeated groups, accept structured strings, guide a multi-step task. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "peers": [
+        "guide.entry-and-commit"
+      ],
+      "fingerprint": "051b5562559b12812da43adb505d8a1704e4eba9bd04bd464ac6f7e72d4deb0b"
+    },
+    {
+      "guide": "guide.interactive-widgets",
+      "scope": "Accessible choices and transient surfaces",
+      "findings": "Covers choose and search options, open and dismiss layers, move among related controls. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "peers": [
+        "guide.component-consistency-and-selection-gate"
+      ],
+      "fingerprint": "cd5592ca4dc32951a254b3ae38700f3f60da4fa33607fbc8a75e2bfaaf333933"
+    },
+    {
+      "guide": "guide.media-capture-and-playback",
+      "scope": "Record, play and edit timed media",
+      "findings": "Covers capture a source, play at the user's pace, edit a time range. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "peers": [
+        "guide.linked-reading"
+      ],
+      "fingerprint": "e1645110c2eb32e8db62a141dbfcd8822be234213d17f1b7fd5ad03ce0d6e76c"
+    },
+    {
+      "guide": "guide.responsive-collections",
+      "scope": "Browse and act on dense collections",
+      "findings": "Covers scan changing lists, adapt dense tables, navigate a large result set. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "peers": [
+        "guide.collection-operations"
+      ],
+      "fingerprint": "9a4439d2cef1db973fcb82020d02062ddc9cd3c7d3e6895f9a6eee304961bd8f"
+    },
+    {
+      "guide": "guide.editorial-and-image-layout",
+      "scope": "Compose photographs, illustrations and editorial text",
+      "findings": "Covers frame images across sizes, preserve intentional typography, inspect and edit images. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "peers": [
+        "guide.advanced-design-craft"
+      ],
+      "fingerprint": "58c967f5fa72d36a00a7b0d7e2be52e9cfeb77f8477fd1510ba299adfd771ac8"
+    },
+    {
+      "guide": "guide.live-feedback",
+      "scope": "Communicate changing and asynchronous state",
+      "findings": "Covers show the state of a request, deliver feedback without interruption, respect confirmed outcomes. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "peers": [
+        "guide.page-design-review-gate"
+      ],
+      "fingerprint": "42d653eee6a8912e4f654fd5f637170ac231f8861c38fe436a4b3d6779875b10"
+    },
+    {
+      "guide": "guide.links-and-destinations",
+      "scope": "Reach, share and return to a destination",
+      "findings": "Covers preserve a navigable location, hand off to another application, make navigation usable on small screens. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "peers": [
+        "guide.navigation-architecture"
+      ],
+      "fingerprint": "d7fbb5742c0e6153dbd8bf589f90db83a02c87462d8143de8f966144ce70fbd2"
+    },
+    {
+      "guide": "guide.upload-and-attachments",
+      "scope": "Select, validate and transfer files",
+      "findings": "Covers choose and inspect files, manage the transfer queue, use an existing attachment. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "peers": [
+        "guide.durable-work"
+      ],
+      "fingerprint": "3db051394d87d5605e4c6e35c8e30b667d7a06e262660b43c17830dbd982697a"
+    },
+    {
+      "guide": "guide.personal-settings",
+      "scope": "Preferences, identity and shared access",
+      "findings": "Covers remember personal choices, change users and permissions, manage interruptions. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "peers": [
+        "guide.settings-form-layout-gate"
+      ],
+      "fingerprint": "e874b93617ccbba0548ce57f603fa29cee9e9ee8b1351e2cbca62d1f46865a52"
+    },
+    {
+      "guide": "guide.data-exploration",
+      "scope": "Explore linked visual data",
+      "findings": "Covers encode quantitative data, inspect values at multiple scales, locate records on a map. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "peers": [
+        "guide.comparison-page-design"
+      ],
+      "fingerprint": "6be86868d96406b75154f3238a253506bc1b42877fc5a4cbbe2979beac199eb4"
+    },
+    {
+      "guide": "guide.conversation-workflows",
+      "scope": "Compose, deliver and revisit messages",
+      "findings": "Covers compose and send, follow a thread, handle a generated response. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "peers": [
+        "guide.linked-reading"
+      ],
+      "fingerprint": "69ada919dc7ff8a56d3f63c4bcd8f590647cc2c7b08fb3c74f7a9cd27ccf4976"
     }
   ]
 }

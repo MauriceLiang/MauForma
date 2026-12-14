@@ -479,6 +479,214 @@
           "实时更新"
         ]
       }
+    },
+    {
+      "id": "guide.temporal-interfaces",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "Time, scheduling and progress",
+      "path": "knowledge/guides/temporal-interfaces.md",
+      "maturity": "reviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "guide.entry-and-commit"
+        ]
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.quantities-and-comparisons",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "Quantities, totals and meaningful differences",
+      "path": "knowledge/guides/quantities-and-comparisons.md",
+      "maturity": "reviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "guide.comparison-page-design"
+        ]
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.structured-input",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "Structured entry and branching forms",
+      "path": "knowledge/guides/structured-input.md",
+      "maturity": "reviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "guide.entry-and-commit"
+        ]
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.interactive-widgets",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "Accessible choices and transient surfaces",
+      "path": "knowledge/guides/interactive-widgets.md",
+      "maturity": "reviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "guide.component-consistency-and-selection-gate"
+        ]
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.media-capture-and-playback",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "Record, play and edit timed media",
+      "path": "knowledge/guides/media-capture-and-playback.md",
+      "maturity": "reviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "guide.linked-reading"
+        ]
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.responsive-collections",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "Browse and act on dense collections",
+      "path": "knowledge/guides/responsive-collections.md",
+      "maturity": "reviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "guide.collection-operations"
+        ]
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.editorial-and-image-layout",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "Compose photographs, illustrations and editorial text",
+      "path": "knowledge/guides/editorial-and-image-layout.md",
+      "maturity": "reviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "guide.advanced-design-craft"
+        ]
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.live-feedback",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "Communicate changing and asynchronous state",
+      "path": "knowledge/guides/live-feedback.md",
+      "maturity": "reviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "guide.page-design-review-gate"
+        ]
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.links-and-destinations",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "Reach, share and return to a destination",
+      "path": "knowledge/guides/links-and-destinations.md",
+      "maturity": "reviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "guide.navigation-architecture"
+        ]
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.upload-and-attachments",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "Select, validate and transfer files",
+      "path": "knowledge/guides/upload-and-attachments.md",
+      "maturity": "reviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "guide.durable-work"
+        ]
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.personal-settings",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "Preferences, identity and shared access",
+      "path": "knowledge/guides/personal-settings.md",
+      "maturity": "reviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "guide.settings-form-layout-gate"
+        ]
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.data-exploration",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "Explore linked visual data",
+      "path": "knowledge/guides/data-exploration.md",
+      "maturity": "reviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "guide.comparison-page-design"
+        ]
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
+    },
+    {
+      "id": "guide.conversation-workflows",
+      "type": "guide",
+      "domain": "interaction",
+      "title": "Compose, deliver and revisit messages",
+      "path": "knowledge/guides/conversation-workflows.md",
+      "maturity": "reviewed",
+      "aliases": [],
+      "relations": {
+        "related_to": [
+          "guide.linked-reading"
+        ]
+      },
+      "role": "specialist-guide",
+      "authority": "read-in-linked-context"
     }
   ]
 }

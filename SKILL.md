@@ -25,7 +25,9 @@ Implement one usable path through real data before repeating patterns. Preserve 
 
 Use one primary guide and up to two supporting guides per batch. A loading budget never waives required checks. From this Skill root use [maps](maps/README.md) or `python3 engine/mauforma.py search-sections "request" --focus`.
 
-For indirect or compound requests, read `python3 engine/mauforma.py decisions --outcomes` once. Identify independently observable outcomes, including behaviors that must survive a change. Separate them from context, examples and refused effects. Match each to the most specific responsibility. Combine outcomes owned by the same guide. Prioritize uncovered outcomes before supporting choices. Keep the original query and pass up to three distinct `--decision KEY` options to Focus. Check the suggested chapters against the actual request. Leave uncertain choices open. Search never grants permission.
+For indirect or compound requests, read `python3 engine/mauforma.py decisions --outcomes` once. Identify each independently observable outcome and behavior to preserve. Ignore background and refused effects. Choose the most specific actionable guide for each. Keep the full request in Focus and repeat `--goal KEY "exact phrase"` in priority order. Quote the shortest clear span from the request. Reuse a key for related outcomes. Use `?` for a gap. Prefer covering a distinct need before adding supporting context.
+
+Inspect each located section. Check `unassigned_text` for overlooked requirements and resolve `needs_review` against the source. A match never proves completion or grants permission. Carry deferred goals forward.
 
 See [workflow](core/WORKFLOW.md) for optional plans and recovery. Save progress before expanding scope. When blocked, name the next action. Avoid retries without new evidence.
 

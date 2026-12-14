@@ -1,0 +1,13 @@
+# Record, play and edit timed media
+
+## Capture a source
+
+Request access after a relevant action and explain the purpose first. Distinguish unavailable, denied, busy, live and muted sources. Show the chosen source, a live signal indicator with a textual equivalent and a persistent recording indicator with elapsed time. A preview or meter alone does not imply recording. Let users stop, review, discard or save. Protect unsaved recordings during navigation with a clear choice where the platform allows. Handle source removal and release tracks on teardown. Test interrupted finalization and verify a saved result can be reopened.
+
+## Play at the user's pace
+
+Keep play state derived from actual media events, including buffering and rejected playback. Label transport controls by their next action. Expose current time, duration and seekable range. Preserve pause on seek and show live or unknown duration honestly. Offer captions, transcript and an alternative for visual information where needed. Make rate, mute, volume, repeat and stop choices reachable without hover. Handle a missing track, source change and background playback according to the selected policy.
+
+## Edit a time range
+
+Use one media clock, stable source offsets and explicit time units. Visualize the selected range independently of the playhead. Let users move each boundary via controls as well as dragging. Clamp to available media and enforce a minimum duration. Loop preview only within the chosen interval until canceled. Keep the source intact, make edits reversible and check the exported boundaries against playback.

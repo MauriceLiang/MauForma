@@ -57,6 +57,8 @@ def main():
         resource=sub.add_parser(cmd);resource.add_argument("query");resource.add_argument("--framework");resource.add_argument("--mode");resource.add_argument("--allow",action="append",default=[]);resource.add_argument("--media",action="append",default=[]);resource.add_argument("--gpu",action="store_true")
         if cmd=="search-sections":
             resource.add_argument("--semantic-index", type=Path, help="use a prepared local semantic directory")
+            resource.add_argument("--goal", action="append", nargs=2, metavar=("KEY", "QUOTE"),
+                               help="tie an outcome key or ? to an exact phrase in the request")
             resource.add_argument("--decision", action="append", default=[], help="prioritize a named design decision in Focus")
             resource.add_argument("--focus", action="store_true", help="suggest up to three chapters across issues")
             resource.add_argument("--intent", action="append", default=[], help="add a separately phrased issue to the compound retrieval")
@@ -70,6 +72,8 @@ def main():
         pl=sub.add_parser(cmd);pl.add_argument("task",type=Path)
         if cmd == "search":
             pl.add_argument("--semantic-index", type=Path, help="use a prepared local semantic directory")
+            pl.add_argument("--goal", action="append", nargs=2, metavar=("KEY", "QUOTE"),
+                               help="tie an outcome key or ? to an exact phrase in the request")
             pl.add_argument("--decision", action="append", default=[], help="prioritize a named design decision in Focus")
             pl.add_argument("--focus", action="store_true", help="combine task routing with compact chapter suggestions")
             pl.add_argument("--intent", action="append", default=[], help="supply a design concern for focused retrieval")
@@ -110,6 +114,8 @@ def main():
             s.add_argument("--reading-budget", type=int, help="offer a reading batch sized in UTF-8 bytes")
             s.add_argument("--task-byte-target", type=int, help="compare reading recorded so far with a task-wide byte target")
     a=p.parse_args()
+    if getattr(a, "goal", None) and (not a.focus or a.decision or a.intent or getattr(a, "auto_intents", False)):
+        p.error("--goal requires --focus and cannot be mixed with decision or intent flags")
     if getattr(a, "decision", None) and not a.focus:
         p.error("--decision requires --focus")
     if a.cmd == "search" and (a.intent or a.explain or a.semantic_index) and not a.focus:
@@ -154,7 +160,7 @@ def main():
             if a.cmd=="search-sections":
                 intents = a.intent or (suggest_intents(a.query) if a.auto_intents else [])
                 if focus:
-                    result = focus_sections(graph, a.query, task, index=index, intents=a.intent, decisions=a.decision, explain=a.explain)
+                    result = focus_sections(graph, a.query, task, index=index, intents=a.intent, decisions=a.decision, goals=a.goal, explain=a.explain)
                 else:
                     if intents:
                         result=search_intents(graph, a.query, intents, task, explain=a.explain, index=index,
@@ -180,7 +186,7 @@ def main():
                                "mode": raw.get("mode"), "gpu": raw.get("gpu", False), "media": raw.get("media", [])}
                 result = {k: v for k,v in result.items() if k not in {"rule_details","candidate_details","repository_checks"}}
                 result["discovery"] = focus_sections(graph, raw["query"], constraints, index=index,
-                                                     intents=a.intent, decisions=a.decision, explain=a.explain)
+                                                     intents=a.intent, decisions=a.decision, goals=a.goal, explain=a.explain)
         elif a.cmd=="start":
             result = open_task(make_plan(read(a.task),graph), a.directory, graph,
                                batch=a.reading_budget, target=a.task_byte_target)

@@ -6,6 +6,7 @@ from functools import lru_cache
 
 from graph import ROOT, incompatibilities, normalized
 from topic_search import TopicIndex
+from outcomes import chapter_options, plan_outcomes, locate_outcomes
 from relevance import FacetIndex, clauses, rerank, separate_effects
 
 STOP = set("a an the of to on and or i in at for how do does this that is are as with while it what when which who me my we our you your can could would should please help need want".split())
@@ -378,6 +379,19 @@ def _retrieve(graph, query, task, index, intents, limit, explain, lexical_only=F
             # A supplied goal is more informative than a punctuation split.
             vote = min(40, peak) if explicit else min(24, max(0, peak - 12) * .55)
             features.setdefault(key, {})[("clause", text)] = vote * (hit["score"] / peak) ** 2
+    # If two semantic results are grounded by the same words, part of
+    # their evidence belongs to that shared span. Pay it just once across
+    # the reading batch. Unanchored vectors cannot claim a source span.
+    if vectors:
+        evidence = index.topics.search(positive, vectors.get(positive))
+        for key, row in first.items():
+            address = key + "#" + row["section"]
+            topical, terms, similarity = evidence.get(address, evidence.get(key, (0, (), 0)))
+            if terms and similarity:
+                shared = min(relevance[key], topical, similarity) / 2
+                relevance[key] -= shared
+                for term in terms:
+                    features.setdefault(key, {})[("topic", term)] = shared / len(terms)
     if not explicit:
         # Fragment count is not intent count. Bound aggregate support from
         # clauses and avoid giving repeated descriptions independent seats.
@@ -424,10 +438,12 @@ def search_intents(graph, query, intents, task, root=ROOT, limit=12, *, explain=
             "excluded_effects": guards}
 
 
-def focus_sections(graph, query, task, *, guide_lines=None, intents=(), decisions=(), explain=False, index=None):
+def focus_sections(graph, query, task, *, guide_lines=None, intents=(), decisions=(), goals=(), explain=False, index=None):
     """Project the shared ranking into a small, auditable reading queue."""
     if index is None or index[0] != graph["revision"]:
         index = build_section_index(graph, guide_lines=guide_lines)
+    if goals and (intents or decisions):
+        raise ValueError("Use goals separately from intents and decisions")
     decisions = list(dict.fromkeys(decisions))
     if decisions:
         unknown = set(decisions) - decision_catalog(graph).keys()
@@ -436,7 +452,7 @@ def focus_sections(graph, query, task, *, guide_lines=None, intents=(), decision
         if len(decisions) > 3:
             raise ValueError("Focus accepts at most three distinct decisions per batch")
     excluded = set()
-    if decisions:
+    if decisions or goals:
         positive, refusals = separate_effects(query)
         if refusals:
             def detected(text):
@@ -451,7 +467,9 @@ def focus_sections(graph, query, task, *, guide_lines=None, intents=(), decision
             # a refused effect. Keep distinct positive tasks in that guide.
             denied = {entries[name]["guides"][0] for name in refused}
             denied -= {entries[name]["guides"][0] for name in allowed}
-            excluded.update(name for name in decisions if entries[name]["guides"][0] in denied)
+            excluded.update(name for name, entry in entries.items() if entry["guides"][0] in denied)
+    if goals:
+        decisions, assignments, unused = plan_outcomes(graph, query, goals, task, excluded)
     parts = list(dict.fromkeys(intents or suggest_intents(query)))
     rows, groups, guards = _retrieve(graph, query, task, index, parts, 12, explain,
                                      explicit=bool(intents), decisions=[d for d in decisions if d not in excluded])
@@ -493,7 +511,19 @@ def focus_sections(graph, query, task, *, guide_lines=None, intents=(), decision
         else:
             coverage.append({"clause": group["query"], "id": match_row["id"], "section": match_row["section"]})
     fields = ("id", "section", "title", "path", "matched_line", "ranking")
-    return {"query": query, **({"decisions": resolved} if decisions else {}),
+    audit = {}
+    if goals:
+        # Force preferences only on the full request. A chosen guide must
+        # still earn a section match using the user's own words alone.
+        quotes = list(dict.fromkeys(row["quote"] for row in assignments if row["status"] == "pending"))
+        semantic = index.topics.semantic
+        vectors = semantic.search(quotes) if quotes and semantic is not None else {}
+        independent = {text: _rank(graph, text, task, index, explain=False,
+                                   vectors=vectors.get(text))[0] for text in quotes}
+        review = locate_outcomes(assignments, chosen.values(), independent)
+        audit = {"goals": assignments, "needs_review": review, "unassigned_text": unused,
+                 "chapter_options": chapter_options(graph, assignments, review)}
+    return {"query": query, **audit, **({"decisions": resolved} if decisions else {}),
             "proposed_clauses": [] if intents else parts, "coverage": coverage,
             "excluded_effects": guards, "unrepresented_reasons": reasons,
             "selection_required": True, "unrepresented": unmatched, "blocked_guides": blocked,
