@@ -25,13 +25,13 @@ Implement one usable path through real data before repeating patterns. Preserve 
 
 For a clear fix, use [maps](maps/README.md) or `python3 engine/mauforma.py search-sections "request" --focus` from this Skill root. Stop looking up guidance once you can implement and check the change. A loading budget never waives required checks.
 
-For indirect or compound work, identify each observable outcome and the behavior to preserve. Read `python3 engine/mauforma.py decisions --chapters` once. Choose the most specific actionable entry for each outcome. Prefer an exact chapter. For a broad key, expand just that guide with `decisions --chapters KEY` when needed. Ignore background and refused effects.
+For indirect or compound work, identify each observable outcome and the behavior to preserve. Read `python3 engine/mauforma.py decisions --chapters` once. Choose the most specific actionable entry for each outcome. Prefer an exact chapter. Expand broad or overlapping choices with `decisions --chapters KEY` before choosing. Route by the behavior that changes, including its failure or recovery condition. Ignore background and refused effects.
 
-Run `search-sections "original request" --focus --brief` with one `--goal KEY "exact phrase"` per outcome. Copy the whole key including any `#` suffix. Quote the shortest unambiguous source span. Reuse guides. Use `?` for gaps. Prioritize one primary guide and up to two supporting guides. Carry deferred goals forward.
+Run `search-sections "original request" --focus --brief` with one `--goal KEY "exact phrase"` per outcome. Copy the whole key including any `#` suffix. Quote the shortest unambiguous source span. Reuse guides. Use `?` only when no guide helps. Prioritize one primary guide and up to two supporting guides. Carry deferred goals forward.
 
 For indirect, translated or compound goals, add `--cue N "trigger object expected behavior"` in the same call. Paraphrase in a few English guide terms. Number goals from 1. Compare up to three at once.
 
-For each goal, find a concrete instruction in the returned prose that addresses its condition and result. Check leftover words for omissions. If support is missing or partial, inspect the suggested passages or expand the relevant guide once. Correct only unsupported choices. Keep unresolved gaps visible. A match grants no permission. Apply the guidance to the owning component and verify each requested state.
+Find the concrete action each passage supports. Check leftover constraints. Keep useful guidance even if it covers only part of the goal. For missing details, inspect one alternative or adjacent chapter. Replace a choice only for stronger support. Mark residual gaps with `--partial N` when rereading. Resolve product-specific behavior from project code, data and requirements. A match grants no permission. Apply guidance at the owner and verify each requested state.
 
 See [workflow](core/WORKFLOW.md) for optional plans and recovery. Save progress before expanding scope. When blocked, name the next action. Avoid retries without new evidence.
 

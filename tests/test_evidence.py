@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "engine"))
 
 import graph
 from chapters import reading_brief
-from evidence import contrast, _windows
+from evidence import contrast, mark_partial, _windows
 from outcomes import direct_choices
 
 OWNER = "guide.upload-and-attachments"
@@ -76,6 +76,35 @@ class EvidenceTests(unittest.TestCase):
                      [("1", "no glass")], [(str(i), CUE) for i in range(1, 5)]]:
             with self.subTest(cues=cues), self.assertRaises(ValueError):
                 self.compare(self.brief((QUEUE, "upload")), *cues)
+
+    def test_use_all_visible_prose_but_ignore_titles_and_examples(self):
+        brief = self.brief((PICKER, "files"), (PICKER, "preview"))
+        brief["reading"][0]["text"] = (
+            "## Heading placeholder\nSelect files. Limit count.\n```text\nhidden demo\n```\n")
+        self.compare(brief, ("1", "files count"), ("2", "heading placeholder hidden demo"))
+        self.assertEqual([r["comparison"]["local_terms"] for r in brief["goals"]], [2, 0])
+        self.assertEqual(brief["needs_review"], [2])
+
+    def test_partial_keeps_only_the_named_outcome_open(self):
+        brief = self.brief((QUEUE, "progress"), (QUEUE, "retry"))
+        mark_partial(brief, [2])
+        self.compare(brief, ("2", CUE))
+        self.assertEqual(brief["needs_review"], [2])
+        self.assertEqual(brief["reading"][0]["goals"], [1, 2])
+        self.assertNotIn("partial", brief["goals"][0])
+        self.assertTrue(brief["goals"][1]["partial"])
+        for n in [0, -1, 1, 2]:
+            with self.assertRaises(ValueError):
+                mark_partial(self.brief(("?", "gap")), [n])
+
+    def test_partial_cli_does_not_change_selection(self):
+        cmd = [sys.executable, "-B", str(ROOT / "engine/mauforma.py"),
+               "search-sections", "send files", "--focus", "--brief", "--goal", QUEUE, "files"]
+        before = json.loads(subprocess.check_output(cmd))
+        after = json.loads(subprocess.check_output(cmd + ["--partial", "1"]))
+        self.assertEqual(before["reading"], after["reading"])
+        self.assertEqual(after["needs_review"], [1])
+        self.assertEqual(after["goals"], [dict(before["goals"][0], partial=True)])
 
     def test_utf8_windows(self):
         line = "测试🙂" * 100 + " end of line"

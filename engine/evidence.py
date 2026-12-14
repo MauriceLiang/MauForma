@@ -22,6 +22,22 @@ def _windows(line):
         yield tail.decode(errors="ignore")
 
 
+def _prose(lines, start=0, end=None):
+    """Keep line numbers while ignoring headings and fenced examples."""
+    fence = ""
+    for n in range(start, len(lines) if end is None else end):
+        line = lines[n].strip()
+        if fence:
+            if line.startswith(fence) and not line[len(fence):].strip(fence[0]):
+                fence = ""
+            continue
+        marker = re.match(r"^```+|^~~~+", line)
+        if marker:
+            fence = marker.group()
+        elif line and not line.startswith(("#", "<!--")):
+            yield n + 1, line
+
+
 def _passages(graph, lines, task, owners, terms):
     """Index just the requested vocabulary, once for the whole batch."""
     freq = Counter()
@@ -35,10 +51,7 @@ def _passages(graph, lines, task, owners, terms):
                 continue
             count += 1
             found = set()
-            for n in range(section["start"] + 1, section["direct_end"] + 1):
-                line = lines[owner][n - 1].strip()
-                if not line or line.startswith(("#", "```", "~~~", "<!--")):
-                    continue
+            for n, line in _prose(lines[owner], section["start"], section["direct_end"]):
                 for part in _windows(line):
                     words = features(LINK.sub(r"\1", part)) & terms
                     if words:
@@ -48,19 +61,36 @@ def _passages(graph, lines, task, owners, terms):
     return rows, {w: log1p(count / df) for w, df in freq.items()}
 
 
+def _distinct(words):
+    # One contiguous Han phrase should not vote again for each substring.
+    return sorted(w for w in words if w.isascii() or not any(w != v and w in v for v in words))
+
+
 def _best_passages(rows, weights, wanted):
     best = {}
     for owner, sid, line, part, words in rows:
-        common = words & wanted
-        # One contiguous Han phrase shouldn't vote again for each substring.
-        distinct = sorted(w for w in common if w.isascii() or not any(w != v and w in v for v in common))
+        distinct = _distinct(words & wanted)
         if not distinct:
             continue
         score = sum(weights[w] for w in distinct)
         address = (owner, sid)
         if address not in best or score > best[address][0]:
-            best[address] = (score, len(distinct), line, part)
+            best[address] = (score, distinct, line, part)
     return best
+
+
+def mark_partial(brief, numbers):
+    """Preserve useful source addresses and record the reader's remaining uncertainty."""
+    review = set(brief["needs_review"])
+    for number in numbers:
+        if not 1 <= number <= len(brief["goals"]):
+            raise ValueError("Use an existing goal number for --partial")
+        goal = brief["goals"][number - 1]
+        if goal["status"] not in ("reader-selected", "located"):
+            raise ValueError("Partial support requires a readable chapter")
+        goal["partial"] = True
+        review.add(number)
+    brief["needs_review"] = sorted(review)
 
 
 def contrast(brief, graph, lines, task, cues):
@@ -95,22 +125,32 @@ def contrast(brief, graph, lines, task, cues):
         current = (goal.get("id"), goal.get("section"))
         best = _best_passages(rows, weights, wanted)
         shown = next((r["text"] for r in brief["reading"] if number in r["goals"]), "")
-        local = best.get(current)
-        strength = local[0] if local and local[3] in shown else 0
+        # Instructions often span several sentences. Credit only visible text,
+        # and compare a challenger with the whole passage already available.
+        body = "\n".join(line for _, line in _prose(shown.splitlines()))
+        visible = features(LINK.sub(r"\1", body)) & wanted
+        local = _distinct(visible)
+        strength = sum(weights.get(w, 0) for w in local)
         options = []
         for owner, sid in sorted(best, key=lambda k: (-best[k][0], k)):
-            score, count, line, part = best[owner, sid]
+            score, matched, line, part = best[owner, sid]
             if scoped and owner != current[0]:
                 continue
-            if count < 2 or score <= strength or part in shown:
+            new = set(matched) - visible
+            if len(matched) < 2 or not new or score <= strength or part in shown:
+                continue
+            # A different guide must contribute independent evidence. Two
+            # incidental words elsewhere should not displace a useful source.
+            if owner != current[0] and local and len(new) < 2:
                 continue
             options.append({"key": handles[owner] + "#" + sid,
                             "source": f"{graph['nodes'][owner]['path']}#L{line}",
                             "text": part})
             if len(options) == 2:
                 break
-        if options or not strength:
+        # A better lexical match is an invitation to compare, never a veto.
+        if not local or (len(local) == 1 and options):
             review.add(number)
-        goal["comparison"] = {"alternatives": options, "local_terms": local[1] if strength else 0}
+        goal["comparison"] = {"alternatives": options, "local_terms": len(local)}
     brief["needs_review"] = sorted(review)
     return brief

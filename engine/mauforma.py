@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from chapters import chapter_catalog, reading_brief
 from outcomes import direct_choices
-from evidence import contrast
+from evidence import contrast, mark_partial
 from graph import compile_graph, read, retrieve, find_resources, lookup_knowledge, ROOT
 from indexing import bundle, audit, render_map
 from section_search import build_section_index, decision_catalog, focus_sections, search_intents, search_sections, suggest_intents
@@ -64,6 +64,8 @@ def main():
         if cmd=="search-sections":
             resource.add_argument("--semantic-index", type=Path, help="use a prepared local semantic directory")
             resource.add_argument("--brief", action="store_true", help="return bounded excerpts for goals")
+            resource.add_argument("--partial", action="append", type=int, metavar="NUMBER",
+                                  help="retain a useful chapter and flag its remaining gap")
             resource.add_argument("--cue", action="append", nargs=2, metavar=("NUMBER", "BEHAVIOR"),
                                   help="compare source passages for a brief goal using a semantic paraphrase")
             resource.add_argument("--goal", action="append", nargs=2, metavar=("KEY", "QUOTE"),
@@ -123,8 +125,8 @@ def main():
             s.add_argument("--reading-budget", type=int, help="offer a reading batch sized in UTF-8 bytes")
             s.add_argument("--task-byte-target", type=int, help="compare reading recorded so far with a task-wide byte target")
     a=p.parse_args()
-    if getattr(a, "cue", None) and not a.brief:
-        p.error("--cue requires --brief")
+    if (getattr(a, "cue", None) or getattr(a, "partial", None)) and not a.brief:
+        p.error("--cue and --partial require --brief")
     if getattr(a, "brief", False) and (not a.goal or a.explain):
         p.error("--brief requires --goal and cannot be combined with --explain")
     if getattr(a, "goal", None) and (not a.focus or a.decision or a.intent or getattr(a, "auto_intents", False)):
@@ -189,6 +191,8 @@ def main():
                         result=search_sections(graph,a.query,task,explain=a.explain,index=index)
                 if a.brief:
                     result = reading_brief(result, graph, lines)
+                    if a.partial:
+                        mark_partial(result, a.partial)
                     if a.cue:
                         contrast(result, graph, lines, task, a.cue)
             else:
