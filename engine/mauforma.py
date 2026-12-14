@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 from chapters import chapter_catalog, reading_brief
 from outcomes import direct_choices
+from evidence import contrast
 from graph import compile_graph, read, retrieve, find_resources, lookup_knowledge, ROOT
 from indexing import bundle, audit, render_map
 from section_search import build_section_index, decision_catalog, focus_sections, search_intents, search_sections, suggest_intents
@@ -63,6 +64,8 @@ def main():
         if cmd=="search-sections":
             resource.add_argument("--semantic-index", type=Path, help="use a prepared local semantic directory")
             resource.add_argument("--brief", action="store_true", help="return bounded excerpts for goals")
+            resource.add_argument("--cue", action="append", nargs=2, metavar=("NUMBER", "BEHAVIOR"),
+                                  help="compare source passages for a brief goal using a semantic paraphrase")
             resource.add_argument("--goal", action="append", nargs=2, metavar=("KEY", "QUOTE"),
                                help="tie an outcome key or ? to an exact phrase in the request")
             resource.add_argument("--decision", action="append", default=[], help="prioritize a named design decision in Focus")
@@ -120,6 +123,8 @@ def main():
             s.add_argument("--reading-budget", type=int, help="offer a reading batch sized in UTF-8 bytes")
             s.add_argument("--task-byte-target", type=int, help="compare reading recorded so far with a task-wide byte target")
     a=p.parse_args()
+    if getattr(a, "cue", None) and not a.brief:
+        p.error("--cue requires --brief")
     if getattr(a, "brief", False) and (not a.goal or a.explain):
         p.error("--brief requires --goal and cannot be combined with --explain")
     if getattr(a, "goal", None) and (not a.focus or a.decision or a.intent or getattr(a, "auto_intents", False)):
@@ -168,24 +173,24 @@ def main():
             finder={"resource":find_resources,"lookup":lookup_knowledge,"search-sections":search_sections}[a.cmd]
             task={"framework":a.framework,"mode":a.mode,"permissions":a.allow,"media":a.media,"gpu":a.gpu}
             if a.cmd=="search-sections":
-                if a.brief and semantic is None:
-                    direct = direct_choices(graph, a.query, a.goal, task)
-                    if direct is not None:
-                        print(json.dumps(reading_brief(direct, graph, lines), ensure_ascii=False))
-                        return 0
-                index = build_section_index(graph, guide_lines=lines, semantic=semantic)
-                intents = a.intent or (suggest_intents(a.query) if a.auto_intents else [])
-                if focus:
-                    result = focus_sections(graph, a.query, task, index=index, intents=a.intent, decisions=a.decision, goals=a.goal, explain=a.explain)
-                    if a.brief:
-                        result = reading_brief(result, graph, lines)
+                direct = direct_choices(graph, a.query, a.goal, task) if a.brief and semantic is None else None
+                if direct is not None:
+                    result = direct
                 else:
-                    if intents:
-                        result=search_intents(graph, a.query, intents, task, explain=a.explain, index=index,
+                    index = build_section_index(graph, guide_lines=lines, semantic=semantic)
+                    intents = a.intent or (suggest_intents(a.query) if a.auto_intents else [])
+                    if focus:
+                        result = focus_sections(graph, a.query, task, index=index, intents=a.intent, decisions=a.decision, goals=a.goal, explain=a.explain)
+                    elif intents:
+                        result=search_intents(graph,a.query,intents,task,explain=a.explain,index=index,
                                               explicit=bool(a.intent))
                         result["intents_need_confirmation"] = not a.intent
                     else:
                         result=search_sections(graph,a.query,task,explain=a.explain,index=index)
+                if a.brief:
+                    result = reading_brief(result, graph, lines)
+                    if a.cue:
+                        contrast(result, graph, lines, task, a.cue)
             else:
                 result=finder(graph,a.query,task)
         elif a.cmd=="sections":result=graph["sections"][a.id]

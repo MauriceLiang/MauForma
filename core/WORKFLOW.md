@@ -137,12 +137,22 @@ REQUEST='Let me track file transfers and retry just the failed uploads.'
 python3 "$SKILL_ROOT/engine/mauforma.py" decisions --chapters read-upload-and-attachments
 python3 "$SKILL_ROOT/engine/mauforma.py" search-sections "$REQUEST" --focus --brief \
   --goal 'read-upload-and-attachments#s-manage-the-transfer-queue' 'track file transfers' \
-  --goal 'read-upload-and-attachments#s-manage-the-transfer-queue' 'retry just the failed uploads'
+  --goal 'read-upload-and-attachments#s-manage-the-transfer-queue' 'retry just the failed uploads' \
+  --cue 1 'transfer queue progress per file' \
+  --cue 2 'retry unresolved transfers after partial failure'
 ```
 
 Copy keys exactly. Stable chapter IDs must belong to their selected guide. Numeric positions cannot identify chapters in goals. An explicit choice has status `reader-selected`. This records the agent's judgment, without assuming the chapter solves the task. Inspect the text. When it does not apply, try a more relevant section or record `--goal '?' "exact phrase"` for a gap. A plain guide choice uses the existing independent quote search. `decisions --outcomes` remains available for guide-only choices.
 
 `--brief` returns one excerpt per distinct selected or located chapter and its source location. The combined excerpt text is capped at 4,096 UTF-8 bytes. Metadata is extra. When truncated, run the indicated `continue_with` arguments on the same CLI to read the full chapter. Use `excerpt` with paging for a strict reading budget. Briefs never advance a workflow or substitute for required reading receipts.
+
+For indirect or compound work, attach a short `--cue NUMBER "behavior"` to each uncertain goal in the same brief. Use the user's exact words in the goal and describe the object, trigger and desired result in the language of the guides (usually English) in the cue. Preserve scope and polarity. Each number refers to one goal in order, starting at 1. Use at most three cues per call, up to 240 characters each. Skip cues when the answer is already clear.
+
+Compare each outcome against an actionable sentence from the returned text. Check the trigger and result together. When a neighboring section has more specific guidance, read it once and change only the relevant key. If the issue is a truncated chapter, follow its continuation. If the material still lacks support, record the gap and use project evidence. Avoid repeated lookups for the same uncertainty.
+
+`comparison.local_terms` counts distinct cue terms in the selected chapter's best matching sentence or window when visible. A zero or a stronger alternative adds that goal to `needs_review`. Each comparison offers at most two source passages (256 UTF-8 bytes each, up to 1,536 additional bytes per brief). A candidate needs two terms in one passage. Rarer terms across chapters carry more weight. These are reading hints only. Check even unflagged choices for negation, missing conditions and misplaced examples.
+
+Cues never alter original quotes, selection, permissions, ranking or receipts. Ambiguous, deferred, refused and incompatible goals retain their existing review status without comparisons. With detected exclusions, comparisons stay inside the goal's allowed guide. An unassigned goal stays open even if it has a candidate.
 
 Omit `--brief` for the full ranking, including suggestions for vacant places. Task discovery with `search "$TASK_JSON" --focus` accepts the same goals and applies task constraints. Use `--explain` only with the full output.
 

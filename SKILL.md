@@ -29,7 +29,9 @@ For indirect or compound work, identify each observable outcome and the behavior
 
 Run `search-sections "original request" --focus --brief` with one `--goal KEY "exact phrase"` per outcome. Copy the whole key including any `#` suffix. Quote the shortest unambiguous source span. Reuse guides. Use `?` for gaps. Prioritize one primary guide and up to two supporting guides. Carry deferred goals forward.
 
-Read the returned text and check remaining words for omissions. Resolve flagged choices against the actual source. A selected chapter grants no permission and proves no outcome. Apply the guidance to the owning component and verify each requested state.
+For indirect, translated or compound goals, add `--cue N "trigger object expected behavior"` in the same call. Paraphrase in a few English guide terms. Number goals from 1. Compare up to three at once.
+
+For each goal, find a concrete instruction in the returned prose that addresses its condition and result. Check leftover words for omissions. If support is missing or partial, inspect the suggested passages or expand the relevant guide once. Correct only unsupported choices. Keep unresolved gaps visible. A match grants no permission. Apply the guidance to the owning component and verify each requested state.
 
 See [workflow](core/WORKFLOW.md) for optional plans and recovery. Save progress before expanding scope. When blocked, name the next action. Avoid retries without new evidence.
 
