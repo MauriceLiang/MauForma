@@ -130,19 +130,24 @@ Rebuild `topics.npz` when the descriptions change. Use the same option on `searc
 
 ### Matching user outcomes
 
-For indirect requests or several independent outcomes, let the agent handling the task identify the desired changes and what must keep working. Inspect `decisions --outcomes` once per revision. Each key names a guide's responsibility. Choose the most specific actionable owner of each outcome. Preserve the request and quote its exact supporting words with each choice. No other agent, model service or network connection is required.
+For indirect requests or several outcomes, let the current agent identify what should change and what must keep working. Read `decisions --chapters` once per revision. Prefer a specific chapter whose instructions address the behavior. A key without a suffix selects a guide. To inspect just its headings, run `decisions --chapters KEY` with one or more guide keys. Preserve the request and quote an unambiguous source span per outcome. No other agent or model service is required.
 
 ```sh
-REQUEST='Restore the draft after a reload. Keep the preview in sync.'
-python3 "$SKILL_ROOT/engine/mauforma.py" decisions --outcomes
-python3 "$SKILL_ROOT/engine/mauforma.py" search-sections "$REQUEST" --focus \
-  --goal read-durable-work 'Restore the draft after a reload' \
-  --goal read-output-fidelity 'Keep the preview in sync'
+REQUEST='Let me track file transfers and retry just the failed uploads.'
+python3 "$SKILL_ROOT/engine/mauforma.py" decisions --chapters read-upload-and-attachments
+python3 "$SKILL_ROOT/engine/mauforma.py" search-sections "$REQUEST" --focus --brief \
+  --goal 'read-upload-and-attachments#s-manage-the-transfer-queue' 'track file transfers' \
+  --goal 'read-upload-and-attachments#s-manage-the-transfer-queue' 'retry just the failed uploads'
 ```
 
-The same flags work with `search "$TASK_JSON" --focus`. Use `--goal '?' "exact phrase"` for outcomes without a clear owner. Multiple outcomes can share a guide. Focus checks each quote independently without the reading preference boost. Review each entry in `goals` against its chapter using `excerpt GUIDE_ID SECTION_ID`. A located section is a reading suggestion. Check whether its instructions actually address the outcome before relying on it.
+Copy keys exactly. Stable chapter IDs must belong to their selected guide. Numeric positions cannot identify chapters in goals. An explicit choice has status `reader-selected`. This records the agent's judgment, without assuming the chapter solves the task. Inspect the text. When it does not apply, try a more relevant section or record `--goal '?' "exact phrase"` for a gap. A plain guide choice uses the existing independent quote search. `decisions --outcomes` remains available for guide-only choices.
 
-- `unassigned_text` gives remaining source spans including context. Inspect them for missed constraints. Offsets count Unicode code points and the end is exclusive.
+`--brief` returns one excerpt per distinct selected or located chapter and its source location. The combined excerpt text is capped at 4,096 UTF-8 bytes. Metadata is extra. When truncated, run the indicated `continue_with` arguments on the same CLI to read the full chapter. Use `excerpt` with paging for a strict reading budget. Briefs never advance a workflow or substitute for required reading receipts.
+
+Omit `--brief` for the full ranking, including suggestions for vacant places. Task discovery with `search "$TASK_JSON" --focus` accepts the same goals and applies task constraints. Use `--explain` only with the full output.
+
+- `unassigned_text` preserves remaining source text including context. Inspect it for missed constraints. Full output includes Unicode code point offsets with an exclusive end.
+
 - `needs_review` lists one-based goal numbers. Lengthen ambiguous repeated quotes. For weak or absent local evidence, inspect the guide’s `chapter_options`. Read the most relevant entry with `excerpt GUIDE_ID SECTION_ID`. Use `sections GUIDE_ID` for nested headings. These choices do not certify coverage. Keep genuine gaps visible and inspect the product's own implementation and requirements.
 - Keep refused or incompatible choices out of the work. Revisit deferred goals in a later batch with the original query. Each batch offers at most three compatible guides. No decision grants permission.
 - `--goal` is separate from `--decision`, `--intent` and `--auto-intents`. Use plain `decisions` for the shorter legacy decision list. For a known reading preference without a source quote, pass `--decision KEY` instead.

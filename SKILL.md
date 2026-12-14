@@ -23,11 +23,13 @@ Implement one usable path through real data before repeating patterns. Preserve 
 
 ## Efficient on-demand reference routing
 
-Use one primary guide and up to two supporting guides per batch. A loading budget never waives required checks. From this Skill root use [maps](maps/README.md) or `python3 engine/mauforma.py search-sections "request" --focus`.
+For a clear fix, use [maps](maps/README.md) or `python3 engine/mauforma.py search-sections "request" --focus` from this Skill root. Stop looking up guidance once you can implement and check the change. A loading budget never waives required checks.
 
-For indirect or compound requests, read `python3 engine/mauforma.py decisions --outcomes` once. Identify each independently observable outcome and behavior to preserve. Ignore background and refused effects. Choose the most specific actionable guide for each. Keep the full request in Focus and repeat `--goal KEY "exact phrase"` in priority order. Quote the shortest clear span from the request. Reuse a key for related outcomes. Use `?` for a gap. Prefer covering a distinct need before adding supporting context.
+For indirect or compound work, identify each observable outcome and the behavior to preserve. Read `python3 engine/mauforma.py decisions --chapters` once. Choose the most specific actionable entry for each outcome. Prefer an exact chapter. For a broad key, expand just that guide with `decisions --chapters KEY` when needed. Ignore background and refused effects.
 
-Inspect each located section. Check `unassigned_text` for overlooked requirements and resolve `needs_review` against the source. A match never proves completion or grants permission. Carry deferred goals forward.
+Run `search-sections "original request" --focus --brief` with one `--goal KEY "exact phrase"` per outcome. Copy the whole key including any `#` suffix. Quote the shortest unambiguous source span. Reuse guides. Use `?` for gaps. Prioritize one primary guide and up to two supporting guides. Carry deferred goals forward.
+
+Read the returned text and check remaining words for omissions. Resolve flagged choices against the actual source. A selected chapter grants no permission and proves no outcome. Apply the guidance to the owning component and verify each requested state.
 
 See [workflow](core/WORKFLOW.md) for optional plans and recovery. Save progress before expanding scope. When blocked, name the next action. Avoid retries without new evidence.
 

@@ -72,3 +72,7 @@ To measure model variability, let independent readers use the same Skill and `de
 ### Source-bound outcomes
 
 For an assisted run, let a fresh reader see only the Skill entrypoint, the output of `decisions --outcomes` and the original queries. Record each exact query as a JSON key with an ordered array of `[decision, quote]` pairs. Freeze this file before scoring. Run `benchmark_retrieval.py --cases CASES --focus --goals FILE` and keep each independent run. This measures reading choices with gap diagnostics. Compare the first three compatible guide IDs using the same rules as raw retrieval. Report goal review statuses separately. A located section or an unassigned text span alone cannot establish whether an outcome has been solved.
+
+### Chapter selection
+
+Keep the reader's catalog and original queries separate from independently recorded guide IDs and source lines. For each run, report whole requests covered by the first three compatible guides, then check the narrower question of whether each goal has supporting lines inside the selected non-root chapters. Count only `reader-selected` and `located` sections. Empty reference groups stay in the denominator. Compare the actual text in `--brief` separately because a source line can fall beyond the excerpt budget. Report unresolved goals and costs alongside hits. A reader's selection is never ground truth.

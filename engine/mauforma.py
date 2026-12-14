@@ -4,6 +4,8 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from chapters import chapter_catalog, reading_brief
+from outcomes import direct_choices
 from graph import compile_graph, read, retrieve, find_resources, lookup_knowledge, ROOT
 from indexing import bundle, audit, render_map
 from section_search import build_section_index, decision_catalog, focus_sections, search_intents, search_sections, suggest_intents
@@ -39,7 +41,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest="cmd",required=True)
     decisions = sub.add_parser("decisions", help="list design decisions for focused reading")
-    decisions.add_argument("--outcomes", action="store_true", help="one selectable responsibility per guide")
+    catalog = decisions.add_mutually_exclusive_group()
+    catalog.add_argument("--chapters", nargs="*", metavar="KEY",
+                         help="list direct chapter choices or expand selected guide keys")
+    catalog.add_argument("--outcomes", action="store_true", help="one selectable responsibility per guide")
     sub.add_parser("index")
     sub.add_parser("legacy-index")
     knowledge_audit = sub.add_parser("audit-knowledge")
@@ -57,6 +62,7 @@ def main():
         resource=sub.add_parser(cmd);resource.add_argument("query");resource.add_argument("--framework");resource.add_argument("--mode");resource.add_argument("--allow",action="append",default=[]);resource.add_argument("--media",action="append",default=[]);resource.add_argument("--gpu",action="store_true")
         if cmd=="search-sections":
             resource.add_argument("--semantic-index", type=Path, help="use a prepared local semantic directory")
+            resource.add_argument("--brief", action="store_true", help="return bounded excerpts for goals")
             resource.add_argument("--goal", action="append", nargs=2, metavar=("KEY", "QUOTE"),
                                help="tie an outcome key or ? to an exact phrase in the request")
             resource.add_argument("--decision", action="append", default=[], help="prioritize a named design decision in Focus")
@@ -114,6 +120,8 @@ def main():
             s.add_argument("--reading-budget", type=int, help="offer a reading batch sized in UTF-8 bytes")
             s.add_argument("--task-byte-target", type=int, help="compare reading recorded so far with a task-wide byte target")
     a=p.parse_args()
+    if getattr(a, "brief", False) and (not a.goal or a.explain):
+        p.error("--brief requires --goal and cannot be combined with --explain")
     if getattr(a, "goal", None) and (not a.focus or a.decision or a.intent or getattr(a, "auto_intents", False)):
         p.error("--goal requires --focus and cannot be mixed with decision or intent flags")
     if getattr(a, "decision", None) and not a.focus:
@@ -132,8 +140,6 @@ def main():
             from semantic_search import SemanticIndex
             prepare_index = a.cmd == "semantic-index"
             semantic = SemanticIndex(graph, a.directory if prepare_index else a.semantic_index, build=prepare_index)
-        if lines is not None:
-            index = build_section_index(graph, guide_lines=lines, semantic=semantic)
         if a.cmd == "semantic-index":
             result = {"revision": semantic.revision, "topic_pairs": len(semantic.keys)}
         elif a.cmd=="validate":
@@ -143,6 +149,10 @@ def main():
                 if (ROOT/"maps"/(domain+".md")).read_text(encoding="utf-8")!=render_map(graph,domain):raise ValueError("Stale generated domain map: "+domain)
             result={"nodes":len(graph["nodes"]),"relations":len(graph["relations"]),"status":"PASS","scope":"graph and workflow contracts only"}
         elif a.cmd=="decisions":
+            if a.chapters is not None:
+                for name, purpose in chapter_catalog(graph, a.chapters):
+                    print(f"{name} — {purpose}")
+                return 0
             for name, purpose in decision_catalog(graph).items():
                 if bool(graph["retrieval_concepts"][name].get("manual")) == a.outcomes:
                     print(f"{name} — {purpose}")
@@ -158,9 +168,17 @@ def main():
             finder={"resource":find_resources,"lookup":lookup_knowledge,"search-sections":search_sections}[a.cmd]
             task={"framework":a.framework,"mode":a.mode,"permissions":a.allow,"media":a.media,"gpu":a.gpu}
             if a.cmd=="search-sections":
+                if a.brief and semantic is None:
+                    direct = direct_choices(graph, a.query, a.goal, task)
+                    if direct is not None:
+                        print(json.dumps(reading_brief(direct, graph, lines), ensure_ascii=False))
+                        return 0
+                index = build_section_index(graph, guide_lines=lines, semantic=semantic)
                 intents = a.intent or (suggest_intents(a.query) if a.auto_intents else [])
                 if focus:
                     result = focus_sections(graph, a.query, task, index=index, intents=a.intent, decisions=a.decision, goals=a.goal, explain=a.explain)
+                    if a.brief:
+                        result = reading_brief(result, graph, lines)
                 else:
                     if intents:
                         result=search_intents(graph, a.query, intents, task, explain=a.explain, index=index,
@@ -182,6 +200,7 @@ def main():
             raw = read(a.task)
             result = task_search(raw,graph)
             if focus:
+                index = build_section_index(graph, guide_lines=lines, semantic=semantic)
                 constraints = {"permissions": raw.get("permissions", []), "framework": raw.get("framework"),
                                "mode": raw.get("mode"), "gpu": raw.get("gpu", False), "media": raw.get("media", [])}
                 result = {k: v for k,v in result.items() if k not in {"rule_details","candidate_details","repository_checks"}}
