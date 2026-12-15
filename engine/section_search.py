@@ -210,7 +210,7 @@ def _rank(graph, query, task, index, *, explain, lexical_only=False, decisions=(
             heading = title_terms & terms
             body = [(i, words & terms) for i, words in paragraphs if not words.isdisjoint(terms)]
             found = heading.union(*(words for _, words in body))
-            rows.append((key, section, lines, heading, body, found, blocked, section_aliases))
+            rows.append((key, section, lines, title_terms, heading, body, found, blocked, section_aliases))
 
     features = {}
     hits = []
@@ -250,7 +250,7 @@ def _rank(graph, query, task, index, *, explain, lexical_only=False, decisions=(
         features[key] = evidence
         signals[key] = matched_aliases, alias_score, concept_score, strength, direct, supporting
 
-    for key, section, lines, heading, body, found, blocked, section_aliases in rows:
+    for key, section, lines, title_terms, heading, body, found, blocked, section_aliases in rows:
         start, end = section["start"], section["direct_end"]
         matched_aliases, alias_score, concept_score, strength, direct, supporting = signals[key]
         bonus = facets.heading_bonus(key, section, direct, supporting) if direct else 0

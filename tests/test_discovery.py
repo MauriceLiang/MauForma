@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "engine"))
 from discovery import discover
 from graph import compile_graph
 from outcomes import plan_outcomes
-from section_search import build_section_index
+from section_search import build_section_index, _rank, tokens
 
 
 class DiscoveryTests(unittest.TestCase):
@@ -71,6 +71,22 @@ class DiscoveryTests(unittest.TestCase):
             self.assertFalse(any(c["key"].startswith("read-upload-and-attachments#") for c in choices))
         result = self.compare("No glass; polish tabs", [("polish tabs", "liquid glass optical refraction")])
         self.assertFalse(any("liquid-glass-optics" in c["key"] for c in result["needs"][0]["choices"]))
+
+    def test_decision_heading_belongs_to_the_actual_chapter(self):
+        handle = "read-upload-and-attachments"
+        label = "manage transfer queue"
+        purpose = tokens(label)
+        with patch.dict(self.graph["retrieval_concepts"][handle], purpose=label):
+            hits, _ = _rank(self.graph, "upload file transfer queue attachment", self.task, self.index,
+                            decisions=[handle], explain=True)
+        scores = []
+        for hit in hits:
+            if hit["id"] != "guide.upload-and-attachments":
+                continue
+            expected = min(9, 3 * len(tokens(hit["title"]) & purpose))
+            self.assertEqual(hit["ranking"]["decision_heading"], expected)
+            scores.append(expected)
+        self.assertGreater(len(set(scores)), 1)
 
     def test_cli_modes(self):
         cmd = [sys.executable, "-B", str(ROOT / "engine/mauforma.py"), "search-sections",

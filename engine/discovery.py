@@ -59,6 +59,7 @@ def discover(graph, query, needs, task, index, lines):
     texts = list(dict.fromkeys(t for pair in searches.values() for t in pair))
     semantic = index.topics.semantic
     vectors = semantic.search(texts) if semantic is not None and texts else {}
+    topics = {t: index.topics.search(t, vectors.get(t)) for t in texts}
     channels = {t: _channel(_rank(graph, t, task, index, explain=False,
                                   vectors=vectors.get(t))[0], sections) for t in texts}
     terms = {n: features(quote) | features(cue) for n, (quote, cue) in searches.items()}
@@ -84,7 +85,11 @@ def discover(graph, query, needs, task, index, lines):
             # Correlated phrasings should not count twice. A concentrated
             # sentence can rescue material outside the short topic labels.
             agreement = 0 if quote == cue else min(original, paraphrase)
-            scores[key] = max(original, paraphrase) + .4 * agreement + weight / peak
+            # Reward a chapter's own bilingual responsibility. A guide-wide
+            # match is already in the channel and cannot identify a subsection.
+            address = "#".join(key)
+            direct = max(topics[t].get(address, (0,))[0] for t in (quote, cue))
+            scores[key] = max(original, paraphrase) + .4 * agreement + max(weight / peak, direct / index.topics.MAX_SPARSE)
         item["choices"] = _choices(scores, passages, sections, handles, lines, graph)
         item["status"] = "compare" if item["choices"] else "unassigned"
     return {"needs": results, "unassigned_text": [u["text"] for u in unused],

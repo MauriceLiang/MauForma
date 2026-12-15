@@ -36,19 +36,24 @@ def topic_rows(graph):
 
 
 class TopicIndex:
+    MAX_SPARSE = 29
+
     def __init__(self, graph, semantic=None):
         self.semantic = semantic
         self.postings = defaultdict(list)
-        df = Counter()
+        vocabulary = defaultdict(set)
         self.keys = []
         self.titles = {}
         for number, (key, en, zh) in enumerate(topic_rows(graph)):
             self.keys.append(key)
             terms = features(en) | features(zh)
-            df.update(terms)
+            vocabulary[key.partition("#")[0]].update(terms)
             for term in terms:
                 self.postings[term].append(number)
-        self.idf = {term: log((len(self.keys) + 1) / count) for term, count in df.items()}
+        # A new chapter in the same guide does not create another independent
+        # owner of its vocabulary. Estimate rarity across guides, not headings.
+        df = Counter(term for words in vocabulary.values() for term in words)
+        self.idf = {term: log((len(vocabulary) + 1) / count) for term, count in df.items()}
         for key, sections in graph['sections'].items():
             for section in sections:
                 self.titles[key, section['id']] = features(section['title'])
@@ -69,7 +74,7 @@ class TopicIndex:
         results = {}
         for key in sorted(scores.keys() | (vectors or {}).keys()):
             weight, matched = scores.get(key, (0, []))
-            sparse = min(29, weight * 3)
+            sparse = min(self.MAX_SPARSE, weight * 3)
             dense = (vectors or {}).get(key, 0)
             # Correlated channels are evidence of the same responsibility.
             bonus = max(sparse, dense) + .35 * min(sparse, dense)

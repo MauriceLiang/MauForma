@@ -25,9 +25,9 @@ Implement one usable path through real data before repeating patterns. Preserve 
 
 For a clear fix, use [maps](maps/README.md) or `python3 engine/mauforma.py search-sections "request" --focus` from this Skill root. Stop looking up guidance once you can implement and check the change. A loading budget never waives required checks.
 
-For indirect or compound work, identify what changes and what must survive. When the chapter is unclear, run `search-sections "original request" --focus` with one `--need "exact phrase" "trigger object expected behavior"` per outcome, up to three. Use short English guide terms in the second phrase. Ignore background and refused effects.
+For indirect or compound work, identify what changes and what must survive. Reuse a chapter list already in context. For an unclear choice, run `search-sections "original request" --focus` with one `--need "exact phrase" "trigger object expected behavior"` per outcome, up to three. Use short English guide terms in the second phrase. Ignore background and refused effects.
 
-Choose by the action the source actually supports. Inspect leftover text for omissions. If choices miss, consult `decisions --chapters` once or expand a related guide with `decisions --chapters KEY`. Skip discovery when you know the chapter.
+Choose by the action the source actually supports. Treat rank as a reading order. Inspect leftover text for omissions. If choices miss, consult `decisions --chapters` once or expand a related guide with `decisions --chapters KEY`. Skip discovery when you know the chapter.
 
 Read selected chapters together via `search-sections "original request" --focus --brief` with one `--goal KEY "exact phrase"` per outcome. Copy the complete key including any `#` suffix. Reuse guides. Prioritize one primary guide and up to two supporting guides. Carry deferred goals forward.
 

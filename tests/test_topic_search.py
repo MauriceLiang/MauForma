@@ -29,6 +29,21 @@ class TopicSearchTests(unittest.TestCase):
         self.assertEqual(index.search("arrange")["0"][0], score)
         self.assertFalse(index.search("the and or"))
 
+    def test_sibling_chapters_cannot_change_owner_rarity(self):
+        topics = {str(i): [["sample", "示例"]] for i in range(10)}
+        topics["0"] = [["pin records", "固定记录", "s-first"]]
+        base = TopicIndex({"guide_topics": topics, "sections": {}})
+        topics["0"].append(["pin records", "固定记录", "s-second"])
+        expanded = TopicIndex({"guide_topics": topics, "sections": {}})
+        self.assertEqual(base.idf, expanded.idf)
+        for query in ("pin records", "固定记录"):
+            hits = expanded.search(query)
+            self.assertEqual(hits["0#s-second"], hits["0#s-first"])
+            self.assertEqual(base.search(query)["0#s-first"], hits["0#s-first"])
+        topics["1"].append(["pin records", "固定记录"])
+        other = TopicIndex({"guide_topics": topics, "sections": {}})
+        self.assertLess(other.idf["pin"], base.idf["pin"])
+
     def test_topics_change_index_identity_and_have_complete_coverage(self):
         rows = list(topic_rows(self.graph))
         self.assertNotEqual(fingerprint(rows), fingerprint(rows[1:]))
