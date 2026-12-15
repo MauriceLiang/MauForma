@@ -23,3 +23,15 @@ Make a hover or long-press action reachable from an ordinary control and keyboar
 ## Support precise changes without continuous input
 
 Provide an editable value, coarse and fine steps, a reset to the recorded default and an understandable boundary response. Expose equivalent controls for zoom, pan, rotation and range endpoints. Keep the inspected point stable through scale changes. For two-ended ranges name each endpoint separately and enforce the allowed ordering without unexpectedly moving the other handle. Check directionality, rounding and returning to the original value.
+
+## Transform a workspace without changing its model
+
+Give each object a stable identity in model space. Compose translation, scale and orientation into one view transform. Apply it to content and selection overlays, invert it for hit testing and keep text upright where needed. Map directional navigation to visible neighbors while retaining the same logical focus after a view change. Fit the changed bounds before clamping the viewport.
+
+Keep a committed edit as a before and after pair. Show both affected locations using distinct outlines or markers, with an equivalent text summary. Keep this history separate from hover and pending edits. Verify the same object can be reached and edited before and after changing orientation, including at a boundary.
+
+## Change only eligible parts
+
+Represent protected objects or properties by stable keys, independent of selection and list order. Snapshot their values and derive the eligible set before applying a transformation. Expose the protection toggle and its state to keyboard and assistive technology. When nothing can change, explain why.
+
+For generated variations, change only eligible values and validate constraints across the combined result. Retain the actual result or a reproducible seed with the input revision. Commit one undo step. Redo restores the same variant. Discard a late generation if its inputs changed. Check no protected value moves during reordering, undo or regeneration.

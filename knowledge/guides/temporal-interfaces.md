@@ -13,3 +13,9 @@ Offer a labeled text path alongside the grid. Announce the visible month and act
 ## Track time without drift
 
 Derive remaining time from a deadline and an appropriate clock. Recompute on visibility change, sleep and reconnect. A paused timer retains remaining duration, while an external deadline continues. Show the unit and terminal action, announce milestones sparingly and expose extensions when allowed. Avoid repeated completion events after a remount. Test zero duration, a delayed callback, clock changes and a backgrounded tab.
+
+## Explain schedule changes
+
+Keep the original schedule, latest estimate and observed time distinct. Compare instants in a common frame and express the signed difference in a labeled unit. Show whether the value is early, late or unchanged. A missing update must remain unknown. Explain the governing zone and date across midnight.
+
+Prefer a confirmed terminal status over an old forecast. Keep cancellation distinct from completion or delay. Preserve the original commitment where users need to understand a change. Check a revised estimate, a stale event after completion, a day boundary and a time-zone change.

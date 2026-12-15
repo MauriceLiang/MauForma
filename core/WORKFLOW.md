@@ -141,23 +141,28 @@ Rebuild `topics.npz` when the descriptions change. Use the same option on `searc
 
 ### Matching user outcomes
 
-For indirect requests or several outcomes, let the current agent identify what should change and what must keep working. Read `decisions --chapters` once per revision. Prefer a specific chapter whose instructions address the behavior. A key without a suffix selects a guide. To inspect just its headings, run `decisions --chapters KEY` with one or more guide keys. Preserve the request and quote an unambiguous source span per outcome. No other agent or model service is required.
+For indirect requests or several outcomes, let the current agent identify what should change and what must keep working. If you know a suitable chapter, go directly to its brief. Otherwise use the short comparison below. Open `decisions --chapters` once per revision only when the comparison leaves a gap. Prefer a specific chapter whose instructions address the behavior. A key without a suffix selects a guide. To inspect just its headings, run `decisions --chapters KEY` with one or more guide keys. Preserve the request and quote an unambiguous source span per outcome. No other agent or model service is required.
 
 ```sh
 REQUEST='Let me track file transfers and retry just the failed uploads.'
-python3 "$SKILL_ROOT/engine/mauforma.py" decisions --chapters read-upload-and-attachments
+python3 "$SKILL_ROOT/engine/mauforma.py" search-sections "$REQUEST" --focus \
+  --need 'track file transfers' 'transfer queue progress per file' \
+  --need 'retry just the failed uploads' 'resume unresolved transfers after partial failure'
+# Compare the passages before choosing.
 python3 "$SKILL_ROOT/engine/mauforma.py" search-sections "$REQUEST" --focus --brief \
   --goal 'read-upload-and-attachments#s-manage-the-transfer-queue' 'track file transfers' \
-  --goal 'read-upload-and-attachments#s-manage-the-transfer-queue' 'retry just the failed uploads' \
-  --cue 1 'transfer queue progress per file' \
-  --cue 2 'retry unresolved transfers after partial failure'
+  --goal 'read-upload-and-attachments#s-manage-the-transfer-queue' 'retry just the failed uploads'
 ```
+
+For each `--need`, quote an unambiguous span and describe the intended behavior in up to 240 characters. Use guide terminology without assuming a new capability. Search compares the original words and the interpretation independently with bilingual topics and source sentences. Each need has up to three compatible alternatives, one per guide, with a source line and up to 256 UTF-8 bytes of text per alternative. The text can be a partial sentence. Read the selected chapter before acting. These alternatives never enter the reading queue automatically.
+
+Inspect `unassigned_text` for omitted constraints. Lengthen ambiguous quotes, respect refused effects and carry excess needs forward. If no chapter fits, retain the original outcome. Keep `--need` separate from `--goal`, `--intent` and `--decision`. Use `--semantic-index` only with an existing prepared index.
 
 Copy keys exactly. Stable chapter IDs must belong to their selected guide. Numeric positions cannot identify chapters in goals. An explicit choice has status `reader-selected`. This records the agent's judgment, without assuming the chapter solves the task. Inspect the text. If no instruction applies, look for a more relevant section or use `--goal '?' "exact phrase"`. If part applies, retain its address. On a follow-up brief, use `--partial NUMBER` to mark residual uncertainty for that outcome while preserving the excerpt. The flag takes a one-based readable goal number and only applies to this call. A plain guide choice uses the existing independent quote search. `decisions --outcomes` remains available for guide-only choices.
 
 `--brief` returns one excerpt per distinct selected or located chapter and its source location. The combined excerpt text is capped at 4,096 UTF-8 bytes. Metadata is extra. When truncated, run the indicated `continue_with` arguments on the same CLI to read the full chapter. Use `excerpt` with paging for a strict reading budget. Briefs never advance a workflow or substitute for required reading receipts.
 
-For indirect or compound work, attach a short `--cue NUMBER "behavior"` to each uncertain goal in the same brief. Use the user's exact words in the goal and describe the object, trigger and desired result in the language of the guides (usually English) in the cue. Preserve scope and polarity. Each number refers to one goal in order, starting at 1. Use at most three cues per call, up to 240 characters each. Skip cues when the answer is already clear.
+When you already have a key and still need a comparison, optionally attach a short `--cue NUMBER "behavior"` to each uncertain goal in the same brief. Use the user's exact words in the goal and describe the object, trigger and desired result in the language of the guides (usually English) in the cue. Preserve scope and polarity. Each number refers to one goal in order, starting at 1. Use at most three cues per call, up to 240 characters each. Skip cues when the answer is already clear.
 
 Compare each outcome against an actionable sentence from the returned text. Check the trigger and result together. When a neighboring section has more specific guidance, read it once and change only the relevant key. If the issue is a truncated chapter, follow its continuation. If the material still lacks support, record the gap and use project evidence. Avoid repeated lookups for the same uncertainty.
 

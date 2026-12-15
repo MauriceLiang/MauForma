@@ -11,3 +11,9 @@ Place quantity, basis and unit value beside each line. Show the subtotal, deduct
 ## Compare records fairly
 
 Align rows by attribute identity and normalize units before declaring two values equal. Keep unknowns visible when filtering to differences. Retain object labels and pinned choices through scrolling and reordering. For relative changes show baseline, direction, period and denominator. Define tie handling explicitly. Display the shared rank and size of the tied group, use a stable secondary sort for display and keep primary ranks unchanged. Offer a table or textual summary with the same information as the graphic.
+
+## Switch display scales
+
+Keep one canonical value with its unit and derive each display value from it. Recompute axes, bounds, increments, labels and accessible text together when the scale changes. Preserve a draft in its original unit until the user commits or discards it. Switching back must not accumulate rounding errors.
+
+Use an authorized source and timestamp for variable conversions. Identify estimates and keep the transaction currency explicit. If a rate is missing, retain the original amount and mark the alternative unavailable. Check zero, negative values, extreme magnitudes and repeated switches.

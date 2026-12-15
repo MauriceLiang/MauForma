@@ -38,6 +38,8 @@ For workspaces, data applications, editorial experiences, brand sites and immers
 
 The single [Agent entrypoint](SKILL.md) identifies the task and its authority. Bilingual, multi-intent section retrieval connects the request to relevant knowledge and compatible resources. Focus suggests up to three guides, surfaces uncovered intentions and supports progressive reading. The optional work engine composes steps, preserves decisions and supports resumable delivery.
 
+For a request like “Let me retry failed uploads and keep my selection when I change pages,” the agent can compare [source passages for each outcome](core/WORKFLOW.md#matching-user-outcomes) with `--need`. It reads the chosen chapters together with `--brief` and checks missing details against the project.
+
 | Path | When to use |
 | :--- | :--- |
 | Direct | Repair a bounded defect at its source. |

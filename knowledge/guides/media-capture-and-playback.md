@@ -11,3 +11,13 @@ Keep play state derived from actual media events, including buffering and reject
 ## Edit a time range
 
 Use one media clock, stable source offsets and explicit time units. Visualize the selected range independently of the playhead. Let users move each boundary via controls as well as dragging. Clamp to available media and enforce a minimum duration. Loop preview only within the chosen interval until canceled. Keep the source intact, make edits reversible and check the exported boundaries against playback.
+
+## Synchronize sound and visual events
+
+Derive event times from an origin, a rate and a sequence index. For generated audio schedule a short rolling window on the audio clock. Derive visual emphasis from the same timeline, skipping missed frames instead of replaying a backlog. Represent recurring accents as per-step gain or timbre, keep the mix within headroom and offer an equivalent visible cue.
+
+Start sound on user activation. On pause, seek or rate change, cancel obsolete scheduled events and anchor the next interval to the current phase. Stop sound and release scheduled work on exit. Verify the audible and visible event together across a slow frame, mute, restart and a background interruption.
+
+## Restore a listening position
+
+When persistence is authorized, key a checkpoint by user, source and revision. Record confirmed playback position at intervals and on pause or exit. Restore only once metadata and the seekable range are available. Clamp stale offsets and let the user restart. A restored position does not authorize autoplay. Distinguish finished, partially played and live content. Check a different account, expired source, shorter replacement and unavailable storage.

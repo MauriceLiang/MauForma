@@ -25,3 +25,15 @@ Preserve the original display text. Keep exact identifiers distinct from human-r
 ## Turn repeated input into explicit changes
 
 Define whether another occurrence means increasing a quantity, selecting an existing item, replacing a value or rejecting a duplicate. Separate a distinct user action from a bounced event or retried request with the same operation ID. For rapid capture show the last recognized item, updated quantity and cumulative total together. Allow direct correction or reversal, provide an equivalent manual entry path and surface unrecognized input without disturbing accepted records. Test consecutive identical values, reordered acknowledgements and a slow response after cancellation.
+
+## Define a search boundary
+
+Specify the searchable fields and whether related objects participate. Apply access rules to both matches and previews. Group child matches under the correct parent, identify the matching field and reveal the relevant child when opening a result. Count the same unit the user sees.
+
+Give submission one handler for the form and keyboard. While composing text, let the input method consume confirmation. When suggestions are active, distinguish accepting a suggestion from running the query. For zero matches show which constraints can be relaxed. Suggest a change with a predicted count only when backed by actual results.
+
+## Derive progress and follow-up sets
+
+Store per-item status by identity. Derive group membership, counts and completion from the same snapshot used for the visible items. Give each toggle a distinct name. When a record changes groups, update both totals together. Separate visible counts from collection-wide counts, especially on partial pages.
+
+Build a follow-up set using an explicit predicate on a chosen revision. Explain whether later changes update the set or apply to a new session. Keep prior outcomes intact and handle an empty set, removed records, repeated activation and changes arriving during review.

@@ -1842,11 +1842,11 @@
     {
       "guide": "guide.collection-operations",
       "scope": "Collection changes",
-      "findings": "Covers stable selection, filter history, import mapping and partial results. Comparable measures stay with the comparison guide. Avoid promises of service-side bulk rollback. Covers multilingual matching and repeated capture identity.",
+      "findings": "Defines query scope, multilingual matching, selection identity and follow-up sets. Keeps preview, repeated input and partial results consistent across record changes. Service-side rollback requires explicit support.",
       "peers": [
         "guide.comparison-page-design"
       ],
-      "fingerprint": "46822326bf14ed753016fecd75d5f1d65251050d63de84634128e5eb7691fc94"
+      "fingerprint": "dde37744c0e73a004f638948391d222bc9286438b94840f1e0fb76acd7391a6d"
     },
     {
       "guide": "guide.durable-work",
@@ -1860,11 +1860,11 @@
     {
       "guide": "guide.direct-manipulation",
       "scope": "Continuous control input",
-      "findings": "Owns pointer capture, keyboard alternatives, cancellation and coordinate transforms once an interaction has been chosen. Preserves existing native controls. Includes keyboard command scope, two-ended values and non-gesture controls.",
+      "findings": "Covers pointer capture, keyboard alternatives, cancellation and precision. View transforms preserve model identity. Selective edits respect protected properties and provide reproducible undo.",
       "peers": [
         "guide.interaction-archetype-selection"
       ],
-      "fingerprint": "4923ff14bd76c9e1411587d395186306a6cb88bb52c2470c173826ae51cbe7f6"
+      "fingerprint": "413f9cefad28faa5ab2c46f2c91a9f4f373d3641af49ea8b585d3de3da7c64b7"
     },
     {
       "guide": "guide.linked-reading",
@@ -1887,20 +1887,20 @@
     {
       "guide": "guide.temporal-interfaces",
       "scope": "Time, scheduling and progress",
-      "findings": "Covers place events on a calendar, choose a valid range, track time without drift. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "findings": "Keeps civil dates, instants and elapsed time distinct. Covers valid ranges and recurring events. Separates updated estimates from recorded outcomes and handles clock drift.",
       "peers": [
         "guide.entry-and-commit"
       ],
-      "fingerprint": "420fd560089b25ad129173aa27e2d831879ad030119e13fc82d378e68be5d99e"
+      "fingerprint": "0347c0a9da124b68ce1a9c8f6e0cad5584533fab4f8e64d96933a15816a49d33"
     },
     {
       "guide": "guide.quantities-and-comparisons",
       "scope": "Quantities, totals and meaningful differences",
-      "findings": "Covers represent measured values, explain the total, compare records fairly. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "findings": "Keeps canonical values distinct from formatted and converted amounts. Checks precision, itemized totals, comparative baselines and the provenance of conversion rates.",
       "peers": [
         "guide.comparison-page-design"
       ],
-      "fingerprint": "6356bbb7a6611dd893be9f5be7cf199e1d8fae7094ee06061cc703aceed69bc1"
+      "fingerprint": "d6253be470aac8dc6fc94299ac31d7f4beb123e090f9f308d37f7ed8d2bd635b"
     },
     {
       "guide": "guide.structured-input",
@@ -1923,11 +1923,11 @@
     {
       "guide": "guide.media-capture-and-playback",
       "scope": "Record, play and edit timed media",
-      "findings": "Covers capture a source, play at the user's pace, edit a time range. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "findings": "Connects capture, playback, editing and restoration through a stable source identity and media clock. Sound and visual events share a timeline. Storage and playback permissions remain external.",
       "peers": [
         "guide.linked-reading"
       ],
-      "fingerprint": "e1645110c2eb32e8db62a141dbfcd8822be234213d17f1b7fd5ad03ce0d6e76c"
+      "fingerprint": "0bd94608e3382e4def2ac6b3ddb79aa0fd560aa14e8b05fcd3e69a1331802a29"
     },
     {
       "guide": "guide.responsive-collections",
@@ -1941,20 +1941,20 @@
     {
       "guide": "guide.editorial-and-image-layout",
       "scope": "Compose photographs, illustrations and editorial text",
-      "findings": "Covers frame images across sizes, preserve intentional typography, inspect and edit images. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "findings": "Keeps image framing and edits separate from source coordinates. Reviews the effect of type, wrapping, decorative layers and expandable previews on reading order and legibility.",
       "peers": [
         "guide.advanced-design-craft"
       ],
-      "fingerprint": "58c967f5fa72d36a00a7b0d7e2be52e9cfeb77f8477fd1510ba299adfd771ac8"
+      "fingerprint": "1e6ad4b08cacb093573110d6d8d1e63160c298d24c0a0330373ef77d66afb3f3"
     },
     {
       "guide": "guide.live-feedback",
       "scope": "Communicate changing and asynchronous state",
-      "findings": "Covers show the state of a request, deliver feedback without interruption, respect confirmed outcomes. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "findings": "Distinguishes request state, announcements and confirmed outcomes. Checks live membership changes against revisions, focus continuity and reconnect behavior.",
       "peers": [
         "guide.page-design-review-gate"
       ],
-      "fingerprint": "42d653eee6a8912e4f654fd5f637170ac231f8861c38fe436a4b3d6779875b10"
+      "fingerprint": "31dcbde2d9900bf48267cbd1e16a80c8553b78f15b6483edbbbf120d9dc77ff3"
     },
     {
       "guide": "guide.links-and-destinations",

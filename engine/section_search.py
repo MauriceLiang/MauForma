@@ -438,6 +438,27 @@ def search_intents(graph, query, intents, task, root=ROOT, limit=12, *, explain=
             "excluded_effects": guards}
 
 
+def excluded_decisions(graph, query, index):
+    """Apply the same refusal boundary to discovery and explicit choices."""
+    positive, refusals = separate_effects(query)
+    if not refusals:
+        return set()
+
+    def detected(text):
+        clean = normalized(text)
+        matches = index.facets.extract(clean)
+        return {name for name, _, _ in index.concepts.find(clean, matches)}
+
+    entries = graph["retrieval_concepts"]
+    refused = detected(" ; ".join(refusals))
+    allowed = detected(positive)
+    # A different label for the same responsibility must not reopen
+    # a refused effect. Keep distinct positive tasks in that guide.
+    denied = {entries[name]["guides"][0] for name in refused}
+    denied -= {entries[name]["guides"][0] for name in allowed}
+    return (refused - allowed) | {name for name, entry in entries.items() if entry["guides"][0] in denied}
+
+
 def focus_sections(graph, query, task, *, guide_lines=None, intents=(), decisions=(), goals=(), explain=False, index=None):
     """Project the shared ranking into a small, auditable reading queue."""
     if index is None or index[0] != graph["revision"]:
@@ -451,23 +472,7 @@ def focus_sections(graph, query, task, *, guide_lines=None, intents=(), decision
             raise ValueError("Unknown decision: " + ", ".join(sorted(unknown)))
         if len(decisions) > 3:
             raise ValueError("Focus accepts at most three distinct decisions per batch")
-    excluded = set()
-    if decisions or goals:
-        positive, refusals = separate_effects(query)
-        if refusals:
-            def detected(text):
-                clean = normalized(text)
-                matches = index.facets.extract(clean)
-                return {name for name, _, _ in index.concepts.find(clean, matches)}
-            entries = graph["retrieval_concepts"]
-            refused = detected(" ; ".join(refusals))
-            allowed = detected(positive)
-            excluded = refused - allowed
-            # A different label for the same responsibility must not reopen
-            # a refused effect. Keep distinct positive tasks in that guide.
-            denied = {entries[name]["guides"][0] for name in refused}
-            denied -= {entries[name]["guides"][0] for name in allowed}
-            excluded.update(name for name, entry in entries.items() if entry["guides"][0] in denied)
+    excluded = excluded_decisions(graph, query, index) if decisions or goals else set()
     if goals:
         decisions, assignments, unused = plan_outcomes(graph, query, goals, task, excluded)
     parts = list(dict.fromkeys(intents or suggest_intents(query)))

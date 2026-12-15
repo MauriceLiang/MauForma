@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 from chapters import chapter_catalog, reading_brief
+from discovery import discover
 from outcomes import direct_choices
 from evidence import contrast, mark_partial, project_checks
 from graph import compile_graph, read, retrieve, find_resources, lookup_knowledge, ROOT
@@ -64,6 +65,8 @@ def main():
         if cmd=="search-sections":
             resource.add_argument("--semantic-index", type=Path, help="use a prepared local semantic directory")
             resource.add_argument("--brief", action="store_true", help="return bounded excerpts for goals")
+            resource.add_argument("--need", action="append", nargs=2, metavar=("QUOTE", "BEHAVIOR"),
+                                  help="shortlist candidate chapters for one exact span and its interpretation")
             resource.add_argument("--partial", action="append", type=int, metavar="NUMBER",
                                   help="retain a useful chapter and flag its remaining gap")
             resource.add_argument("--cue", action="append", nargs=2, metavar=("NUMBER", "BEHAVIOR"),
@@ -125,6 +128,9 @@ def main():
             s.add_argument("--reading-budget", type=int, help="offer a reading batch sized in UTF-8 bytes")
             s.add_argument("--task-byte-target", type=int, help="compare reading recorded so far with a task-wide byte target")
     a=p.parse_args()
+    if getattr(a, "need", None) and (not a.focus or a.goal or a.decision or a.intent or a.auto_intents
+                                     or a.explain or a.brief):
+        p.error("--need requires --focus and is separate from other reading and ranking options")
     if (getattr(a, "cue", None) or getattr(a, "partial", None)) and not a.brief:
         p.error("--cue and --partial require --brief")
     if getattr(a, "brief", False) and (not a.goal or a.explain):
@@ -181,7 +187,9 @@ def main():
                 else:
                     index = build_section_index(graph, guide_lines=lines, semantic=semantic)
                     intents = a.intent or (suggest_intents(a.query) if a.auto_intents else [])
-                    if focus:
+                    if a.need:
+                        result = discover(graph, a.query, a.need, task, index, lines)
+                    elif focus:
                         result = focus_sections(graph, a.query, task, index=index, intents=a.intent, decisions=a.decision, goals=a.goal, explain=a.explain)
                     elif intents:
                         result=search_intents(graph,a.query,intents,task,explain=a.explain,index=index,

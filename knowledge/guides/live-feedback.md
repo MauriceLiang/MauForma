@@ -11,3 +11,9 @@ Place field errors beside their cause and persistent failures where recovery hap
 ## Respect confirmed outcomes
 
 Keep a committed snapshot and distinguish tentative state. Correlate responses with the initiating action, revert only affected changes on rejection and reconcile unknown outcomes before repeating a mutation. When motion reveals a result, derive the final position from the confirmed identity and current geometry. Interrupting, skipping or reducing motion must expose the same result. Verify latency, rapid repeated input, late responses and unmounting before completion.
+
+## Reconcile a live collection
+
+Use stable identities and ordered revisions to reconcile snapshots and events. Reject duplicates and older updates, including an update received after removal. Recover missed events from a known revision or request a new snapshot. Mark stale data while disconnected.
+
+Derive visibility from the current lifecycle state and the active filter. When an item leaves the active set, retain its history if required and update dependent totals. Avoid stealing focus when inserting rows. If the focused row disappears, move to a surviving neighbor or list control and announce the change once. Test a reconnect while the user is reading an older row.
