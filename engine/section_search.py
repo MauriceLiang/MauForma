@@ -150,7 +150,7 @@ def build_section_index(graph, root=ROOT, *, guide_lines=None, semantic=None):
     return SectionIndex(graph["revision"], entries, postings, FacetIndex(graph), chapter_aliases, ConceptIndex(graph), TopicIndex(graph, semantic))
 
 
-def _rank(graph, query, task, index, *, explain, lexical_only=False, decisions=(), vectors=None):
+def _rank(graph, query, task, index, *, explain, lexical_only=False, decisions=(), vectors=None, focused=False):
     query = normalized(query)
     if not query:
         raise ValueError("Query required")
@@ -176,7 +176,8 @@ def _rank(graph, query, task, index, *, explain, lexical_only=False, decisions=(
     # Score chapter-specific evidence only at the chapter it describes.
     # Multiple correlated descriptions cannot stack votes for their parent.
     topics = {} if lexical_only else index.topics.search(query, vectors)
-    topic_guides = {address.partition("#")[0] for address in topics}
+    grounded = index.topics.grounded(query) if focused else {}
+    topic_guides = {owner for owner, _ in grounded} | {address.partition("#")[0] for address in topics}
     pool = defaultdict(set)
     for term in terms:
         for key, number in postings.get(term, ()):
@@ -288,12 +289,16 @@ def _rank(graph, query, task, index, *, explain, lexical_only=False, decisions=(
                    for _, cues, _, kind in concepts.get(key, [])):
                 section_bonus = max(2, section_bonus - concept_score)
         score += section_bonus
+        anchors = grounded.get((key, section["id"]), {})
+        support = 35 * math.tanh(sum(anchors.values()) / 2)
+        score += support
         hits.append({"id": key, "section": section["id"], "title": section["title"], "path": graph["nodes"][key]["path"],
                      "start": start, "end": end, "score": round(score, 3), "matched_line": line,
                      "sample": lines[line-1].strip()[:280], "aliases": sorted(set(matched_aliases + section_aliases)),
                      "compatible": not blocked, "blocked_reasons": blocked, "selection_required": True})
         if explain:
             hits[-1]["ranking"] = {"heading": round(2 * title_weight, 3),
+                                   "chapter_terms": list(anchors), "chapter_bonus": round(support, 3),
                                    "lexical": round(lexical, 3), "alias_bonus": alias_score + section_bonus,
                                    "topic_evidence": {"terms": aligned, "similarity_bonus": similarity,
                                                       "total": round(topical + heading_match, 3)},
@@ -330,7 +335,7 @@ def _representatives(hits):
     return [hit for hit in hits if hit["compatible"] and hit["score"] >= max(6, .60 * hits[0]["score"])]
 
 
-def _retrieve(graph, query, task, index, intents, limit, explain, lexical_only=False, *, explicit=False, decisions=()):
+def _retrieve(graph, query, task, index, intents, limit, explain, lexical_only=False, *, explicit=False, decisions=(), focused=False):
     if not query.strip():
         raise ValueError("Query required")
     positive, guards = (query, []) if lexical_only else separate_effects(query)
@@ -341,7 +346,7 @@ def _retrieve(graph, query, task, index, intents, limit, explain, lexical_only=F
         texts = [positive] + [separate_effects(text)[0] for text in intents]
         vectors = index.topics.semantic.search(list(dict.fromkeys(texts)))
     full, features = _rank(graph, positive, task, index, explain=explain, lexical_only=lexical_only,
-                           decisions=decisions, vectors=vectors.get(positive))
+                           decisions=decisions, vectors=vectors.get(positive), focused=focused)
     if lexical_only:
         return full[:limit], [], guards
     # Whole-request evidence remains authoritative for cross-clause relationships.
@@ -351,6 +356,14 @@ def _retrieve(graph, query, task, index, intents, limit, explain, lexical_only=F
         if hit["compatible"]:
             first.setdefault(hit["id"], hit)
     relevance = {key: row["score"] for key, row in first.items()}
+    if focused:
+        # Do not reserve a slot on a single ambiguous word. Joint selection
+        # shares the same cue even if several chapters use its vocabulary.
+        for (owner, _), anchors in index.topics.grounded(positive).items():
+            if owner not in first or sum(anchors.values()) < 1:
+                continue
+            for term, weight in anchors.items():
+                features[owner]["word", term] = 38 * weight
     groups = []
     voted = set()
     for text in dict.fromkeys(intents):
@@ -363,7 +376,7 @@ def _retrieve(graph, query, task, index, intents, limit, explain, lexical_only=F
         if normalized(intent) == normalized(positive):
             top = full[:3]
         else:
-            ranked, _ = _rank(graph, intent, task, index, explain=explain, vectors=vectors.get(intent))
+            ranked, _ = _rank(graph, intent, task, index, explain=explain, vectors=vectors.get(intent), focused=focused)
             top = ranked[:3]
         group = {"query": text, "sections": top}
         groups.append(group)
@@ -477,7 +490,8 @@ def focus_sections(graph, query, task, *, guide_lines=None, intents=(), decision
         decisions, assignments, unused = plan_outcomes(graph, query, goals, task, excluded)
     parts = list(dict.fromkeys(intents or suggest_intents(query)))
     rows, groups, guards = _retrieve(graph, query, task, index, parts, 12, explain,
-                                     explicit=bool(intents), decisions=[d for d in decisions if d not in excluded])
+                                     explicit=bool(intents), decisions=[d for d in decisions if d not in excluded],
+                                     focused=not (goals or intents or decisions))
     if not groups and (rows or not guards):
         groups = [{"query": query, "sections": rows[:3]}]
     chosen = {}

@@ -10,6 +10,8 @@ from outcomes import direct_choices
 from evidence import contrast, mark_partial, project_checks
 from graph import compile_graph, read, retrieve, find_resources, lookup_knowledge, ROOT
 from indexing import bundle, audit, render_map
+from automatic import automatic_brief
+from selector import selector_focus
 from section_search import build_section_index, decision_catalog, focus_sections, search_intents, search_sections, suggest_intents
 from sections import excerpt_page, find_section, section_text
 from editorial import governance
@@ -39,6 +41,14 @@ def print_reading(body, args, context=None):
         print(json.dumps(page, ensure_ascii=False, indent=2))
     return 0
 
+def stdio_selector(instruction, request):
+    print(json.dumps({"selector": instruction, "request": request}, ensure_ascii=False), flush=True)
+    reply = sys.stdin.readline(4097)
+    if not reply.endswith("\n") or len(reply) > 4096:
+        raise ValueError("Expected a newline-terminated selector answer")
+    return json.loads(reply)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest="cmd",required=True)
@@ -64,7 +74,9 @@ def main():
         resource=sub.add_parser(cmd);resource.add_argument("query");resource.add_argument("--framework");resource.add_argument("--mode");resource.add_argument("--allow",action="append",default=[]);resource.add_argument("--media",action="append",default=[]);resource.add_argument("--gpu",action="store_true")
         if cmd=="search-sections":
             resource.add_argument("--semantic-index", type=Path, help="use a prepared local semantic directory")
-            resource.add_argument("--brief", action="store_true", help="return bounded excerpts for goals")
+            resource.add_argument("--selector-stdio", action="store_true",
+                                  help="exchange JSON lines with a caller-provided chapter selector")
+            resource.add_argument("--brief", action="store_true", help="return bounded source text for automatic Focus or explicit goals")
             resource.add_argument("--need", action="append", nargs=2, metavar=("QUOTE", "BEHAVIOR"),
                                   help="shortlist candidate chapters for one exact span and its interpretation")
             resource.add_argument("--partial", action="append", type=int, metavar="NUMBER",
@@ -131,10 +143,12 @@ def main():
     if getattr(a, "need", None) and (not a.focus or a.goal or a.decision or a.intent or a.auto_intents
                                      or a.explain or a.brief):
         p.error("--need requires --focus and is separate from other reading and ranking options")
-    if (getattr(a, "cue", None) or getattr(a, "partial", None)) and not a.brief:
-        p.error("--cue and --partial require --brief")
-    if getattr(a, "brief", False) and (not a.goal or a.explain):
-        p.error("--brief requires --goal and cannot be combined with --explain")
+    if (getattr(a, "cue", None) or getattr(a, "partial", None)) and not (a.brief and a.goal):
+        p.error("--cue and --partial require --brief with --goal")
+    if getattr(a, "brief", False) and (not a.focus or a.explain or a.intent or a.decision or a.auto_intents):
+        p.error("--brief requires --focus alone or with --goal")
+    if getattr(a, "selector_stdio", False) and (not a.brief or a.goal or a.semantic_index):
+        p.error("--selector-stdio requires automatic --focus --brief without an index or goals")
     if getattr(a, "goal", None) and (not a.focus or a.decision or a.intent or getattr(a, "auto_intents", False)):
         p.error("--goal requires --focus and cannot be mixed with decision or intent flags")
     if getattr(a, "decision", None) and not a.focus:
@@ -181,7 +195,7 @@ def main():
             finder={"resource":find_resources,"lookup":lookup_knowledge,"search-sections":search_sections}[a.cmd]
             task={"framework":a.framework,"mode":a.mode,"permissions":a.allow,"media":a.media,"gpu":a.gpu}
             if a.cmd=="search-sections":
-                direct = direct_choices(graph, a.query, a.goal, task) if a.brief and semantic is None else None
+                direct = direct_choices(graph, a.query, a.goal, task) if a.brief and a.goal and semantic is None else None
                 if direct is not None:
                     result = direct
                 else:
@@ -189,6 +203,8 @@ def main():
                     intents = a.intent or (suggest_intents(a.query) if a.auto_intents else [])
                     if a.need:
                         result = discover(graph, a.query, a.need, task, index, lines)
+                    elif a.selector_stdio:
+                        result = selector_focus(graph, a.query, task, index, stdio_selector)
                     elif focus:
                         result = focus_sections(graph, a.query, task, index=index, intents=a.intent, decisions=a.decision, goals=a.goal, explain=a.explain)
                     elif intents:
@@ -197,7 +213,9 @@ def main():
                         result["intents_need_confirmation"] = not a.intent
                     else:
                         result=search_sections(graph,a.query,task,explain=a.explain,index=index)
-                if a.brief:
+                if a.brief and not a.goal:
+                    result = automatic_brief(result, graph, lines, index.topics)
+                elif a.brief:
                     result = reading_brief(result, graph, lines)
                     if a.partial:
                         mark_partial(result, a.partial)

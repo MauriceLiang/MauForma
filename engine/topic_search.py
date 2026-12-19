@@ -40,6 +40,12 @@ class TopicIndex:
 
     def __init__(self, graph, semantic=None):
         self.semantic = semantic
+        self.anchors = defaultdict(set)
+        for owner, chapters in graph.get("chapter_vocabulary", {}).items():
+            for sid, words in chapters.items():
+                for term in WORDS.findall(normalized(words)):
+                    if term not in STOP and len(term) > 1:
+                        self.anchors[stem(term) if term.isascii() else term].add((owner, sid))
         self.postings = defaultdict(list)
         vocabulary = defaultdict(set)
         self.keys = []
@@ -57,6 +63,19 @@ class TopicIndex:
         for key, sections in graph['sections'].items():
             for section in sections:
                 self.titles[key, section['id']] = features(section['title'])
+
+    def grounded(self, query):
+        """Only complete cue words count. Share repeated cues across owners."""
+        matches = defaultdict(dict)
+        terms = features(query) & self.anchors.keys()
+        for word in sorted(terms):
+            if not word.isascii() and any(word != v and word in v for v in terms):
+                continue
+            targets = self.anchors[word]
+            rarity = 1 / len({owner for owner, _ in targets}) ** .5
+            for target in targets:
+                matches[target][word] = rarity
+        return matches
 
     def search(self, query, vectors=None):
         found = defaultdict(list)

@@ -170,6 +170,14 @@ def compile_graph(root=ROOT,check_compatibility=True, *, guide_lines=None):
                        or (len(pair) == 3 and pair[2] not in ids)
                        for pair in pairs)):
             raise ValueError("Invalid guide topic pair: " + key)
+    vocabulary_by_chapter = read(root / "core/chapter-vocabulary.json")
+    if not isinstance(vocabulary_by_chapter, dict):
+        raise ValueError("Invalid chapter vocabulary")
+    for key, entries in vocabulary_by_chapter.items():
+        ids = {item["id"] for item in sections.get(key, []) if item["level"] > 1}
+        if (not isinstance(entries, dict) or not entries or entries.keys() - ids
+                or any(not isinstance(t, str) or not normalized(t) for t in entries.values())):
+            raise ValueError("Invalid chapter vocabulary: " + key)
     facets = read(root / "core/search-facets.json")
     if not isinstance(facets, dict):
         raise ValueError("Invalid search facet catalog")
@@ -217,7 +225,7 @@ def compile_graph(root=ROOT,check_compatibility=True, *, guide_lines=None):
     source_paths={p for n in nodes.values() for p in ([n["path"]] if n.get("path") else [])+n.get("source_files",[])}
     fingerprints = {p: guide_digests[p] if p in guide_digests else hashlib.sha256((root/p).read_bytes()).hexdigest()
                     for p in sorted(source_paths)}
-    payload={"schema":1,"nodes":nodes,"relations":edges,"document_links":document_links,"sections":sections,"backlinks":backlinks,"resource_digests":fingerprints,"legacy_projection":projection,"retrieval_concepts":concepts,"search_facets":facets,"guide_topics":topics}
+    payload={"schema":1,"nodes":nodes,"relations":edges,"document_links":document_links,"sections":sections,"backlinks":backlinks,"resource_digests":fingerprints,"legacy_projection":projection,"retrieval_concepts":concepts,"search_facets":facets,"guide_topics":topics,"chapter_vocabulary":vocabulary_by_chapter}
     payload["revision"]=hashlib.sha256(json.dumps(payload,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     return payload
 

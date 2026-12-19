@@ -1,0 +1,143 @@
+{
+  "guide.collection-operations": {
+    "s-find-and-retain-a-working-set": "filter sort refine query results pagination checked retain selection scroll offset back page 筛选 过滤 排序 翻页 勾选 选中 返回 原位 列表 条件 页码",
+    "s-preview-bulk-changes": "spreadsheet CSV duplicates merge deduplicate delimiter import mapping 导入 去重 合并 重复 数据列 映射",
+    "s-execute-and-reconcile": "batch bulk retry failed successes skipped 批量 部分失败 失败 重做 跳过",
+    "s-match-names-and-identifiers-predictably": "lookup find autocomplete suggestions fuzzy spelling initials keywords 搜索 查找 搜寻 查到 模糊 联想 关键字 关键词 搜不到",
+    "s-turn-repeated-input-into-explicit-changes": "barcode scanner inventory tally increment count correction 扫码 条码 盘点 数量 次数 加减",
+    "s-define-a-search-boundary": "matches search full text highlight results query scope nested 匹配 搜索 搜索框 命中 结果 查找 相关",
+    "s-derive-progress-and-follow-up-sets": "checklist completion outstanding completed done remaining total per item 清单 完成 已做 剩下 剩余 进度 逐条 总数"
+  },
+  "guide.conversation-workflows": {
+    "s-compose-and-send": "chat message reply mention composer thread recipient send 对话 聊天 发送 消息 @提及 回复",
+    "s-follow-a-thread": "thread inbox unread conversation reactions replies archive 聊天 对话 消息 未读 历史 收件箱",
+    "s-handle-a-generated-response": "stream answer generating stop response sources references 回答 生成 流式 逐字 停止 参考 引用",
+    "s-keep-a-composer-available": "chat bottom keyboard composer scroll latest 聊天 输入栏 软键盘 最新消息"
+  },
+  "guide.data-exploration": {
+    "s-encode-quantitative-data": "plot graph chart bar line pie axis label dataset trend missing series 折线 柱状 饼图 曲线 趋势 图形 图表 坐标 横轴 纵轴 断线",
+    "s-inspect-values-at-multiple-scales": "hover tooltip point brush chart graph drill filter touch values 悬停 数值 数据点 框选 图表 明细 查看",
+    "s-locate-records-on-a-map": "map pin marker nearby location address distance list zoom cluster 地图 标记 点位 定位 附近 地点 地址 距离 坐标",
+    "s-compare-series-on-one-plot": "comparison curves lines series legend timeline baseline threshold target 曲线 折线 比较 同比 环比 基准 阈值 图例",
+    "s-filter-and-aggregate-consistently": "dashboard metrics breakdown totals filter aggregate period counts linked 看板 筛选 汇总 总数 统计 总览 联动 指标 变化"
+  },
+  "guide.direct-manipulation": {
+    "s-offer-equivalent-actions": "slider dial thumb range keyboard step accessible 滑块 滑条 滑动 调节 键盘 按键",
+    "s-handle-pointer-and-keyboard-input": "drag drop reorder arrange move swap position sortable keyboard alternative 拖动 拖放 拖拽 拖到 拖着 顺序 换位 移动 排序 上下移 调序",
+    "s-keep-coordinates-stable": "canvas draw mark pin annotation coordinates pan zoom resize 标注 画布 画笔 标记 画图 圈出 拖动 放大 缩小 缩放",
+    "s-keep-commands-reachable-across-input-methods": "shortcut hotkey keyboard hover mouse touch long press actions 快捷键 键盘 鼠标 悬浮 悬停 长按 触屏 右键 没有鼠标",
+    "s-support-precise-changes-without-continuous-input": "range handles precision increments step fine zoom pinch reset 拖柄 范围 缩放 步长 精细 手势 复位",
+    "s-transform-a-workspace-without-changing-its-model": "rotate flip mirror orientation transform coordinates hit testing 旋转 镜像 翻转 坐标 方向",
+    "s-change-only-eligible-parts": "lock random shuffle regenerate variation preserve undo 锁定 随机 固定 生成 换一批 保留"
+  },
+  "guide.durable-work": {
+    "s-separate-local-pending-and-confirmed-state": "draft autosave reload offline network connection lost unsaved refresh close reopen persist edits 断网 网络 断线 离线 没网 刷新 草稿 保存 丢失 不丢 还在 重开 关闭 重进 写到一半",
+    "s-resume-safely": "resume progress return interruption reopen last position continue left off 继续 接着 上次 进度 中断 恢复 回来 再次打开",
+    "s-reconcile-differences": "conflict stale changes versions overwrite restore sync reconnect simultaneous 冲突 覆盖 同步 联网 恢复 历史 版本 同时修改",
+    "s-end-a-shared-session-cleanly": "session timeout inactivity idle logout kiosk shared privacy reset 超时 无人 自动退出 清空 公用 隐私",
+    "s-make-undo-and-concurrent-edits-understandable": "undo redo history recent changes previous revert collaborative lock edits 撤销 撤回 撤消 撤掉 恢复 反悔 重做 上一步 误操作 改回 协作"
+  },
+  "guide.editorial-and-image-layout": {
+    "s-frame-images-across-sizes": "photos pictures images thumbnails crop framing cards gallery caption 照片 图片 配图 图像 相片 缩略图 裁掉 被裁 裁切 图注 说明",
+    "s-preserve-intentional-typography": "poem text line breaks spacing wrap overflow scripts typography 文字 断行 换行 排版 长文 空格 标点",
+    "s-inspect-and-edit-images": "photo picture image gallery lightbox fullscreen zoom pan crop rotate enlarge 查看大图 图片 照片 放大 大图 细节 裁剪 旋转 左右滑",
+    "s-build-a-repeatable-surface-treatment": "texture pattern grain background lines ruled grid 纹理 纸感 背景 颗粒 横线 网格",
+    "s-disclose-long-content": "expand collapse truncate read more excerpt ellipsis clamped preview 展开 收起 省略 更多 全文 摘要 几行 截断",
+    "s-compose-a-reading-column": "magazine editorial article reading typography headline line length whitespace column measure 杂志 报纸 书籍 文章 正文 阅读 栏宽 留白 行距 字体 标题 排版",
+    "s-align-different-image-shapes": "portrait landscape aspect ratio crop fit contain alignment sizes 横图 竖图 横竖 比例 大小不一 完整显示 裁掉 对齐",
+    "s-construct-a-distinctive-graphic-motif": "poster print graphic illustration paper stamp ink collage hand drawn torn decorative motif 海报 手绘 拼贴 插画 纸张 纸质 油墨 复古 印章 装饰 质感",
+    "s-lead-with-an-image-and-a-message": "hero banner cover headline title overlay landing fold background photo 首屏 大图 封面 背景图 头图 首页 主标题 标题 文案"
+  },
+  "guide.entry-and-commit": {
+    "s-preserve-incomplete-input": "paste typing validation invalid format numbers input mistakes 粘贴 输错 输入 格式 报错 校验",
+    "s-preview-authorize-and-submit": "checkout confirm review purchase payment charge submit prevent duplicate irreversible destructive delete recipient 下单 付款 支付 重复 提交 扣款 确认 误点 核对 删除 二次确认",
+    "s-confirm-amend-and-revoke": "success confirmation receipt submitted cancel change amendment revoke consent unsubscribe 成功 回执 取消 修改 撤回 退订",
+    "s-branch-without-submitting-stale-values": "conditional dependent fields hide reveal based on choices reset 联动 选项 显示 隐藏 条件 根据 填写",
+    "s-handle-changing-availability": "booking reserve capacity slot availability conflict sold out waitlist hold inventory seats 预订 预约 名额 剩余 满员 余量 已满 候补 库存 售罄 占用 座位",
+    "s-make-time-and-identity-explicit": "timezone local calendar recurring appointment event invite 时区 当地 本地时间 日历 重复 日程"
+  },
+  "guide.interactive-widgets": {
+    "s-choose-and-search-options": "dropdown picker select searchable options autocomplete chip tags 下拉 选择器 选项 标签 输入搜索",
+    "s-open-and-dismiss-layers": "dialog modal popover popup overlay close escape dismiss focus drawer menu tooltip 弹窗 弹框 弹出 浮层 蒙层 遮罩 关闭 焦点 菜单 抽屉 提示框",
+    "s-move-among-related-controls": "accordion tree tabs panel expand collapse nested hierarchy keyboard 折叠 展开 收起 树形 层级 标签页 切换 面板",
+    "s-switch-a-view-or-capability": "toggle switch checkbox radio visibility enable disable show hide 切换 开关 开启 关闭 选中 勾选 显示 隐藏",
+    "s-work-within-a-selection-limit": "multiple selection limit maximum minimum selected deselect choose all checkbox 多选 全选 勾选 已选 取消选择 最多 至少 选择 上限",
+    "s-navigate-options-without-accidental-commitment": "autocomplete suggestions keyboard arrows enter results typeahead 候选 联想 补全 输入 方向键 回车"
+  },
+  "guide.linked-reading": {
+    "s-coordinate-views-by-identity": "sync highlighted selection list detail corresponding map chart row linked 联动 高亮 对应 同步 选中 定位 详情 明细",
+    "s-keep-live-updates-optional": "incoming updates messages jump latest position scroll unread 新消息 跳到最新 未读 自动滚动 阅读位置",
+    "s-synchronize-text-and-playback": "transcript captions subtitles lyrics timestamp seek video audio synchronized 字幕 文字稿 歌词 播放 进度 同步 跳转",
+    "s-control-timed-sequences": "slideshow carousel slides autoplay pause previous next loop 自动播放 轮播 暂停 上一张 下一张 切换",
+    "s-navigate-long-content": "toc article outline headings contents anchor footnote reference scroll section jump 目录 章节 段落 锚点 跳转 定位 脚注 阅读",
+    "s-reveal-context-on-demand": "annotations labels metadata details visibility hide toggle 注释 隐藏 显示 标注 辅助信息"
+  },
+  "guide.links-and-destinations": {
+    "s-preserve-a-navigable-location": "URL bookmark share link history browser back forward refresh route state 链接 地址栏 网址 分享 直达 返回 后退 前进 刷新",
+    "s-hand-off-to-another-application": "address maps directions email phone call mail copy clipboard external link 地址 邮件 电话 拨打 复制 地图 导航 外部",
+    "s-make-navigation-usable-on-small-screens": "navigation nav bottom bar sticky fixed notch mobile safe area thumb 导航 底栏 底部 固定 安全区 手机 单手"
+  },
+  "guide.live-feedback": {
+    "s-show-the-state-of-a-request": "loading skeleton slow waiting spinner empty no results failed error retry unavailable 加载 等待 空白 为空 暂无 没有数据 没结果 失败 出错 报错 重试 网络慢",
+    "s-deliver-feedback-without-interruption": "feedback toast notification success status progress undo action alert announce 提示 成功 通知 反馈 撤销 进度 播报",
+    "s-respect-confirmed-outcomes": "optimistic pending cancel rollback failure delayed server background stale 撤回 取消 回退 回滚 失败 等待 后台",
+    "s-reconcile-a-live-collection": "feed live updates incoming reorder status refresh changes 实时 最新 动态 更新 刷新 状态变化"
+  },
+  "guide.media-capture-and-playback": {
+    "s-capture-a-source": "camera webcam photo capture microphone mic voice record recording permission devices 拍照 摄像头 相机 录音 录像 录制 麦克风 权限",
+    "s-play-at-the-user-s-pace": "player playback play pause video audio music sound listen watch subtitles mute 播放 暂停 视频 音频 音乐 声音 静音 收听",
+    "s-edit-a-time-range": "trim clip timeline waveform segment loop start end range cut 片段 剪辑 截取 波形 循环 区间 进度条",
+    "s-synchronize-sound-and-visual-events": "beat rhythm sequence sound tempo metronome sync 节奏 节拍 音效 速度 同步",
+    "s-restore-a-listening-position": "resume progress continue listening watch last position finish 续播 进度 继续 上次 听到 看到 接着",
+    "s-adjust-playback-without-losing-context": "speed rate pitch seek skip rewind forward seconds volume 倍速 语速 快进 快退 后退 音量 拖进度"
+  },
+  "guide.output-fidelity": {
+    "s-fonts-and-language": "localization languages translations multilingual bilingual locale RTL Arabic overflow accents font glyph 多语言 双语 翻译 中英文 语言 英文 字符 乱码 阿拉伯",
+    "s-preview-the-delivered-representation": "preview publish render template email output fidelity 预览 发布 邮件 模板 效果",
+    "s-print-and-export": "print PDF page break paper split rows repeated header margins 打印 分页 纸张 导出 表头 跨页 页面",
+    "s-allocate-space-for-completion-after-export": "signature sign stamp approval blank handwritten paper 签名 手写 签字 盖章 留空 纸质",
+    "s-share-a-file-or-link-intentionally": "share link copy access expiry download clipboard public 分享 链接 复制 访问 过期 下载",
+    "s-copy-the-intended-representation": "copy clipboard code text formatting paste 复制 剪贴板 粘贴 格式 代码",
+    "s-keep-a-live-preview-faithful": "preview live update sync changes adjust settings reset edit instant 预览 实时 同步 调整 效果 重置 修改 即时",
+    "s-make-downloads-verifiable": "export download file generate CSV PDF spreadsheet filename format encoding 下载 导出 文件 生成 格式 保存到"
+  },
+  "guide.personal-settings": {
+    "s-remember-personal-choices": "preference remember persist settings theme appearance dark language defaults reset 设置 偏好 记住 下次 默认 主题 深色 语言 切换",
+    "s-change-users-and-permissions": "access account permissions visibility privacy roles private public workspace team 账号 账户 权限 角色 身份 可见 公开 隐私 团队",
+    "s-manage-interruptions": "reminders alert notify subscribe notification email schedule mute 提醒 通知 订阅 推送 静音 免打扰",
+    "s-manage-saved-items": "favorite favourite bookmark saved star like pin heart wishlist shortlist collection 标星 收藏 喜欢 心愿 置顶 加入 移除 保存 稍后",
+    "s-govern-invitations-and-membership": "invite invitation revoke member guest collaborator share permissions expiry 邀请 成员 加入 共享 协作 权限 撤销"
+  },
+  "guide.quantities-and-comparisons": {
+    "s-represent-measured-values": "amount currency decimal rounding precision units formatting negative number aligned 金额 小数 精度 单位 数字 对齐 百分比",
+    "s-explain-the-total": "price cost tax total discount fee bill subtotal quantity per person payment charges sum 价格 费用 金额 优惠 折扣 合计 计费 总价 小计 税费 数量 总额",
+    "s-compare-records-fairly": "compare comparison side by side difference rank score vote percentage distribution 比较 对比 并排 差异 不同 得分 排名 投票 占比",
+    "s-switch-display-scales": "units conversion currency switch original values rate 单位 切换 换算 汇率 币种 保留精度"
+  },
+  "guide.responsive-collections": {
+    "s-scan-changing-lists": "list table card rows grouping status sorting order mobile actions 列表 表格 卡片 分组 排序 行操作 状态 手机",
+    "s-adapt-dense-tables": "table header columns sticky freeze horizontal scroll overflow narrow mobile 表格 宽表 首列 表头 冻结 列宽 横向 左右滑 固定",
+    "s-navigate-a-large-result-set": "infinite virtual scroll more list return position pagination 列表 长列表 加载更多 滚动 位置 返回",
+    "s-reflow-a-collection-by-available-space": "responsive grid cards columns stack heights sizes alignment row width mobile 卡片 网格 几列 一列 两列 栅格 对齐 高度 等高 手机 小屏 排列",
+    "s-build-a-horizontal-browsing-strip": "horizontal carousel gallery swipe scroll snap overflow next previous 横向 横滑 左右滑 滑动 轮播 下一张",
+    "s-adapt-the-position-of-related-regions": "pane sidebar sticky fixed two column desktop mobile stack details actions 侧栏 左右 两栏 分栏 详情 上下 手机 桌面 小屏 窄屏 固定"
+  },
+  "guide.structured-input": {
+    "s-edit-repeated-groups": "add remove duplicate repeat multiple entries row fields inline editable 增删 新增 添加 多个 多行 逐条 填写 编辑 删除",
+    "s-accept-structured-strings": "verification code PIN OTP digits paste autofill resend split 验证码 数字 分格 粘贴 重发 自动填充",
+    "s-guide-a-multi-step-task": "wizard steps onboarding skip back continue review progress previous next 步骤 分步 引导 上一步 下一步 跳过 进度 返回",
+    "s-validate-with-a-recovery-path": "validation invalid required errors highlight inline error message check field submit 错误 提示 报错 校验 必填 验证 输错 提交 格式",
+    "s-derive-values-without-overwriting-input": "calculate automatic update amount adjust inputs override formula units convert 自动 计算 根据 联动 换算 输入 更新 数值"
+  },
+  "guide.temporal-interfaces": {
+    "s-place-events-on-a-calendar": "calendar schedule day week month shifts agenda slots events availability time dates overnight 日期 时间 日历 排班 日程 空闲 时段 跨天 周末 每天",
+    "s-choose-a-valid-range": "date picker interval range start end unavailable disabled recurring selection 日期 选择 起止 开始 结束 范围 区间 不可选",
+    "s-track-time-without-drift": "timer countdown remaining time left deadline elapsed pause reset expiration seconds minutes 计时 倒数 剩余 还剩 分钟 到期 暂停 截止 超时",
+    "s-explain-schedule-changes": "estimated actual arrival delay expected planned ahead late ETA status 预计 实际 到达 晚点 延迟 提前 计划"
+  },
+  "guide.upload-and-attachments": {
+    "s-choose-and-inspect-files": "attach files images drop upload picker paste preview validation size format 附件 上传 文件 拖入 拖放 图片 预览 大小 格式",
+    "s-manage-the-transfer-queue": "uploads progress failed retry cancel individual queue processing 上传 进度 失败 重试 单独 取消 队列",
+    "s-use-an-existing-attachment": "attachment file remove delete replace download restore preview 文件 附件 删除 恢复 替换 下载 查看"
+  }
+}

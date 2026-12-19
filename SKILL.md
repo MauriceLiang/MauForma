@@ -23,11 +23,11 @@ Implement one usable path through real data before repeating patterns. Preserve 
 
 ## Efficient on-demand reference routing
 
-For a clear fix, use [maps](maps/README.md) or `python3 engine/mauforma.py search-sections "request" --focus` from this Skill root. Stop looking up guidance once you can implement and check the change. A loading budget never waives required checks.
+For a clear fix, use [maps](maps/README.md) or run `python3 engine/mauforma.py search-sections "original request" --focus --brief` from this Skill root. Check the returned source lines against each requested outcome. Follow up only on gaps or ambiguity. Stop looking up guidance once you can implement and check the change. A loading budget never waives required checks.
 
 For compound work, split the request into observable changes. Keep each trigger with its result. Include visual relationships, preservation and recovery. Separate background and refused effects. Quote a short unambiguous span for each outcome.
 
-Use `decisions --chapters` once for a broad request. Match the behavior that changes to a chapter. For a narrow ambiguity use `search-sections "original request" --focus --need "exact phrase" "trigger object expected behavior"` instead. Compare plausible owners using actual instructions in their guide files. Expand a guide with `decisions --chapters KEY` if needed. A familiar noun or the first result alone is weak evidence.
+If the automatic brief leaves several outcomes unresolved, use `decisions --chapters` once. Match the behavior that changes to a chapter. For a narrow ambiguity use `search-sections "original request" --focus --need "exact phrase" "trigger object expected behavior"` instead. Compare plausible owners using actual instructions in their guide files. Expand a guide with `decisions --chapters KEY` if needed. A familiar noun or the first result alone is weak evidence.
 
 Read the choices together via `search-sections "original request" --focus --brief` with one `--goal KEY "exact phrase"` per outcome. Copy each full key including its `#` suffix. Reuse guides. Prioritize one primary guide and up to two supporting guides. Carry deferred goals forward.
 

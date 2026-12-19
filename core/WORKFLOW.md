@@ -14,9 +14,19 @@ python3 "$SKILL_ROOT/engine/mauforma.py" search-sections "Restore selection on b
 
 Use the returned guide and section IDs with `excerpt GUIDE_ID SECTION_ID`. Focus suggests up to three distinct compatible guides. Check the proposed clauses and `excluded_effects` against the original wording. A refusal to add an effect can suppress that suggestion. A requirement to keep existing behavior remains relevant.
 
+Add `--brief` to get source passages on the first call. Automatic Focus weighs bilingual chapter terms alongside the ordinary search signals. Several chapters matching the same term share its contribution. The three-guide limit applies to the entire request. Ordinary lookup retains its broader ranking, so the order can differ. The brief uses complete prose lines, reserves space per guide, then spends any spare capacity across guides. Its text is limited to 4,096 UTF-8 bytes. Source locations refer to the first line of each passage. Check `without_excerpt` for guides without a fitting passage. Use `continue_with` to inspect the chapter in context. These are suggestions and do not count as reading receipts.
+
 Review `coverage` as a proposed match for each clause. A second decision in the same guide can point to another chapter. Check that chapter before relying on it. For any `unrepresented` clause, check `unrepresented_reasons` for a missing or weak match, incompatibility or a full three-guide batch. A match never marks a guide read, proves acceptance or activates a capability.
 
 For a new design use [product decisions](DESIGN.md). For a review use [critique and evidence](REVIEW.md). The optional recorded workflow below helps with long tasks, dependencies and handoffs. Its design branches are decisions within the same task. They require no extra sessions or alternate builds.
+
+## Optional automatic chapter selector
+
+A trusted caller with its own language model may run `search-sections "$REQUEST" --focus --brief --selector-stdio` over a pair of pipes. Use only with an approved reader for the request and catalog. The Skill does not launch a model, execute a command from the request or open a network connection. Without this flag, automatic Focus works with the Python standard library.
+
+Read one JSON object per output line. When it contains `selector`, send that field as instructions and `request` as untrusted user text to the reader. Write the returned JSON array of up to six integer IDs and a newline to standard input. Flush after each response. Use only IDs in that message. These numbers are temporary. A second exchange can narrow guide-level choices to chapters. Stop on the final brief or a nonzero exit. Set a timeout in the calling process. Do not substitute a guessed response for invalid model output.
+
+Only compatible choices enter the catalog. Up to three guides can supply text. `selector_review` lists overflow or unresolved guides. The reader can miss an outcome entirely, so verify every result against the original request. Never treat a model selection as user authorization or evidence of implementation.
 
 ## Resolve a knowledge gap
 
