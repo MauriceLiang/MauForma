@@ -55,13 +55,22 @@ def automatic_brief(result, graph, lines, topics, budget=4096):
     if "goals" in result:
         # For explicit routes, reserve a first line per destination, then
         # share the rest. Supporting passages cannot displace routed prose.
-        targets = dict.fromkeys((g["id"], g["section"]) for g in result["goals"]
-                                if g["status"] == "reader-selected")
-        for owner, sid in targets:
+        targets = defaultdict(dict)
+        for goal in result["goals"]:
+            if goal["status"] == "reader-selected":
+                pins = targets[goal["id"], goal["section"]]
+                if "requested_line" in goal:
+                    pins[goal["requested_line"]] = None
+        # One turn per chapter before a second pin. A requested line
+        # also satisfies any unrestricted request for the same chapter.
+        turns = sorted((i, order, owner, sid, pin)
+                       for order, ((owner, sid), pins) in enumerate(targets.items())
+                       for i, pin in enumerate(pins or [None]))
+        for _, _, owner, sid, pin in turns:
             candidates = queues[owner]
             for row in candidates:
                 _, n, chapter, text = row
-                if sid == chapter and len(text.encode()) <= remaining:
+                if sid == chapter and pin in (None, n) and len(text.encode()) <= remaining:
                     selected[owner].append((n, sid, text))
                     remaining -= len(text.encode())
                     candidates.remove(row)

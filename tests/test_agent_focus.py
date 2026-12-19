@@ -81,6 +81,31 @@ class AgentFocusTests(unittest.TestCase):
         brief = self.brief("甲乙", [(code, "甲乙")])
         self.assertEqual(summary.split()[0], f"{brief['text_bytes']}B")
 
+    def test_expanded_lines_round_trip_and_share_one_copy(self):
+        owner = "guide.durable-work"
+        code = self.codes[owner][1]
+        label = next(row[3] for row in focus_map(self.graph, [code], self.lines) if row[0] == code)
+        first, second = label.splitlines()[1:3]
+        pin, size, _ = second.split(maxsplit=2)
+        n = int(pin[1:])
+        budget = int(size[:-1])
+        result = self.brief("a b", [(code + pin, "a"), (code + pin, "b")], budget)
+        self.assertEqual(result["text_bytes"], budget)
+        self.assertEqual(len(result["reading"]), 1)
+        self.assertEqual(result["reading"][0]["text"], self.lines[owner][n-1] + "\n")
+        self.assertFalse(result["needs_review"])
+        routes = [(code + pin + "," + code + first.split()[0], "a")]
+        partial = self.brief("a", routes, budget)
+        self.assertEqual(partial["needs_review"], [2])
+        self.assertEqual(partial["goals"][0]["requested_line"], n)
+        self.assertFalse(self.brief("a", routes)["needs_review"])
+
+    def test_pin_must_be_direct_prose_in_its_chapter(self):
+        code = self.codes["guide.durable-work"][0]
+        for suffix in ["@1", "@", "@0", "@-1", "@1@1", "@9999999"]:
+            with self.subTest(suffix=suffix), self.assertRaises(ValueError):
+                self.brief("a", [(code + suffix, "a")])
+
     def test_absent_evidence_is_not_a_hit(self):
         query = "first second third fourth gap"
         codes = [choices[0] for choices in list(self.codes.values())[:4]]

@@ -88,7 +88,7 @@ def main():
             resource.add_argument("--cue", action="append", nargs=2, metavar=("NUMBER", "BEHAVIOR"),
                                   help="compare source passages for a brief goal using a semantic paraphrase")
             resource.add_argument("--route", action="append", nargs=2, metavar=("CODES", "QUOTE"),
-                                  help="read chapters chosen by the active agent for a verbatim request span")
+                                  help="read comma-separated CODE or CODE@LINE choices for a verbatim request span")
             resource.add_argument("--goal", action="append", nargs=2, metavar=("KEY", "QUOTE"),
                                help="tie an outcome key or ? to an exact phrase in the request")
             resource.add_argument("--decision", action="append", default=[], help="prioritize a named design decision in Focus")
