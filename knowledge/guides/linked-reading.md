@@ -23,3 +23,9 @@ Keep an explicit current item, total when known, play state, elapsed time and ne
 ## Navigate long content
 
 Provide a heading outline with meaningful destinations. Keep fragment links shareable, account for sticky headers when revealing a target and preserve a route back from footnotes or references. Mark the current location without forcing focus on scroll. When entries are virtualized, locate the target by identity, load the surrounding window, then restore focus to the rendered item. Offer a stable reading path when scrolling or highlighting is unavailable.
+
+## Reveal context on demand
+
+Treat auxiliary information as a view preference over intact source records. Give the disclosure a precise scope and expose whether it is active. Preserve semantic associations and any essential accessible names when hiding a visible label. Keep the active passage, selection and playback position stable as the layout changes.
+
+For a global visibility change, anchor the currently read item across reflow. If a hidden item held focus, return focus to its controlling element. Check a long passage, an active highlight and repeated toggling.

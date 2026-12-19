@@ -1869,20 +1869,20 @@
     {
       "guide": "guide.linked-reading",
       "scope": "Reading position and synchronization",
-      "findings": "Keeps record identity, updates and timeline selection coherent across views. The workspace guide owns the page structure. Manual reading and unavailable counterparts are explicit exceptions. Includes timed sequences and long-form fragment targets.",
+      "findings": "Keeps record identity, updates and timeline selection coherent across views. The workspace guide owns the page structure. Manual reading and unavailable counterparts are explicit exceptions. Includes timed sequences and long-form fragment targets. Reviewed additional guidance on hide or show metadata, annotations, labels and timestamps without losing place.",
       "peers": [
         "guide.product-experience-integration"
       ],
-      "fingerprint": "a6bf1757d37af25f0ba7cfe1981d671d842d77c45f3a3a15e2fbb43775bccf7c"
+      "fingerprint": "94d4ea5689178c224ffd9dadacabb4a04ce2857359b83d0f661804c3493b99b9"
     },
     {
       "guide": "guide.output-fidelity",
       "scope": "Alternate output formats",
-      "findings": "Addresses glyph coverage, previews, asset sizes and printed pagination. Type roles stay with the hierarchy guide. Check actual output before claiming fidelity. Covers physical completion space and explicit sharing outcomes.",
+      "findings": "Addresses glyph coverage, previews, asset sizes and printed pagination. Type roles stay with the hierarchy guide. Check actual output before claiming fidelity. Covers physical completion space and explicit sharing outcomes. Reviewed additional guidance on copy text, code, values or links from the active variant, preserve formatting and handle clipboard failure, shared editor state, multiple synchronized previews, adjustable parameters, undo and reset, file generation, filename, format, encoding, progress, cancellation and repeat download.",
       "peers": [
         "guide.typography-hierarchy"
       ],
-      "fingerprint": "730b415e7acaec629a39e7d4416595f1a303f745722994310af5e5a5f53afd1b"
+      "fingerprint": "4153334c254200e5253c639d8841cf22bd2e2fd7587a77fd0019ab5761bdd465"
     },
     {
       "guide": "guide.temporal-interfaces",
@@ -1905,47 +1905,47 @@
     {
       "guide": "guide.structured-input",
       "scope": "Structured entry and branching forms",
-      "findings": "Covers edit repeated groups, accept structured strings, guide a multi-step task. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "findings": "Covers edit repeated groups, accept structured strings, guide a multi-step task. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on inline validation, accessible errors, required fields, format checks, async validation and focus on submit, calculated fields, dependent inputs, two-way conversion, defaults, manual override and clearing.",
       "peers": [
         "guide.entry-and-commit"
       ],
-      "fingerprint": "051b5562559b12812da43adb505d8a1704e4eba9bd04bd464ac6f7e72d4deb0b"
+      "fingerprint": "ce12a8e7aac651eb132e9e4c8d46f54aaedb06761120f905d5c4e35b2ac1f6de"
     },
     {
       "guide": "guide.interactive-widgets",
       "scope": "Accessible choices and transient surfaces",
-      "findings": "Covers choose and search options, open and dismiss layers, move among related controls. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "findings": "Covers choose and search options, open and dismiss layers, move among related controls. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on switches, checkboxes, mutually exclusive modes, show or hide details, reveal optional fields, multi-select, select all, minimum and maximum choices, remaining capacity and deselection, combobox navigation, typeahead, active descendant, keyboard confirmation and custom values.",
       "peers": [
         "guide.component-consistency-and-selection-gate"
       ],
-      "fingerprint": "cd5592ca4dc32951a254b3ae38700f3f60da4fa33607fbc8a75e2bfaaf333933"
+      "fingerprint": "3d6763c16b355cfaf02e3eb0d9a6885faba48eb7314b2b3542030ad5536a1a72"
     },
     {
       "guide": "guide.media-capture-and-playback",
       "scope": "Record, play and edit timed media",
-      "findings": "Connects capture, playback, editing and restoration through a stable source identity and media clock. Sound and visual events share a timeline. Storage and playback permissions remain external.",
+      "findings": "Connects capture, playback, editing and restoration through a stable source identity and media clock. Sound and visual events share a timeline. Storage and playback permissions remain external. Reviewed additional guidance on speed and pitch, precise seeking, skip intervals, pause behavior, volume and playback settings.",
       "peers": [
         "guide.linked-reading"
       ],
-      "fingerprint": "0bd94608e3382e4def2ac6b3ddb79aa0fd560aa14e8b05fcd3e69a1331802a29"
+      "fingerprint": "584a1a4c2f7f2c2b7578bbdd171f72088c6a8079e9707046543865acd3970e68"
     },
     {
       "guide": "guide.responsive-collections",
       "scope": "Browse and act on dense collections",
-      "findings": "Covers scan changing lists, adapt dense tables, navigate a large result set. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "findings": "Covers scan changing lists, adapt dense tables, navigate a large result set. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on responsive grid, card alignment, equal tracks, single column, item order and variable content, horizontal gallery, carousel, partial next item, scroll snapping, controls and end state, responsive main and aside, stack detail after primary content, persistent actions and local scrolling.",
       "peers": [
         "guide.collection-operations"
       ],
-      "fingerprint": "9a4439d2cef1db973fcb82020d02062ddc9cd3c7d3e6895f9a6eee304961bd8f"
+      "fingerprint": "eedae5c82c6a842e6488b4e0b6316a90267380ac26c313c15ddb13a384d05612"
     },
     {
       "guide": "guide.editorial-and-image-layout",
       "scope": "Compose photographs, illustrations and editorial text",
-      "findings": "Keeps image framing and edits separate from source coordinates. Reviews the effect of type, wrapping, decorative layers and expandable previews on reading order and legibility.",
+      "findings": "Keeps image framing and edits separate from source coordinates. Reviews the effect of type, wrapping, decorative layers and expandable previews on reading order and legibility. Reviewed additional guidance on reading width in characters, type scale, headline wrapping, line spacing, margins and mixed scripts, mixed aspect ratios, shared baseline, contain or crop, framing, silhouettes and captions, art direction, custom shapes, dividers, layered paper or ink effects, masks, ornamental edges and fallback, hero image, focal subject, first viewport, headline legibility, essential facts and main action.",
       "peers": [
         "guide.advanced-design-craft"
       ],
-      "fingerprint": "1e6ad4b08cacb093573110d6d8d1e63160c298d24c0a0330373ef77d66afb3f3"
+      "fingerprint": "848e98bf571d2c4f88b90ecbd3ff73e97a5e7551176178253576072bdcb0cb7a"
     },
     {
       "guide": "guide.live-feedback",
@@ -1977,29 +1977,29 @@
     {
       "guide": "guide.personal-settings",
       "scope": "Preferences, identity and shared access",
-      "findings": "Covers remember personal choices, change users and permissions, manage interruptions. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "findings": "Covers remember personal choices, change users and permissions, manage interruptions. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on bookmark, favorite, pin, remove, organize, persist and show saved-only views, invite, resend, revoke, expiration, access levels and removal.",
       "peers": [
         "guide.settings-form-layout-gate"
       ],
-      "fingerprint": "e874b93617ccbba0548ce57f603fa29cee9e9ee8b1351e2cbca62d1f46865a52"
+      "fingerprint": "e6ac540f0b2e680381df7ac47c8bc9aa7b1f5095718249b8e8ab5c11aec6cbcc"
     },
     {
       "guide": "guide.data-exploration",
       "scope": "Explore linked visual data",
-      "findings": "Covers encode quantitative data, inspect values at multiple scales, locate records on a map. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "findings": "Covers encode quantitative data, inspect values at multiple scales, locate records on a map. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on shared time axis, multiple series, legend toggles, reference lines, baselines and gaps, cross-filtering, linked metrics, date windows, dashboards, grouping, totals and empty subsets.",
       "peers": [
         "guide.comparison-page-design"
       ],
-      "fingerprint": "6be86868d96406b75154f3238a253506bc1b42877fc5a4cbbe2979beac199eb4"
+      "fingerprint": "8feeb98753d3f5e010174db71f6d62fd94b025b135a44d51d0d704021f6e4aff"
     },
     {
       "guide": "guide.conversation-workflows",
       "scope": "Compose, deliver and revisit messages",
-      "findings": "Covers compose and send, follow a thread, handle a generated response. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "findings": "Covers compose and send, follow a thread, handle a generated response. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on persistent message input, independently scrolling history, soft keyboard, growing drafts and latest message.",
       "peers": [
         "guide.linked-reading"
       ],
-      "fingerprint": "69ada919dc7ff8a56d3f63c4bcd8f590647cc2c7b08fb3c74f7a9cd27ccf4976"
+      "fingerprint": "d8e64ecad5cde31e186187e1dc6a5d19049e9ee4033f83532fc93d296af398c3"
     }
   ]
 }

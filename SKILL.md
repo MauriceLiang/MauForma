@@ -25,13 +25,13 @@ Implement one usable path through real data before repeating patterns. Preserve 
 
 For a clear fix, use [maps](maps/README.md) or `python3 engine/mauforma.py search-sections "request" --focus` from this Skill root. Stop looking up guidance once you can implement and check the change. A loading budget never waives required checks.
 
-For indirect or compound work, identify what changes and what must survive. Reuse a chapter list already in context. For an unclear choice, run `search-sections "original request" --focus` with one `--need "exact phrase" "trigger object expected behavior"` per outcome, up to three. Use short English guide terms in the second phrase. Ignore background and refused effects.
+For compound work, split the request into observable changes. Keep each trigger with its result. Include visual relationships, preservation and recovery. Separate background and refused effects. Quote a short unambiguous span for each outcome.
 
-Choose by the action the source actually supports. Treat rank as a reading order. Inspect leftover text for omissions. If choices miss, consult `decisions --chapters` once or expand a related guide with `decisions --chapters KEY`. Skip discovery when you know the chapter.
+Use `decisions --chapters` once for a broad request. Match the behavior that changes to a chapter. For a narrow ambiguity use `search-sections "original request" --focus --need "exact phrase" "trigger object expected behavior"` instead. Compare plausible owners using actual instructions in their guide files. Expand a guide with `decisions --chapters KEY` if needed. A familiar noun or the first result alone is weak evidence.
 
-Read selected chapters together via `search-sections "original request" --focus --brief` with one `--goal KEY "exact phrase"` per outcome. Copy the complete key including any `#` suffix. Reuse guides. Prioritize one primary guide and up to two supporting guides. Carry deferred goals forward.
+Read the choices together via `search-sections "original request" --focus --brief` with one `--goal KEY "exact phrase"` per outcome. Copy each full key including its `#` suffix. Reuse guides. Prioritize one primary guide and up to two supporting guides. Carry deferred goals forward.
 
-Keep useful partial support. Use `--partial N` to flag a remaining gap, `?` as the goal key when nothing applies. [Trace missing rules](core/WORKFLOW.md#resolve-a-knowledge-gap) through real project state. A match grants no permission. Apply guidance at the owner and verify each requested state.
+For each outcome identify the concrete instruction that guides the implementation. Check leftover words and correct unsupported choices. Preserve partial help with `--partial N`. Use `?` where nothing applies and [trace the missing rule](core/WORKFLOW.md#resolve-a-knowledge-gap) in the project. A match grants no permission. Apply guidance at the owner and verify each requested state.
 
 See [workflow](core/WORKFLOW.md) for optional plans and recovery. Save progress before expanding scope. When blocked, name the next action. Avoid retries without new evidence.
 

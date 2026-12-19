@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))
 
 import graph
 from section_search import build_section_index, focus_sections, search_sections
-from semantic_search import SemanticIndex, fingerprint
+from semantic_search import SemanticIndex, fingerprint, best_per_guide
 from topic_search import TopicIndex, features, topic_rows
 
 
@@ -80,6 +80,15 @@ class TopicSearchTests(unittest.TestCase):
         self.assertFalse(search_sections(self.graph, "No glass", task, index=index))
         search_sections(self.graph, text, task, lexical_only=True, index=index)
         provider.search.assert_not_called()
+
+    def test_semantic_calibration_has_one_peak_per_owner(self):
+        keys = ["guide.a#s-one", "guide.b", "guide.a#s-two", "guide.c#s-three"]
+        scores = [.3, .5, .7, .2]
+        self.assertEqual(best_per_guide(keys, scores), [2, 1, 3])
+        # A duplicate or weaker translation cannot change the calibration pool.
+        self.assertEqual(best_per_guide(keys + ["guide.a", "guide.b#s-four"],
+                                        scores + [.7, .1]), [2, 1, 3])
+        self.assertEqual(best_per_guide([], []), [])
 
     def test_reject_wrong_model_before_importing_optional_runtime(self):
         with TemporaryDirectory() as directory:

@@ -21,3 +21,9 @@ Start sound on user activation. On pause, seek or rate change, cancel obsolete s
 ## Restore a listening position
 
 When persistence is authorized, key a checkpoint by user, source and revision. Record confirmed playback position at intervals and on pause or exit. Restore only once metadata and the seekable range are available. Clamp stale offsets and let the user restart. A restored position does not authorize autoplay. Distinguish finished, partially played and live content. Check a different account, expired source, shorter replacement and unavailable storage.
+
+## Adjust playback without losing context
+
+Keep media position and elapsed wall time separate. Change rate without resetting the position, active segment or pause state. Preserve pitch for speech when supported and verify the audible result. Expose only working rates. If a requested transformation cannot be provided, describe the limitation and keep the original playable.
+
+Clamp jumps to the seekable range and present the actual position once the seek completes. Keep mute separate from the remembered volume. Check rapid scrubbing, an unavailable rate, a source change and returning from pause.

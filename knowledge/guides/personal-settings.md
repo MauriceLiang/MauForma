@@ -11,3 +11,15 @@ Keep the acting identity, workspace and effective access visible near sensitive 
 ## Manage interruptions
 
 Separate event type, audience, channel, frequency and schedule. Show an example delivery and local time before enabling. Ask for platform permission in context. Distinguish app preferences from device permission, unavailable channels and mandatory service messages. Make pausing, resuming and opting out as discoverable as activation. Check schedule boundaries and feedback on a rejected update.
+
+## Manage saved items
+
+Key saved state by account and stable object identity. Reflect a change in every view of that object, including detail, counters and saved-only filters. Name a toggle by its purpose and expose its current state. Keep pinning for ordering distinct from saving for later.
+
+When removing from a filtered view, keep focus on a surviving item and allow reversal where supported. Explain inaccessible records and failed writes. Verify duplicate appearances, reload, sign-out, another account and an empty saved collection.
+
+## Govern invitations and membership
+
+Separate pending invitations from active memberships. Show the intended recipient, scope, role and expiry before sending. Permit resend or revocation only in a state the service accepts. Refresh the actual status after a concurrent acceptance. Revoke an outstanding invitation separately from removing an existing member.
+
+Before a role or access change, show which resources and people it affects. Preserve a permitted recovery route and recheck the current actor's access after confirmation. Verify stale links and changes made in another session.

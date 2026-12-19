@@ -21,3 +21,27 @@ For intentionally irregular arrangements, derive a bounded offset or angle from 
 ## Disclose long content
 
 Set the preview limit in rendered lines where text size varies. Recheck overflow after content, width or font changes. Offer a named disclosure only if more content exists. Preserve the original text and expose the expanded state. Keep hidden actions out of the tab order. Move focus before collapsing a region that contains it. Check that opening one record does not expand others or lose the reader’s place.
+
+## Compose a reading column
+
+Set a comfortable maximum line length on the text column independently of full-width media. Estimate Latin measure in ch and ideographic measure in ic where supported, with an em fallback. Validate by counting representative characters with the actual font loaded. Allow shorter lines as the container narrows. Scale leading and paragraph spacing with the reader's type size.
+
+Use weight, size and spacing to separate a display title, section heading and body. Balance short headings where available, retain meaningful breaks and let translated titles take another line. Check a short final line, missing glyphs and text enlargement without clipping.
+
+## Align different image shapes
+
+Choose what should align before sizing assets. For objects resting on a common edge, give them a shared media track, preserve intrinsic ratios and align the visible objects to its lower edge. Inspect transparent padding and optical center. Use a separate caption track so unequal text never displaces adjacent images.
+
+When silhouettes carry information, contain the full subject within both dimensions. Crop decorative photography only where the focal region survives. Preserve space before loading. Verify extreme aspect ratios, empty images, narrow rows and caption wrapping.
+
+## Construct a distinctive graphic motif
+
+Anchor one repeatable motif in the subject's material or process. Decide whether it belongs to the image, the boundary or the space between sections. Use a simple path, mask or tiled strip for a shaped edge. Give irregular contours a deliberate amplitude and rhythm. Keep a clean inner margin and a quiet area for type.
+
+Place texture and cut edges on a noninteractive decorative layer so content, focus rings and hit areas remain intact. Provide a plain readable surface when the effect is unsupported. Inspect joins, tiling, contrast, print and the smallest and widest layouts.
+
+## Lead with an image and a message
+
+Decide what the visitor should recognize before scrolling. Reserve the largest coherent area for the subject and keep its identifying features clear of navigation and copy. Group the headline, decisive fact and next action so a reader can connect them immediately. Remove competing decoration before reducing text size.
+
+On shorter screens trade excess framing for the essential fact or action. Move copy outside the image when a safe crop and stable contrast cannot coexist. Check the real first viewport with actual navigation, longer labels, a slow image and a failed asset.

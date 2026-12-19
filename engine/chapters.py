@@ -47,15 +47,24 @@ def reading_brief(result, graph, guide_lines, budget=4096):
         if row["status"] in ("reader-selected", "located"):
             targets.setdefault((row["id"], row["section"]), []).append(row["number"])
     paths = {row["id"]: row["path"] for row in goals if "path" in row}
-    readings = []
-    remaining = budget
-    for pos, ((owner, address), numbers) in enumerate(targets.items()):
+    sources = {}
+    for owner, address in targets:
         section = next(item for item in graph["sections"][owner] if item["id"] == address)
         body = section_text(guide_lines[owner], section)
-        # Bound the excerpt text, including long single lines and multibyte text.
-        share = remaining // (len(targets) - pos)
-        excerpt = excerpt_page(body, share)["text"] if share >= 4 else ""
-        remaining -= len(excerpt.encode("utf-8"))
+        sources[owner, address] = (section, body)
+    # Allocate small chapters first. A long first chapter can then use spare
+    # capacity from later chapters without changing the reader's order.
+    remaining = budget
+    excerpts = {}
+    for pos, key in enumerate(sorted(sources, key=lambda k: len(sources[k][1].encode()))):
+        body = sources[key][1]
+        share = remaining // (len(sources) - pos)
+        excerpts[key] = excerpt_page(body, share)["text"] if share >= 4 else ""
+        remaining -= len(excerpts[key].encode())
+    readings = []
+    for (owner, address), numbers in targets.items():
+        section, body = sources[owner, address]
+        excerpt = excerpts[owner, address]
         item = {"goals": numbers, "id": owner, "section": address,
                 "source": f"{paths[owner]}#L{section['start']}",
                 "text": excerpt, "truncated": excerpt != body}

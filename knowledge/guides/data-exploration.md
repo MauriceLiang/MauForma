@@ -11,3 +11,15 @@ Provide a shared active datum for hover, keyboard and explicit touch selection. 
 ## Locate records on a map
 
 Offer an equivalent searchable list. Link marker, details and list by stable ID. Explain cluster counts, provide a way to expand coincident points and preserve the current search until the user requests a new area. Keep a user-adjusted viewport through unrelated refreshes. Ask for location access only for an explicit location task. Support a manual area when access is denied or the estimate is imprecise.
+
+## Compare series on one plot
+
+Align observations by their actual keys on a common domain. Give comparable quantities a common scale and origin. For different units use aligned panels or make the transformation explicit. Missing observations produce gaps unless the chosen analysis justifies interpolation. Annotate a target or reference line with its value and meaning.
+
+Give each legend control a stable series identity and visible pressed state. Update marks, accessible values and the inspected point together. Make rescaling deliberate. Support isolating and restoring a series and handle a selection with no visible data.
+
+## Filter and aggregate consistently
+
+Define the active population, interval boundaries and aggregation unit once. Derive cards, plots, table rows and export scope from the same filter revision unless an exception is explicitly labeled. Compute ratios from underlying totals. Distinguish an empty subset, a real zero and unavailable source data.
+
+When selecting a mark creates a filter, expose its value and a way to clear it outside the plot. Keep other filters intact. Verify a boundary timestamp, a single group, conflicting filters and stale responses arriving after reset.

@@ -11,3 +11,15 @@ Prefer one labeled input with visual grouping for a single value. Preserve leadi
 ## Guide a multi-step task
 
 Show the current step in a named sequence. Mark optional steps explicitly, support skipping where permitted and keep a way to revisit them. Preserve prior answers when going back. Recompute remaining steps from valid answers, exclude inactive branches from review and prevent direct navigation past required prerequisites. Link a summary error to its owning step and focus the affected control after mounting. Verify the shortest, longest and interrupted paths.
+
+## Validate with a recovery path
+
+State required formats and limits before entry. Delay incomplete-value warnings until the user has had a chance to finish. Show the rejected value's specific constraint and a way to fix it beside the field. Associate that instruction with the control. Preserve valid entries and avoid relying on color.
+
+Check dependent values together. Drop late validation for earlier edits. On an unsuccessful submit, expose a summary linked to the affected controls or bring the first error into view. Recheck on correction and map service errors to the same stable field identities.
+
+## Derive values without overwriting input
+
+Keep raw input separate from its parsed value so an incomplete decimal, sign or composition can survive. Choose the last intentionally edited field as the source for a two-way calculation. Derive the other values in one direction without feeding rounded output back into the input.
+
+Distinguish automatic defaults from explicit overrides. Explain what a reset restores. Clear or mark dependent results stale when a required value disappears. Test zero, an incomplete edit, a unit change and rapidly alternating input sources.

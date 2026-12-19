@@ -23,3 +23,21 @@ Separate values populated at export from areas a recipient must complete later. 
 ## Share a file or link intentionally
 
 Preview what will leave the application, who can access it and whether the result is a snapshot or a live view. Use the documented access scope and expiry. Distinguish file creation, download initiation, clipboard success and a recipient opening a link. When the platform action is unsupported or canceled, retain the prepared content and offer a permitted manual alternative. Test access with an eligible second viewer and an expired link.
+
+## Copy the intended representation
+
+Derive the clipboard payload from the same source identity and revision as the active view. Decide whether the action copies a displayed value, a machine-readable value or a full source block. Label the difference. Exclude hidden variants, prompts, line numbers and decorative markup from reusable source. Keep meaningful indentation, Unicode and line breaks.
+
+Write only on an explicit action. Tie success to the actual write and the initiating control. On failure keep the content selectable and offer manual copying. Paste into a plain-text target and compare the result, including after a rapid view change.
+
+## Keep a live preview faithful
+
+Use one editable draft and derive every preview from its current revision. Keep local viewport and inspection settings separate from the shared content. A change in any editor should update all visible representations without resetting other controls, moving the caret or multiplying history entries.
+
+Keep keystrokes responsive. Coalesce expensive rendering, ignore late results for older revisions and mark a pending preview when a delay is visible. Label invalid draft values and distinguish the last valid preview from current input. Check reset, undo and export after changing a parameter.
+
+## Make downloads verifiable
+
+Freeze the requested selection and format at the start of generation. Explain whether later edits will be included. Match the file extension, content type, encoding and actual bytes. Preserve identifiers and meaningful precision in structured data. Keep generated content scoped to its intended user.
+
+Distinguish generation, readiness, download initiation and verified use. Provide recovery for expiration and partial preparation. Release temporary resources after use. Open a representative result in its intended reader and compare boundary records and non-ASCII text with the source.

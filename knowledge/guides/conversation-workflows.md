@@ -11,3 +11,9 @@ Pair the latest permitted excerpt with sender, time and unread state. Use a neut
 ## Handle a generated response
 
 Display incomplete content as such. Associate each update with its active turn and ignore late events after cancellation. Let users stop, retain partial output and distinguish retry from a new version. Keep citations attached to the version they support. Show the referenced passage and a route back. Avoid forcing scroll or announcing every token. Check simultaneous turns, source failures and navigation before completion.
+
+## Keep a composer available
+
+Give the conversation a bounded height with a flexible history region that can shrink and a separate composer track at the lower edge. Let the draft grow up to a useful cap before scrolling it internally. Account for the visible viewport and safe areas. Ensure the latest message and all send controls remain reachable.
+
+Follow new content only when the reader is at the live edge. Otherwise preserve the current anchor as the composer grows and offer a jump to new messages. Check opening and dismissing the keyboard, multiline paste, attachment preview and rotation.

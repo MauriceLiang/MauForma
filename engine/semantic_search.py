@@ -22,6 +22,16 @@ def fingerprint(rows):
     return hashlib.sha256(payload.encode()).hexdigest()
 
 
+def best_per_guide(keys, values):
+    """Calibrate with the same independent units that can occupy Focus slots."""
+    winners = {}
+    for index, key in enumerate(keys):
+        guide = key.partition("#")[0]
+        if guide not in winners or values[index] > values[winners[guide]]:
+            winners[guide] = index
+    return list(winners.values())
+
+
 class SemanticIndex:
     def __init__(self, graph, directory, *, build=False):
         self.path = Path(directory)
@@ -92,17 +102,13 @@ class SemanticIndex:
         scores = (self.encode(texts) @ self.matrix.T).reshape(len(texts), -1, 2).max(axis=2)
         result = {}
         for text, values in zip(texts, scores):
-            z = (values - values.mean()) / max(float(values.std()), .01)
+            winners = best_per_guide(self.keys, values)
+            peaks = values[winners]
+            z = (peaks - peaks.mean()) / max(float(peaks.std()), .01)
             weights = {}
-            chosen = set()
-            for i in np.argsort(-values, kind="stable"):
-                if z[i] < 1.25 or len(chosen) == 8:
+            for pos in np.argsort(-peaks, kind="stable")[:8]:
+                if z[pos] < 1.25:
                     break
-                key = self.keys[i]
-                owner = key.partition("#")[0]
-                if owner in chosen:
-                    continue
-                chosen.add(owner)
-                weights[key] = min(52., 17 * float(z[i]) - 12)
+                weights[self.keys[winners[pos]]] = min(52., 17 * float(z[pos]) - 12)
             result[text] = weights
         return result

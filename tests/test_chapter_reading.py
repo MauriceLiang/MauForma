@@ -76,6 +76,21 @@ class ChapterReadingTests(unittest.TestCase):
         self.assertTrue(all(r["truncated"] and r["continue_with"] == [
             "excerpt", OWNER, r["section"]] for r in view["reading"]))
 
+    def test_short_late_chapter_releases_capacity_without_reordering(self):
+        graph_data = {"sections": {"g": [
+            {"id": "long", "start": 1, "end": 2}, {"id": "short", "start": 3, "end": 4}]}}
+        lines = {"g": ["## Long", "测" * 80, "## Short", "ok"]}
+        result = {"goals": [{"number": n, "status": "reader-selected", "id": "g",
+                             "section": key, "path": "g.md"} for n, key in enumerate(("long", "short"), 1)],
+                  "needs_review": [], "unassigned_text": [], "excluded_effects": [], "chapter_options": {}}
+        size = len(("\n".join(lines["g"]) + "\n").encode())
+        exact = reading_brief(result, graph_data, lines, budget=size)["reading"]
+        self.assertEqual([entry["section"] for entry in exact], ["long", "short"])
+        self.assertFalse(any(entry["truncated"] for entry in exact))
+        tight = reading_brief(result, graph_data, lines, budget=size - 3)["reading"]
+        self.assertEqual([entry["truncated"] for entry in tight], [True, False])
+        self.assertLessEqual(sum(len(entry["text"].encode()) for entry in tight), size - 3)
+
     def test_direct_choices_agree_with_full_search_and_defer_exclusions(self):
         goals = [(QUEUE, "files"), ("?", "undo")]
         direct = direct_choices(self.graph, "files and undo", goals, {"permissions": []})
