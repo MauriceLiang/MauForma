@@ -1887,11 +1887,11 @@
     {
       "guide": "guide.temporal-interfaces",
       "scope": "Time, scheduling and progress",
-      "findings": "Keeps civil dates, instants and elapsed time distinct. Covers valid ranges and recurring events. Separates updated estimates from recorded outcomes and handles clock drift. Reviewed additional guidance on relative timestamps, age, waiting duration, refresh cadence and escalation thresholds, scheduling conflicts across resources, blocked slots, buffers and alternative times.",
+      "findings": "Keeps civil dates, instants and elapsed time distinct. Covers valid ranges and recurring events. Separates updated estimates from recorded outcomes and handles clock drift. Reviewed additional guidance on relative timestamps, age, waiting duration, refresh cadence and escalation thresholds, scheduling conflicts across resources, blocked slots, buffers and alternative times. Reviewed additional guidance on week start, business calendars, custom periods, local boundaries and totals, timestamp an event, lap or marker during an active session, correct it and replay the timeline.",
       "peers": [
         "guide.entry-and-commit"
       ],
-      "fingerprint": "8560198e32891ac4b41101f948ca78b153f6f54b9bc6f8f9ddffcdb97a3af37b"
+      "fingerprint": "53cd7d49b3bd5179453861456e046cab33e64865a3daecf6f90137ca19e1760d"
     },
     {
       "guide": "guide.quantities-and-comparisons",
@@ -1914,11 +1914,11 @@
     {
       "guide": "guide.interactive-widgets",
       "scope": "Accessible choices and transient surfaces",
-      "findings": "Covers choose and search options, open and dismiss layers, move among related controls. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on switches, checkboxes, mutually exclusive modes, show or hide details, reveal optional fields, multi-select, select all, minimum and maximum choices, remaining capacity and deselection, combobox navigation, typeahead, active descendant, keyboard confirmation and custom values.",
+      "findings": "Covers choose and search options, open and dismiss layers, move among related controls. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on switches, checkboxes, mutually exclusive modes, show or hide details, reveal optional fields, multi-select, select all, minimum and maximum choices, remaining capacity and deselection, combobox navigation, typeahead, active descendant, keyboard confirmation and custom values. Reviewed additional guidance on expand a row, card or item on demand, show inline details or collapse without navigation, swatches, size or format selection, picture and price changes, unavailable combinations, press and hold, momentary preview, keyboard release, pointer cancellation and persistent alternatives.",
       "peers": [
         "guide.component-consistency-and-selection-gate"
       ],
-      "fingerprint": "3d6763c16b355cfaf02e3eb0d9a6885faba48eb7314b2b3542030ad5536a1a72"
+      "fingerprint": "e42004ed2a06fad18a7c60030e305739ed49674f9bc09ee85f1dc277278c8807"
     },
     {
       "guide": "guide.media-capture-and-playback",

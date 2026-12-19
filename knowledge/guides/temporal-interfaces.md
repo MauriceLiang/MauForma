@@ -27,3 +27,11 @@ Compute elapsed time from a reliable start instant and the end event or a shared
 ## Detect overlapping reservations
 
 Bring intervals into a common frame. For half-open intervals, a conflict requires each start to precede the other end. Apply any setup or cleanup buffer before testing. Identify the shared resource, both entries and the exact overlap. Distinguish a warning from a blocked action and preserve valid choices when proposing alternatives. Check adjacent intervals, overnight spans and changes just before saving.
+
+## Define a reporting period
+
+Take the first day of the week from the product's calendar policy with a locale fallback. Rotate headings and compute the first visible date from that same value. Use local date arithmetic for period boundaries. Apply the identical start and exclusive end to rows, summaries and exports. Split spanning intervals at boundaries before totaling each person's time. Check a partial period, a year change and a daylight saving transition.
+
+## Record a moment
+
+On activation capture the source clock immediately, before rendering or saving. Store the session, event identity, elapsed offset and optional label together. Show the new marker and acknowledge persistence separately. Preserve ordering for rapid events with equal display times. Support corrections without rewriting unrelated events. Test pause, resume, duplicate delivery and a marker at the end.

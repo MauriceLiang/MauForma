@@ -263,7 +263,11 @@ def _rank(graph, query, task, index, *, explain, lexical_only=False, decisions=(
             topical *= .65
         heading_match = min(5, 2 * len(index.topics.titles[key, section["id"]].intersection(aligned)))
         decision_bonus = min(9, 3 * len(title_terms & decision_terms[key])) if key in decision_terms else 0
-        if not chapter and not heading and not body and not bonus and not decision_bonus and not heading_match and not section_aliases and section["level"] != 1:
+        anchors = grounded.get((key, section["id"]), {})
+        # A chapter can be grounded in the reader's language even when
+        # its English heading and prose have no direct lexical match.
+        if not (chapter or anchors or heading or body or bonus or decision_bonus
+                or heading_match or section_aliases or section["level"] == 1):
             continue
         title_weight = sum(weights[t] for t in sorted(heading))
         line_weight, line = max(
@@ -289,7 +293,6 @@ def _rank(graph, query, task, index, *, explain, lexical_only=False, decisions=(
                    for _, cues, _, kind in concepts.get(key, [])):
                 section_bonus = max(2, section_bonus - concept_score)
         score += section_bonus
-        anchors = grounded.get((key, section["id"]), {})
         # Diffuse singleton cues should not overwhelm an explicit responsibility.
         mass = sum(anchors.values())
         support = 35 * math.tanh(mass / 2) * min(1, mass)
@@ -343,6 +346,12 @@ def _retrieve(graph, query, task, index, intents, limit, explain, lexical_only=F
     positive, guards = (query, []) if lexical_only else separate_effects(query)
     if not tokens(positive) and guards:
         return [], [], guards
+    if guards and not explicit:
+        # A refusal can split a single positive request into two strings.
+        # Recompute clauses on the remaining text so the sole positive span
+        # does not receive an extra vote for the artificial split.
+        positive = positive.strip(" ;；")
+        intents = suggest_intents(positive)
     vectors = {}
     if not lexical_only and index.topics.semantic is not None:
         texts = [positive] + [separate_effects(text)[0] for text in intents]
@@ -358,14 +367,6 @@ def _retrieve(graph, query, task, index, intents, limit, explain, lexical_only=F
         if hit["compatible"]:
             first.setdefault(hit["id"], hit)
     relevance = {key: row["score"] for key, row in first.items()}
-    if focused:
-        # Do not reserve a slot on a single ambiguous word. Joint selection
-        # shares the same cue even if several chapters use its vocabulary.
-        for (owner, _), anchors in index.topics.grounded(positive).items():
-            if owner not in first or sum(anchors.values()) < 1:
-                continue
-            for term, weight in anchors.items():
-                features[owner]["word", term] = 38 * weight
     groups = []
     voted = set()
     for text in dict.fromkeys(intents):
@@ -394,6 +395,18 @@ def _retrieve(graph, query, task, index, intents, limit, explain, lexical_only=F
             # A supplied goal is more informative than a punctuation split.
             vote = min(40, peak) if explicit else min(24, max(0, peak - 12) * .55)
             features.setdefault(key, {})[("clause", text)] = vote * (hit["score"] / peak) ** 2
+    if focused:
+        # Only the final representative can claim coverage. Discount short
+        # isolated cues unless the topic or another term corroborates them.
+        topic_matches = index.topics.search(positive)
+        for (owner, sid), anchors in index.topics.grounded(positive).items():
+            if (owner not in first or first[owner]["section"] != sid
+                    or sum(anchors.values()) < 1):
+                continue
+            for term, weight in anchors.items():
+                isolated = len(anchors) == 1 and owner + "#" + sid not in topic_matches
+                discount = .35 if isolated and len(term) <= 2 else 1
+                features.setdefault(owner, {})["word", term] = 38 * weight * discount
     # If two semantic results are grounded by the same words, part of
     # their evidence belongs to that shared span. Pay it just once across
     # the reading batch. Unanchored vectors cannot claim a source span.
@@ -490,12 +503,13 @@ def focus_sections(graph, query, task, *, guide_lines=None, intents=(), decision
     excluded = excluded_decisions(graph, query, index) if decisions or goals else set()
     if goals:
         decisions, assignments, unused = plan_outcomes(graph, query, goals, task, excluded)
-    parts = list(dict.fromkeys(intents or suggest_intents(query)))
+    active = separate_effects(query)[0].strip(" ;；")
+    parts = list(dict.fromkeys(intents or suggest_intents(active)))
     rows, groups, guards = _retrieve(graph, query, task, index, parts, 12, explain,
                                      explicit=bool(intents), decisions=[d for d in decisions if d not in excluded],
                                      focused=not (goals or intents or decisions))
     if not groups and (rows or not guards):
-        groups = [{"query": query, "sections": rows[:3]}]
+        groups = [{"query": active if guards else query, "sections": rows[:3]}]
     chosen = {}
     blocked = {}
     for row in rows:

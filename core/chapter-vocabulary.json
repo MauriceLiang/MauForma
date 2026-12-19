@@ -71,7 +71,10 @@
     "s-move-among-related-controls": "accordion tree tabs panel expand collapse nested hierarchy keyboard 折叠 展开 收起 树形 层级 标签页 切换 面板",
     "s-switch-a-view-or-capability": "toggle switch checkbox radio visibility enable disable show hide 切换 开关 开启 关闭 选中 勾选 显示 隐藏",
     "s-work-within-a-selection-limit": "multiple selection limit maximum minimum selected deselect choose all checkbox 多选 全选 勾选 已选 取消选择 最多 至少 选择 上限",
-    "s-navigate-options-without-accidental-commitment": "autocomplete suggestions keyboard arrows enter results typeahead 候选 联想 补全 输入 方向键 回车"
+    "s-navigate-options-without-accidental-commitment": "autocomplete suggestions keyboard arrows enter results typeahead 候选 联想 补全 输入 方向键 回车",
+    "s-reveal-details-in-place": "details disclosure expand collapse in_place inline show_more 点开 展开 收起 原地 简介 详情 查看更多",
+    "s-choose-a-variant": "swatch variant combination unavailable size_option 规格 样式 色块 色卡 款式 尺码 变体",
+    "s-use-a-temporary-alternate-view": "press_and_hold hold_down keyup temporary release 按住 松开 临时 长按"
   },
   "guide.linked-reading": {
     "s-coordinate-views-by-identity": "sync highlighted selection list detail corresponding map chart row linked 联动 高亮 对应 同步 选中 定位 详情 明细",
@@ -160,7 +163,9 @@
     "s-track-time-without-drift": "timer countdown remaining time left deadline elapsed pause reset expiration seconds minutes 计时 倒数 剩余 还剩 分钟 到期 暂停 截止 超时",
     "s-explain-schedule-changes": "estimated actual arrival delay expected planned ahead late ETA status 预计 实际 到达 晚点 延迟 提前 计划",
     "s-show-age-and-elapsed-time": "how_long time_since elapsed duration age waiting ago last_updated 已过 时长 多久 等待 耗时 之前",
-    "s-detect-overlapping-reservations": "overlap conflict availability double_book buffer schedule reservation 撞期 冲突 重叠 占用 排期 同一时间"
+    "s-detect-overlapping-reservations": "overlap conflict availability double_book buffer schedule reservation 撞期 冲突 重叠 占用 排期 同一时间",
+    "s-define-a-reporting-period": "week calendar period monday sunday weekly fortnight range 每周 周一 周日 一周 周视图 工作日 周期 月初",
+    "s-record-a-moment": "timestamp event_marker checkpoint lap split_time 打点 时间戳 记下 分段 标记"
   },
   "guide.upload-and-attachments": {
     "s-choose-and-inspect-files": "attach files images drop upload picker paste preview validation size format 附件 上传 文件 拖入 拖放 图片 预览 大小 格式",

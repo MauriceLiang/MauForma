@@ -27,3 +27,15 @@ For a group command show its mixed state. If the entire group cannot fit, ask fo
 ## Navigate options without accidental commitment
 
 Separate the textbox draft from the active suggestion and committed value. Arrow keys explore available choices. Keep the highlighted option mounted and visible. Announce changes through the control's supported accessibility pattern. Commit only an identified choice or a valid custom value under the field's policy. Do not submit the containing form when confirming a suggestion. Escape closes the list and restores the prior value where appropriate. Test empty results, composition, blur during pointer selection and delayed responses.
+
+## Reveal details in place
+
+Use a named disclosure button next to the summary. Keep navigation and expansion separate. Bind the expanded state and controlled region to the record identity. Reveal only that item's details directly after its summary. Let keyboard activation and pointer activation share the same action. Restore focus before collapsing focused content. Preserve the reader's scroll anchor through loading and filtering.
+
+## Choose a variant
+
+Model a mutually exclusive choice as a named group. Pair each visual sample with an accessible value. Distinguish selected, focused and unavailable states with more than color. Resolve combinations to a stable variant identity. Update image, price, stock and action from the same choice. Ignore late responses for prior variants. Explain invalid combinations and preserve choices that remain valid.
+
+## Use a temporary alternate view
+
+Keep the normal state intact while an alternate view is held. Track the initiating key or pointer. Ignore auto-repeat and avoid intercepting typing or native activation. End the temporary state on release, cancellation, lost capture, window blur and unmount. Offer a visible toggle for anyone who cannot sustain a press. Verify the original position, selection and focus after each exit.

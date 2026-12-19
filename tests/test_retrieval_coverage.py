@@ -55,6 +55,28 @@ class RetrievalCoverageTests(unittest.TestCase):
         self.assertFalse(focus["proposed_clauses"])
         self.assertEqual([r["query"] for r in combined["intents"]], intents)
 
+    def test_chapter_vocabulary_alone_can_locate_non_root_prose(self):
+        owner = "guide.durable-work"
+        sid = next(s["id"] for s in self.graph["sections"][owner] if s["level"] > 1)
+        marker = "zqxvterm"
+        self.assertFalse(self.focus(marker)["suggestions"])
+        with patch.object(self.index.topics, "grounded", return_value={(owner, sid): {marker: 1}}):
+            hit = self.focus(marker, explain=True)["suggestions"][0]
+            self.assertEqual((hit["id"], hit["section"]), (owner, sid))
+            self.assertEqual(hit["ranking"]["chapter_terms"], [marker])
+            with patch.dict(self.graph["nodes"][owner], permission="blocked"):
+                self.assertFalse(self.focus(marker)["suggestions"])
+
+    def test_unselected_sibling_cannot_claim_a_coverage_vote(self):
+        owner = "guide.durable-work"
+        first, second = [s["id"] for s in self.graph["sections"][owner] if s["level"] > 1][:2]
+        primary = {(owner, first): {"zzfirst": 1, "zzsecond": 1}}
+        both = {**primary, (owner, second): {"zzthird": 1}}
+        def rank(anchors):
+            with patch.object(self.index.topics, "grounded", return_value=anchors):
+                return self.focus("zzfirst zzsecond zzthird", explain=True)["suggestions"][0]
+        self.assertEqual(rank(primary), rank(both))
+
     def test_short_and_late_clauses_are_accounted_for(self):
         parts = "对齐 主题 表单 菜单 图表 布局 焦点 重试 xzqvopaque".split()
         query = "；".join(parts)
