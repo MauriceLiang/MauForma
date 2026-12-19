@@ -33,3 +33,11 @@ Reveal feedback when the task permits it. Pair marks with a spoken summary and a
 ## Validate structured expressions
 
 Use the product's grammar to parse input without executing it. Keep incomplete expressions editable. Associate each diagnostic with a source range in the current revision. Explain the expected token, retain line and column context and support keyboard movement between problems. Retire obsolete diagnostics immediately. Separate validity from a successful evaluation on sample data.
+
+## Measure a text allowance
+
+Define the unit with the service. Words need language-aware segmentation, visible characters need grapheme boundaries and storage limits may use encoded bytes. Derive the current count, limit and remaining or excess amount from the same draft as submission. Make the limit visible before entry. Recount after paste, undo, replacement and composition. Announce crossings without reading every keystroke. Preserve excess text for correction and check the exact boundary.
+
+## Edit a fixed set of values
+
+Keep focus, editing and range selection separate. Name a cell by row and column. Let keyboard users enter, commit or cancel editing without losing the active address. Preview the destination of a rectangular paste, flag protected or invalid cells and define whether a partial write is allowed. Preserve rejected edits alongside the original values. Treat a single paste as one undo unit where supported.

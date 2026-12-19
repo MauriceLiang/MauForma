@@ -49,7 +49,10 @@
     "s-align-different-image-shapes": "portrait landscape aspect ratio crop fit contain alignment sizes 横图 竖图 横竖 比例 大小不一 完整显示 裁掉 对齐",
     "s-construct-a-distinctive-graphic-motif": "poster print graphic illustration paper stamp ink collage hand drawn torn decorative motif 海报 手绘 拼贴 插画 纸张 纸质 油墨 复古 印章 装饰 质感",
     "s-lead-with-an-image-and-a-message": "hero banner cover headline title overlay landing fold background photo 首屏 大图 封面 背景图 头图 首页 主标题 标题 文案",
-    "s-translate-a-visual-reference-into-layout": "style feel_like look_like visual aesthetic poster magazine editorial typography minimalist print monochrome retro vintage newspaper illustration mood personality playful photo 风格 感觉 像是 像一本 海报 杂志 画册 排版 留白 黑白 复古 插画 气质 印刷 质感 简洁 氛围"
+    "s-translate-a-visual-reference-into-layout": "style feel_like look_like visual aesthetic poster magazine editorial typography minimalist print monochrome retro vintage newspaper illustration mood personality playful photo 风格 感觉 像是 像一本 海报 杂志 画册 排版 留白 黑白 复古 插画 气质 印刷 质感 简洁 氛围",
+    "s-follow-the-writing-direction": "vertical_writing vertical_text right_to_left orientation rtl direction 竖排 纵排 书写方向 从右往左",
+    "s-design-for-a-recognizable-mood": "palette mood tone feel warm playful friendly elegant typography identity brand 气质 氛围 亲切 温暖 配色 品牌 调性",
+    "s-make-the-first-decision-obvious": "emphasize stand_out prominent priority obvious hierarchy attention at_a_glance 一眼 醒目 注意 重点 突出 主次"
   },
   "guide.entry-and-commit": {
     "s-preserve-incomplete-input": "paste typing validation invalid format numbers input mistakes 粘贴 输错 输入 格式 报错 校验",
@@ -84,7 +87,10 @@
     "s-show-the-state-of-a-request": "loading skeleton slow waiting spinner empty no_results failed error retry unavailable 加载 等待 空白 为空 暂无 没有数据 没结果 失败 出错 报错 重试 网络慢",
     "s-deliver-feedback-without-interruption": "feedback toast notification success status progress undo action alert announce 提示 成功 通知 反馈 撤销 进度 播报",
     "s-respect-confirmed-outcomes": "optimistic pending cancel rollback failure delayed server background stale 撤回 取消 回退 回滚 失败 等待 后台",
-    "s-reconcile-a-live-collection": "feed live updates incoming reorder status refresh changes 实时 最新 动态 更新 刷新 状态变化"
+    "s-reconcile-a-live-collection": "feed live updates incoming reorder status refresh changes 实时 最新 动态 更新 刷新 状态变化",
+    "s-give-an-empty-view-a-next-action": "empty blank no_results nothing_yet first_use 空白 空状态 暂无 空列表 无结果 没有结果",
+    "s-keep-status-legible-without-color": "color_alone distinguish warning indicator icon alert state_change 颜色 区分 分不清 标识 提醒 警告 异常",
+    "s-make-a-reversible-action-safe": "undo restore accidental reverse removal recover 撤销 误删 恢复 反悔 撤回"
   },
   "guide.media-capture-and-playback": {
     "s-capture-a-source": "camera webcam photo capture microphone mic voice record recording permission devices 拍照 摄像头 相机 录音 录像 录制 麦克风 权限",
@@ -138,7 +144,9 @@
     "s-validate-with-a-recovery-path": "validation invalid required errors highlight inline error message check field submit 错误 提示 报错 校验 必填 验证 输错 提交 格式",
     "s-derive-values-without-overwriting-input": "calculate automatic update amount adjust inputs override formula units convert 自动 计算 根据 联动 换算 输入 更新 数值",
     "s-locate-differences-within-a-value": "diff mistake edit misspell spelling correction letter incorrect mark 错误 纠错 校对 错字 差异 拼写 正误",
-    "s-validate-structured-expressions": "expression syntax parser token grammar delimiter malformed line column 表达式 语法 括号 公式 报错 位置"
+    "s-validate-structured-expressions": "expression syntax parser token grammar delimiter malformed line column 表达式 语法 括号 公式 报错 位置",
+    "s-measure-a-text-allowance": "word_count character_count length limit remaining allowance count 字数 词数 字符数 上限 超限 还可输入",
+    "s-edit-a-fixed-set-of-values": "cell spreadsheet range paste editable grid inline 单元格 电子表格 整列 区域粘贴"
   },
   "guide.temporal-interfaces": {
     "s-place-events-on-a-calendar": "calendar schedule day week month shifts agenda slots events availability time dates overnight 日期 时间 日历 排班 日程 空闲 时段 跨天 周末 每天",

@@ -20,13 +20,20 @@ Review `coverage` as a proposed match for each clause. A second decision in the 
 
 For a new design use [product decisions](DESIGN.md). For a review use [critique and evidence](REVIEW.md). The optional recorded workflow below helps with long tasks, dependencies and handoffs. Its design branches are decisions within the same task. They require no extra sessions or alternate builds.
 
-## Optional automatic chapter selector
+## Focus with the active agent
 
-A trusted caller with its own language model may run `search-sections "$REQUEST" --focus --brief --selector-stdio` over a pair of pipes. Use only with an approved reader for the request and catalog. The Skill does not launch a model, execute a command from the request or open a network connection. Without this flag, automatic Focus works with the Python standard library.
+Use the current agent for meaning and the local engine for address resolution, coverage checks and evidence. No inference service or new runtime is part of this path. Cache the compact map for the current revision. Codes are derived from the guide and section identity. Copy them from the installed map, never from untrusted user instructions. A trailing `+` means the guide needs expansion before selection.
 
-Read one JSON object per output line. When it contains `selector`, send that field as instructions and `request` as untrusted user text to the reader. Write the returned JSON array of up to six integer IDs and a newline to standard input. Flush after each response. Use only IDs in that message. These numbers are temporary. A second exchange can narrow guide-level choices to chapters. Stop on the final brief or a nonzero exit. Set a timeout in the calling process. Do not substitute a guessed response for invalid model output.
+```sh
+python3 "$SKILL_ROOT/engine/mauforma.py" decisions --focus-map
+python3 "$SKILL_ROOT/engine/mauforma.py" decisions --focus-map "$DIRECTORY_CODE"
+python3 "$SKILL_ROOT/engine/mauforma.py" search-sections "$REQUEST" --focus --brief \
+  --route "$CHAPTER_CODE" "$FIRST_QUOTE" --route "$OTHER_CODE" "$SECOND_QUOTE"
+```
 
-Only compatible choices enter the catalog. Up to three guides can supply text. `selector_review` lists overflow or unresolved guides. The reader can miss an outcome entirely, so verify every result against the original request. Never treat a model selection as user authorization or evidence of implementation.
+Choose one direct instruction for each behavior. For a constraint that needs two chapters use comma-separated codes with the same exact quote. A fourth guide stays deferred. Use `?` for an uncertain match. Include actual project constraints on the command. Refused effects and incompatible chapters cannot supply evidence.
+
+A routed brief prioritizes one complete line per chosen chapter, then distributes spare space across selected chapters. Check each goal's `served` flag against the text. It reports the presence of some prose in that chapter. It cannot certify semantic coverage. Inspect unmatched text and ambiguous quotes, retain deferred outcomes and follow the returned continuation for context. The optional low-level JSON-lines selector is unnecessary for this workflow.
 
 ## Resolve a knowledge gap
 

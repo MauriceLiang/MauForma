@@ -51,3 +51,15 @@ On shorter screens trade excess framing for the essential fact or action. Move c
 Identify two or three relationships that make the reference recognizable. Translate them into an alignment grid, contrast between type roles and a cadence for images and empty space. For a restrained monochrome composition, use scale, value and deliberate gaps to distinguish roles. For a dense printed composition, establish a few recurring edges before adding texture or irregularity.
 
 Build one real spread with the shortest and longest content. Preserve the reading sequence and at least one signature relationship when columns collapse. Check the layout without surface decoration and without an image. Use original material and verify that controls remain recognizable.
+
+## Follow the writing direction
+
+Keep text in logical reading order. Choose writing mode for the direction of lines and columns, and direction for the inline script. Use vertical-rl for vertical lines progressing from right to left. Set text orientation for mixed scripts and combine short digit runs only where readable. Use logical sizes, padding and overflow. Check punctuation, annotation placement, selection, copy, keyboard navigation and zoom with real text.
+
+## Design for a recognizable mood
+
+Choose a defining contrast rooted in the subject. Pair one distinctive type role with an easy reading face. Establish a base material, a foreground and a small accent reserved for a meaningful action or state. For a warmer voice try softer geometry and a human scale. For technical precision align comparable values and tighten repeated intervals. Verify that type, imagery, space and copy convey the same tone on a second screen.
+
+## Make the first decision obvious
+
+Name the first decision and place the minimum evidence needed for it beside the action. Give one fact or action a clear advantage in size, weight, contrast or surrounding space. Group its label, unit and context with it. Reduce emphasis on secondary metadata before hiding it. Preserve this order when regions stack. At the smallest supported viewport check that the decisive fact and a route to act remain easy to find.

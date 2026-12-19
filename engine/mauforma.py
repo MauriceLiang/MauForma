@@ -11,6 +11,8 @@ from evidence import contrast, mark_partial, project_checks
 from graph import compile_graph, read, retrieve, find_resources, lookup_knowledge, ROOT
 from indexing import bundle, audit, render_map
 from automatic import automatic_brief
+from agent_focus import focus_map, review_routes, route_focus
+from topic_search import TopicIndex
 from selector import selector_focus
 from section_search import build_section_index, decision_catalog, focus_sections, search_intents, search_sections, suggest_intents
 from sections import excerpt_page, find_section, section_text
@@ -56,6 +58,8 @@ def main():
     catalog = decisions.add_mutually_exclusive_group()
     catalog.add_argument("--chapters", nargs="*", metavar="KEY",
                          help="list direct chapter choices or expand selected guide keys")
+    catalog.add_argument("--focus-map", nargs="*", metavar="CODE",
+                         help="compact topic codes for the active reader, or expand selected guides")
     catalog.add_argument("--outcomes", action="store_true", help="one selectable responsibility per guide")
     sub.add_parser("index")
     sub.add_parser("legacy-index")
@@ -83,6 +87,8 @@ def main():
                                   help="retain a useful chapter and flag its remaining gap")
             resource.add_argument("--cue", action="append", nargs=2, metavar=("NUMBER", "BEHAVIOR"),
                                   help="compare source passages for a brief goal using a semantic paraphrase")
+            resource.add_argument("--route", action="append", nargs=2, metavar=("CODES", "QUOTE"),
+                                  help="read chapters chosen by the active agent for a verbatim request span")
             resource.add_argument("--goal", action="append", nargs=2, metavar=("KEY", "QUOTE"),
                                help="tie an outcome key or ? to an exact phrase in the request")
             resource.add_argument("--decision", action="append", default=[], help="prioritize a named design decision in Focus")
@@ -147,6 +153,8 @@ def main():
         p.error("--cue and --partial require --brief with --goal")
     if getattr(a, "brief", False) and (not a.focus or a.explain or a.intent or a.decision or a.auto_intents):
         p.error("--brief requires --focus alone or with --goal")
+    if getattr(a, "route", None) and (not a.brief or a.goal or a.semantic_index or a.selector_stdio):
+        p.error("--route requires --focus --brief and cannot be mixed with another selector")
     if getattr(a, "selector_stdio", False) and (not a.brief or a.goal or a.semantic_index):
         p.error("--selector-stdio requires automatic --focus --brief without an index or goals")
     if getattr(a, "goal", None) and (not a.focus or a.decision or a.intent or getattr(a, "auto_intents", False)):
@@ -176,6 +184,17 @@ def main():
                 if (ROOT/"maps"/(domain+".md")).read_text(encoding="utf-8")!=render_map(graph,domain):raise ValueError("Stale generated domain map: "+domain)
             result={"nodes":len(graph["nodes"]),"relations":len(graph["relations"]),"status":"PASS","scope":"graph and workflow contracts only"}
         elif a.cmd=="decisions":
+            if a.focus_map is not None:
+                previous = None
+                for code, owner, direct, label in focus_map(graph, a.focus_map):
+                    if owner != previous:
+                        print("[" + owner.removeprefix("guide.") + "]")
+                        previous = owner
+                    if not direct and not any(s["level"] > 1 for s in graph["sections"][owner]):
+                        print("Whole guide only | " + graph["nodes"][owner]["path"] + " | " + label)
+                    else:
+                        print(code + (" " if direct else "+ ") + label)
+                return 0
             if a.chapters is not None:
                 for name, purpose in chapter_catalog(graph, a.chapters):
                     print(f"{name} — {purpose}")
@@ -196,7 +215,9 @@ def main():
             task={"framework":a.framework,"mode":a.mode,"permissions":a.allow,"media":a.media,"gpu":a.gpu}
             if a.cmd=="search-sections":
                 direct = direct_choices(graph, a.query, a.goal, task) if a.brief and a.goal and semantic is None else None
-                if direct is not None:
+                if a.route:
+                    result = route_focus(graph, a.query, task, a.route, lines)
+                elif direct is not None:
                     result = direct
                 else:
                     index = build_section_index(graph, guide_lines=lines, semantic=semantic)
@@ -214,7 +235,10 @@ def main():
                     else:
                         result=search_sections(graph,a.query,task,explain=a.explain,index=index)
                 if a.brief and not a.goal:
-                    result = automatic_brief(result, graph, lines, index.topics)
+                    topics = TopicIndex(graph) if a.route else index.topics
+                    result = automatic_brief(result, graph, lines, topics)
+                    if a.route:
+                        review_routes(result)
                 elif a.brief:
                     result = reading_brief(result, graph, lines)
                     if a.partial:

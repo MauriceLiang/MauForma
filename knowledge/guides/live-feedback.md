@@ -17,3 +17,15 @@ Keep a committed snapshot and distinguish tentative state. Correlate responses w
 Use stable identities and ordered revisions to reconcile snapshots and events. Reject duplicates and older updates, including an update received after removal. Recover missed events from a known revision or request a new snapshot. Mark stale data while disconnected.
 
 Derive visibility from the current lifecycle state and the active filter. When an item leaves the active set, retain its history if required and update dependent totals. Avoid stealing focus when inserting rows. If the focused row disappears, move to a surviving neighbor or list control and announce the change once. Test a reconnect while the user is reading an older row.
+
+## Give an empty view a next action
+
+Wait for a confirmed response before showing an empty view. Say what belongs here and offer one permitted action that creates or reaches the first item. If a search removed all matches, retain the query and offer a way to relax it. Explain access restrictions without revealing private data. Give failures a retry path that preserves input. Test the transition from empty to the first real record.
+
+## Keep status legible without color
+
+Show the current state in words next to its owner. Add a consistent symbol, pattern or shape when rapid scanning matters. Distinguish a changed value from a permanent warning and preserve the previous value or effective time where useful. Give urgent issues a clear action. Announce meaningful transitions once without taking focus. Verify in grayscale, high contrast and with a screen reader.
+
+## Make a reversible action safe
+
+Tie each undo action to an operation and revision. Retain the original location, data and affected totals. Distinguish canceling a pending change from reversing an accepted one. Offer a real recovery action for the supported window and an accessible alternative to a disappearing notice. On failure show the authoritative result and a next step. Check repeated actions on different records and concurrent changes before restoration.

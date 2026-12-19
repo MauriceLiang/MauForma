@@ -1905,11 +1905,11 @@
     {
       "guide": "guide.structured-input",
       "scope": "Structured entry and branching forms",
-      "findings": "Covers edit repeated groups, accept structured strings, guide a multi-step task. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on inline validation, accessible errors, required fields, format checks, async validation and focus on submit, calculated fields, dependent inputs, two-way conversion, defaults, manual override and clearing. Reviewed additional guidance on text comparison, correction, spelling, per-character feedback, expected and actual values, expression editor, malformed tokens, matching delimiters, error locations and test runs.",
+      "findings": "Covers edit repeated groups, accept structured strings, guide a multi-step task. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on inline validation, accessible errors, required fields, format checks, async validation and focus on submit, calculated fields, dependent inputs, two-way conversion, defaults, manual override and clearing. Reviewed additional guidance on text comparison, correction, spelling, per-character feedback, expected and actual values, expression editor, malformed tokens, matching delimiters, error locations and test runs. Reviewed additional guidance on live word or character count, limits, remaining space, Unicode and paste, editable grids, keyboard cell movement, paste ranges and per-cell validation.",
       "peers": [
         "guide.entry-and-commit"
       ],
-      "fingerprint": "c8eba8966291f132715b3248bb1e4ab5a5e736a1e00565140679dd28b1cd25c5"
+      "fingerprint": "86cf47339f6d510b3138f6082ff88e5f7451e8b61461f8ba605f4981ddae4741"
     },
     {
       "guide": "guide.interactive-widgets",
@@ -1941,20 +1941,20 @@
     {
       "guide": "guide.editorial-and-image-layout",
       "scope": "Compose photographs, illustrations and editorial text",
-      "findings": "Keeps image framing and edits separate from source coordinates. Reviews the effect of type, wrapping, decorative layers and expandable previews on reading order and legibility. Reviewed additional guidance on reading width in characters, type scale, headline wrapping, line spacing, margins and mixed scripts, mixed aspect ratios, shared baseline, contain or crop, framing, silhouettes and captions, art direction, custom shapes, dividers, layered paper or ink effects, masks, ornamental edges and fallback, hero image, focal subject, first viewport, headline legibility, essential facts and main action. Reviewed additional guidance on editorial art direction, printed matter, posters, covers, typographic grids, monochrome and whitespace.",
+      "findings": "Keeps image framing and edits separate from source coordinates. Reviews the effect of type, wrapping, decorative layers and expandable previews on reading order and legibility. Reviewed additional guidance on reading width in characters, type scale, headline wrapping, line spacing, margins and mixed scripts, mixed aspect ratios, shared baseline, contain or crop, framing, silhouettes and captions, art direction, custom shapes, dividers, layered paper or ink effects, masks, ornamental edges and fallback, hero image, focal subject, first viewport, headline legibility, essential facts and main action. Reviewed additional guidance on editorial art direction, printed matter, posters, covers, typographic grids, monochrome and whitespace. Reviewed additional guidance on vertical writing, right to left columns, mixed scripts, punctuation and reading order, visual personality, color, typography, tone, warm or technical materials and hierarchy, visual priority, prominent action, dominant fact, grouping, quiet metadata and mobile hierarchy.",
       "peers": [
         "guide.advanced-design-craft"
       ],
-      "fingerprint": "7a292d3d32092855b239ca52a03e1035a2bd7d1cd5dc7f2046f18b98555a4037"
+      "fingerprint": "67d265ac3fcab077527b60880828452daecd53a12ff6aa48897943f45c3723c7"
     },
     {
       "guide": "guide.live-feedback",
       "scope": "Communicate changing and asynchronous state",
-      "findings": "Distinguishes request state, announcements and confirmed outcomes. Checks live membership changes against revisions, focus continuity and reconnect behavior.",
+      "findings": "Distinguishes request state, announcements and confirmed outcomes. Checks live membership changes against revisions, focus continuity and reconnect behavior. Reviewed additional guidance on first use, no content, no results, recovery copy, access and next step, text labels, icons, state changes, alerts, urgency, badges and accessible announcements, undo removal, delayed commit, recovery window, repeated actions and failed restoration.",
       "peers": [
         "guide.page-design-review-gate"
       ],
-      "fingerprint": "31dcbde2d9900bf48267cbd1e16a80c8553b78f15b6483edbbbf120d9dc77ff3"
+      "fingerprint": "c10a7a4b733ba5885e573bf660803c1dcdb91016fa61d80614b6b88fbaa26026"
     },
     {
       "guide": "guide.links-and-destinations",

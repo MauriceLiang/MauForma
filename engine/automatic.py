@@ -50,11 +50,28 @@ def automatic_brief(result, graph, lines, topics, budget=4096):
                                             list(dict.fromkeys(chapters)), suggestion.get("matched_line"))
     selected = defaultdict(list)
     remaining = budget
+    if "goals" in result:
+        # For explicit routes, reserve a first line per destination, then
+        # share the rest. Never spend a routed brief on unchosen prose.
+        targets = dict.fromkeys((g["id"], g["section"]) for g in result["goals"]
+                                if g["status"] == "reader-selected")
+        for owner, sid in targets:
+            candidates = queues[owner]
+            for row in candidates:
+                _, n, chapter, text = row
+                if sid == chapter and len(text.encode()) <= remaining:
+                    selected[owner].append((n, sid, text))
+                    remaining -= len(text.encode())
+                    candidates.remove(row)
+                    break
+        for owner, candidates in queues.items():
+            queues[owner] = [row for row in candidates if (owner, row[2]) in targets]
+    share = remaining // max(1, len(queues))
     # Reserve a fair share for each owner. Revisit skipped long lines only
     # after every owner has had an opportunity to supply evidence.
     deferred = []
     for owner, candidates in queues.items():
-        available = budget // len(queues)
+        available = share
         for score, n, sid, text in candidates:
             size = len(text.encode())
             if size <= available:
