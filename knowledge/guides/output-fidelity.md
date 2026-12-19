@@ -41,3 +41,15 @@ Keep keystrokes responsive. Coalesce expensive rendering, ignore late results fo
 Freeze the requested selection and format at the start of generation. Explain whether later edits will be included. Match the file extension, content type, encoding and actual bytes. Preserve identifiers and meaningful precision in structured data. Keep generated content scoped to its intended user.
 
 Distinguish generation, readiness, download initiation and verified use. Provide recovery for expiration and partial preparation. Release temporary resources after use. Open a representative result in its intended reader and compare boundary records and non-ASCII text with the source.
+
+## Preserve dynamic content across variants
+
+Parse both versions with the actual template grammar. Compare required names, types and occurrence rules within each applicable branch. Allow reordering and locale-specific plural forms. Distinguish escaped literals from substitutions. Flag missing, unexpected or malformed references next to the affected variant and identify the source token.
+
+Keep source and target revisions together. Show a safe preview using representative values. Distinguish a draft warning from a release blocker according to the delivery contract. Test reordered variables, repeated references, nested branches, missing translations and a source edit during review.
+
+## Keep synchronized representations comparable
+
+Align corresponding units by stable identity. Keep a gap for a missing unit. Link scroll by the first visible unit and local offset when line lengths differ. Allow independent inspection and a way to return to the selected pair. At narrow widths stack each pair or switch versions without losing the current unit.
+
+Apply decisions to the reviewed revision only. Distinguish accepted, rejected and unresolved changes. Preserve an undo path where supported and check divergent edits, inserted sections and selection across a reflow.

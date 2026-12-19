@@ -45,3 +45,9 @@ Place texture and cut edges on a noninteractive decorative layer so content, foc
 Decide what the visitor should recognize before scrolling. Reserve the largest coherent area for the subject and keep its identifying features clear of navigation and copy. Group the headline, decisive fact and next action so a reader can connect them immediately. Remove competing decoration before reducing text size.
 
 On shorter screens trade excess framing for the essential fact or action. Move copy outside the image when a safe crop and stable contrast cannot coexist. Check the real first viewport with actual navigation, longer labels, a slow image and a failed asset.
+
+## Translate a visual reference into layout
+
+Identify two or three relationships that make the reference recognizable. Translate them into an alignment grid, contrast between type roles and a cadence for images and empty space. For a restrained monochrome composition, use scale, value and deliberate gaps to distinguish roles. For a dense printed composition, establish a few recurring edges before adding texture or irregularity.
+
+Build one real spread with the shortest and longest content. Preserve the reading sequence and at least one signature relationship when columns collapse. Check the layout without surface decoration and without an image. Use original material and verify that controls remain recognizable.

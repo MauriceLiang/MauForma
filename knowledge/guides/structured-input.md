@@ -23,3 +23,13 @@ Check dependent values together. Drop late validation for earlier edits. On an u
 Keep raw input separate from its parsed value so an incomplete decimal, sign or composition can survive. Choose the last intentionally edited field as the source for a two-way calculation. Derive the other values in one direction without feeding rounded output back into the input.
 
 Distinguish automatic defaults from explicit overrides. Explain what a reset restores. Clear or mark dependent results stale when a required value disappears. Test zero, an incomplete edit, a unit change and rapidly alternating input sources.
+
+## Locate differences within a value
+
+Define which differences matter before comparing. Preserve original text and map normalized positions back to user-visible grapheme clusters. Align insertions, deletions and replacements so a single extra character does not mark the rest of a value wrong. Give missing text an insertion point. Keep the editable value intact.
+
+Reveal feedback when the task permits it. Pair marks with a spoken summary and a way to move between differences. Keep the reference and submitted revision stable during review. Check repeated segments, combining marks, composed input, a missing final character and a second attempt.
+
+## Validate structured expressions
+
+Use the product's grammar to parse input without executing it. Keep incomplete expressions editable. Associate each diagnostic with a source range in the current revision. Explain the expected token, retain line and column context and support keyboard movement between problems. Retire obsolete diagnostics immediately. Separate validity from a successful evaluation on sample data.

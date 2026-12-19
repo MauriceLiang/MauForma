@@ -37,3 +37,13 @@ Give submission one handler for the form and keyboard. While composing text, let
 Store per-item status by identity. Derive group membership, counts and completion from the same snapshot used for the visible items. Give each toggle a distinct name. When a record changes groups, update both totals together. Separate visible counts from collection-wide counts, especially on partial pages.
 
 Build a follow-up set using an explicit predicate on a chosen revision. Explain whether later changes update the set or apply to a new session. Keep prior outcomes intact and handle an empty set, removed records, repeated activation and changes arriving during review.
+
+## Combine constraints without losing context
+
+Define whether alternatives inside one facet are combined by union or intersection. Apply different facets together. Make inclusive endpoints, missing values and option counts explicit. Derive displayed results and counts from the same permissions and filter snapshot. Separate staged choices from applied constraints when confirmation is needed.
+
+Show the active constraints near the results even when the picker closes. Allow individual removal and reset. On a narrower set, return to a valid page and retain the initiating control. Check incompatible choices, an empty result, back navigation and a restored value that is no longer available.
+
+## Keep priority ordering predictable
+
+Define ordered priority groups separately from the direction of a numeric, date or text key. Put missing values in a deliberate group and break ties by a durable identifier. Apply the same order before pagination. Expose the current direction and precedence, let people restore the default and avoid moving a focused record mid-action.

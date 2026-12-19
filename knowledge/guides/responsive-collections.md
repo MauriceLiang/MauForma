@@ -29,3 +29,11 @@ Pair touch scrolling with labeled previous and next controls. Compute availabili
 Give the main task a usable minimum and reserve a bounded secondary track only when both fit. Place related context immediately after the owning content in reading order when stacked. Reuse the same live controls across breakpoints. Preserve drafts, expanded sections and focus through reflow.
 
 For a persistent action area, reserve its measured height in the scroll region, account for safe areas and permit normal flow when the available height becomes too small. Verify the final control and the first error can both be brought into view with the on-screen keyboard open.
+
+## Protect essential fields in flexible rows
+
+Assign short decisive values and actions their intrinsic space. Let the variable label shrink and wrap in a flexible track with a zero minimum. On narrow rows move secondary fields to a second line before critical values collide. If shortening is necessary, make the full text available without hover. Test long unbroken text, wide numerals, missing metadata and enlarged text.
+
+## Resize adjacent panes
+
+Derive the divider bounds from both panes' usable minima. Expose its accessible name, orientation and current position. Support arrow keys and a reset alongside pointer dragging. Preserve the last usable ratio when collapsing and clamp it on resize. If both minima cannot fit, switch to one pane while preserving the active record, edits and a route back.

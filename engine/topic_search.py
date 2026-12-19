@@ -41,10 +41,15 @@ class TopicIndex:
     def __init__(self, graph, semantic=None):
         self.semantic = semantic
         self.anchors = defaultdict(set)
+        self.phrase_lengths = set()
         for owner, chapters in graph.get("chapter_vocabulary", {}).items():
             for sid, words in chapters.items():
-                for term in WORDS.findall(normalized(words)):
-                    if term not in STOP and len(term) > 1:
+                for term in normalized(words).split():
+                    if "_" in term:
+                        phrase = term.split("_")
+                        self.phrase_lengths.add(len(phrase))
+                        self.anchors[" ".join(map(stem, phrase))].add((owner, sid))
+                    elif term not in STOP and len(term) > 1:
                         self.anchors[stem(term) if term.isascii() else term].add((owner, sid))
         self.postings = defaultdict(list)
         vocabulary = defaultdict(set)
@@ -68,11 +73,22 @@ class TopicIndex:
         """Only complete cue words count. Share repeated cues across owners."""
         matches = defaultdict(dict)
         terms = features(query) & self.anchors.keys()
+        # Phrasal verbs and quantifiers lose their meaning if stopwords are
+        # removed. Keep contiguous tokens, without crossing a clause boundary.
+        for span in re.findall(r"[a-z0-9]+(?:[ -]+[a-z0-9]+)+", normalized(query)):
+            words = list(map(stem, WORDS.findall(span)))
+            for size in self.phrase_lengths:
+                for i in range(len(words) - size + 1):
+                    phrase = " ".join(words[i:i + size])
+                    if phrase in self.anchors:
+                        terms.add(phrase)
+        terms.difference_update({part for t in terms if " " in t for part in t.split()})
         for word in sorted(terms):
             if not word.isascii() and any(word != v and word in v for v in terms):
                 continue
             targets = self.anchors[word]
-            rarity = 1 / len({owner for owner, _ in targets}) ** .5
+            specificity = 1.5 if " " in word or (not word.isascii() and len(word) > 2) else 1
+            rarity = specificity / len({owner for owner, _ in targets}) ** .5
             for target in targets:
                 matches[target][word] = rarity
         return matches

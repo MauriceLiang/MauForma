@@ -290,7 +290,9 @@ def _rank(graph, query, task, index, *, explain, lexical_only=False, decisions=(
                 section_bonus = max(2, section_bonus - concept_score)
         score += section_bonus
         anchors = grounded.get((key, section["id"]), {})
-        support = 35 * math.tanh(sum(anchors.values()) / 2)
+        # Diffuse singleton cues should not overwhelm an explicit responsibility.
+        mass = sum(anchors.values())
+        support = 35 * math.tanh(mass / 2) * min(1, mass)
         score += support
         hits.append({"id": key, "section": section["id"], "title": section["title"], "path": graph["nodes"][key]["path"],
                      "start": start, "end": end, "score": round(score, 3), "matched_line": line,

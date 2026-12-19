@@ -44,6 +44,27 @@ class TopicSearchTests(unittest.TestCase):
         other = TopicIndex({"guide_topics": topics, "sections": {}})
         self.assertLess(other.idf["pin"], base.idf["pin"])
 
+    def test_phrase_evidence_requires_order_and_does_not_double_count(self):
+        index = TopicIndex({"sections": {}, "chapter_vocabulary": {
+            "one": {"entry": "bring_to_front bring"},
+            "two": {"alt": "front"},
+        }})
+        together = index.grounded("Bring to front; bring-to-front")
+        self.assertEqual(list(together), [("one", "entry")])
+        self.assertEqual(len(together["one", "entry"]), 1)
+        self.assertEqual(together, index.grounded("bring to front"))
+        self.assertNotEqual(together, index.grounded("bring to, front"))
+        self.assertNotEqual(together, index.grounded("front to bring"))
+
+    def test_matching_a_more_specific_han_term_replaces_its_subwords(self):
+        index = TopicIndex({"sections": {}, "chapter_vocabulary": {
+            "one": {"entry": "恢复进度 进度"},
+            "two": {"alternate": "恢复"},
+        }})
+        specific = index.grounded("请恢复进度")
+        self.assertEqual(list(specific), [("one", "entry")])
+        self.assertEqual(list(specific["one", "entry"]), ["恢复进度"])
+
     def test_topics_change_index_identity_and_have_complete_coverage(self):
         rows = list(topic_rows(self.graph))
         self.assertNotEqual(fingerprint(rows), fingerprint(rows[1:]))

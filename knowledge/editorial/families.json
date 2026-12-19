@@ -1842,11 +1842,11 @@
     {
       "guide": "guide.collection-operations",
       "scope": "Collection changes",
-      "findings": "Defines query scope, multilingual matching, selection identity and follow-up sets. Keeps preview, repeated input and partial results consistent across record changes. Service-side rollback requires explicit support.",
+      "findings": "Defines query scope, multilingual matching, selection identity and follow-up sets. Keeps preview, repeated input and partial results consistent across record changes. Service-side rollback requires explicit support. Reviewed additional guidance on faceted filters, ranges, single and multiple values, active chips, result counts and clearing, sort by more than one field, pin exceptions first, manual priority and stable ties.",
       "peers": [
         "guide.comparison-page-design"
       ],
-      "fingerprint": "dde37744c0e73a004f638948391d222bc9286438b94840f1e0fb76acd7391a6d"
+      "fingerprint": "71148364b829120170f75b0c39ba80434d6a6042560f668121516abea7424274"
     },
     {
       "guide": "guide.durable-work",
@@ -1878,11 +1878,11 @@
     {
       "guide": "guide.output-fidelity",
       "scope": "Alternate output formats",
-      "findings": "Addresses glyph coverage, previews, asset sizes and printed pagination. Type roles stay with the hierarchy guide. Check actual output before claiming fidelity. Covers physical completion space and explicit sharing outcomes. Reviewed additional guidance on copy text, code, values or links from the active variant, preserve formatting and handle clipboard failure, shared editor state, multiple synchronized previews, adjustable parameters, undo and reset, file generation, filename, format, encoding, progress, cancellation and repeat download.",
+      "findings": "Addresses glyph coverage, previews, asset sizes and printed pagination. Type roles stay with the hierarchy guide. Check actual output before claiming fidelity. Covers physical completion space and explicit sharing outcomes. Reviewed additional guidance on copy text, code, values or links from the active variant, preserve formatting and handle clipboard failure, shared editor state, multiple synchronized previews, adjustable parameters, undo and reset, file generation, filename, format, encoding, progress, cancellation and repeat download. Reviewed additional guidance on translation review, message templates, placeholder variables, required fields and plural branches, side by side editing, original and revision, aligned passages, version review and accepting changes.",
       "peers": [
         "guide.typography-hierarchy"
       ],
-      "fingerprint": "4153334c254200e5253c639d8841cf22bd2e2fd7587a77fd0019ab5761bdd465"
+      "fingerprint": "53dc833b527481a97af41f53aa46ca90cba67900835e07a3321d71c566c041df"
     },
     {
       "guide": "guide.temporal-interfaces",
@@ -1896,20 +1896,20 @@
     {
       "guide": "guide.quantities-and-comparisons",
       "scope": "Quantities, totals and meaningful differences",
-      "findings": "Keeps canonical values distinct from formatted and converted amounts. Checks precision, itemized totals, comparative baselines and the provenance of conversion rates.",
+      "findings": "Keeps canonical values distinct from formatted and converted amounts. Checks precision, itemized totals, comparative baselines and the provenance of conversion rates. Reviewed additional guidance on calculator, estimator, proportions, ratios, serving size, pack sizes, rounding and waste, prominent numeric display, readability at distance, changing values and status differences.",
       "peers": [
         "guide.comparison-page-design"
       ],
-      "fingerprint": "d6253be470aac8dc6fc94299ac31d7f4beb123e090f9f308d37f7ed8d2bd635b"
+      "fingerprint": "3a51a2a7dc42601425aea839411e8dead506bbd237ef2e2d39010a4e69028338"
     },
     {
       "guide": "guide.structured-input",
       "scope": "Structured entry and branching forms",
-      "findings": "Covers edit repeated groups, accept structured strings, guide a multi-step task. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on inline validation, accessible errors, required fields, format checks, async validation and focus on submit, calculated fields, dependent inputs, two-way conversion, defaults, manual override and clearing.",
+      "findings": "Covers edit repeated groups, accept structured strings, guide a multi-step task. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on inline validation, accessible errors, required fields, format checks, async validation and focus on submit, calculated fields, dependent inputs, two-way conversion, defaults, manual override and clearing. Reviewed additional guidance on text comparison, correction, spelling, per-character feedback, expected and actual values, expression editor, malformed tokens, matching delimiters, error locations and test runs.",
       "peers": [
         "guide.entry-and-commit"
       ],
-      "fingerprint": "ce12a8e7aac651eb132e9e4c8d46f54aaedb06761120f905d5c4e35b2ac1f6de"
+      "fingerprint": "c8eba8966291f132715b3248bb1e4ab5a5e736a1e00565140679dd28b1cd25c5"
     },
     {
       "guide": "guide.interactive-widgets",
@@ -1932,20 +1932,20 @@
     {
       "guide": "guide.responsive-collections",
       "scope": "Browse and act on dense collections",
-      "findings": "Covers scan changing lists, adapt dense tables, navigate a large result set. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on responsive grid, card alignment, equal tracks, single column, item order and variable content, horizontal gallery, carousel, partial next item, scroll snapping, controls and end state, responsive main and aside, stack detail after primary content, persistent actions and local scrolling.",
+      "findings": "Covers scan changing lists, adapt dense tables, navigate a large result set. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on responsive grid, card alignment, equal tracks, single column, item order and variable content, horizontal gallery, carousel, partial next item, scroll snapping, controls and end state, responsive main and aside, stack detail after primary content, persistent actions and local scrolling. Reviewed additional guidance on keep metadata, duration, status and actions visible beside long names, titles or descriptions, adjustable split view, resizable columns, draggable divider, keyboard operation and collapse.",
       "peers": [
         "guide.collection-operations"
       ],
-      "fingerprint": "eedae5c82c6a842e6488b4e0b6316a90267380ac26c313c15ddb13a384d05612"
+      "fingerprint": "b8250f91c688e9e7f5911941064801394e1a244195c3064dd063b501a8ad31c8"
     },
     {
       "guide": "guide.editorial-and-image-layout",
       "scope": "Compose photographs, illustrations and editorial text",
-      "findings": "Keeps image framing and edits separate from source coordinates. Reviews the effect of type, wrapping, decorative layers and expandable previews on reading order and legibility. Reviewed additional guidance on reading width in characters, type scale, headline wrapping, line spacing, margins and mixed scripts, mixed aspect ratios, shared baseline, contain or crop, framing, silhouettes and captions, art direction, custom shapes, dividers, layered paper or ink effects, masks, ornamental edges and fallback, hero image, focal subject, first viewport, headline legibility, essential facts and main action.",
+      "findings": "Keeps image framing and edits separate from source coordinates. Reviews the effect of type, wrapping, decorative layers and expandable previews on reading order and legibility. Reviewed additional guidance on reading width in characters, type scale, headline wrapping, line spacing, margins and mixed scripts, mixed aspect ratios, shared baseline, contain or crop, framing, silhouettes and captions, art direction, custom shapes, dividers, layered paper or ink effects, masks, ornamental edges and fallback, hero image, focal subject, first viewport, headline legibility, essential facts and main action. Reviewed additional guidance on editorial art direction, printed matter, posters, covers, typographic grids, monochrome and whitespace.",
       "peers": [
         "guide.advanced-design-craft"
       ],
-      "fingerprint": "848e98bf571d2c4f88b90ecbd3ff73e97a5e7551176178253576072bdcb0cb7a"
+      "fingerprint": "7a292d3d32092855b239ca52a03e1035a2bd7d1cd5dc7f2046f18b98555a4037"
     },
     {
       "guide": "guide.live-feedback",

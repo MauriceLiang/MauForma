@@ -17,3 +17,13 @@ Align rows by attribute identity and normalize units before declaring two values
 Keep one canonical value with its unit and derive each display value from it. Recompute axes, bounds, increments, labels and accessible text together when the scale changes. Preserve a draft in its original unit until the user commits or discards it. Switching back must not accumulate rounding errors.
 
 Use an authorized source and timestamp for variable conversions. Identify estimates and keep the transaction currency explicit. If a rate is missing, retain the original amount and mark the alternative unavailable. Check zero, negative values, extreme magnitudes and repeated switches.
+
+## Scale quantities and discrete units
+
+Keep a canonical basis and calculate from the latest valid target. For proportional scaling multiply each original quantity by target divided by basis. Identify fixed costs, indivisible units and thresholds separately. Show the required amount, the number of whole units to acquire and any excess. Apply one explicit rounding rule at the boundary where whole units are required.
+
+State units and assumptions beside the result. Handle zero or missing divisors without an invented estimate. Verify exact multiples, values just over a boundary, very small inputs and returning to the starting quantity.
+
+## Make the decisive reading legible
+
+Put the value, unit and identifying label together. Reserve width for the largest expected value and sign. Choose distinguishable digits and stable advances for a changing display. Let secondary precision or contextual notes occupy a quieter line. Check the actual viewing distance, display size and lighting. Add an explicit state or direction marker when color alone would hide a change.
