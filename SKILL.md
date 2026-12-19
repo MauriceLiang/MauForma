@@ -25,13 +25,13 @@ Implement one usable path through real data before repeating patterns. Preserve 
 
 Use your own understanding of the original request. No separate reader, model download or service is needed. For a known local fix go directly to the relevant guidance. Stop reading once the change and its checks are clear.
 
-For compound or indirect requests, use Focus before implementation. Identify each observable change, visual relationship, preserved state and recovery behavior. Keep a trigger with its result. Separate background and refusals. Do this yourself without asking the user for keywords.
+When using Focus, route the original request yourself by default. Always do this for compound or indirect requests before implementation. Identify each observable change, visual relationship, preserved state and recovery behavior. Keep a trigger with its result. Separate background and refusals. Do this yourself without asking the user for keywords.
 
-1. Run `python3 engine/mauforma.py decisions --focus-map` once per Skill revision. Choose the most specific chapter for each outcome. Expand any directory marked `+` using `decisions --focus-map CODE` without the plus sign.
-2. Run `search-sections "original request" --focus --brief` with one `--route CODE "exact phrase"` per outcome. Include a second complementary chapter with `CODE,CODE` when necessary. Choose one primary guide and up to two supporting guides per batch. Carry deferred outcomes forward. A loading budget never waives required checks. Use `?` for gaps.
-3. Check the source lines, `needs_review` and `unassigned_text` against the whole request. A returned line can be incomplete. Resolve missing evidence before relying on it.
+1. Run `python3 engine/mauforma.py decisions --focus-map` once per Skill revision. Choose a concrete behavior for each outcome. Use the listed byte sizes to fit the most useful chapters in 4,096 bytes. Expand any directory marked `+` using `decisions --focus-map CODE` without the plus sign.
+2. Run `search-sections "original request" --focus --brief` with one `--route CODE "exact phrase"` per outcome. Use `CODE,CODE` for complementary instructions, such as the control and the state it changes. Choose one primary guide and up to two supporting guides per batch. Carry deferred outcomes forward. A loading budget never waives required checks. Use `?` for gaps.
+3. Check the source lines, `needs_review` and `unassigned_text` against the whole request. Check lines marked `supporting` separately. They can add context but cannot resolve a missing route. Resolve missing evidence before relying on it.
 
-For a quick unassisted lookup, omit routes. For a narrow ambiguity, use `search-sections "original request" --focus --need "exact phrase" "trigger object expected behavior"`. For stable addresses or partial results see [chapter choices](core/WORKFLOW.md).
+Omit routes only for a raw keyword lookup. For a narrow ambiguity, use `search-sections "original request" --focus --need "exact phrase" "trigger object expected behavior"`. For stable addresses or partial results see [chapter choices](core/WORKFLOW.md).
 
 For each outcome identify the concrete instruction that guides the implementation. Check leftover words and correct unsupported choices. Preserve partial help with `--partial N` in a `--goal` brief. Use `?` where nothing applies and [trace the missing rule](core/WORKFLOW.md#resolve-a-knowledge-gap) in the project. A match grants no permission. Apply guidance at the owner and verify each requested state.
 

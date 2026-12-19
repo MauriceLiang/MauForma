@@ -19,3 +19,11 @@ Derive remaining time from a deadline and an appropriate clock. Recompute on vis
 Keep the original schedule, latest estimate and observed time distinct. Compare instants in a common frame and express the signed difference in a labeled unit. Show whether the value is early, late or unchanged. A missing update must remain unknown. Explain the governing zone and date across midnight.
 
 Prefer a confirmed terminal status over an old forecast. Keep cancellation distinct from completion or delay. Preserve the original commitment where users need to understand a change. Check a revised estimate, a stale event after completion, a day boundary and a time-zone change.
+
+## Show age and elapsed time
+
+Compute elapsed time from a reliable start instant and the end event or a shared clock. Define whether pauses count. Use a common refresh cadence appropriate to the displayed unit. Recompute after sleep and reconnect. Freeze finished durations. Give access to the exact timestamp with its zone. Treat missing or future origins explicitly and announce meaningful thresholds once.
+
+## Detect overlapping reservations
+
+Bring intervals into a common frame. For half-open intervals, a conflict requires each start to precede the other end. Apply any setup or cleanup buffer before testing. Identify the shared resource, both entries and the exact overlap. Distinguish a warning from a blocked action and preserve valid choices when proposing alternatives. Check adjacent intervals, overnight spans and changes just before saving.

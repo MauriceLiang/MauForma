@@ -59,6 +59,28 @@ class AgentFocusTests(unittest.TestCase):
         self.assertTrue(expanded)
         self.assertTrue(all(direct for _, _, direct, _ in expanded))
 
+    def test_related_passages_use_spare_space_only(self):
+        choices = self.codes["guide.durable-work"]
+        query = "offline drafts and conflict resolution"
+        routes = [(choices[0], "offline drafts")]
+        full = self.brief(query, routes)
+        direct = [r for r in full["reading"] if not r.get("supporting")]
+        extra = [r for r in full["reading"] if r.get("supporting")]
+        self.assertEqual(len(extra), 1)
+        self.assertNotEqual(extra[0]["section"], direct[0]["section"])
+        budget = sum(len(r["text"].encode()) for r in direct)
+        limited = self.brief(query, routes, budget)
+        self.assertEqual(limited["reading"], direct)
+        self.assertEqual(limited["needs_review"], full["needs_review"])
+        self.assertEqual(limited["unassigned_text"], full["unassigned_text"])
+
+    def test_map_size_matches_complete_eligible_prose(self):
+        code = self.codes["guide.durable-work"][0]
+        _, _, _, summary = next(row for row in focus_map(self.graph, [code], self.lines)
+                                if row[0] == code)
+        brief = self.brief("甲乙", [(code, "甲乙")])
+        self.assertEqual(summary.split()[0], f"{brief['text_bytes']}B")
+
     def test_absent_evidence_is_not_a_hit(self):
         query = "first second third fourth gap"
         codes = [choices[0] for choices in list(self.codes.values())[:4]]

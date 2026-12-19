@@ -21,7 +21,10 @@
     "s-inspect-values-at-multiple-scales": "hover tooltip point brush chart graph drill filter touch values 悬停 数值 数据点 框选 图表 明细 查看",
     "s-locate-records-on-a-map": "map pin marker nearby location address distance list zoom cluster 地图 标记 点位 定位 附近 地点 地址 距离 坐标",
     "s-compare-series-on-one-plot": "comparison curves lines series legend timeline baseline threshold target 曲线 折线 比较 同比 环比 基准 阈值 图例",
-    "s-filter-and-aggregate-consistently": "dashboard metrics breakdown totals filter aggregate period counts linked 看板 筛选 汇总 总数 统计 总览 联动 指标 变化"
+    "s-filter-and-aggregate-consistently": "dashboard metrics breakdown totals filter aggregate period counts linked 看板 筛选 汇总 总数 统计 总览 联动 指标 变化",
+    "s-read-small-charts-in-context": "sparkline mini_chart trend overview miniature small_multiples 趋势图 迷你 缩略 小图",
+    "s-move-between-aggregates-and-records": "drill_down details underlying breakdown record select drilldown 明细 下钻 详情 细项 展开",
+    "s-annotate-intervals-and-exceptional-values": "highlight annotation reference threshold band extrema target 突出 高亮 标注 区间 底色 阈值 目标值"
   },
   "guide.direct-manipulation": {
     "s-offer-equivalent-actions": "slider dial thumb range keyboard step accessible 滑块 滑条 滑动 调节 键盘 按键",
@@ -76,7 +79,9 @@
     "s-synchronize-text-and-playback": "transcript captions subtitles lyrics timestamp seek video audio synchronized 字幕 文字稿 歌词 播放 进度 同步 跳转",
     "s-control-timed-sequences": "slideshow carousel slides autoplay pause previous next loop 自动播放 轮播 暂停 上一张 下一张 切换",
     "s-navigate-long-content": "toc article outline headings contents anchor footnote reference scroll section jump 目录 章节 段落 锚点 跳转 定位 脚注 阅读",
-    "s-reveal-context-on-demand": "annotations labels metadata details visibility hide toggle 注释 隐藏 显示 标注 辅助信息"
+    "s-reveal-context-on-demand": "annotations labels metadata details visibility hide toggle 注释 隐藏 显示 标注 辅助信息",
+    "s-present-one-item-at-a-time": "fullscreen full_screen slideshow gallery swipe single_item slides 全屏 一屏 单张 单页 切换 翻页 展示",
+    "s-resume-at-a-meaningful-location": "reading_progress bookmark resume where_left_off continue restore position 上次 书签 阅读进度 接着 读到 继续 位置"
   },
   "guide.links-and-destinations": {
     "s-preserve-a-navigable-location": "URL bookmark share link history browser back forward refresh route state 链接 地址栏 网址 分享 直达 返回 后退 前进 刷新",
@@ -98,7 +103,8 @@
     "s-edit-a-time-range": "trim clip timeline waveform segment loop start end range cut 片段 剪辑 截取 波形 循环 区间 进度条",
     "s-synchronize-sound-and-visual-events": "beat rhythm sequence sound tempo metronome sync 节奏 节拍 音效 速度 同步",
     "s-restore-a-listening-position": "resume progress continue listening watch last position finish 续播 进度 继续 上次 听到 看到 接着",
-    "s-adjust-playback-without-losing-context": "speed rate pitch seek skip rewind forward seconds volume 倍速 语速 快进 快退 后退 音量 拖进度"
+    "s-adjust-playback-without-losing-context": "speed rate pitch seek skip rewind forward seconds volume 倍速 语速 快进 快退 后退 音量 拖进度",
+    "s-display-a-seekable-signal": "waveform peak amplitude samples seek scrub playhead 波形 振幅 拖动 快进 峰值"
   },
   "guide.output-fidelity": {
     "s-fonts-and-language": "localization languages translations multilingual bilingual locale RTL Arabic overflow accents font glyph 多语言 双语 翻译 中英文 语言 英文 字符 乱码 阿拉伯",
@@ -152,7 +158,9 @@
     "s-place-events-on-a-calendar": "calendar schedule day week month shifts agenda slots events availability time dates overnight 日期 时间 日历 排班 日程 空闲 时段 跨天 周末 每天",
     "s-choose-a-valid-range": "date picker interval range start end unavailable disabled recurring selection 日期 选择 起止 开始 结束 范围 区间 不可选",
     "s-track-time-without-drift": "timer countdown remaining time left deadline elapsed pause reset expiration seconds minutes 计时 倒数 剩余 还剩 分钟 到期 暂停 截止 超时",
-    "s-explain-schedule-changes": "estimated actual arrival delay expected planned ahead late ETA status 预计 实际 到达 晚点 延迟 提前 计划"
+    "s-explain-schedule-changes": "estimated actual arrival delay expected planned ahead late ETA status 预计 实际 到达 晚点 延迟 提前 计划",
+    "s-show-age-and-elapsed-time": "how_long time_since elapsed duration age waiting ago last_updated 已过 时长 多久 等待 耗时 之前",
+    "s-detect-overlapping-reservations": "overlap conflict availability double_book buffer schedule reservation 撞期 冲突 重叠 占用 排期 同一时间"
   },
   "guide.upload-and-attachments": {
     "s-choose-and-inspect-files": "attach files images drop upload picker paste preview validation size format 附件 上传 文件 拖入 拖放 图片 预览 大小 格式",

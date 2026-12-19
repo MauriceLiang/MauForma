@@ -168,7 +168,7 @@ def main():
         p.error("reading limits on state updates require --checkpoint")
     try:
         focus = getattr(a, "focus", False)
-        lines = {} if focus or a.cmd=="search-sections" else None
+        lines = {} if focus or a.cmd == "search-sections" or getattr(a, "focus_map", None) is not None else None
         graph=compile_graph(check_compatibility=a.cmd!="legacy-index", guide_lines=lines)
         semantic = None
         if a.cmd == "semantic-index" or getattr(a, "semantic_index", None):
@@ -186,7 +186,7 @@ def main():
         elif a.cmd=="decisions":
             if a.focus_map is not None:
                 previous = None
-                for code, owner, direct, label in focus_map(graph, a.focus_map):
+                for code, owner, direct, label in focus_map(graph, a.focus_map, lines):
                     if owner != previous:
                         print("[" + owner.removeprefix("guide.") + "]")
                         previous = owner

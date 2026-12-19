@@ -23,3 +23,15 @@ Give each legend control a stable series identity and visible pressed state. Upd
 Define the active population, interval boundaries and aggregation unit once. Derive cards, plots, table rows and export scope from the same filter revision unless an exception is explicitly labeled. Compute ratios from underlying totals. Distinguish an empty subset, a real zero and unavailable source data.
 
 When selecting a mark creates a filter, expose its value and a way to clear it outside the plot. Keep other filters intact. Verify a boundary timestamp, a single group, conflicting filters and stale responses arriving after reset.
+
+## Read small charts in context
+
+Put the identifying label and decisive value next to each plot. Choose comparable scales for magnitude comparisons. Label independent scales when only shape matters. Preserve gaps, extremes and crossing points when reducing a dense series to screen width. Pair the graphic with an equivalent summary including direction, range, unit and period. Check a flat series, a single point and uneven sampling.
+
+## Move between aggregates and records
+
+Attach the underlying group key and active filters to each selectable mark. Distinguish temporary inspection from committed selection. Allow keyboard activation. Open the matching detail set and explain how its count relates to the aggregate. Keep the selected group visible and preserve a way back to the same mark, including after a refresh. Test partial results, missing members and changes during loading.
+
+## Annotate intervals and exceptional values
+
+Derive highlighted boundaries from the same scale as the marks. For categories use the edges of each band. For continuous ranges specify endpoint inclusion. Keep annotation layers behind interactive marks and out of hit testing. Give the cue a readable label or legend and a textual equivalent. Reposition annotations on zoom, resize and filtering.

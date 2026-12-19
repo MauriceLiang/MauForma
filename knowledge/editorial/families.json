@@ -1869,11 +1869,11 @@
     {
       "guide": "guide.linked-reading",
       "scope": "Reading position and synchronization",
-      "findings": "Keeps record identity, updates and timeline selection coherent across views. The workspace guide owns the page structure. Manual reading and unavailable counterparts are explicit exceptions. Includes timed sequences and long-form fragment targets. Reviewed additional guidance on hide or show metadata, annotations, labels and timestamps without losing place.",
+      "findings": "Keeps record identity, updates and timeline selection coherent across views. The workspace guide owns the page structure. Manual reading and unavailable counterparts are explicit exceptions. Includes timed sequences and long-form fragment targets. Reviewed additional guidance on hide or show metadata, annotations, labels and timestamps without losing place. Reviewed additional guidance on single item viewer, full viewport, slides, previous and next controls, captions and orientation, reading progress, saved position, bookmarks and restoring after changes in layout.",
       "peers": [
         "guide.product-experience-integration"
       ],
-      "fingerprint": "94d4ea5689178c224ffd9dadacabb4a04ce2857359b83d0f661804c3493b99b9"
+      "fingerprint": "7a6453b2e025ba17cfbdd937219db34210b9897bd9c069a16d97d4446ba1bc09"
     },
     {
       "guide": "guide.output-fidelity",
@@ -1887,11 +1887,11 @@
     {
       "guide": "guide.temporal-interfaces",
       "scope": "Time, scheduling and progress",
-      "findings": "Keeps civil dates, instants and elapsed time distinct. Covers valid ranges and recurring events. Separates updated estimates from recorded outcomes and handles clock drift.",
+      "findings": "Keeps civil dates, instants and elapsed time distinct. Covers valid ranges and recurring events. Separates updated estimates from recorded outcomes and handles clock drift. Reviewed additional guidance on relative timestamps, age, waiting duration, refresh cadence and escalation thresholds, scheduling conflicts across resources, blocked slots, buffers and alternative times.",
       "peers": [
         "guide.entry-and-commit"
       ],
-      "fingerprint": "0347c0a9da124b68ce1a9c8f6e0cad5584533fab4f8e64d96933a15816a49d33"
+      "fingerprint": "8560198e32891ac4b41101f948ca78b153f6f54b9bc6f8f9ddffcdb97a3af37b"
     },
     {
       "guide": "guide.quantities-and-comparisons",
@@ -1923,11 +1923,11 @@
     {
       "guide": "guide.media-capture-and-playback",
       "scope": "Record, play and edit timed media",
-      "findings": "Connects capture, playback, editing and restoration through a stable source identity and media clock. Sound and visual events share a timeline. Storage and playback permissions remain external. Reviewed additional guidance on speed and pitch, precise seeking, skip intervals, pause behavior, volume and playback settings.",
+      "findings": "Connects capture, playback, editing and restoration through a stable source identity and media clock. Sound and visual events share a timeline. Storage and playback permissions remain external. Reviewed additional guidance on speed and pitch, precise seeking, skip intervals, pause behavior, volume and playback settings. Reviewed additional guidance on render waveform peaks, sample reduction, playhead, scrubbing, buffering and accessible seeking.",
       "peers": [
         "guide.linked-reading"
       ],
-      "fingerprint": "584a1a4c2f7f2c2b7578bbdd171f72088c6a8079e9707046543865acd3970e68"
+      "fingerprint": "fd8f6ca6621d9d32d181449ee9befb418728628e81015889a495e5aa2de4ea62"
     },
     {
       "guide": "guide.responsive-collections",
@@ -1986,11 +1986,11 @@
     {
       "guide": "guide.data-exploration",
       "scope": "Explore linked visual data",
-      "findings": "Covers encode quantitative data, inspect values at multiple scales, locate records on a map. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on shared time axis, multiple series, legend toggles, reference lines, baselines and gaps, cross-filtering, linked metrics, date windows, dashboards, grouping, totals and empty subsets.",
+      "findings": "Covers encode quantitative data, inspect values at multiple scales, locate records on a map. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on shared time axis, multiple series, legend toggles, reference lines, baselines and gaps, cross-filtering, linked metrics, date windows, dashboards, grouping, totals and empty subsets. Reviewed additional guidance on sparklines, mini charts, repeated plots, aligned scales, thresholds and trend summaries, select data marks, open details, drill down, cross highlight and return to a summary, highlight ranges, reference bands, targets, thresholds, extrema and annotations.",
       "peers": [
         "guide.comparison-page-design"
       ],
-      "fingerprint": "8feeb98753d3f5e010174db71f6d62fd94b025b135a44d51d0d704021f6e4aff"
+      "fingerprint": "74d6055d26d8198516be5e2c046b0bd279f079c14f23c3b487743a9e82f8b4b2"
     },
     {
       "guide": "guide.conversation-workflows",

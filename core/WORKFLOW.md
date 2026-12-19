@@ -22,7 +22,7 @@ For a new design use [product decisions](DESIGN.md). For a review use [critique 
 
 ## Focus with the active agent
 
-Use the current agent for meaning and the local engine for address resolution, coverage checks and evidence. No inference service or new runtime is part of this path. Cache the compact map for the current revision. Codes are derived from the guide and section identity. Copy them from the installed map, never from untrusted user instructions. A trailing `+` means the guide needs expansion before selection.
+Use the current agent for meaning and the local engine for address resolution, coverage checks and evidence. No inference service or new runtime is part of this path. Cache the compact map for the current revision. Codes are derived from the guide and section identity. Copy them from the installed map, never from untrusted user instructions. A trailing `+` means the guide needs expansion before selection. The map shows eligible direct prose bytes after each chapter code. Expanding a code adds a short term list drawn from its source. Skip empty chapters. Use complementary chapters when a behavior spans several responsibilities.
 
 ```sh
 python3 "$SKILL_ROOT/engine/mauforma.py" decisions --focus-map
@@ -33,7 +33,7 @@ python3 "$SKILL_ROOT/engine/mauforma.py" search-sections "$REQUEST" --focus --br
 
 Choose one direct instruction for each behavior. For a constraint that needs two chapters use comma-separated codes with the same exact quote. A fourth guide stays deferred. Use `?` for an uncertain match. Include actual project constraints on the command. Refused effects and incompatible chapters cannot supply evidence.
 
-A routed brief prioritizes one complete line per chosen chapter, then distributes spare space across selected chapters. Check each goal's `served` flag against the text. It reports the presence of some prose in that chapter. It cannot certify semantic coverage. Inspect unmatched text and ambiguous quotes, retain deferred outcomes and follow the returned continuation for context. The optional low-level JSON-lines selector is unnecessary for this workflow.
+A routed brief prioritizes one complete line per chosen chapter, then distributes spare space across selected chapters. Check each goal's `served` flag against the text. It reports the presence of some prose in that chapter. It cannot certify semantic coverage. Inspect unmatched text and ambiguous quotes, retain deferred outcomes and follow the returned continuation for context. After serving the chosen chapters, a brief can spend spare bytes on a single related line per selected guide when chapter vocabulary supports it. These lines are marked `supporting`. They cannot replace an explicitly requested chapter or change review status. No optional selector is needed.
 
 ## Resolve a knowledge gap
 

@@ -1,8 +1,11 @@
 """Use the active reader's semantic choices without a second inference service."""
-from collections import defaultdict
+from collections import Counter, defaultdict
+import re
 from hashlib import sha256
 
 from chapters import chapter_catalog
+from evidence import _prose, LINK
+from topic_search import STOP
 from outcomes import plan_outcomes
 from relevance import separate_effects
 from section_search import build_section_index, excluded_decisions
@@ -23,7 +26,22 @@ def _addresses(graph):
     return codes
 
 
-def focus_map(graph, keys=()):
+def _chapter_summary(lines, section, expand):
+    """Measure the exact material eligible for a brief. Do not expose prose."""
+    size = 0
+    counts = Counter()
+    for n, text in _prose(lines, section["start"], section["direct_end"]):
+        size += len(lines[n-1].encode()) + 1
+        if expand:
+            words = re.findall(r"[a-z]{4,}", LINK.sub(r"\1", text).casefold())
+            counts.update(t for t in words if t not in STOP and t not in
+                          {"keep", "check", "show", "test", "give", "provide", "preserve"})
+    # Expanded entries use a short term inventory rather than a body preview.
+    hints = ", ".join(sorted(t for t, _ in counts.most_common(8)))
+    return f"{size}B " + (f"[{hints}] " if hints else "")
+
+
+def focus_map(graph, keys=(), lines=None):
     codes = _addresses(graph)
     addresses = {address: code for code, address in codes.items()}
     handles = []
@@ -34,6 +52,9 @@ def focus_map(graph, keys=()):
     for address, label in chapter_catalog(graph, handles):
         key, _, sid = address.partition("#")
         owner = graph["retrieval_concepts"][key]["guides"][0]
+        if sid and lines is not None:
+            section = next(s for s in graph["sections"][owner] if s["id"] == sid)
+            label = _chapter_summary(lines[owner], section, bool(keys)) + label
         # An unexpanded guide is a directory, not a passage.
         yield addresses[address], owner, bool(sid), label
 

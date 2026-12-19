@@ -29,3 +29,11 @@ Provide a heading outline with meaningful destinations. Keep fragment links shar
 Treat auxiliary information as a view preference over intact source records. Give the disclosure a precise scope and expose whether it is active. Preserve semantic associations and any essential accessible names when hiding a visible label. Keep the active passage, selection and playback position stable as the layout changes.
 
 For a global visibility change, anchor the currently read item across reflow. If a hidden item held focus, return focus to its controlling element. Check a long passage, an active highlight and repeated toggling.
+
+## Present one item at a time
+
+Give the active item a viewport-sized region after accounting for controls and safe areas. Contain essential image content. Keep long descriptions reachable even at large text sizes. Show position and total where known, with labeled previous and next actions and a way back to the overview. Preserve the current identity after resizing. Support deliberate swiping without trapping ordinary scrolling or relying on gestures alone.
+
+## Resume at a meaningful location
+
+Persist an address within the work, such as a stable section and offset, with the revision and reader scope. Restore after layout settles. Resolve a removed location to the nearest surviving section and explain the change. Keep explicit links and deliberate user navigation ahead of automatic restoration. Offer a way to start over. Check changed font size, late media and returning on a different width.

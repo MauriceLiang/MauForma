@@ -27,3 +27,7 @@ When persistence is authorized, key a checkpoint by user, source and revision. R
 Keep media position and elapsed wall time separate. Change rate without resetting the position, active segment or pause state. Preserve pitch for speech when supported and verify the audible result. Expose only working rates. If a requested transformation cannot be provided, describe the limitation and keep the original playable.
 
 Clamp jumps to the seekable range and present the actual position once the seek completes. Keep mute separate from the remembered volume. Check rapid scrubbing, an unavailable rate, a source change and returning from pause.
+
+## Display a seekable signal
+
+Map the visible time range to the available width. For each pixel bucket keep the minimum and maximum sample so brief peaks survive resampling. Use cached peaks for long sources and invalidate them when the recording changes. Draw buffered, played and selected regions separately. Map a pointer position through the same time transform and clamp to seekable data. Provide a keyboard operable time control and readable duration. Check silence, resize and slow loading.

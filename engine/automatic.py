@@ -50,9 +50,11 @@ def automatic_brief(result, graph, lines, topics, budget=4096):
                                             list(dict.fromkeys(chapters)), suggestion.get("matched_line"))
     selected = defaultdict(list)
     remaining = budget
+    supporting = []
+    additional = set()
     if "goals" in result:
         # For explicit routes, reserve a first line per destination, then
-        # share the rest. Never spend a routed brief on unchosen prose.
+        # share the rest. Supporting passages cannot displace routed prose.
         targets = dict.fromkeys((g["id"], g["section"]) for g in result["goals"]
                                 if g["status"] == "reader-selected")
         for owner, sid in targets:
@@ -65,7 +67,16 @@ def automatic_brief(result, graph, lines, topics, budget=4096):
                     candidates.remove(row)
                     break
         for owner, candidates in queues.items():
-            queues[owner] = [row for row in candidates if (owner, row[2]) in targets]
+            requested = []
+            for row in candidates:
+                score, n, sid, text = row
+                if (owner, sid) in targets:
+                    requested.append(row)
+                elif score >= 2 and grounded.get((owner, sid)) and not result["excluded_effects"]:
+                    # Positive chapter vocabulary plus heading, prose or a
+                    # sufficiently specific anchor. Never add another guide.
+                    supporting.append((owner, score, n, sid, text))
+            queues[owner] = requested
     share = remaining // max(1, len(queues))
     # Reserve a fair share for each owner. Revisit skipped long lines only
     # after every owner has had an opportunity to supply evidence.
@@ -85,6 +96,16 @@ def automatic_brief(result, graph, lines, topics, budget=4096):
         if size <= remaining:
             selected[owner].append((n, sid, text))
             remaining -= size
+    # Return at most one supplementary line per guide with spare room.
+    supplemented = set()
+    for owner, _, n, sid, text in sorted(supporting, key=lambda row: -row[1]):
+        size = len(text.encode())
+        if not selected[owner] or owner in supplemented or size > remaining:
+            continue
+        selected[owner].append((n, sid, text))
+        additional.add((owner, sid))
+        supplemented.add(owner)
+        remaining -= size
     reading = []
     for owner in queues:
         path = graph["nodes"][owner]["path"]
@@ -97,5 +118,8 @@ def automatic_brief(result, graph, lines, topics, budget=4096):
             previous, end = sid, n
             reading.append({"id": owner, "section": sid, "source": f"{path}#L{n}",
                             "text": text, "continue_with": ["excerpt", owner, sid]})
+            if (owner, sid) in additional:
+                reading[-1]["supporting"] = True
+    reading.sort(key=lambda item: bool(item.get("supporting")))
     return {**result, "reading": reading, "text_bytes": budget - remaining,
             "without_excerpt": [owner for owner in queues if not selected[owner]]}
