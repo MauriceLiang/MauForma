@@ -25,3 +25,7 @@ Associate author name and role with each reply. Order by stable timestamps. For 
 ## Compose and send safely
 
 Key drafts by account and conversation. Resolve mentions to stable recipients. Give composition and suggestion selection priority over send shortcuts. Show an explicit send action and pending status. Preserve unsent text and reconcile retries before clearing.
+
+## Edit the prior message
+
+Only recall an eligible prior message when the input is empty. Show the author and edit target. Preserve any unsent draft separately. Confirm changes explicitly. Cancel or Escape leaves the original untouched and restores the composer without sending.

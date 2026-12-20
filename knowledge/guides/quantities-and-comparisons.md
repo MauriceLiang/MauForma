@@ -51,3 +51,7 @@ Scope changes to the selected item and variant. Validate allowed steps and avail
 ## Express a value on a scale
 
 State the minimum, maximum and scale direction. Convert a value by its relative position only between compatible scales. Present a numeric result with its denominator, chosen precision and accessible text. Distinguish unrated from a real zero.
+
+## Keep comparison context
+
+Place remove and lock actions in the relevant item header. Preserve surviving identities and the shared row order. Distinguish missing data with an explicit placeholder such as a dash and an accessible description. Never coerce missing data to zero.

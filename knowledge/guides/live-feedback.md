@@ -89,3 +89,11 @@ Reserve the final layout while waiting. Hide decorative placeholders from assist
 ## Express a terminal state
 
 Keep the original value identifiable when marking it superseded or canceled. If using a strike or muted styling, state the status in text and retain contrast. Remove invalid actions, show any replacement value separately and restore the original presentation on reversal.
+
+## Introduce a changing value
+
+Render the real end value for assistive technology immediately. If motion is appropriate, start a short transition on first visibility. Avoid replay on every scroll. Interrupt smoothly for new values and present the final state immediately for reduced motion.
+
+## Display a deadline
+
+Compare the actual deadline with one reference clock. Apply the requested emphasis at the time label when a boundary is crossed. Pair color with text or a symbol and keep the precise time available. Stop escalation when the item resolves.

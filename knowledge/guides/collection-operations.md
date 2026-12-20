@@ -119,3 +119,11 @@ Provide a labeled control appropriate to the value set. Derive options from the 
 ## Synchronize multiple selections
 
 Keep selected identities through a bulk edit, including partially failed records. Update selected counts and the mixed master state after each change. Distinguish clearing selection from clearing a filter. Make the current operation's scope explicit.
+
+## Control the next item
+
+Keep the current item separate from pending items. For shuffle permute only eligible pending identities once. Retain the original sequence for restoring order. Apply insertions, moves and removals by identity and show which item comes next.
+
+## Act across a filtered scope
+
+Derive every scope count from the same data revision and name the active subset. Reveal the action bar when selection becomes nonempty. Show how many records will change. Offer clear selection with a keyboard path and preserve unrelated filters.

@@ -89,3 +89,7 @@ Choose a predictable entry point for repeated input. Focus it on deliberate entr
 ## Parse and display user text
 
 Derive the preview from parsed content. Extract visible text and preserve boundaries between blocks. Remove unwanted markup before measuring or shortening. Render the result as text. Keep the original formatted source intact for editing.
+
+## Give live feedback beside an input
+
+Keep counters and guidance anchored to their field in the requested position. Reserve space so they cannot cover typed content or controls. Differentiate a warning threshold from an enforced limit. Keep the current value readable during correction.

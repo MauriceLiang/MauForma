@@ -99,3 +99,11 @@ Derive the visible summary and selected state of each control from one identity 
 ## Change the state of one item
 
 Bind the action menu to the specific item and name its effect. Keep frequent operations visible and group secondary actions. Apply the requested position or state to the stable identity. If it moves, keep a logical focus target and announce the result.
+
+## Connect a trigger to its destination
+
+Bind the trigger to the existing destination with the active item's identity. Use a link for a location or a button for an inline surface. Avoid duplicate layers on repeated activation. On closing restore the prior context and focus to a live trigger.
+
+## Resolve keyboard commands in context
+
+Route keys to the innermost active interaction. On Escape cancel the current selection, edit or popup without triggering parent actions. Reserve arrows and Enter for native editing when input has content or composition is active. Provide visible alternatives.
