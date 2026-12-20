@@ -1932,29 +1932,29 @@
     {
       "guide": "guide.responsive-collections",
       "scope": "Browse and act on dense collections",
-      "findings": "Covers scan changing lists, adapt dense tables, navigate a large result set. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on responsive grid, card alignment, equal tracks, single column, item order and variable content, horizontal gallery, carousel, partial next item, scroll snapping, controls and end state, responsive main and aside, stack detail after primary content, persistent actions and local scrolling. Reviewed additional guidance on keep metadata, duration, status and actions visible beside long names, titles or descriptions, adjustable split view, resizable columns, draggable divider, keyboard operation and collapse.",
+      "findings": "Covers scan changing lists, adapt dense tables, navigate a large result set. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on responsive grid, card alignment, equal tracks, single column, item order and variable content, horizontal gallery, carousel, partial next item, scroll snapping, controls and end state, responsive main and aside, stack detail after primary content, persistent actions and local scrolling. Reviewed additional guidance on keep metadata, duration, status and actions visible beside long names, titles or descriptions, adjustable split view, resizable columns, draggable divider, keyboard operation and collapse. Reviewed additional guidance on group records or selectable options by date, category or owner with headings, spacing and dividers, long filenames, paths, identifiers, wrapping, middle ellipsis, visible suffixes and revealing the full value, align amounts, decimals, units, row totals and changing figures in tables, inline editing, save, cancel, restoring the previous value and returning focus.",
       "peers": [
         "guide.collection-operations"
       ],
-      "fingerprint": "b8250f91c688e9e7f5911941064801394e1a244195c3064dd063b501a8ad31c8"
+      "fingerprint": "466066c3d513ef2bd4a7c6dc492de8f6aca75a51ed0e5198fcc020f15a40c325"
     },
     {
       "guide": "guide.editorial-and-image-layout",
       "scope": "Compose photographs, illustrations and editorial text",
-      "findings": "Keeps image framing and edits separate from source coordinates. Reviews the effect of type, wrapping, decorative layers and expandable previews on reading order and legibility. Reviewed additional guidance on reading width in characters, type scale, headline wrapping, line spacing, margins and mixed scripts, mixed aspect ratios, shared baseline, contain or crop, framing, silhouettes and captions, art direction, custom shapes, dividers, layered paper or ink effects, masks, ornamental edges and fallback, hero image, focal subject, first viewport, headline legibility, essential facts and main action. Reviewed additional guidance on editorial art direction, printed matter, posters, covers, typographic grids, monochrome and whitespace. Reviewed additional guidance on vertical writing, right to left columns, mixed scripts, punctuation and reading order, visual personality, color, typography, tone, warm or technical materials and hierarchy, visual priority, prominent action, dominant fact, grouping, quiet metadata and mobile hierarchy.",
+      "findings": "Keeps image framing and edits separate from source coordinates. Reviews the effect of type, wrapping, decorative layers and expandable previews on reading order and legibility. Reviewed additional guidance on reading width in characters, type scale, headline wrapping, line spacing, margins and mixed scripts, mixed aspect ratios, shared baseline, contain or crop, framing, silhouettes and captions, art direction, custom shapes, dividers, layered paper or ink effects, masks, ornamental edges and fallback, hero image, focal subject, first viewport, headline legibility, essential facts and main action. Reviewed additional guidance on editorial art direction, printed matter, posters, covers, typographic grids, monochrome and whitespace. Reviewed additional guidance on vertical writing, right to left columns, mixed scripts, punctuation and reading order, visual personality, color, typography, tone, warm or technical materials and hierarchy, visual priority, prominent action, dominant fact, grouping, quiet metadata and mobile hierarchy. Reviewed additional guidance on typeface pairing, display serif, sans, CJK Song or Ming forms, local fonts and fallback, full bleed cover, banner or hero, edge to edge imagery and independent text width, quote blocks, excerpts, speaker attribution, nested replies and citation links.",
       "peers": [
         "guide.advanced-design-craft"
       ],
-      "fingerprint": "67d265ac3fcab077527b60880828452daecd53a12ff6aa48897943f45c3723c7"
+      "fingerprint": "4916057ff1f633d2d32ad6a901c4a686531eed604e62be860804f1ce8a6d6f5a"
     },
     {
       "guide": "guide.live-feedback",
       "scope": "Communicate changing and asynchronous state",
-      "findings": "Distinguishes request state, announcements and confirmed outcomes. Checks live membership changes against revisions, focus continuity and reconnect behavior. Reviewed additional guidance on first use, no content, no results, recovery copy, access and next step, text labels, icons, state changes, alerts, urgency, badges and accessible announcements, undo removal, delayed commit, recovery window, repeated actions and failed restoration.",
+      "findings": "Distinguishes request state, announcements and confirmed outcomes. Checks live membership changes against revisions, focus continuity and reconnect behavior. Reviewed additional guidance on first use, no content, no results, recovery copy, access and next step, text labels, icons, state changes, alerts, urgency, badges and accessible announcements, undo removal, delayed commit, recovery window, repeated actions and failed restoration. Reviewed additional guidance on clear or broaden a search, related items, recommendations, popular content and recent history, small tap targets, hit areas, icon tooltips, hover labels, touch and keyboard focus.",
       "peers": [
         "guide.page-design-review-gate"
       ],
-      "fingerprint": "c10a7a4b733ba5885e573bf660803c1dcdb91016fa61d80614b6b88fbaa26026"
+      "fingerprint": "46e8e1910c2aa8c9677305f2eaf846ed7cedf730c414d8081d74d2ea5f26f09e"
     },
     {
       "guide": "guide.links-and-destinations",

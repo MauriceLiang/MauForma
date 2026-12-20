@@ -37,3 +37,21 @@ Assign short decisive values and actions their intrinsic space. Let the variable
 ## Resize adjacent panes
 
 Derive the divider bounds from both panes' usable minima. Expose its accessible name, orientation and current position. Support arrow keys and a reset alongside pointer dragging. Preserve the last usable ratio when collapsing and clamp it on resize. If both minima cannot fit, switch to one pane while preserving the active record, edits and a route back.
+
+## Group a sequence by a shared property
+
+Derive a stable group key separately from its displayed label. For time groups choose the relevant time zone before deriving the key. Order groups and their members independently. Assign uncategorized records a meaningful home. Use headings with lists, native option groups or row group headers appropriate to the interaction.
+
+Keep a heading with its first item. Use tighter spacing inside a group and a larger gap or a single subtle separator between groups. Avoid a trailing rule. Preserve the current item and group context during filtering, pagination and keyboard navigation.
+
+## Keep identifying text distinct
+
+Allow a label to wrap when the whole name matters. For compact identifiers reserve the distinguishing prefix and suffix first, including any meaningful extension. Shorten the middle at grapheme boundaries using actual available width. Preserve the full value for accessibility, copying, inspection by keyboard or touch and submission. Check identical prefixes, multiple dots, bidirectional text and narrow widths.
+
+## Align values in a scan path
+
+Align comparable numeric cells and their headings to the inline end. For mixed precision align the decimal position or separate value and unit tracks. Use tabular figures when supported. Keep negative signs, missing indicators and totals distinct. Verify the largest value and the longest localized heading together at narrow widths.
+
+## Edit a record in context
+
+Keep a draft and the original revision separate. Give edit, save and cancel clear names tied to the item. Enter edit mode at the relevant field. Cancel discards the draft and restores the original display unless a newer committed version exists. Keep errors with the draft. After closing, restore focus by record identity even if sorting moved the row.

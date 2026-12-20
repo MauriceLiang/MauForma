@@ -63,3 +63,15 @@ Choose a defining contrast rooted in the subject. Pair one distinctive type role
 ## Make the first decision obvious
 
 Name the first decision and place the minimum evidence needed for it beside the action. Give one fact or action a clear advantage in size, weight, contrast or surrounding space. Group its label, unit and context with it. Reduce emphasis on secondary metadata before hiding it. Preserve this order when regions stack. At the smallest supported viewport check that the decisive fact and a route to act remain easy to find.
+
+## Choose type for the script and role
+
+Choose a family for each role using the actual language and content. For a literary display treatment try a serif with appropriate local forms such as Song or Ming for Chinese. Scope the change to the intended headings. Set the language, prefer available project faces and include a script-appropriate fallback. Verify punctuation, Latin numerals, missing weights and title wrapping before and after font load.
+
+## Break out of a reading column
+
+Use a full-width parent grid with named outer and inner lines. Place the image or background across the outer tracks and keep copy on the bounded inner tracks. Size from available space to avoid scrollbar overflow. Preserve the focal region and intrinsic ratio, reserve height and verify both edges, captions and any overlaid controls at high zoom.
+
+## Separate attributed passages
+
+Mark a quotation semantically and keep its attribution alongside it. Separate quoted and original material through indentation, spacing and a distinct type treatment. Keep a route back to the source when available. Limit cumulative indentation on small screens. Retain speaker identity in collapsed excerpts, copied text and print.

@@ -55,7 +55,10 @@
     "s-translate-a-visual-reference-into-layout": "style feel_like look_like visual aesthetic poster magazine editorial typography minimalist print monochrome retro vintage newspaper illustration mood personality playful photo 风格 感觉 像是 像一本 海报 杂志 画册 排版 留白 黑白 复古 插画 气质 印刷 质感 简洁 氛围",
     "s-follow-the-writing-direction": "vertical_writing vertical_text right_to_left orientation rtl direction 竖排 纵排 书写方向 从右往左",
     "s-design-for-a-recognizable-mood": "palette mood tone feel warm playful friendly elegant typography identity brand 气质 氛围 亲切 温暖 配色 品牌 调性",
-    "s-make-the-first-decision-obvious": "emphasize stand_out prominent priority obvious hierarchy attention at_a_glance 一眼 醒目 注意 重点 突出 主次"
+    "s-make-the-first-decision-obvious": "emphasize stand_out prominent priority obvious hierarchy attention at_a_glance 一眼 醒目 注意 重点 突出 主次",
+    "s-choose-type-for-the-script-and-role": "serif sans typeface cjk font_family 字体 字形 宋体 明体 衬线 字族",
+    "s-break-out-of-a-reading-column": "full_bleed edge_to_edge full_width banner 通栏 全宽 铺满 横幅 满版",
+    "s-separate-attributed-passages": "quote quotation blockquote attribution citation 引用 引文 署名 摘录"
   },
   "guide.entry-and-commit": {
     "s-preserve-incomplete-input": "paste typing validation invalid format numbers input mistakes 粘贴 输错 输入 格式 报错 校验",
@@ -98,7 +101,9 @@
     "s-reconcile-a-live-collection": "feed live updates incoming reorder status refresh changes 实时 最新 动态 更新 刷新 状态变化",
     "s-give-an-empty-view-a-next-action": "empty blank no_results nothing_yet first_use 空白 空状态 暂无 空列表 无结果 没有结果",
     "s-keep-status-legible-without-color": "color_alone distinguish warning indicator icon alert state_change 颜色 区分 分不清 标识 提醒 警告 异常",
-    "s-make-a-reversible-action-safe": "undo restore accidental reverse removal recover 撤销 误删 恢复 反悔 撤回"
+    "s-make-a-reversible-action-safe": "undo restore accidental reverse removal recover 撤销 误删 恢复 反悔 撤回",
+    "s-offer-alternatives-after-an-empty-result": "no_results alternatives recommendations popular related_items 无匹配 搜不到 没搜到 热门 推荐",
+    "s-keep-actions-usable-across-input-methods": "tap_target hit_area touch_target tooltip hover_label 点击区域 热区 触控目标 触摸区域 提示气泡"
   },
   "guide.media-capture-and-playback": {
     "s-capture-a-source": "camera webcam photo capture microphone mic voice record recording permission devices 拍照 摄像头 相机 录音 录像 录制 麦克风 权限",
@@ -144,7 +149,11 @@
     "s-build-a-horizontal-browsing-strip": "horizontal carousel gallery swipe scroll snap overflow next previous 横向 横滑 左右滑 滑动 轮播 下一张",
     "s-adapt-the-position-of-related-regions": "pane sidebar sticky fixed two column desktop mobile stack details actions 侧栏 左右 两栏 分栏 详情 上下 手机 桌面 小屏 窄屏 固定",
     "s-protect-essential-fields-in-flexible-rows": "long title name squeeze push_out overlap wrap truncate cut_off fit duration 长标题 太长 长名字 挤压 截断 看不到 看不全 被挤",
-    "s-resize-adjacent-panes": "resizable pane divider split width adjust drag collapse 分栏 拖动 宽度 分隔 拖拽 调宽 侧栏"
+    "s-resize-adjacent-panes": "resizable pane divider split width adjust drag collapse 分栏 拖动 宽度 分隔 拖拽 调宽 侧栏",
+    "s-group-a-sequence-by-a-shared-property": "group_by grouped grouping heading divider separator category section 分组 归类 分隔线 组名 分隔",
+    "s-keep-identifying-text-distinct": "filename extension suffix prefix ellipsis truncate truncation identifier 文件名 扩展名 后缀 截断 省略 编号",
+    "s-align-values-in-a-scan-path": "tabular decimal_point numeric_alignment right_align 数字对齐 右对齐 等宽数字 小数点",
+    "s-edit-a-record-in-context": "inline_edit edit_in_place cancel_edit 行内编辑 就地编辑 原地修改 取消编辑"
   },
   "guide.structured-input": {
     "s-edit-repeated-groups": "add remove duplicate repeat multiple entries row fields inline editable 增删 新增 添加 多个 多行 逐条 填写 编辑 删除",

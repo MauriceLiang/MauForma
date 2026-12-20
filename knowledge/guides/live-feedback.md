@@ -29,3 +29,13 @@ Show the current state in words next to its owner. Add a consistent symbol, patt
 ## Make a reversible action safe
 
 Tie each undo action to an operation and revision. Retain the original location, data and affected totals. Distinguish canceling a pending change from reversing an accepted one. Offer a real recovery action for the supported window and an accessible alternative to a disappearing notice. On failure show the authoritative result and a next step. Check repeated actions on different records and concurrent changes before restoration.
+
+## Offer alternatives after an empty result
+
+Retain the attempted query and constraints with a clear or broaden action. Place useful existing alternatives below the explanation under their own heading. Label popular, recent or related items separately from actual matches. Respect visibility rules. Keep recovery available when suggestions fail and remove stale alternatives as soon as matches return.
+
+## Keep actions usable across input methods
+
+Give each control a persistent accessible name. Increase the interactive element's own padding around a small glyph and leave separation between adjacent targets. Use the same bounds for the visible focus indicator. Verify edge taps, rapid repeated operation and zoom.
+
+Reveal supplemental labels on hover and focus. Make them dismissible and keep them available while the pointer moves over them. Avoid hiding the active control. Offer a visible label or a separate help action for touch when meaning is unclear.
