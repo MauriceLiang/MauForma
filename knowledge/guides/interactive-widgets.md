@@ -39,3 +39,11 @@ Model a mutually exclusive choice as a named group. Pair each visual sample with
 ## Use a temporary alternate view
 
 Keep the normal state intact while an alternate view is held. Track the initiating key or pointer. Ignore auto-repeat and avoid intercepting typing or native activation. End the temporary state on release, cancellation, lost capture, window blur and unmount. Offer a visible toggle for anyone who cannot sustain a press. Verify the original position, selection and focus after each exit.
+
+## Layer dismissible controls
+
+Route dismissal to the highest active layer that owns the interaction. Consume a handled Escape once. Include portaled descendants in the parent's inside region. Avoid passing the opening or closing pointer event through to the layer below. Restore focus to the live trigger or a logical fallback and keep parent drafts intact.
+
+## Make actions independent inside a row
+
+Provide a real link for navigation and sibling controls for secondary actions. Exclude interactive descendants, text selection and drag completion from background activation. Avoid nested interactive elements. Check that pointer, keyboard and touch each trigger only the intended action while modified clicks retain normal link behavior.

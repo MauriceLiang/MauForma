@@ -35,3 +35,11 @@ Take the first day of the week from the product's calendar policy with a locale 
 ## Record a moment
 
 On activation capture the source clock immediately, before rendering or saving. Store the session, event identity, elapsed offset and optional label together. Show the new marker and acknowledge persistence separately. Preserve ordering for rapid events with equal display times. Support corrections without rewriting unrelated events. Test pause, resume, duplicate delivery and a marker at the end.
+
+## Put relative labels in context
+
+Pair a relative label with the localized calendar date when people act on it. Derive both from the same instant and reference zone. Distinguish calendar days from elapsed hours. Recompute on local day changes, resume and time zone changes. Check month and year boundaries and an event on each side of midnight.
+
+## Navigate a time window
+
+Keep one anchor date separate from the visible interval and selected range. Advance by calendar units. Clamp unavailable dates without losing the preferred day. When switching granularity keep the anchor visible, show the interval and disable moves beyond supported bounds. Test a short month and out-of-order responses.

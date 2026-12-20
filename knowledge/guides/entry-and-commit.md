@@ -29,3 +29,11 @@ For shared capacity show when an option was checked and whether a hold exists. R
 ## Make time and identity explicit
 
 Distinguish an all-day local date from an instant and from a recurring wall-clock time. State the governing zone when users or venues differ. Confirm ambiguous times at a clock change. Preview local conversion and show whether an edit affects one occurrence or a series. For a handoff to an external calendar preserve the event identity, revision, duration and zone. Expose a recovery path if the handoff is unavailable. Opening the target alone says nothing about delivery.
+
+## Gate actions by consequence
+
+Evaluate the actual change against the prior committed state. Allow low-cost reversible edits directly when authorized. For changes requiring confirmation show the affected people or objects and the specific consequence before applying anything. Recheck eligibility at commit. Cancel restores the prior state and focus. Verify both branches and a change that becomes invalid while awaiting consent.
+
+## Track a position in a queue
+
+Distinguish available, full, queued and admitted states. Offer enrollment once when eligible. Show confirmed position or an explicit unknown state, with the last refresh time. Provide a scoped withdrawal action where supported. Preserve the last confirmed state on failure. Reconcile simultaneous promotion and withdrawal before offering another action.

@@ -8,7 +8,10 @@
     "s-define-a-search-boundary": "matches search full text highlight results query scope nested 匹配 搜索 搜索框 命中 结果 查找 相关",
     "s-derive-progress-and-follow-up-sets": "checklist completion outstanding completed done remaining total per item 清单 完成 已做 剩下 剩余 进度 逐条 总数",
     "s-combine-constraints-without-losing-context": "facet refine narrow_down filter criteria only_show matching option tags category clear reset 条件 只看 筛选 过滤 只显示 分类 类别 范围",
-    "s-keep-priority-ordering-predictable": "sort order first prioritize priority descending ascending tie recent newest oldest 顺序 排序 优先 靠前 最前 倒序 升序 最新 排到"
+    "s-keep-priority-ordering-predictable": "sort order first prioritize priority descending ascending tie recent newest oldest 顺序 排序 优先 靠前 最前 倒序 升序 最新 排到",
+    "s-offer-shortcuts-to-a-subset": "my_items assigned_to_me preset saved_search 一键筛选 只看 我的 预设条件",
+    "s-transfer-members-between-groups": "move_between transfer subtotal 移动到 跨组 挪到 小计",
+    "s-synchronize-views-of-one-record": "linked_views synchronize sync_details 联动 同步更新 同步修改"
   },
   "guide.conversation-workflows": {
     "s-compose-and-send": "chat message reply mention composer thread recipient send 对话 聊天 发送 消息 @提及 回复",
@@ -66,7 +69,9 @@
     "s-confirm-amend-and-revoke": "success confirmation receipt submitted cancel change amendment revoke consent unsubscribe 成功 回执 取消 修改 撤回 退订",
     "s-branch-without-submitting-stale-values": "conditional dependent fields hide reveal based on choices reset 联动 选项 显示 隐藏 条件 根据 填写",
     "s-handle-changing-availability": "booking reserve capacity slot availability conflict sold out waitlist hold inventory seats 预订 预约 名额 剩余 满员 余量 已满 候补 库存 售罄 占用 座位",
-    "s-make-time-and-identity-explicit": "timezone local calendar recurring appointment event invite 时区 当地 本地时间 日历 重复 日程"
+    "s-make-time-and-identity-explicit": "timezone local calendar recurring appointment event invite 时区 当地 本地时间 日历 重复 日程",
+    "s-gate-actions-by-consequence": "ask_before confirmation_prompt reversible require_confirmation 二次确认 确认框 误操作",
+    "s-track-a-position-in-a-queue": "queue_position wait_list waitlist withdraw 候补 排位 排队 退出队列"
   },
   "guide.interactive-widgets": {
     "s-choose-and-search-options": "dropdown picker select searchable options autocomplete chip tags 下拉 选择器 选项 标签 输入搜索",
@@ -77,7 +82,9 @@
     "s-navigate-options-without-accidental-commitment": "autocomplete suggestions keyboard arrows enter results typeahead 候选 联想 补全 输入 方向键 回车",
     "s-reveal-details-in-place": "details disclosure expand collapse in_place inline show_more 点开 展开 收起 原地 简介 详情 查看更多",
     "s-choose-a-variant": "swatch variant combination unavailable size_option 规格 样式 色块 色卡 款式 尺码 变体",
-    "s-use-a-temporary-alternate-view": "press_and_hold hold_down keyup temporary release 按住 松开 临时 长按"
+    "s-use-a-temporary-alternate-view": "press_and_hold hold_down keyup temporary release 按住 松开 临时 长按",
+    "s-layer-dismissible-controls": "nested_dialog overlay dismissal escape 嵌套浮层 逐层 关闭弹窗 外部点击",
+    "s-make-actions-independent-inside-a-row": "clickable_card row_click propagation 冒泡 整行点击 误跳转"
   },
   "guide.linked-reading": {
     "s-coordinate-views-by-identity": "sync highlighted selection list detail corresponding map chart row linked 联动 高亮 对应 同步 选中 定位 详情 明细",
@@ -103,7 +110,11 @@
     "s-keep-status-legible-without-color": "color_alone distinguish warning indicator icon alert state_change 颜色 区分 分不清 标识 提醒 警告 异常",
     "s-make-a-reversible-action-safe": "undo restore accidental reverse removal recover 撤销 误删 恢复 反悔 撤回",
     "s-offer-alternatives-after-an-empty-result": "no_results alternatives recommendations popular related_items 无匹配 搜不到 没搜到 热门 推荐",
-    "s-keep-actions-usable-across-input-methods": "tap_target hit_area touch_target tooltip hover_label 点击区域 热区 触控目标 触摸区域 提示气泡"
+    "s-keep-actions-usable-across-input-methods": "tap_target hit_area touch_target tooltip hover_label 点击区域 热区 触控目标 触摸区域 提示气泡",
+    "s-distinguish-simultaneous-states": "current_item completed muted emphasize highlight 高亮 弱化 淡化 当前项 本人",
+    "s-communicate-magnitude-in-limited-space": "badge unread_count counter numeric_overflow 角标 未读数 上限 数量提示",
+    "s-explain-a-visual-encoding": "map_key legend symbols 图例 符号含义",
+    "s-manage-transient-feedback": "temporary_highlight timeout feedback_timer briefly 短暂 闪一下 几秒后 自动消失"
   },
   "guide.media-capture-and-playback": {
     "s-capture-a-source": "camera webcam photo capture microphone mic voice record recording permission devices 拍照 摄像头 相机 录音 录像 录制 麦克风 权限",
@@ -174,7 +185,9 @@
     "s-show-age-and-elapsed-time": "how_long time_since elapsed duration age waiting ago last_updated 已过 时长 多久 等待 耗时 之前",
     "s-detect-overlapping-reservations": "overlap conflict availability double_book buffer schedule reservation 撞期 冲突 重叠 占用 排期 同一时间",
     "s-define-a-reporting-period": "week calendar period monday sunday weekly fortnight range 每周 周一 周日 一周 周视图 工作日 周期 月初",
-    "s-record-a-moment": "timestamp event_marker checkpoint lap split_time 打点 时间戳 记下 分段 标记"
+    "s-record-a-moment": "timestamp event_marker checkpoint lap split_time 打点 时间戳 记下 分段 标记",
+    "s-put-relative-labels-in-context": "tomorrow yesterday relative_date calendar_date 明天 昨天 后天 具体日期",
+    "s-navigate-a-time-window": "previous_period next_month today_button 上个月 下个月 回到今天 下一周"
   },
   "guide.upload-and-attachments": {
     "s-choose-and-inspect-files": "attach files images drop upload picker paste preview validation size format 附件 上传 文件 拖入 拖放 图片 预览 大小 格式",

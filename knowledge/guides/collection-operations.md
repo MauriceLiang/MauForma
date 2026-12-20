@@ -47,3 +47,15 @@ Show the active constraints near the results even when the picker closes. Allow 
 ## Keep priority ordering predictable
 
 Define ordered priority groups separately from the direction of a numeric, date or text key. Put missing values in a deliberate group and break ties by a durable identifier. Apply the same order before pagination. Expose the current direction and precedence, let people restore the default and avoid moving a focused record mid-action.
+
+## Offer shortcuts to a subset
+
+Express a shortcut as named constraints over the same working set as manual filtering. Use the active identity for personal views. Define whether applying it replaces or intersects existing filters. Show the active choice, its scope and a way back. Test a role change, zero matches, refreshed data and manually changing a preset.
+
+## Transfer members between groups
+
+Record the item, both group identities and the intended insertion point. Check target eligibility before committing. Update membership once and derive counts, durations and subtotals for both sides from that same revision. Retain the original position for rollback. Check empty groups, stale targets and a move within one group.
+
+## Synchronize views of one record
+
+Bind list, detail and preview to the same record key. Apply accepted changes to the shared representation and recompute affected badges, order and filters. Keep unrelated drafts isolated. If the active record disappears, explain the change and return focus to a stable nearby location. Ignore obsolete responses after switching records.

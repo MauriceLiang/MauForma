@@ -39,3 +39,21 @@ Retain the attempted query and constraints with a clear or broaden action. Place
 Give each control a persistent accessible name. Increase the interactive element's own padding around a small glyph and leave separation between adjacent targets. Use the same bounds for the visible focus indicator. Verify edge taps, rapid repeated operation and zoom.
 
 Reveal supplemental labels on hover and focus. Make them dismissible and keep them available while the pointer moves over them. Avoid hiding the active control. Offer a visible label or a separate help action for touch when meaning is unclear.
+
+## Distinguish simultaneous states
+
+Derive personal and current markers from stable identities. Distinguish a persistent highlight from hover, keyboard focus and selection. Combine a short label or symbol with a subtle fill that survives alternate row colors. Keep the marker with its owner through sorting and live updates.
+
+For finished items reduce secondary emphasis while keeping the text readable. Pair any muted text or strike with an explicit completed state. Keep reversible actions available and restore normal emphasis when reopened. Verify combined states in high contrast.
+
+## Communicate magnitude in limited space
+
+Keep the exact count in the model. Reserve a stable width for the largest display case. When a defined cap is exceeded, show the cap plus an overflow sign and expose the precise count in the accessible name or nearby detail. Distinguish zero, unknown and still loading. Check transitions across the limit, localized digits and label reflow.
+
+## Explain a visual encoding
+
+Place the key near the graphic, using the same symbols, ordering and labels as the items. Use distinct shapes or patterns alongside color. Expose the meaning on each accessible item so reading it never requires remembering the key. Preserve context when the key wraps or the graphic pans.
+
+## Manage transient feedback
+
+Tie the cue to the relevant object and confirmed operation. Keep its position stable. Restart or replace the timeout on repeat and clear it on navigation or disposal. Restore the latest underlying state when the cue ends. Provide persistent evidence for anything requiring a response and avoid replaying motion for frequent updates.

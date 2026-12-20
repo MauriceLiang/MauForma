@@ -1833,20 +1833,20 @@
     {
       "guide": "guide.entry-and-commit",
       "scope": "Input and transaction behavior",
-      "findings": "Covers incomplete edits, validation timing, preview, confirmation and amendment. Form layout still owns save units. Keep authorization and actual service results authoritative. Covers conditional payloads, time semantics and capacity changes.",
+      "findings": "Covers incomplete edits, validation timing, preview, confirmation and amendment. Form layout still owns save units. Keep authorization and actual service results authoritative. Covers conditional payloads, time semantics and capacity changes. Reviewed additional guidance on conditional confirmation, skip unnecessary prompts, risk, undo and safe defaults, waitlists, joining, leaving, rank, capacity and promotion notifications.",
       "peers": [
         "guide.settings-form-layout-gate"
       ],
-      "fingerprint": "b8ad3910b512146c56dcf1d0f342c1a4aea566761cbd2ce8c16861ddef4a0fd4"
+      "fingerprint": "554f7e4926aaa596d700e74bb3c07687c6cb5da0fc66ad7737d6b3c2e6ac3634"
     },
     {
       "guide": "guide.collection-operations",
       "scope": "Collection changes",
-      "findings": "Defines query scope, multilingual matching, selection identity and follow-up sets. Keeps preview, repeated input and partial results consistent across record changes. Service-side rollback requires explicit support. Reviewed additional guidance on faceted filters, ranges, single and multiple values, active chips, result counts and clearing, sort by more than one field, pin exceptions first, manual priority and stable ties.",
+      "findings": "Defines query scope, multilingual matching, selection identity and follow-up sets. Keeps preview, repeated input and partial results consistent across record changes. Service-side rollback requires explicit support. Reviewed additional guidance on faceted filters, ranges, single and multiple values, active chips, result counts and clearing, sort by more than one field, pin exceptions first, manual priority and stable ties. Reviewed additional guidance on one action filters, personal items, saved searches and preset conditions, move records or reorder items across groups, reconcile totals and undo, details in place, selection across views, edit propagation and list refresh.",
       "peers": [
         "guide.comparison-page-design"
       ],
-      "fingerprint": "71148364b829120170f75b0c39ba80434d6a6042560f668121516abea7424274"
+      "fingerprint": "33399b67da895a6331277efa14c817df26bb60bbbdb07725879ca632828bfdfc"
     },
     {
       "guide": "guide.durable-work",
@@ -1887,11 +1887,11 @@
     {
       "guide": "guide.temporal-interfaces",
       "scope": "Time, scheduling and progress",
-      "findings": "Keeps civil dates, instants and elapsed time distinct. Covers valid ranges and recurring events. Separates updated estimates from recorded outcomes and handles clock drift. Reviewed additional guidance on relative timestamps, age, waiting duration, refresh cadence and escalation thresholds, scheduling conflicts across resources, blocked slots, buffers and alternative times. Reviewed additional guidance on week start, business calendars, custom periods, local boundaries and totals, timestamp an event, lap or marker during an active session, correct it and replay the timeline.",
+      "findings": "Keeps civil dates, instants and elapsed time distinct. Covers valid ranges and recurring events. Separates updated estimates from recorded outcomes and handles clock drift. Reviewed additional guidance on relative timestamps, age, waiting duration, refresh cadence and escalation thresholds, scheduling conflicts across resources, blocked slots, buffers and alternative times. Reviewed additional guidance on week start, business calendars, custom periods, local boundaries and totals, timestamp an event, lap or marker during an active session, correct it and replay the timeline. Reviewed additional guidance on relative and absolute dates together, local today, tomorrow and day boundaries, previous and next period, return to today, switch views and keep selection.",
       "peers": [
         "guide.entry-and-commit"
       ],
-      "fingerprint": "53cd7d49b3bd5179453861456e046cab33e64865a3daecf6f90137ca19e1760d"
+      "fingerprint": "004979d6e248ddf8b8661abf21b218ec1146229ba7a12ef285f44f15b87d13b7"
     },
     {
       "guide": "guide.quantities-and-comparisons",
@@ -1914,11 +1914,11 @@
     {
       "guide": "guide.interactive-widgets",
       "scope": "Accessible choices and transient surfaces",
-      "findings": "Covers choose and search options, open and dismiss layers, move among related controls. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on switches, checkboxes, mutually exclusive modes, show or hide details, reveal optional fields, multi-select, select all, minimum and maximum choices, remaining capacity and deselection, combobox navigation, typeahead, active descendant, keyboard confirmation and custom values. Reviewed additional guidance on expand a row, card or item on demand, show inline details or collapse without navigation, swatches, size or format selection, picture and price changes, unavailable combinations, press and hold, momentary preview, keyboard release, pointer cancellation and persistent alternatives.",
+      "findings": "Covers choose and search options, open and dismiss layers, move among related controls. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on switches, checkboxes, mutually exclusive modes, show or hide details, reveal optional fields, multi-select, select all, minimum and maximum choices, remaining capacity and deselection, combobox navigation, typeahead, active descendant, keyboard confirmation and custom values. Reviewed additional guidance on expand a row, card or item on demand, show inline details or collapse without navigation, swatches, size or format selection, picture and price changes, unavailable combinations, press and hold, momentary preview, keyboard release, pointer cancellation and persistent alternatives. Reviewed additional guidance on nested overlays, Escape order, outside clicks, focus restoration and unsaved changes, clickable cards, child buttons, event propagation and keyboard activation.",
       "peers": [
         "guide.component-consistency-and-selection-gate"
       ],
-      "fingerprint": "e42004ed2a06fad18a7c60030e305739ed49674f9bc09ee85f1dc277278c8807"
+      "fingerprint": "1ba3b54e86549dcafe0d8498e515291ee87dad9e006bb00c6ca053a642ccad40"
     },
     {
       "guide": "guide.media-capture-and-playback",
@@ -1950,11 +1950,11 @@
     {
       "guide": "guide.live-feedback",
       "scope": "Communicate changing and asynchronous state",
-      "findings": "Distinguishes request state, announcements and confirmed outcomes. Checks live membership changes against revisions, focus continuity and reconnect behavior. Reviewed additional guidance on first use, no content, no results, recovery copy, access and next step, text labels, icons, state changes, alerts, urgency, badges and accessible announcements, undo removal, delayed commit, recovery window, repeated actions and failed restoration. Reviewed additional guidance on clear or broaden a search, related items, recommendations, popular content and recent history, small tap targets, hit areas, icon tooltips, hover labels, touch and keyboard focus.",
+      "findings": "Distinguishes request state, announcements and confirmed outcomes. Checks live membership changes against revisions, focus continuity and reconnect behavior. Reviewed additional guidance on first use, no content, no results, recovery copy, access and next step, text labels, icons, state changes, alerts, urgency, badges and accessible announcements, undo removal, delayed commit, recovery window, repeated actions and failed restoration. Reviewed additional guidance on clear or broaden a search, related items, recommendations, popular content and recent history, small tap targets, hit areas, icon tooltips, hover labels, touch and keyboard focus. Reviewed additional guidance on current item or user, selection, completion, disabled states, muted and highlighted rows, badges, counters, compact notation, upper bounds, overflow and precise totals, keys and legends for maps, diagrams, grids and status icons, temporary highlights, success labels, delayed notices, timers and repeated actions.",
       "peers": [
         "guide.page-design-review-gate"
       ],
-      "fingerprint": "46e8e1910c2aa8c9677305f2eaf846ed7cedf730c414d8081d74d2ea5f26f09e"
+      "fingerprint": "681b4aeee095103009eb4eaac8ba626d5cf2dfd04874c8fe15b3cbfdc5b1dd72"
     },
     {
       "guide": "guide.links-and-destinations",
