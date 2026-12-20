@@ -83,3 +83,15 @@ Place related quantities beside the name with distinct units and labels. Represe
 ## Reveal remaining items
 
 Show the loaded range, remaining items and a way to continue when available. Preserve item order and existing focus while appending. Present unmatched or leftover entries explicitly. Keep the final partial group reachable and the end unambiguous.
+
+## Choose a collection structure
+
+Use a card for a self-contained object and a row for aligned scanning. Let featured items span the requested number of available tracks. Reset the span when fewer columns fit. Preserve natural source order and alignment of repeated actions.
+
+## Page through results
+
+Pair the visible item range with a labeled page size control and reachable paging actions. After a size change retain the first visible identity or clearly reset to the start. Clamp the current page after deletion. Reset stale cursors when filters change.
+
+## Adapt a navigation panel
+
+Attach the panel to its trigger's edge. For a sliding entrance move from that edge with an immediate reduced-motion path. Block background interaction and scrolling during modal use. Support Escape and explicit dismissal. Derive the active item from the current route and style it independently of hover.

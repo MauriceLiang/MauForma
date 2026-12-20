@@ -93,3 +93,7 @@ Derive the preview from parsed content. Extract visible text and preserve bounda
 ## Give live feedback beside an input
 
 Keep counters and guidance anchored to their field in the requested position. Reserve space so they cannot cover typed content or controls. Differentiate a warning threshold from an enforced limit. Keep the current value readable during correction.
+
+## Review an editable view
+
+Render the current working values through the intended presentation. Remove handles, admin actions and editing affordances from preview and its tab order. Preserve selected identity, unsaved values and position when switching back.

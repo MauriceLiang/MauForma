@@ -59,3 +59,11 @@ Constrain movement and resizing to usable bounds. Distinguish a click from an in
 ## Inspect original detail
 
 Provide separate fit and intrinsic-size views. Derive native scale from the original asset dimensions. Keep the inspected point stable when switching and bound panning to the image. Expose the current scale and a keyboard path back to fit.
+
+## Move and scale with touch
+
+Use the distance ratio of two pointers for pinch scaling and their midpoint for the stable anchor. Pan by pointer displacement. Rebase when the active pointer set changes and recover from cancellation. Provide buttons or keyboard equivalents.
+
+## Compare two overlaid views
+
+Align both sources in the same frame and clip one at a movable boundary. Label both sides and preserve the intrinsic ratio. Offer pointer dragging and a named keyboard-adjustable slider. Keep the boundary proportional through resize and zoom.

@@ -83,3 +83,11 @@ Use locale-aware parts to compose the requested order, month style and precision
 ## Offer time increments
 
 Generate candidate starts from the local opening boundary at the selected increment. Check the full duration against availability. State the rounding direction for off-grid input. Recalculate options on date, resource or zone changes and test the last valid slot.
+
+## Mark the present in a calendar
+
+Map the reference time to the same track as scheduled events. Draw a distinct current-time line when visible and mark the local day. Refresh at the displayed precision. Provide a return-to-present action that recomputes the visible period and reveals today.
+
+## Keep timer controls in sync
+
+Drive the remaining display and any document title indicator from one clock. Bind a pause and resume key only outside editable fields and native controls. Ignore repeated keydown events. Reconcile elapsed time on return and restore the original title on exit.
