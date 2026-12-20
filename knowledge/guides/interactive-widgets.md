@@ -87,3 +87,11 @@ Use an anchored preview for brief information and a side panel when users need t
 ## Make icon actions discoverable
 
 Choose a symbol recognizable for the actual operation. Give it a concise accessible name. For unfamiliar actions add visible text. Provide hover and focus labels without blocking adjacent controls and a touch alternative. Verify the whole hit area.
+
+## Repeat a held action
+
+Activate once before repeating. Start repeat after a deliberate delay and enforce the same bounds on every step. Stop on release, cancel, blur, lost capture or removal. Avoid a second click after release. Keep a single-step keyboard control available.
+
+## Preserve contextual selection
+
+Derive the visible summary and selected state of each control from one identity set. List selections in the requested order. Allow removal from either representation. Keep valid selections across view changes and reconcile unavailable values explicitly.

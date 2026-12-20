@@ -107,3 +107,15 @@ Build eligible groups before sampling. Draw without replacement where required a
 ## Organize user defined labels
 
 Give each label an identity independent of its name and color. Check duplicates on creation. Distinguish detaching one assignment from deleting a label everywhere. Update filter choices, matching rows and counts after a change.
+
+## Order a constrained list
+
+Partition special records first. Apply the requested leading or trailing group, direction and secondary comparison. Use stable identity to break remaining ties. Sort across the working set before pagination and preserve active selection.
+
+## Locate a subset quickly
+
+Provide a labeled control appropriate to the value set. Derive options from the authorized scope, using calendar boundaries for periods. Show active criteria and the resulting count together. Clear only the requested constraints and retain unrelated search terms.
+
+## Synchronize multiple selections
+
+Keep selected identities through a bulk edit, including partially failed records. Update selected counts and the mixed master state after each change. Distinguish clearing selection from clearing a filter. Make the current operation's scope explicit.

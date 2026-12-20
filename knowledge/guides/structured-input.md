@@ -73,3 +73,11 @@ Choose the keyboard from the expected characters. Use numeric or decimal input m
 ## Guide multi-step entry
 
 Show ordered steps with the current and completed stages identified textually. Allow revisiting completed stages while retaining entered values. Recompute dependent steps when earlier answers change. Focus the next heading or the first invalid field and label the final action by its effect.
+
+## Normalize pasted values
+
+Accept equivalent representations where the domain allows it. Parse optional prefixes and separators before validating the canonical form. Preserve meaningful leading zeros and the caret. Show the normalized value on commit. Explain invalid characters without silently removing them.
+
+## Keep form purpose clear
+
+Initialize the specified safe default only for a new untouched record. Give equivalent choices comparable prominence. Keep optional consent independent and unselected. Remove unrelated inputs from the section and check their validation and submission behavior separately.

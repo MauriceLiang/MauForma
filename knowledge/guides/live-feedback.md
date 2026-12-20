@@ -85,3 +85,7 @@ Keep the failed operation at its point of use with the last valid content and pe
 ## Distinguish placeholders from data
 
 Reserve the final layout while waiting. Hide decorative placeholders from assistive technology and mark the owner busy. Retain existing results on refresh. Remove placeholders on every terminal path and separate empty results from failed loading.
+
+## Express a terminal state
+
+Keep the original value identifiable when marking it superseded or canceled. If using a strike or muted styling, state the status in text and retain contrast. Remove invalid actions, show any replacement value separately and restore the original presentation on reversal.

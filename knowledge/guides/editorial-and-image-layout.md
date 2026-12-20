@@ -83,3 +83,15 @@ Choose an image size that reveals the distinguishing detail. Reserve space for t
 ## Set emphasis within a region
 
 Place the decisive fact at the requested landmark in its owning region. Use alignment, weight and spacing to make it easy to find. Apply a quieter treatment to secondary text without compromising contrast. Keep reading order meaningful after reflow.
+
+## Place or omit an element
+
+Lay out the named element relative to its intended neighbor in the specified order and alignment. For equal priority use equivalent visual weight and reachability. Remove unwanted decorative assets and their reserved space. Preserve meaningful identity in accessible text. Check narrow layouts.
+
+## Apply a visual distinction
+
+Derive a visual variant from the actual condition. Apply the requested marker or text decoration at its owner, with an equivalent label for readers who cannot see the change. Remove it when the condition clears. Keep focus, selection and disabled styling distinguishable.
+
+## Inspect a gallery beside its index
+
+Lay out the thumbnail index beside or below the active image according to available space. Keep the selected thumbnail visible. Show the active asset's caption and metadata in stable positions. Never let slow metadata from the last asset replace the current details.

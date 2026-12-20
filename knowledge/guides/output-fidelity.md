@@ -57,3 +57,11 @@ Apply decisions to the reviewed revision only. Distinguish accepted, rejected an
 ## Produce a scoped document
 
 Capture the selected identities or applied query at invocation. Generate from that data scope even when rows are virtualized. Include essential labels and units. Replace interactive controls with their meaningful values and omit action affordances from print.
+
+## Translate without losing context
+
+Identify languages by their own names. Switch locale using the current resource identity and section anchor. Preserve relevant query state, selection and drafts. Explain unavailable translations and verify a return to the original language.
+
+## Compose a printable page
+
+Set paper orientation and usable margins before aligning content. Reserve explicit header, footer and signature regions in the printable area. Keep related blocks together across breaks. Inspect the rendered file or print preview for clipping and repeated controls.
