@@ -127,3 +127,7 @@ Keep the current item separate from pending items. For shuffle permute only elig
 ## Act across a filtered scope
 
 Derive every scope count from the same data revision and name the active subset. Reveal the action bar when selection becomes nonempty. Show how many records will change. Offer clear selection with a keyboard path and preserve unrelated filters.
+
+## Manage collections
+
+Create a named group with its own identity. Support inline rename with validation, cancel and an alternative to double click. Move selected members in one operation and update both counts. Explain where members go when their group is removed.

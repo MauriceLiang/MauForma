@@ -65,3 +65,7 @@ Identify languages by their own names. Switch locale using the current resource 
 ## Compose a printable page
 
 Set paper orientation and usable margins before aligning content. Reserve explicit header, footer and signature regions in the printable area. Keep related blocks together across breaks. Inspect the rendered file or print preview for clipping and repeated controls.
+
+## Expose a share destination
+
+Resolve the authorized destination once for all sharing controls. Present a scannable representation with a readable link alternative. Preserve contrast, margins and intrinsic proportions. Check opening as the intended recipient and surface expiry or denial.

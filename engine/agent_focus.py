@@ -58,7 +58,7 @@ def _chapter_summary(lines, section, label, expand, frequency):
     return f"{size}B {label}{suffix}"
 
 
-def focus_map(graph, keys=(), lines=None):
+def focus_map(graph, keys=(), lines=None, *, compact=False):
     codes = _addresses(graph)
     addresses = {address: code for code, address in codes.items()}
     handles = []
@@ -66,6 +66,14 @@ def focus_map(graph, keys=(), lines=None):
         if code not in codes:
             raise ValueError("Unknown Focus code: " + code)
         handles.append(codes[code].partition("#")[0])
+    if compact and not keys:
+        for code, name in sorted(codes.items(), key=lambda item: item[1]):
+            if "#" in name:
+                continue
+            owner = graph["retrieval_concepts"][name]["guides"][0]
+            title = graph["sections"][owner][0]["title"]
+            yield code, owner, False, title
+        return
     frequency = Counter(t for pairs in graph["guide_topics"].values()
                         for label, *_ in pairs for t in _terms(label))
     frequency.update(t for sections in graph.get("chapter_vocabulary", {}).values()
@@ -75,7 +83,12 @@ def focus_map(graph, keys=(), lines=None):
         owner = graph["retrieval_concepts"][key]["guides"][0]
         if sid and lines is not None:
             section = next(s for s in graph["sections"][owner] if s["id"] == sid)
-            label = _chapter_summary(lines[owner], section, label, bool(keys), frequency)
+            if compact:
+                size = sum(len(lines[owner][n-1].encode()) + 1
+                           for n, _ in _prose(lines[owner], section["start"], section["direct_end"]))
+                label = f"{size}B {label}"
+            else:
+                label = _chapter_summary(lines[owner], section, label, bool(keys), frequency)
         # An unexpanded guide is a directory, not a passage.
         yield addresses[address], owner, bool(sid), label
 

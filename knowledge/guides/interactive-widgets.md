@@ -107,3 +107,11 @@ Bind the trigger to the existing destination with the active item's identity. Us
 ## Resolve keyboard commands in context
 
 Route keys to the innermost active interaction. On Escape cancel the current selection, edit or popup without triggering parent actions. Reserve arrows and Enter for native editing when input has content or composition is active. Provide visible alternatives.
+
+## Offer spatial action alternatives
+
+Keep both faces attached to the same item. Use an explicit action to reveal the other face. Map each swipe direction to a visible equivalent control. Commit only past the intended threshold. Allow reversal and avoid fighting vertical scrolling.
+
+## Choose between presets and custom values
+
+Bind a preset and its explicit equivalent to one normalized value. Indicate the active choice and update dependent results together. Resolve moving time windows at activation. Preserve unrelated input when switching modes.

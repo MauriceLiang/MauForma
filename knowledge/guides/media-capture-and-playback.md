@@ -39,3 +39,7 @@ Keep preview playback and gain separate from committed media settings. Respect p
 ## Communicate playback visually
 
 Drive the indicator from confirmed playback on the current item. Pair animation with a static label. Stop on pause, buffering, interruption or end. Offer a stationary cue for reduced motion. Avoid suggesting measured sound levels with decorative movement.
+
+## Control recording
+
+Drive the meter and elapsed display from the active recording session. Exclude paused intervals. Enable resume only while the session remains usable. Stop capture before review, distinguish discard from save and release all device resources on exit.

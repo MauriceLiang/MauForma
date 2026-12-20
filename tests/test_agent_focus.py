@@ -35,6 +35,17 @@ class AgentFocusTests(unittest.TestCase):
         review_routes(result)
         return result
 
+    def test_compact_index_preserves_addresses_and_eligible_sizes(self):
+        entries = list(focus_map(self.graph, lines=self.lines, compact=True))
+        self.assertTrue(entries)
+        self.assertTrue(all(not row[2] for row in entries))
+        keys = [row[0] for row in entries]
+        short = list(focus_map(self.graph, keys, self.lines, compact=True))
+        long = list(focus_map(self.graph, keys, self.lines))
+        self.assertEqual([(k, o, v.split()[0]) for k, o, _, v in short],
+                         [(k, o, v.split()[0]) for k, o, _, v in long])
+        self.assertTrue(all("\n" not in v for _, _, _, v in short))
+
     def test_cross_language_without_lexical_evidence(self):
         owner = "guide.durable-work"
         codes = self.codes[owner][:2]

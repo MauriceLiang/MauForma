@@ -95,3 +95,7 @@ Pair the visible item range with a labeled page size control and reachable pagin
 ## Adapt a navigation panel
 
 Attach the panel to its trigger's edge. For a sliding entrance move from that edge with an immediate reduced-motion path. Block background interaction and scrolling during modal use. Support Escape and explicit dismissal. Derive the active item from the current route and style it independently of hover.
+
+## Pack a visual group
+
+Use a shared size and consistent overlap with a visible boundary between items. Preserve meaningful order and accessible names. Distinguish available positions from occupied ones and show any overflow as a labeled count with access to the full group.

@@ -58,6 +58,8 @@ def main():
     catalog = decisions.add_mutually_exclusive_group()
     catalog.add_argument("--chapters", nargs="*", metavar="KEY",
                          help="list direct chapter choices or expand selected guide keys")
+    catalog.add_argument("--focus-index", nargs="*", metavar="CODE",
+                         help="list guide directories or expand their chapter labels without line inventories")
     catalog.add_argument("--focus-map", nargs="*", metavar="CODE",
                          help="compact topic codes for the active reader, or expand selected guides")
     catalog.add_argument("--outcomes", action="store_true", help="one selectable responsibility per guide")
@@ -172,7 +174,7 @@ def main():
         p.error("reading limits on state updates require --checkpoint")
     try:
         focus = getattr(a, "focus", False)
-        lines = {} if focus or a.cmd == "search-sections" or getattr(a, "focus_map", None) is not None else None
+        lines = {} if focus or a.cmd == "search-sections" or getattr(a, "focus_map", None) is not None or getattr(a, "focus_index", None) is not None else None
         graph=compile_graph(check_compatibility=a.cmd!="legacy-index", guide_lines=lines)
         semantic = None
         if a.cmd == "semantic-index" or getattr(a, "semantic_index", None):
@@ -188,9 +190,10 @@ def main():
                 if (ROOT/"maps"/(domain+".md")).read_text(encoding="utf-8")!=render_map(graph,domain):raise ValueError("Stale generated domain map: "+domain)
             result={"nodes":len(graph["nodes"]),"relations":len(graph["relations"]),"status":"PASS","scope":"graph and workflow contracts only"}
         elif a.cmd=="decisions":
-            if a.focus_map is not None:
+            if a.focus_map is not None or a.focus_index is not None:
+                compact = a.focus_index is not None
                 previous = None
-                for code, owner, direct, label in focus_map(graph, a.focus_map, lines):
+                for code, owner, direct, label in focus_map(graph, a.focus_index if compact else a.focus_map, lines, compact=compact):
                     if owner != previous:
                         print("[" + owner.removeprefix("guide.") + "]")
                         previous = owner

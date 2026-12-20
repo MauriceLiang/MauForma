@@ -63,3 +63,7 @@ Represent each relationship type with a consistent labeled line pattern. Trace t
 ## Encode a finite count
 
 For a small fixed capacity draw one mark per unit. Distinguish occupied and remaining units by shape or fill. State both quantities in text and group decorative marks into one accessible value. Switch to a compact numeric representation when marks stop fitting.
+
+## Format chart values
+
+Use one scale and explicit unit for an axis. Choose a consistent compact suffix or locale-aware notation. Avoid rounding distinct ticks to the same label. Expose original values with units in the detail view.
