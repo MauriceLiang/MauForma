@@ -138,11 +138,12 @@ def route_focus(graph, query, task, routes, lines, *, compound=False):
 
 def review_routes(brief):
     """Distinguish a requested destination from evidence actually returned."""
-    visible = defaultdict(set)
-    for row in brief["reading"]:
+    visible = defaultdict(dict)
+    for index, row in enumerate(brief["reading"]):
         if not row.get("supporting"):
             start = int(row["source"].rsplit("#L", 1)[1])
-            visible[row["id"], row["section"]].update(range(start, start + row["text"].count("\n")))
+            lines = range(start, start + row["text"].count("\n"))
+            visible[row["id"], row["section"]].update(dict.fromkeys(lines, index))
     review = []
     evidence = {}
     for goal in brief["goals"]:
@@ -154,13 +155,11 @@ def review_routes(brief):
                 "outcome": goal["outcome"], "quote": goal["quote"],
                 "reading_indices": [], "unavailable": []})
             if goal["served"]:
-                for i, row in enumerate(brief["reading"]):
-                    if row.get("supporting") or (row["id"], row["section"]) != (goal["id"], goal["section"]):
-                        continue
-                    start = int(row["source"].rsplit("#L", 1)[1])
-                    if start <= goal.get("requested_line", start) < start + row["text"].count("\n"):
-                        if i not in item["reading_indices"]:
-                            item["reading_indices"].append(i)
+                indices = ([shown[goal["requested_line"]]] if "requested_line" in goal
+                           else dict.fromkeys(shown.values()))
+                for i in indices:
+                    if i not in item["reading_indices"]:
+                        item["reading_indices"].append(i)
             else:
                 item["unavailable"].append(goal["number"])
         if not goal["served"] or goal.get("ambiguous_span"):

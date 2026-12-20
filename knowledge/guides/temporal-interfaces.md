@@ -75,3 +75,7 @@ Store phase, cycle index, start and remaining duration separately. Choose the ne
 ## Accumulate occupied time
 
 Intersect the requested interval with eligible spans, merge overlaps and sum durations. State how threshold crossings are interpolated. Exclude unknown time or mark the estimate incomplete. To predict a finish, consume remaining duration only within eligible periods.
+
+## Format local date and time
+
+Use locale-aware parts to compose the requested order, month style and precision. Resolve the zone before formatting. Include the year when ambiguous. Expose the full timestamp alongside compact or relative text and sort by the underlying value.

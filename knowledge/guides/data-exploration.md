@@ -55,3 +55,11 @@ Sort observations by the domain clock. Define what extends, breaks or skips a ru
 ## Inspect a chart without losing context
 
 Map the active position to a valid datum. Show its label, series, value, unit and time together. Keep the popup inside the view without obscuring the mark. Offer focus and touch inspection, explicit dismissal and a stable pinned comparison when needed.
+
+## Navigate relationships
+
+Represent each relationship type with a consistent labeled line pattern. Trace the requested path by stable identity and emphasize relevant nodes and edges. Preserve selection through branch toggles. Provide direct navigation to the root and a text outline.
+
+## Encode a finite count
+
+For a small fixed capacity draw one mark per unit. Distinguish occupied and remaining units by shape or fill. State both quantities in text and group decorative marks into one accessible value. Switch to a compact numeric representation when marks stop fitting.

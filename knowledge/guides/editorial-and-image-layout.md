@@ -75,3 +75,11 @@ Use a full-width parent grid with named outer and inner lines. Place the image o
 ## Separate attributed passages
 
 Mark a quotation semantically and keep its attribution alongside it. Separate quoted and original material through indentation, spacing and a distinct type treatment. Keep a route back to the source when available. Limit cumulative indentation on small screens. Retain speaker identity in collapsed excerpts, copied text and print.
+
+## Compose a media card
+
+Choose an image size that reveals the distinguishing detail. Reserve space for the name and supporting facts in their requested order. Anchor overlays to the media bounds and protect the focal subject. Keep status labels legible across crops and repeat important meaning in text.
+
+## Set emphasis within a region
+
+Place the decisive fact at the requested landmark in its owning region. Use alignment, weight and spacing to make it easy to find. Apply a quieter treatment to secondary text without compromising contrast. Keep reading order meaningful after reflow.

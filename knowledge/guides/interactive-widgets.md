@@ -75,3 +75,15 @@ Associate each tab with its own panel. Keep one tab in the tab order and move be
 ## Reveal more information in place
 
 Use a named button with expanded state and a controlled region. Choose whether opening one section closes another. Keep collapsed content out of sequential navigation. Preserve the trigger's position and focus through layout changes.
+
+## Place and label an action
+
+Use the requested label verbatim for visible and accessible action text. Otherwise choose a verb and object that describe the actual effect. Place the action by its target. Show it only to eligible users and preserve keyboard order when its position changes.
+
+## Open secondary detail
+
+Use an anchored preview for brief information and a side panel when users need to inspect details beside the list. Retain filters, scroll, selection and unsaved input. Close without navigating away. Keep focus inside modal variants and restore the trigger on dismissal.
+
+## Make icon actions discoverable
+
+Choose a symbol recognizable for the actual operation. Give it a concise accessible name. For unfamiliar actions add visible text. Provide hover and focus labels without blocking adjacent controls and a touch alternative. Verify the whole hit area.

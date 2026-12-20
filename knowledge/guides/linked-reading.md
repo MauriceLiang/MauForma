@@ -57,3 +57,15 @@ Capture the selected range and document revision before opening actions. For a d
 ## Control a sequence
 
 Expose previous and next controls with keyboard equivalents. Define what happens at either end. Require an explicit start when progression is manual. Preserve the current item after interruption and announce the new position without moving unrelated focus.
+
+## Adapt reading preferences
+
+Expose size, leading and background choices near the reading controls. Apply them to the content without scaling the surrounding toolbar. Retain the reader's anchor during reflow. Respect the chosen scope, support reset and keep controls readable on the new background.
+
+## Keep active content in view
+
+Associate the current position with a stable item. Bring it to the requested alignment inside the scrollable area, accounting for persistent controls. Suspend automatic movement during user scrolling, selection or editing. Offer a direct return to the current position.
+
+## Present media without distractions
+
+Apply the requested solid backdrop to the full viewing area including letterboxing. Keep controls distinct from both backdrop and media. Preserve zoom, item and focus on entry and exit. Support swipe alongside visible navigation without trapping scroll or zoom.

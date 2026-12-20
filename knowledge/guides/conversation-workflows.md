@@ -17,3 +17,11 @@ Display incomplete content as such. Associate each update with its active turn a
 Give the conversation a bounded height with a flexible history region that can shrink and a separate composer track at the lower edge. Let the draft grow up to a useful cap before scrolling it internally. Account for the visible viewport and safe areas. Ensure the latest message and all send controls remain reachable.
 
 Follow new content only when the reader is at the live edge. Otherwise preserve the current anchor as the composer grows and offer a jump to new messages. Check opening and dismissing the keyboard, multiline paste, attachment preview and rotation.
+
+## Read a thread in context
+
+Associate author name and role with each reply. Order by stable timestamps. For a bounded preview show the requested number of latest replies in reading order and disclose the remaining count. Reveal older context without moving the active message.
+
+## Compose and send safely
+
+Key drafts by account and conversation. Resolve mentions to stable recipients. Give composition and suggestion selection priority over send shortcuts. Show an explicit send action and pending status. Preserve unsent text and reconcile retries before clearing.

@@ -65,3 +65,11 @@ Treat partial drafts separately from final submission. Allow saving permitted in
 ## Manage independent choices
 
 Store selected identities separately from their per-item fields. Enforce exclusivity and limits before adding. Define whether removing a choice clears its dependent values. Expose selected count and an accessible way to remove each choice.
+
+## Select the input method
+
+Choose the keyboard from the expected characters. Use numeric or decimal input mode for appropriate mobile fields. Keep identifiers as text to preserve leading zeros. Match autocomplete to field purpose. Validate paste, composition and hardware input independently of keyboard hints.
+
+## Guide multi-step entry
+
+Show ordered steps with the current and completed stages identified textually. Allow revisiting completed stages while retaining entered values. Recompute dependent steps when earlier answers change. Focus the next heading or the first invalid field and label the final action by its effect.
