@@ -25,3 +25,11 @@ Separate the lifetime of the device from the user's session. After a completed t
 ## Make undo and concurrent edits understandable
 
 Identify the last reversible action and the affected objects. Group one gesture or bulk command as a single change where possible. Keep undo available beyond a transient notification through a persistent history when supported. Distinguish a local inverse from a remote compensating action. Revalidate an inverse against intervening edits and report partial failure. Show presence and ownership separately from hard locks. Provide a way to recover from an abandoned lock without silently overwriting another editor.
+
+## Guard unfinished changes
+
+Compare the draft with the last acknowledged revision. Guard navigation only while meaningful edits remain. Offer stay, discard or an available save path. Resume the intended destination once after a successful choice. Retain recovery data when exit prompts are unavailable.
+
+## Keep personal annotations private
+
+Attach a note to the intended record and author. Show its audience before submission. Use the authorized visibility scope for reads and writes. Preserve the draft across a failed save and separate editing one's own note from moderation.

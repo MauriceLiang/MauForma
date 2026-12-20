@@ -49,3 +49,11 @@ Create an independent copy of editable values with a fresh identity. Exclude pri
 ## Insert a suggestion at the caret
 
 Track the trigger and replacement range in the active draft. Defer matching during input composition. On acceptance replace only that range, preserve surrounding text and restore the caret after the insertion. Make insertion one undo step and keep submission separate.
+
+## Validate dependent values
+
+Identify the participating values before checking a constraint. Exclude inactive or exempt entries from the calculation. Recheck all affected fields on edits. Explain the failing relation beside the value the user can correct and enforce it again on submission.
+
+## Repeat or prefill recent values
+
+Choose a default from the authorized scope. Show its origin. Apply it only to untouched fields and keep deliberate clearing distinct from missing input. Reset to a documented baseline without carrying personal data across accounts.

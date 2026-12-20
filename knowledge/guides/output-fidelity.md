@@ -53,3 +53,7 @@ Keep source and target revisions together. Show a safe preview using representat
 Align corresponding units by stable identity. Keep a gap for a missing unit. Link scroll by the first visible unit and local offset when line lengths differ. Allow independent inspection and a way to return to the selected pair. At narrow widths stack each pair or switch versions without losing the current unit.
 
 Apply decisions to the reviewed revision only. Distinguish accepted, rejected and unresolved changes. Preserve an undo path where supported and check divergent edits, inserted sections and selection across a reflow.
+
+## Produce a scoped document
+
+Capture the selected identities or applied query at invocation. Generate from that data scope even when rows are virtualized. Include essential labels and units. Replace interactive controls with their meaningful values and omit action affordances from print.

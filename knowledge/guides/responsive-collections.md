@@ -55,3 +55,11 @@ Align comparable numeric cells and their headings to the inline end. For mixed p
 ## Edit a record in context
 
 Keep a draft and the original revision separate. Give edit, save and cancel clear names tied to the item. Enter edit mode at the relevant field. Cancel discards the draft and restores the original display unless a newer committed version exists. Keep errors with the draft. After closing, restore focus by record identity even if sorting moved the row.
+
+## Keep context visible
+
+Keep essential status or actions in a sticky region owned by the actual scroll container. Reserve space for wrapped text, safe areas and stacked headers. Scroll focused items clear of the region and allow normal flow on short screens.
+
+## Offer alternate views
+
+Use one working set for all views. Keep filters, selection and relevant drafts when switching. Indicate the active view and restore its position by item when possible. Explain records that cannot appear in the selected representation.

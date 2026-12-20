@@ -59,3 +59,27 @@ Record the item, both group identities and the intended insertion point. Check t
 ## Synchronize views of one record
 
 Bind list, detail and preview to the same record key. Apply accepted changes to the shared representation and recompute affected badges, order and filters. Keep unrelated drafts isolated. If the active record disappears, explain the change and return focus to a stable nearby location. Ignore obsolete responses after switching records.
+
+## Exchange assignments
+
+Validate both destinations with the two original assignments released together. Preview the proposed pair. Commit both changes atomically or restore both originals. Keep history and dependent totals attached to the correct identities.
+
+## Keep a history per item
+
+Record transitions against the stable item with actor and effective time. Show the most recent qualifying entry beside the item. For prior state exclude the current entry. Break equal timestamps consistently. Distinguish no history from unavailable history.
+
+## Evaluate relational constraints
+
+Compare normalized values within the relevant group or adjacent periods. Recompute on changes to either side. List violations with the affected item, reason and a direct path to correction. Distinguish advisory warnings from blocking constraints.
+
+## Select across pages
+
+Key selection by record. Expose page selection separately from all matching records. Bind the latter to the applied filter and track exclusions. Show scope and count before a batch action. Reconcile failures individually.
+
+## Organize a hierarchy
+
+Represent ancestry by stable parent keys. Show the current path and separate expansion from selection. Reject cycles before moving a branch. Recompute affected ancestor totals and retain expansion for unchanged nodes.
+
+## Keep linked fields together
+
+Resolve related fields from the active record and its linked identities. Display them under explicit labels near the decision they inform. Preserve relevant context when opening the detail and clear the previous record's fields before resolving another.

@@ -57,3 +57,15 @@ Place the key near the graphic, using the same symbols, ordering and labels as t
 ## Manage transient feedback
 
 Tie the cue to the relevant object and confirmed operation. Keep its position stable. Restart or replace the timeout on repeat and clear it on navigation or disposal. Restore the latest underlying state when the cue ends. Provide persistent evidence for anything requiring a response and avoid replaying motion for frequent updates.
+
+## Encode categories consistently
+
+Bind a chosen color to a stable category or item. Pair it with a visible name, shape or pattern. Preserve the mapping through sorting and reuse it in legends and details. Verify contrast across selected and unselected states.
+
+## Surface important changes
+
+Compare like units against a named baseline. Show the signed difference and time window. Map direction to the domain meaning. Suppress misleading comparisons when the baseline is missing. Announce threshold crossings once.
+
+## Acknowledge notices
+
+Define the event that marks a notice read. Keep read state, dismissal and delayed reminders independent. Apply a bulk acknowledgment to an explicit scope. Derive the visible count from confirmed changes and reconcile concurrent arrivals.

@@ -31,3 +31,7 @@ Clamp jumps to the seekable range and present the actual position once the seek 
 ## Display a seekable signal
 
 Map the visible time range to the available width. For each pixel bucket keep the minimum and maximum sample so brief peaks survive resampling. Use cached peaks for long sources and invalidate them when the recording changes. Draw buffered, played and selected regions separately. Map a pointer position through the same time transform and clamp to seekable data. Provide a keyboard operable time control and readable duration. Check silence, resize and slow loading.
+
+## Isolate a preview session
+
+Keep preview playback and gain separate from committed media settings. Respect playback permission and offer explicit play and pause controls. Stop the old preview on item change, loss of visibility or exit. Discard late starts and release temporary resources.

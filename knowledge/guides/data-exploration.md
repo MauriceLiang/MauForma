@@ -35,3 +35,11 @@ Attach the underlying group key and active filters to each selectable mark. Dist
 ## Annotate intervals and exceptional values
 
 Derive highlighted boundaries from the same scale as the marks. For categories use the edges of each band. For continuous ranges specify endpoint inclusion. Keep annotation layers behind interactive marks and out of hit testing. Give the cue a readable label or legend and a textual equivalent. Reposition annotations on zoom, resize and filtering.
+
+## Show a path in order
+
+Build markers, connecting segments and a numbered text list from one ordered sequence. Derive visible numbers from order and selection from identity. Update all views on reorder and keep coincident points individually reachable.
+
+## Compare periods fairly
+
+Align periods by a declared calendar or elapsed offset. Keep original dates in labels. Use a shared scale, distinct line patterns and a keyed legend. Flag partial intervals. Report absolute change when a percentage has no valid baseline.

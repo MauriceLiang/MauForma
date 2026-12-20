@@ -43,3 +43,15 @@ Pair a relative label with the localized calendar date when people act on it. De
 ## Navigate a time window
 
 Keep one anchor date separate from the visible interval and selected range. Advance by calendar units. Clamp unavailable dates without losing the preferred day. When switching granularity keep the anchor visible, show the interval and disable moves beyond supported bounds. Test a short month and out-of-order responses.
+
+## Estimate duration from a rate
+
+Divide eligible work units by a stated rate. For reading estimates choose units suitable for the script and exclude noncontent. Label the rounded estimate beside the content. Update after edits and suppress estimates when inputs are invalid.
+
+## Coordinate local schedules
+
+Derive all local times from one reference instant and each location's zone. Show the day difference. Check local work intervals including overnight shifts, exceptions and daylight changes. Keep unknown hours distinct from unavailable time.
+
+## Schedule repeating actions
+
+Show the next occurrences in the selected zone. Anchor repeats to the original calendar rule. Distinguish editing one occurrence from changing the series. Derive reminders from each actual start and remove obsolete reminders when events change.

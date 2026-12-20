@@ -1842,29 +1842,29 @@
     {
       "guide": "guide.collection-operations",
       "scope": "Collection changes",
-      "findings": "Defines query scope, multilingual matching, selection identity and follow-up sets. Keeps preview, repeated input and partial results consistent across record changes. Service-side rollback requires explicit support. Reviewed additional guidance on faceted filters, ranges, single and multiple values, active chips, result counts and clearing, sort by more than one field, pin exceptions first, manual priority and stable ties. Reviewed additional guidance on one action filters, personal items, saved searches and preset conditions, move records or reorder items across groups, reconcile totals and undo, details in place, selection across views, edit propagation and list refresh.",
+      "findings": "Defines query scope, multilingual matching, selection identity and follow-up sets. Keeps preview, repeated input and partial results consistent across record changes. Service-side rollback requires explicit support. Reviewed additional guidance on faceted filters, ranges, single and multiple values, active chips, result counts and clearing, sort by more than one field, pin exceptions first, manual priority and stable ties. Reviewed additional guidance on one action filters, personal items, saved searches and preset conditions, move records or reorder items across groups, reconcile totals and undo, details in place, selection across views, edit propagation and list refresh. Reviewed additional guidance on swap occupants, positions or assignments without an intermediate duplicate, most recent activity, previous values, change history and who changed what, duplicate or missing values, exceptions, rule violations, consecutive periods and warnings, selection count, select page or all matches, exceptions and bulk changes, expand folders, nested groups, moving subtrees, breadcrumbs and parent totals, related record details, secondary attributes, conditional metadata and context.",
       "peers": [
         "guide.comparison-page-design"
       ],
-      "fingerprint": "33399b67da895a6331277efa14c817df26bb60bbbdb07725879ca632828bfdfc"
+      "fingerprint": "884def9c492c250652bf0331250ae3b965bbf0a182fc9da8ffa4551afbc6392b"
     },
     {
       "guide": "guide.durable-work",
       "scope": "Work across interruptions",
-      "findings": "Distinguishes acknowledged changes from local state, conflict handling and recovery. Separate from the run monitor UI. Resuming depends on real storage and server support. Includes shared-session cleanup, undo and lock recovery.",
+      "findings": "Distinguishes acknowledged changes from local state, conflict handling and recovery. Separate from the run monitor UI. Resuming depends on real storage and server support. Includes shared-session cleanup, undo and lock recovery. Reviewed additional guidance on unsaved edits, navigation warning, leave or stay and discarding a draft, private notes, comments, item annotations, authorship and editing.",
       "peers": [
         "guide.task-center-run-monitor-design"
       ],
-      "fingerprint": "e26e847211b5ff75026cc4fd5ad1ef4fa34229c732181f9f8114fd530d2376cd"
+      "fingerprint": "98b2945cf1b3a3a5f8bb9a8154a50718834dfb8d8c1eafc3980bcc28f8272d32"
     },
     {
       "guide": "guide.direct-manipulation",
       "scope": "Continuous control input",
-      "findings": "Covers pointer capture, keyboard alternatives, cancellation and precision. View transforms preserve model identity. Selective edits respect protected properties and provide reproducible undo.",
+      "findings": "Covers pointer capture, keyboard alternatives, cancellation and precision. View transforms preserve model identity. Selective edits respect protected properties and provide reproducible undo. Reviewed additional guidance on rulers, units, guides, snap points, grid and coordinate readouts, preserve zoom or center between pages, fit bounds, reset and pan, draw or resize regions, rectangular selection, lasso and multiple selection.",
       "peers": [
         "guide.interaction-archetype-selection"
       ],
-      "fingerprint": "413f9cefad28faa5ab2c46f2c91a9f4f373d3641af49ea8b585d3de3da7c64b7"
+      "fingerprint": "954ff512bfdf4af5eb373cc1ded2e0d0f099b18e1f96704db1ea5773436b0a07"
     },
     {
       "guide": "guide.linked-reading",
@@ -1878,20 +1878,20 @@
     {
       "guide": "guide.output-fidelity",
       "scope": "Alternate output formats",
-      "findings": "Addresses glyph coverage, previews, asset sizes and printed pagination. Type roles stay with the hierarchy guide. Check actual output before claiming fidelity. Covers physical completion space and explicit sharing outcomes. Reviewed additional guidance on copy text, code, values or links from the active variant, preserve formatting and handle clipboard failure, shared editor state, multiple synchronized previews, adjustable parameters, undo and reset, file generation, filename, format, encoding, progress, cancellation and repeat download. Reviewed additional guidance on translation review, message templates, placeholder variables, required fields and plural branches, side by side editing, original and revision, aligned passages, version review and accepting changes.",
+      "findings": "Addresses glyph coverage, previews, asset sizes and printed pagination. Type roles stay with the hierarchy guide. Check actual output before claiming fidelity. Covers physical completion space and explicit sharing outcomes. Reviewed additional guidance on copy text, code, values or links from the active variant, preserve formatting and handle clipboard failure, shared editor state, multiple synchronized previews, adjustable parameters, undo and reset, file generation, filename, format, encoding, progress, cancellation and repeat download. Reviewed additional guidance on translation review, message templates, placeholder variables, required fields and plural branches, side by side editing, original and revision, aligned passages, version review and accepting changes. Reviewed additional guidance on print or download selected records, omit controls and include current filters.",
       "peers": [
         "guide.typography-hierarchy"
       ],
-      "fingerprint": "53dc833b527481a97af41f53aa46ca90cba67900835e07a3321d71c566c041df"
+      "fingerprint": "6b64fb1c0464586a9b9d50f7696581b7db7d8a76df1e245e4ce3c4908cb7eadf"
     },
     {
       "guide": "guide.temporal-interfaces",
       "scope": "Time, scheduling and progress",
-      "findings": "Keeps civil dates, instants and elapsed time distinct. Covers valid ranges and recurring events. Separates updated estimates from recorded outcomes and handles clock drift. Reviewed additional guidance on relative timestamps, age, waiting duration, refresh cadence and escalation thresholds, scheduling conflicts across resources, blocked slots, buffers and alternative times. Reviewed additional guidance on week start, business calendars, custom periods, local boundaries and totals, timestamp an event, lap or marker during an active session, correct it and replay the timeline. Reviewed additional guidance on relative and absolute dates together, local today, tomorrow and day boundaries, previous and next period, return to today, switch views and keep selection.",
+      "findings": "Keeps civil dates, instants and elapsed time distinct. Covers valid ranges and recurring events. Separates updated estimates from recorded outcomes and handles clock drift. Reviewed additional guidance on relative timestamps, age, waiting duration, refresh cadence and escalation thresholds, scheduling conflicts across resources, blocked slots, buffers and alternative times. Reviewed additional guidance on week start, business calendars, custom periods, local boundaries and totals, timestamp an event, lap or marker during an active session, correct it and replay the timeline. Reviewed additional guidance on relative and absolute dates together, local today, tomorrow and day boundaries, previous and next period, return to today, switch views and keep selection. Reviewed additional guidance on reading or processing time, expected finish and estimates from length or speed, local clocks, work hours, availability across zones and day rollover, recurrence, reminders, lead time, exceptions, postponing and stopping.",
       "peers": [
         "guide.entry-and-commit"
       ],
-      "fingerprint": "004979d6e248ddf8b8661abf21b218ec1146229ba7a12ef285f44f15b87d13b7"
+      "fingerprint": "8e3031b0364ee98641d2e4bfffc8bdc556c86dd9b5c15034d596cd1f3ec2764b"
     },
     {
       "guide": "guide.quantities-and-comparisons",
@@ -1905,11 +1905,11 @@
     {
       "guide": "guide.structured-input",
       "scope": "Structured entry and branching forms",
-      "findings": "Covers edit repeated groups, accept structured strings, guide a multi-step task. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on inline validation, accessible errors, required fields, format checks, async validation and focus on submit, calculated fields, dependent inputs, two-way conversion, defaults, manual override and clearing. Reviewed additional guidance on text comparison, correction, spelling, per-character feedback, expected and actual values, expression editor, malformed tokens, matching delimiters, error locations and test runs. Reviewed additional guidance on live word or character count, limits, remaining space, Unicode and paste, editable grids, keyboard cell movement, paste ranges and per-cell validation. Reviewed additional guidance on duplicate rows, templates, default values, insertion and immediate editing, inline commands, snippets, suggestions, selection replacement and caret position.",
+      "findings": "Covers edit repeated groups, accept structured strings, guide a multi-step task. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on inline validation, accessible errors, required fields, format checks, async validation and focus on submit, calculated fields, dependent inputs, two-way conversion, defaults, manual override and clearing. Reviewed additional guidance on text comparison, correction, spelling, per-character feedback, expected and actual values, expression editor, malformed tokens, matching delimiters, error locations and test runs. Reviewed additional guidance on live word or character count, limits, remaining space, Unicode and paste, editable grids, keyboard cell movement, paste ranges and per-cell validation. Reviewed additional guidance on duplicate rows, templates, default values, insertion and immediate editing, inline commands, snippets, suggestions, selection replacement and caret position. Reviewed additional guidance on cross field validation, exclusions, min and max, totals and required dependencies, remember the last entry, prefill defaults, clear overrides and reset.",
       "peers": [
         "guide.entry-and-commit"
       ],
-      "fingerprint": "ed0caed3e73cccd79990edf91ef11e2c57f8d970d023882ae239f90a6216d0b3"
+      "fingerprint": "bab7b3bacf4fd0331c055338724ea8a9ec47142f5416322185b8ceae467437a1"
     },
     {
       "guide": "guide.interactive-widgets",
@@ -1923,20 +1923,20 @@
     {
       "guide": "guide.media-capture-and-playback",
       "scope": "Record, play and edit timed media",
-      "findings": "Connects capture, playback, editing and restoration through a stable source identity and media clock. Sound and visual events share a timeline. Storage and playback permissions remain external. Reviewed additional guidance on speed and pitch, precise seeking, skip intervals, pause behavior, volume and playback settings. Reviewed additional guidance on render waveform peaks, sample reduction, playhead, scrubbing, buffering and accessible seeking.",
+      "findings": "Connects capture, playback, editing and restoration through a stable source identity and media clock. Sound and visual events share a timeline. Storage and playback permissions remain external. Reviewed additional guidance on speed and pitch, precise seeking, skip intervals, pause behavior, volume and playback settings. Reviewed additional guidance on render waveform peaks, sample reduction, playhead, scrubbing, buffering and accessible seeking. Reviewed additional guidance on hover preview, independent audio levels, stop on exit or tab change and resume.",
       "peers": [
         "guide.linked-reading"
       ],
-      "fingerprint": "fd8f6ca6621d9d32d181449ee9befb418728628e81015889a495e5aa2de4ea62"
+      "fingerprint": "2248f63cb5512694f62385b301d7c80135a6fa644c0704adb79d6cf87662c557"
     },
     {
       "guide": "guide.responsive-collections",
       "scope": "Browse and act on dense collections",
-      "findings": "Covers scan changing lists, adapt dense tables, navigate a large result set. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on responsive grid, card alignment, equal tracks, single column, item order and variable content, horizontal gallery, carousel, partial next item, scroll snapping, controls and end state, responsive main and aside, stack detail after primary content, persistent actions and local scrolling. Reviewed additional guidance on keep metadata, duration, status and actions visible beside long names, titles or descriptions, adjustable split view, resizable columns, draggable divider, keyboard operation and collapse. Reviewed additional guidance on group records or selectable options by date, category or owner with headings, spacing and dividers, long filenames, paths, identifiers, wrapping, middle ellipsis, visible suffixes and revealing the full value, align amounts, decimals, units, row totals and changing figures in tables, inline editing, save, cancel, restoring the previous value and returning focus.",
+      "findings": "Covers scan changing lists, adapt dense tables, navigate a large result set. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on responsive grid, card alignment, equal tracks, single column, item order and variable content, horizontal gallery, carousel, partial next item, scroll snapping, controls and end state, responsive main and aside, stack detail after primary content, persistent actions and local scrolling. Reviewed additional guidance on keep metadata, duration, status and actions visible beside long names, titles or descriptions, adjustable split view, resizable columns, draggable divider, keyboard operation and collapse. Reviewed additional guidance on group records or selectable options by date, category or owner with headings, spacing and dividers, long filenames, paths, identifiers, wrapping, middle ellipsis, visible suffixes and revealing the full value, align amounts, decimals, units, row totals and changing figures in tables, inline editing, save, cancel, restoring the previous value and returning focus. Reviewed additional guidance on persistent status or controls while scrolling, sticky offsets and clearance, list, board, calendar, map or grid toggle and restoring context.",
       "peers": [
         "guide.collection-operations"
       ],
-      "fingerprint": "466066c3d513ef2bd4a7c6dc492de8f6aca75a51ed0e5198fcc020f15a40c325"
+      "fingerprint": "70e63c618c2c883230fa8b44db2245262a156e41b0ae3127a521d7c2c15f2723"
     },
     {
       "guide": "guide.editorial-and-image-layout",
@@ -1950,11 +1950,11 @@
     {
       "guide": "guide.live-feedback",
       "scope": "Communicate changing and asynchronous state",
-      "findings": "Distinguishes request state, announcements and confirmed outcomes. Checks live membership changes against revisions, focus continuity and reconnect behavior. Reviewed additional guidance on first use, no content, no results, recovery copy, access and next step, text labels, icons, state changes, alerts, urgency, badges and accessible announcements, undo removal, delayed commit, recovery window, repeated actions and failed restoration. Reviewed additional guidance on clear or broaden a search, related items, recommendations, popular content and recent history, small tap targets, hit areas, icon tooltips, hover labels, touch and keyboard focus. Reviewed additional guidance on current item or user, selection, completion, disabled states, muted and highlighted rows, badges, counters, compact notation, upper bounds, overflow and precise totals, keys and legends for maps, diagrams, grids and status icons, temporary highlights, success labels, delayed notices, timers and repeated actions.",
+      "findings": "Distinguishes request state, announcements and confirmed outcomes. Checks live membership changes against revisions, focus continuity and reconnect behavior. Reviewed additional guidance on first use, no content, no results, recovery copy, access and next step, text labels, icons, state changes, alerts, urgency, badges and accessible announcements, undo removal, delayed commit, recovery window, repeated actions and failed restoration. Reviewed additional guidance on clear or broaden a search, related items, recommendations, popular content and recent history, small tap targets, hit areas, icon tooltips, hover labels, touch and keyboard focus. Reviewed additional guidance on current item or user, selection, completion, disabled states, muted and highlighted rows, badges, counters, compact notation, upper bounds, overflow and precise totals, keys and legends for maps, diagrams, grids and status icons, temporary highlights, success labels, delayed notices, timers and repeated actions. Reviewed additional guidance on assign item colors, status palettes, personal labels and accessible differentiation, thresholds, exceptional values, positive and negative deltas and explanations, read and unread notifications, dismissal, snooze and counts.",
       "peers": [
         "guide.page-design-review-gate"
       ],
-      "fingerprint": "681b4aeee095103009eb4eaac8ba626d5cf2dfd04874c8fe15b3cbfdc5b1dd72"
+      "fingerprint": "42ecf4f2286c67bd9072a605aab4bb10570880813de1dd560045bbaf6fec9fba"
     },
     {
       "guide": "guide.links-and-destinations",
@@ -1986,11 +1986,11 @@
     {
       "guide": "guide.data-exploration",
       "scope": "Explore linked visual data",
-      "findings": "Covers encode quantitative data, inspect values at multiple scales, locate records on a map. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on shared time axis, multiple series, legend toggles, reference lines, baselines and gaps, cross-filtering, linked metrics, date windows, dashboards, grouping, totals and empty subsets. Reviewed additional guidance on sparklines, mini charts, repeated plots, aligned scales, thresholds and trend summaries, select data marks, open details, drill down, cross highlight and return to a summary, highlight ranges, reference bands, targets, thresholds, extrema and annotations.",
+      "findings": "Covers encode quantitative data, inspect values at multiple scales, locate records on a map. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on shared time axis, multiple series, legend toggles, reference lines, baselines and gaps, cross-filtering, linked metrics, date windows, dashboards, grouping, totals and empty subsets. Reviewed additional guidance on sparklines, mini charts, repeated plots, aligned scales, thresholds and trend summaries, select data marks, open details, drill down, cross highlight and return to a summary, highlight ranges, reference bands, targets, thresholds, extrema and annotations. Reviewed additional guidance on ordered map stops, numbered markers, connections, route geometry and list order, date range comparisons, previous interval, aligned series and change rates.",
       "peers": [
         "guide.comparison-page-design"
       ],
-      "fingerprint": "74d6055d26d8198516be5e2c046b0bd279f079c14f23c3b487743a9e82f8b4b2"
+      "fingerprint": "5998b9f8c38de52e502107deca0b9a6fc9475adc917e3838b26ab529e620089c"
     },
     {
       "guide": "guide.conversation-workflows",

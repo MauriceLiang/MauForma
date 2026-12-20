@@ -35,3 +35,15 @@ Keep a committed edit as a before and after pair. Show both affected locations u
 Represent protected objects or properties by stable keys, independent of selection and list order. Snapshot their values and derive the eligible set before applying a transformation. Expose the protection toggle and its state to keyboard and assistive technology. When nothing can change, explain why.
 
 For generated variations, change only eligible values and validate constraints across the combined result. Retain the actual result or a reproducible seed with the input revision. Commit one undo step. Redo restores the same variant. Discard a late generation if its inputs changed. Check no protected value moves during reordering, undo or regeneration.
+
+## Measure a workspace
+
+Convert domain units through the view transform. Keep the origin consistent across axes, rulers and pointer coordinates. Adapt tick spacing to zoom, label major ticks with units and make snapping reversible. Avoid claiming physical accuracy without calibration.
+
+## Navigate related canvases
+
+Store scale and a normalized focal point separately from the content identity. On a page change apply the requested view policy and clamp to new bounds. Offer a fit action computed from available space and a return to the prior view.
+
+## Make a spatial selection
+
+Convert both endpoints to model coordinates. Preview the bounds and affected objects before release. Define containment versus intersection and how modifiers extend selection. Offer keyboard adjustment and cancel back to the previous set.
