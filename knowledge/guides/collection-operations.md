@@ -83,3 +83,27 @@ Represent ancestry by stable parent keys. Show the current path and separate exp
 ## Keep linked fields together
 
 Resolve related fields from the active record and its linked identities. Display them under explicit labels near the decision they inform. Preserve relevant context when opening the detail and clear the previous record's fields before resolving another.
+
+## Derive a visible subset
+
+Apply eligibility and visibility rules before rendering, counting or ranking. Omit empty placeholders when gaps carry no meaning. Preserve meaningful missing intervals on a time axis. Keep excluded records intact and explain a completely empty set.
+
+## Recover archived records
+
+Separate reversible archive from permanent deletion. Keep archived items discoverable in a distinct view. Restore by identity and prior location after checking current permissions, parent existence and name collisions. Refresh both views on success.
+
+## Update a shared entity
+
+Bind references to a shared entity key. For a global edit preview affected references and update the canonical field once. Preserve independent overrides. For a local replacement detach or override only the selected occurrence. Verify both the edited view and another reference.
+
+## Make recommendations explainable
+
+Filter out unavailable or disallowed candidates first. Rank the remaining options using the stated preferences and explain the strongest match. Use a stable tie break. Provide alternatives or a clear fallback when preferences are missing or no candidate qualifies.
+
+## Sample from a constrained set
+
+Build eligible groups before sampling. Draw without replacement where required and remove a group from consideration when its quota is met. Validate requested size against actual capacity. Keep the drawn set stable through rerenders and expose a deliberate redraw.
+
+## Organize user defined labels
+
+Give each label an identity independent of its name and color. Check duplicates on creation. Distinguish detaching one assignment from deleting a label everywhere. Update filter choices, matching rows and counts after a change.

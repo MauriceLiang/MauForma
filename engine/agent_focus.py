@@ -143,13 +143,29 @@ def review_routes(brief):
             start = int(row["source"].rsplit("#L", 1)[1])
             visible[row["id"], row["section"]].update(range(start, start + row["text"].count("\n")))
     review = []
+    evidence = {}
     for goal in brief["goals"]:
         selected = goal["status"] == "reader-selected"
         shown = visible.get((goal["id"], goal["section"])) if selected else None
         goal["served"] = bool(shown) and ("requested_line" not in goal or goal["requested_line"] in shown)
+        if "outcome" in goal:
+            item = evidence.setdefault(goal["outcome"], {
+                "outcome": goal["outcome"], "quote": goal["quote"],
+                "reading_indices": [], "unavailable": []})
+            if goal["served"]:
+                for i, row in enumerate(brief["reading"]):
+                    if row.get("supporting") or (row["id"], row["section"]) != (goal["id"], goal["section"]):
+                        continue
+                    start = int(row["source"].rsplit("#L", 1)[1])
+                    if start <= goal.get("requested_line", start) < start + row["text"].count("\n"):
+                        if i not in item["reading_indices"]:
+                            item["reading_indices"].append(i)
+            else:
+                item["unavailable"].append(goal["number"])
         if not goal["served"] or goal.get("ambiguous_span"):
             review.append(goal["number"])
     brief["needs_review"] = review
     if "batches" in brief:
+        brief["evidence_by_outcome"] = list(evidence.values())
         brief["review_outcomes"] = sorted({g["outcome"] for g in brief["goals"]
                                            if not g["served"] or g.get("ambiguous_span")})

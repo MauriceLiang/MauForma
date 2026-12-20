@@ -139,6 +139,15 @@ class AgentFocusTests(unittest.TestCase):
         review_routes(brief)
         self.assertLessEqual(sum(len(row["text"].encode()) for row in brief["reading"]), 512)
         self.assertIn(1, brief["review_outcomes"])
+        self.assertEqual([r["quote"] for r in brief["evidence_by_outcome"]], query.split())
+        self.assertIn(5, brief["evidence_by_outcome"][0]["unavailable"])
+        for evidence in brief["evidence_by_outcome"]:
+            for i in evidence["reading_indices"]:
+                row = brief["reading"][i]
+                self.assertFalse(row.get("supporting"))
+                self.assertTrue(any(g["outcome"] == evidence["outcome"] and g["served"]
+                                    and (row["id"], row["section"]) == (g["id"], g["section"])
+                                    for g in brief["goals"]))
         self.assertEqual(brief["review_outcomes"], sorted({g["outcome"] for g in brief["goals"]
                                                           if not g["served"]}))
 

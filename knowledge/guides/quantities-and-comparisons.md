@@ -35,3 +35,15 @@ Pair the editable amount with named increment and decrement controls. Use one do
 ## Reconcile a target and its parts
 
 Compute the signed difference between the target and the sum of eligible parts in one unit. Show the remaining amount during edits. Distinguish shortfall, target reached and excess. Identify excluded items and allocate rounding residue explicitly. Recompute after a part changes or disappears.
+
+## Split a total fairly
+
+Apply adjustments only to eligible amounts. Divide the total into equal or weighted shares using minor units. Assign any remainder by an explicit order. Show each share, adjustments and a reconciled total. Recalculate when membership or weights change.
+
+## Explain an estimate
+
+Separate initial costs, recurring inputs, time units and exclusions. Use the agreed calculation for the selected term. Show periodic and cumulative results with units, assumptions and effective date. Label estimates and avoid inventing rates or commitments when inputs are missing.
+
+## Change an item count
+
+Scope changes to the selected item and variant. Validate allowed steps and available quantity. Define whether reaching zero removes the entry. Reconcile the row, badge and totals from one revision. Restore the confirmed quantity after a rejection.

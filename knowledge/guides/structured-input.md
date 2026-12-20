@@ -57,3 +57,11 @@ Identify the participating values before checking a constraint. Exclude inactive
 ## Repeat or prefill recent values
 
 Choose a default from the authorized scope. Show its origin. Apply it only to untouched fields and keep deliberate clearing distinct from missing input. Reset to a documented baseline without carrying personal data across accounts.
+
+## Validate at the right time
+
+Treat partial drafts separately from final submission. Allow saving permitted incomplete work. Explain unmet requirements next to the blocked action and affected fields. Revalidate at commit and retain correct entries after failure.
+
+## Manage independent choices
+
+Store selected identities separately from their per-item fields. Enforce exclusivity and limits before adding. Define whether removing a choice clears its dependent values. Expose selected count and an accessible way to remove each choice.

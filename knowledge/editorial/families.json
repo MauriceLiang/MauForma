@@ -1842,11 +1842,11 @@
     {
       "guide": "guide.collection-operations",
       "scope": "Collection changes",
-      "findings": "Defines query scope, multilingual matching, selection identity and follow-up sets. Keeps preview, repeated input and partial results consistent across record changes. Service-side rollback requires explicit support. Reviewed additional guidance on faceted filters, ranges, single and multiple values, active chips, result counts and clearing, sort by more than one field, pin exceptions first, manual priority and stable ties. Reviewed additional guidance on one action filters, personal items, saved searches and preset conditions, move records or reorder items across groups, reconcile totals and undo, details in place, selection across views, edit propagation and list refresh. Reviewed additional guidance on swap occupants, positions or assignments without an intermediate duplicate, most recent activity, previous values, change history and who changed what, duplicate or missing values, exceptions, rule violations, consecutive periods and warnings, selection count, select page or all matches, exceptions and bulk changes, expand folders, nested groups, moving subtrees, breadcrumbs and parent totals, related record details, secondary attributes, conditional metadata and context.",
+      "findings": "Defines query scope, multilingual matching, selection identity and follow-up sets. Keeps preview, repeated input and partial results consistent across record changes. Service-side rollback requires explicit support. Reviewed additional guidance on faceted filters, ranges, single and multiple values, active chips, result counts and clearing, sort by more than one field, pin exceptions first, manual priority and stable ties. Reviewed additional guidance on one action filters, personal items, saved searches and preset conditions, move records or reorder items across groups, reconcile totals and undo, details in place, selection across views, edit propagation and list refresh. Reviewed additional guidance on swap occupants, positions or assignments without an intermediate duplicate, most recent activity, previous values, change history and who changed what, duplicate or missing values, exceptions, rule violations, consecutive periods and warnings, selection count, select page or all matches, exceptions and bulk changes, expand folders, nested groups, moving subtrees, breadcrumbs and parent totals, related record details, secondary attributes, conditional metadata and context. Reviewed additional guidance on omit empty groups or ineligible records, hide completed items and keep totals consistent, archive, trash, restore, permanently remove and resolve conflicts, rename once across linked references, distinguish copies, preview affected items, personalized suggestions, matching preferences, ranking, fallback and exclusions, random pick, grouped quotas, weighted choices, no repeats and exclusions, create and assign tags, rename and remove chips, filter by labels.",
       "peers": [
         "guide.comparison-page-design"
       ],
-      "fingerprint": "884def9c492c250652bf0331250ae3b965bbf0a182fc9da8ffa4551afbc6392b"
+      "fingerprint": "dafc456d078462672639304e178eb9cb075076d82b1beaa268b927b05cb13ca5"
     },
     {
       "guide": "guide.durable-work",
@@ -1869,11 +1869,11 @@
     {
       "guide": "guide.linked-reading",
       "scope": "Reading position and synchronization",
-      "findings": "Keeps record identity, updates and timeline selection coherent across views. The workspace guide owns the page structure. Manual reading and unavailable counterparts are explicit exceptions. Includes timed sequences and long-form fragment targets. Reviewed additional guidance on hide or show metadata, annotations, labels and timestamps without losing place. Reviewed additional guidance on single item viewer, full viewport, slides, previous and next controls, captions and orientation, reading progress, saved position, bookmarks and restoring after changes in layout.",
+      "findings": "Keeps record identity, updates and timeline selection coherent across views. The workspace guide owns the page structure. Manual reading and unavailable counterparts are explicit exceptions. Includes timed sequences and long-form fragment targets. Reviewed additional guidance on hide or show metadata, annotations, labels and timestamps without losing place. Reviewed additional guidance on single item viewer, full viewport, slides, previous and next controls, captions and orientation, reading progress, saved position, bookmarks and restoring after changes in layout. Reviewed additional guidance on section index, alphabetical jumping, scroll tracking, current section and deep links, highlights, bookmarks, notes, search and previous or next annotation.",
       "peers": [
         "guide.product-experience-integration"
       ],
-      "fingerprint": "7a6453b2e025ba17cfbdd937219db34210b9897bd9c069a16d97d4446ba1bc09"
+      "fingerprint": "415a369a6792871e9ea1ae77f62c5e4228a85d9c293811bcd579c84e0334cf12"
     },
     {
       "guide": "guide.output-fidelity",
@@ -1887,38 +1887,38 @@
     {
       "guide": "guide.temporal-interfaces",
       "scope": "Time, scheduling and progress",
-      "findings": "Keeps civil dates, instants and elapsed time distinct. Covers valid ranges and recurring events. Separates updated estimates from recorded outcomes and handles clock drift. Reviewed additional guidance on relative timestamps, age, waiting duration, refresh cadence and escalation thresholds, scheduling conflicts across resources, blocked slots, buffers and alternative times. Reviewed additional guidance on week start, business calendars, custom periods, local boundaries and totals, timestamp an event, lap or marker during an active session, correct it and replay the timeline. Reviewed additional guidance on relative and absolute dates together, local today, tomorrow and day boundaries, previous and next period, return to today, switch views and keep selection. Reviewed additional guidance on reading or processing time, expected finish and estimates from length or speed, local clocks, work hours, availability across zones and day rollover, recurrence, reminders, lead time, exceptions, postponing and stopping.",
+      "findings": "Keeps civil dates, instants and elapsed time distinct. Covers valid ranges and recurring events. Separates updated estimates from recorded outcomes and handles clock drift. Reviewed additional guidance on relative timestamps, age, waiting duration, refresh cadence and escalation thresholds, scheduling conflicts across resources, blocked slots, buffers and alternative times. Reviewed additional guidance on week start, business calendars, custom periods, local boundaries and totals, timestamp an event, lap or marker during an active session, correct it and replay the timeline. Reviewed additional guidance on relative and absolute dates together, local today, tomorrow and day boundaries, previous and next period, return to today, switch views and keep selection. Reviewed additional guidance on reading or processing time, expected finish and estimates from length or speed, local clocks, work hours, availability across zones and day rollover, recurrence, reminders, lead time, exceptions, postponing and stopping. Reviewed additional guidance on closed periods, unavailable dates, pending slots, conflicts and alternatives, timeline order, planned and actual events, estimated arrival and delay.",
       "peers": [
         "guide.entry-and-commit"
       ],
-      "fingerprint": "8e3031b0364ee98641d2e4bfffc8bdc556c86dd9b5c15034d596cd1f3ec2764b"
+      "fingerprint": "f1ac5a433a0c3874982d53af3255ebeac56925285f1cba9e18b79783894f9863"
     },
     {
       "guide": "guide.quantities-and-comparisons",
       "scope": "Quantities, totals and meaningful differences",
-      "findings": "Keeps canonical values distinct from formatted and converted amounts. Checks precision, itemized totals, comparative baselines and the provenance of conversion rates. Reviewed additional guidance on calculator, estimator, proportions, ratios, serving size, pack sizes, rounding and waste, prominent numeric display, readability at distance, changing values and status differences. Reviewed additional guidance on quantity stepper, manual amount, keyboard increments and recalculating dependent values, allocate a total across items, remaining balance, progress thresholds and eligibility.",
+      "findings": "Keeps canonical values distinct from formatted and converted amounts. Checks precision, itemized totals, comparative baselines and the provenance of conversion rates. Reviewed additional guidance on calculator, estimator, proportions, ratios, serving size, pack sizes, rounding and waste, prominent numeric display, readability at distance, changing values and status differences. Reviewed additional guidance on quantity stepper, manual amount, keyboard increments and recalculating dependent values, allocate a total across items, remaining balance, progress thresholds and eligibility. Reviewed additional guidance on equal or weighted shares, percentages, tax, discounts, exceptions and rounding, assumptions, recurring costs, payment terms, scenarios and uncertainty, add or remove units, stock limits, totals and unavailable choices.",
       "peers": [
         "guide.comparison-page-design"
       ],
-      "fingerprint": "cb8d561577d362bc2e4448e06725d93a3acf259ecb5164d5faa3d7d04d4067b3"
+      "fingerprint": "b3b8167fb0900f5112c614f7e15c049f4dc3851d8b2136275f63344c4b71197c"
     },
     {
       "guide": "guide.structured-input",
       "scope": "Structured entry and branching forms",
-      "findings": "Covers edit repeated groups, accept structured strings, guide a multi-step task. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on inline validation, accessible errors, required fields, format checks, async validation and focus on submit, calculated fields, dependent inputs, two-way conversion, defaults, manual override and clearing. Reviewed additional guidance on text comparison, correction, spelling, per-character feedback, expected and actual values, expression editor, malformed tokens, matching delimiters, error locations and test runs. Reviewed additional guidance on live word or character count, limits, remaining space, Unicode and paste, editable grids, keyboard cell movement, paste ranges and per-cell validation. Reviewed additional guidance on duplicate rows, templates, default values, insertion and immediate editing, inline commands, snippets, suggestions, selection replacement and caret position. Reviewed additional guidance on cross field validation, exclusions, min and max, totals and required dependencies, remember the last entry, prefill defaults, clear overrides and reset.",
+      "findings": "Covers edit repeated groups, accept structured strings, guide a multi-step task. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on inline validation, accessible errors, required fields, format checks, async validation and focus on submit, calculated fields, dependent inputs, two-way conversion, defaults, manual override and clearing. Reviewed additional guidance on text comparison, correction, spelling, per-character feedback, expected and actual values, expression editor, malformed tokens, matching delimiters, error locations and test runs. Reviewed additional guidance on live word or character count, limits, remaining space, Unicode and paste, editable grids, keyboard cell movement, paste ranges and per-cell validation. Reviewed additional guidance on duplicate rows, templates, default values, insertion and immediate editing, inline commands, snippets, suggestions, selection replacement and caret position. Reviewed additional guidance on cross field validation, exclusions, min and max, totals and required dependencies, remember the last entry, prefill defaults, clear overrides and reset. Reviewed additional guidance on disabled submit, incomplete drafts, validation timing and error recovery, single or multiple selections, exclusive options, per item metadata and clearing.",
       "peers": [
         "guide.entry-and-commit"
       ],
-      "fingerprint": "bab7b3bacf4fd0331c055338724ea8a9ec47142f5416322185b8ceae467437a1"
+      "fingerprint": "b25f1c2c3554e03b87d27855315ccbf1a9ace9b74230d8b27d9dcd033e5bf07d"
     },
     {
       "guide": "guide.interactive-widgets",
       "scope": "Accessible choices and transient surfaces",
-      "findings": "Covers choose and search options, open and dismiss layers, move among related controls. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on switches, checkboxes, mutually exclusive modes, show or hide details, reveal optional fields, multi-select, select all, minimum and maximum choices, remaining capacity and deselection, combobox navigation, typeahead, active descendant, keyboard confirmation and custom values. Reviewed additional guidance on expand a row, card or item on demand, show inline details or collapse without navigation, swatches, size or format selection, picture and price changes, unavailable combinations, press and hold, momentary preview, keyboard release, pointer cancellation and persistent alternatives. Reviewed additional guidance on nested overlays, Escape order, outside clicks, focus restoration and unsaved changes, clickable cards, child buttons, event propagation and keyboard activation. Reviewed additional guidance on stage filters, preview choices, apply together, cancel and restore defaults, repeated controls, synchronized settings, local overrides and independent panels.",
+      "findings": "Covers choose and search options, open and dismiss layers, move among related controls. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on switches, checkboxes, mutually exclusive modes, show or hide details, reveal optional fields, multi-select, select all, minimum and maximum choices, remaining capacity and deselection, combobox navigation, typeahead, active descendant, keyboard confirmation and custom values. Reviewed additional guidance on expand a row, card or item on demand, show inline details or collapse without navigation, swatches, size or format selection, picture and price changes, unavailable combinations, press and hold, momentary preview, keyboard release, pointer cancellation and persistent alternatives. Reviewed additional guidance on nested overlays, Escape order, outside clicks, focus restoration and unsaved changes, clickable cards, child buttons, event propagation and keyboard activation. Reviewed additional guidance on stage filters, preview choices, apply together, cancel and restore defaults, repeated controls, synchronized settings, local overrides and independent panels. Reviewed additional guidance on dependent selectors, unavailable combinations, remembered values and reset, conditional panels, reveal or hide details, initial expansion and overrides.",
       "peers": [
         "guide.component-consistency-and-selection-gate"
       ],
-      "fingerprint": "945247afbe8543af934c6f877539591facda9cd576f5c80c72a2f6e715b3bded"
+      "fingerprint": "5b9e1251fc59b02e80f4fca1a440f08af53f5659cff795c0c7b64c544c0a376d"
     },
     {
       "guide": "guide.media-capture-and-playback",
@@ -1932,11 +1932,11 @@
     {
       "guide": "guide.responsive-collections",
       "scope": "Browse and act on dense collections",
-      "findings": "Covers scan changing lists, adapt dense tables, navigate a large result set. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on responsive grid, card alignment, equal tracks, single column, item order and variable content, horizontal gallery, carousel, partial next item, scroll snapping, controls and end state, responsive main and aside, stack detail after primary content, persistent actions and local scrolling. Reviewed additional guidance on keep metadata, duration, status and actions visible beside long names, titles or descriptions, adjustable split view, resizable columns, draggable divider, keyboard operation and collapse. Reviewed additional guidance on group records or selectable options by date, category or owner with headings, spacing and dividers, long filenames, paths, identifiers, wrapping, middle ellipsis, visible suffixes and revealing the full value, align amounts, decimals, units, row totals and changing figures in tables, inline editing, save, cancel, restoring the previous value and returning focus. Reviewed additional guidance on persistent status or controls while scrolling, sticky offsets and clearance, list, board, calendar, map or grid toggle and restoring context.",
+      "findings": "Covers scan changing lists, adapt dense tables, navigate a large result set. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on responsive grid, card alignment, equal tracks, single column, item order and variable content, horizontal gallery, carousel, partial next item, scroll snapping, controls and end state, responsive main and aside, stack detail after primary content, persistent actions and local scrolling. Reviewed additional guidance on keep metadata, duration, status and actions visible beside long names, titles or descriptions, adjustable split view, resizable columns, draggable divider, keyboard operation and collapse. Reviewed additional guidance on group records or selectable options by date, category or owner with headings, spacing and dividers, long filenames, paths, identifiers, wrapping, middle ellipsis, visible suffixes and revealing the full value, align amounts, decimals, units, row totals and changing figures in tables, inline editing, save, cancel, restoring the previous value and returning focus. Reviewed additional guidance on persistent status or controls while scrolling, sticky offsets and clearance, list, board, calendar, map or grid toggle and restoring context. Reviewed additional guidance on comparison columns, aligned attributes, differences only and narrow view, inline metadata, icons, badges, supporting text and wrapping, collapsible sidebar, drawer, sticky navigation, active route and mobile menu.",
       "peers": [
         "guide.collection-operations"
       ],
-      "fingerprint": "70e63c618c2c883230fa8b44db2245262a156e41b0ae3127a521d7c2c15f2723"
+      "fingerprint": "b3b0c0cedcc74db772fee08b4c713315e87739c771b362d4f978b416ff0867bd"
     },
     {
       "guide": "guide.editorial-and-image-layout",
@@ -1968,29 +1968,29 @@
     {
       "guide": "guide.upload-and-attachments",
       "scope": "Select, validate and transfer files",
-      "findings": "Covers choose and inspect files, manage the transfer queue, use an existing attachment. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on ordered media, primary attachment, default cover, reordering and removal.",
+      "findings": "Covers choose and inspect files, manage the transfer queue, use an existing attachment. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on ordered media, primary attachment, default cover, reordering and removal. Reviewed additional guidance on attachment checklist, required files, validation, previews, page count and file metadata, profile photos, initials, generated fallback, replace, crop and visibility.",
       "peers": [
         "guide.durable-work"
       ],
-      "fingerprint": "3e8cb50f1b52bf9761937e31dcc17516e1e1390e2138d2f45d07f4b3eae17afb"
+      "fingerprint": "a09d1d05ffc0d6f0ff3b8e10f63156c7f6ead7db3dd965b5dbb99c303bc5c488"
     },
     {
       "guide": "guide.personal-settings",
       "scope": "Preferences, identity and shared access",
-      "findings": "Covers remember personal choices, change users and permissions, manage interruptions. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on bookmark, favorite, pin, remove, organize, persist and show saved-only views, invite, resend, revoke, expiration, access levels and removal.",
+      "findings": "Covers remember personal choices, change users and permissions, manage interruptions. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on bookmark, favorite, pin, remove, organize, persist and show saved-only views, invite, resend, revoke, expiration, access levels and removal. Reviewed additional guidance on audience switching, privacy settings, omit sensitive fields and public preview, per user saved layout, pinned tools, collapsed panels and view preferences.",
       "peers": [
         "guide.settings-form-layout-gate"
       ],
-      "fingerprint": "e6ac540f0b2e680381df7ac47c8bc9aa7b1f5095718249b8e8ab5c11aec6cbcc"
+      "fingerprint": "efbe8634e7b9fc0659b7bfc8073573394146a2124c3d4e3f9a637b1295147cf4"
     },
     {
       "guide": "guide.data-exploration",
       "scope": "Explore linked visual data",
-      "findings": "Covers encode quantitative data, inspect values at multiple scales, locate records on a map. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on shared time axis, multiple series, legend toggles, reference lines, baselines and gaps, cross-filtering, linked metrics, date windows, dashboards, grouping, totals and empty subsets. Reviewed additional guidance on sparklines, mini charts, repeated plots, aligned scales, thresholds and trend summaries, select data marks, open details, drill down, cross highlight and return to a summary, highlight ranges, reference bands, targets, thresholds, extrema and annotations. Reviewed additional guidance on ordered map stops, numbered markers, connections, route geometry and list order, date range comparisons, previous interval, aligned series and change rates.",
+      "findings": "Covers encode quantitative data, inspect values at multiple scales, locate records on a map. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on shared time axis, multiple series, legend toggles, reference lines, baselines and gaps, cross-filtering, linked metrics, date windows, dashboards, grouping, totals and empty subsets. Reviewed additional guidance on sparklines, mini charts, repeated plots, aligned scales, thresholds and trend summaries, select data marks, open details, drill down, cross highlight and return to a summary, highlight ranges, reference bands, targets, thresholds, extrema and annotations. Reviewed additional guidance on ordered map stops, numbered markers, connections, route geometry and list order, date range comparisons, previous interval, aligned series and change rates. Reviewed additional guidance on sums, averages, weighted ratios, exclusions and group leaders, streaks, consecutive observations, recent activity, moving averages and gaps, tooltips with units and time, keyboard navigation, cursor and pinned detail.",
       "peers": [
         "guide.comparison-page-design"
       ],
-      "fingerprint": "5998b9f8c38de52e502107deca0b9a6fc9475adc917e3838b26ab529e620089c"
+      "fingerprint": "029d1f1ce03c79e2c1bbd5edaee9ea465ffd2dad8197f4e25cf73d7c71362a99"
     },
     {
       "guide": "guide.conversation-workflows",

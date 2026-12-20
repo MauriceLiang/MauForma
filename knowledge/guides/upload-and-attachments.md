@@ -15,3 +15,11 @@ Expose a meaningful name, version, type and size alongside an accessible preview
 ## Derive the featured item from order
 
 When order determines prominence, derive the featured item from the first eligible entry in the current sequence. Show which item is primary and how moving or removing items changes it. Preserve order independently of upload completion. Reconcile rejected moves and an empty sequence.
+
+## Check required evidence
+
+List required evidence before file selection and mark each requirement as missing, pending, accepted or rejected. Derive format-specific metadata such as dimensions, duration or page count from the actual file. Explain unavailable values. Recheck after replacement and removal.
+
+## Choose an identity image
+
+Keep the stored image separate from its display preference. Allow a fallback such as initials without destroying the original. Derive initials using the display language and retain an accessible name. Update all visible references after a successful change.

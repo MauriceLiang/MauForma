@@ -63,3 +63,15 @@ Keep essential status or actions in a sticky region owned by the actual scroll c
 ## Offer alternate views
 
 Use one working set for all views. Keep filters, selection and relevant drafts when switching. Indicate the active view and restore its position by item when possible. Explain records that cannot appear in the selected representation.
+
+## Compare items side by side
+
+Give each item a stable heading and use shared rows for corresponding attributes. Normalize comparable units before detecting differences. Retain labels and selected items when filtering equal values. Provide a usable linear or horizontally scrollable alternative on narrow screens.
+
+## Keep labels beside their values
+
+Group each label, value and related short attribute in reading order at the point of use. Use explicit units or accessible names for shorthand. Wrap the group as a unit where possible and move lower priority details beneath it when space is tight.
+
+## Adapt navigation to the viewport
+
+Switch persistent navigation to a named disclosure or drawer before it takes space from the main task. Preserve current location, expanded groups and scroll position. Keep the trigger reachable. Close on successful navigation and return focus appropriately on dismissal.

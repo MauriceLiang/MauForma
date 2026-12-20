@@ -23,3 +23,11 @@ When removing from a filtered view, keep focus on a surviving item and allow rev
 Separate pending invitations from active memberships. Show the intended recipient, scope, role and expiry before sending. Permit resend or revocation only in a state the service accepts. Refresh the actual status after a concurrent acceptance. Revoke an outstanding invitation separately from removing an existing member.
 
 Before a role or access change, show which resources and people it affects. Preserve a permitted recovery route and recheck the current actor's access after confirmation. Verify stale links and changes made in another session.
+
+## Preview another audience
+
+Construct each view from the fields authorized for that audience. Omit private values from the public payload, links, metadata and exports. Use the same projection for preview. Check direct navigation and switching viewers while old data is cached.
+
+## Remember a workspace
+
+Persist only intended layout choices by user, workspace and view. Restore after the relevant items exist. Reconcile removed controls and new size constraints. Preserve safe defaults when storage fails and offer a scoped reset.

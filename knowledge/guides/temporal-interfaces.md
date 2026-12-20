@@ -55,3 +55,11 @@ Derive all local times from one reference instant and each location's zone. Show
 ## Schedule repeating actions
 
 Show the next occurrences in the selected zone. Anchor repeats to the original calendar rule. Distinguish editing one occurrence from changing the series. Derive reminders from each actual start and remove obsolete reminders when events change.
+
+## Enforce availability
+
+Intersect operating hours with valid local dates and remove blocked intervals. Show unavailable periods with a distinct treatment and reason. Prevent invalid selection using both pointer and keyboard. Validate again before confirmation and offer nearby eligible alternatives.
+
+## Follow a schedule
+
+Show milestones in a stated time order. Identify the current step and distinguish planned, estimated and observed times. Highlight an overdue transition using its expected boundary. Retain past events and reconcile late updates by event identity.

@@ -43,3 +43,15 @@ Build markers, connecting segments and a numbered text list from one ordered seq
 ## Compare periods fairly
 
 Align periods by a declared calendar or elapsed offset. Keep original dates in labels. Use a shared scale, distinct line patterns and a keyed legend. Flag partial intervals. Report absolute change when a percentage has no valid baseline.
+
+## Aggregate eligible observations
+
+Define the eligible observations before deriving totals or percentages. Use the same scope for both numerator and denominator. Separate missing values from zero. Aggregate by stable group identity before ranking and expose ties and empty groups.
+
+## Calculate runs and changes
+
+Sort observations by the domain clock. Define what extends, breaks or skips a run. Track both current and longest runs. For rolling measures state the window and treatment of missing periods. Verify corrections to earlier observations recompute later results.
+
+## Inspect a chart without losing context
+
+Map the active position to a valid datum. Show its label, series, value, unit and time together. Keep the popup inside the view without obscuring the mark. Offer focus and touch inspection, explicit dismissal and a stable pinned comparison when needed.

@@ -55,3 +55,11 @@ Keep pending choices separate from the last applied set. Preview scope locally. 
 ## Keep shared controls consistent
 
 Put a shared preference at the narrowest common owner. Bind every participating control to its stable value and update dependents in one change. Keep independent expansion and focus keyed locally. Define behavior when a panel lacks the chosen option or mounts late.
+
+## Edit one choice without losing others
+
+Change only the targeted dimension. Preserve other choices while valid. Recompute eligible combinations, affected labels and dependent actions together. If a prior value becomes invalid, explain what changed and request a replacement before committing.
+
+## Control visibility by state
+
+Set initial disclosure from relevant state at first load. Treat later user choices as explicit overrides per item. Keep the trigger state synchronized with visible content. Move focus out of hidden descendants and preserve unaffected work.

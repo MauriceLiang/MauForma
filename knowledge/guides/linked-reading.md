@@ -37,3 +37,11 @@ Give the active item a viewport-sized region after accounting for controls and s
 ## Resume at a meaningful location
 
 Persist an address within the work, such as a stable section and offset, with the revision and reader scope. Restore after layout settles. Resolve a removed location to the nearest surviving section and explain the change. Keep explicit links and deliberate user navigation ahead of automatic restoration. Offer a way to start over. Check changed font size, late media and returning on a different width.
+
+## Navigate a long document
+
+Build links from stable section anchors in document order. Offset jumps for sticky content. Mark the current section from visible boundaries, including the short final section. Keep the active entry visible without stealing focus or growing history on passive scroll.
+
+## Mark passages for later
+
+Anchor each mark to the source identity, revision and text or time range. List marks in reading order with context. Make previous and next actions reveal the relevant passage and preserve a return point. Identify stale marks when the source changes.
