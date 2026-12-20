@@ -63,3 +63,15 @@ Change only the targeted dimension. Preserve other choices while valid. Recomput
 ## Control visibility by state
 
 Set initial disclosure from relevant state at first load. Treat later user choices as explicit overrides per item. Keep the trigger state synchronized with visible content. Move focus out of hidden descendants and preserve unaffected work.
+
+## Navigate a modal task
+
+Give the surface a visible name and move focus to an appropriate starting point. In a modal keep the background inert and the tab sequence inside. Offer a visible close action and well-defined Escape behavior. Restore focus to the invoking control on exit.
+
+## Switch peer panels
+
+Associate each tab with its own panel. Keep one tab in the tab order and move between peers with direction keys. Use manual activation when switching is slow. Preserve per-panel work and prevent focus entering hidden content.
+
+## Reveal more information in place
+
+Use a named button with expanded state and a controlled region. Choose whether opening one section closes another. Keep collapsed content out of sequential navigation. Preserve the trigger's position and focus through layout changes.

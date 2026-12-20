@@ -63,3 +63,15 @@ Intersect operating hours with valid local dates and remove blocked intervals. S
 ## Follow a schedule
 
 Show milestones in a stated time order. Identify the current step and distinguish planned, estimated and observed times. Highlight an overdue transition using its expected boundary. Retain past events and reconcile late updates by event identity.
+
+## Render time spans
+
+Represent a continuous interval once. Clip it to visible tracks and indicate continuation at breaks. Place adjacent intervals without overlap and label an open end as ongoing. Keep the same identity and accessible description across fragments.
+
+## Sequence timed phases
+
+Store phase, cycle index, start and remaining duration separately. Choose the next phase from the completed cycle count. Define whether it waits for activation. On resume derive progress from the clock and do not replay missed transitions. Show the upcoming phase and its start.
+
+## Accumulate occupied time
+
+Intersect the requested interval with eligible spans, merge overlaps and sum durations. State how threshold crossings are interpolated. Exclude unknown time or mark the estimate incomplete. To predict a finish, consume remaining duration only within eligible periods.

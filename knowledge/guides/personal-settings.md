@@ -31,3 +31,7 @@ Construct each view from the fields authorized for that audience. Omit private v
 ## Remember a workspace
 
 Persist only intended layout choices by user, workspace and view. Restore after the relevant items exist. Reconcile removed controls and new size constraints. Preserve safe defaults when storage fails and offer a scoped reset.
+
+## Respect identity visibility
+
+Apply the chosen display policy before constructing visible and accessible labels. Substitute a neutral alias where identity is withheld. Remove identifying avatars, metadata and links from the same projection. Verify copied, exported and shared versions.

@@ -47,3 +47,11 @@ Store scale and a normalized focal point separately from the content identity. O
 ## Make a spatial selection
 
 Convert both endpoints to model coordinates. Preview the bounds and affected objects before release. Define containment versus intersection and how modifiers extend selection. Offer keyboard adjustment and cancel back to the previous set.
+
+## Edit a tiled surface
+
+Define cell geometry and hit testing in one coordinate system. Convert pointer positions through the inverse view transform. Interpolate skipped cells during a stroke. Sample the underlying model color independently of overlays. Commit a stroke as one reversible edit.
+
+## Rearrange a workspace
+
+Constrain movement and resizing to usable bounds. Distinguish a click from an intentional drag. Show the proposed geometry and snap target. Provide keyboard steps, cancellation and reset. Save the final geometry and revalidate it against the next viewport.

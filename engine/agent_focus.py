@@ -43,16 +43,17 @@ def _chapter_summary(lines, section, label, expand, frequency):
         words = _terms(text)
         # Terms from other topics reveal secondary responsibilities. Break
         # ties by source order, with generic words behind distinctive ones.
-        ranked = sorted(words, key=lambda k: (k in known, not frequency[k], frequency[k]))
         if expand:
+            ranked = sorted(words, key=lambda k: (k in known, not frequency[k], frequency[k]))
             hints = ", ".join(sorted(words[k] for k in ranked[:10]))
             inventory.append(f"@{n} {length}B [{hints}]")
         else:
-            inventory.extend(words[k] for k in ranked if k not in known and frequency[k])
+            # Keep only distinctive cross-topic cues on the cacheable map.
+            inventory.extend(words[k] for k in words if k not in known and frequency[k] == 1)
     if expand:
         suffix = "".join("\n  " + row for row in inventory)
     else:
-        hints = ", ".join(sorted(dict.fromkeys(inventory), key=lambda t: frequency[stem(t)])[:4])
+        hints = ", ".join(sorted(dict.fromkeys(inventory))[:2])
         suffix = f" [{hints}]" if hints else ""
     return f"{size}B {label}{suffix}"
 

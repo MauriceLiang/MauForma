@@ -45,3 +45,15 @@ Build links from stable section anchors in document order. Offset jumps for stic
 ## Mark passages for later
 
 Anchor each mark to the source identity, revision and text or time range. List marks in reading order with context. Make previous and next actions reveal the relevant passage and preserve a return point. Identify stale marks when the source changes.
+
+## Adapt a paged reader
+
+Define page order from the reading direction. Keep standalone pages outside pairing. Fit a spread only when both pages remain legible. Preserve the active page across resize, rotation and fullscreen transitions. Keep an exit control available.
+
+## Act on a selection
+
+Capture the selected range and document revision before opening actions. For a derived record, seed editable content from the selection and retain a source link. Preserve surrounding text and restore the range on cancellation.
+
+## Control a sequence
+
+Expose previous and next controls with keyboard equivalents. Define what happens at either end. Require an explicit start when progression is manual. Preserve the current item after interruption and announce the new position without moving unrelated focus.

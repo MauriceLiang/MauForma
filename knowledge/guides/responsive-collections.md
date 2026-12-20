@@ -75,3 +75,11 @@ Group each label, value and related short attribute in reading order at the poin
 ## Adapt navigation to the viewport
 
 Switch persistent navigation to a named disclosure or drawer before it takes space from the main task. Preserve current location, expanded groups and scroll position. Keep the trigger reachable. Close on successful navigation and return focus appropriately on dismissal.
+
+## Keep relationships legible
+
+Place related quantities beside the name with distinct units and labels. Represent unavailable entries explicitly. Use an inline disclosure for optional detail. Keep direct actions reachable without opening the record. Retain spatial relationships when rows stack.
+
+## Reveal remaining items
+
+Show the loaded range, remaining items and a way to continue when available. Preserve item order and existing focus while appending. Present unmatched or leftover entries explicitly. Keep the final partial group reachable and the end unambiguous.

@@ -69,3 +69,19 @@ Compare like units against a named baseline. Show the signed difference and time
 ## Acknowledge notices
 
 Define the event that marks a notice read. Keep read state, dismissal and delayed reminders independent. Apply a bulk acknowledgment to an explicit scope. Derive the visible count from confirmed changes and reconcile concurrent arrivals.
+
+## Show determinate progress
+
+Use the same completed amount and total for fill length or arc, visible text and accessible value. Mark unknown totals as indeterminate. Keep paused and failed states distinct from completion. Avoid layout shifts and announce only meaningful milestones.
+
+## Explain unavailable actions
+
+Retain context when an action is unavailable. Give the reason beside it in text, use a subdued but legible treatment and block all activation paths. Show a way to meet the prerequisite or a relevant alternative. Restore the action when the condition clears.
+
+## Recover a failed operation
+
+Keep the failed operation at its point of use with the last valid content and pending input. Explain the next action. Retry only the affected scope and prevent duplicate work. Replace the error with confirmation only after acceptance.
+
+## Distinguish placeholders from data
+
+Reserve the final layout while waiting. Hide decorative placeholders from assistive technology and mark the owner busy. Retain existing results on refresh. Remove placeholders on every terminal path and separate empty results from failed loading.
