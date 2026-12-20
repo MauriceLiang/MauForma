@@ -79,3 +79,7 @@ Intersect the requested interval with eligible spans, merge overlaps and sum dur
 ## Format local date and time
 
 Use locale-aware parts to compose the requested order, month style and precision. Resolve the zone before formatting. Include the year when ambiguous. Expose the full timestamp alongside compact or relative text and sort by the underlying value.
+
+## Offer time increments
+
+Generate candidate starts from the local opening boundary at the selected increment. Check the full duration against availability. State the rounding direction for off-grid input. Recalculate options on date, resource or zone changes and test the last valid slot.

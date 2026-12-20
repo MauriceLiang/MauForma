@@ -55,3 +55,7 @@ Define cell geometry and hit testing in one coordinate system. Convert pointer p
 ## Rearrange a workspace
 
 Constrain movement and resizing to usable bounds. Distinguish a click from an intentional drag. Show the proposed geometry and snap target. Provide keyboard steps, cancellation and reset. Save the final geometry and revalidate it against the next viewport.
+
+## Inspect original detail
+
+Provide separate fit and intrinsic-size views. Derive native scale from the original asset dimensions. Keep the inspected point stable when switching and bound panning to the image. Expose the current scale and a keyboard path back to fit.

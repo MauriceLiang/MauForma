@@ -95,3 +95,7 @@ Activate once before repeating. Start repeat after a deliberate delay and enforc
 ## Preserve contextual selection
 
 Derive the visible summary and selected state of each control from one identity set. List selections in the requested order. Allow removal from either representation. Keep valid selections across view changes and reconcile unavailable values explicitly.
+
+## Change the state of one item
+
+Bind the action menu to the specific item and name its effect. Keep frequent operations visible and group secondary actions. Apply the requested position or state to the stable identity. If it moves, keep a logical focus target and announce the result.

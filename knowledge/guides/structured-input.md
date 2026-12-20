@@ -81,3 +81,11 @@ Accept equivalent representations where the domain allows it. Parse optional pre
 ## Keep form purpose clear
 
 Initialize the specified safe default only for a new untouched record. Give equivalent choices comparable prominence. Keep optional consent independent and unselected. Remove unrelated inputs from the section and check their validation and submission behavior separately.
+
+## Navigate rapid entry
+
+Choose a predictable entry point for repeated input. Focus it on deliberate entry when appropriate. Commit only a valid, noncomposing value. Move to the next eligible empty field in the chosen direction. Keep focus on a rejected value and provide a route back.
+
+## Parse and display user text
+
+Derive the preview from parsed content. Extract visible text and preserve boundaries between blocks. Remove unwanted markup before measuring or shortening. Render the result as text. Keep the original formatted source intact for editing.

@@ -35,3 +35,7 @@ Map the visible time range to the available width. For each pixel bucket keep th
 ## Isolate a preview session
 
 Keep preview playback and gain separate from committed media settings. Respect playback permission and offer explicit play and pause controls. Stop the old preview on item change, loss of visibility or exit. Discard late starts and release temporary resources.
+
+## Communicate playback visually
+
+Drive the indicator from confirmed playback on the current item. Pair animation with a static label. Stop on pause, buffering, interruption or end. Offer a stationary cue for reduced motion. Avoid suggesting measured sound levels with decorative movement.

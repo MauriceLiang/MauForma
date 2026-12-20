@@ -69,3 +69,7 @@ Associate the current position with a stable item. Bring it to the requested ali
 ## Present media without distractions
 
 Apply the requested solid backdrop to the full viewing area including letterboxing. Keep controls distinct from both backdrop and media. Preserve zoom, item and focus on entry and exit. Support swipe alongside visible navigation without trapping scroll or zoom.
+
+## Enter a focused view
+
+Expand the active workspace in response to a deliberate action. Hide nonessential controls and internal metadata without destroying their state. Offer an accessible exit and a fallback if fullscreen is unavailable. On exit restore the prior geometry, scroll and focus.

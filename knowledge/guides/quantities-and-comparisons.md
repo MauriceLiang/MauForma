@@ -47,3 +47,7 @@ Separate initial costs, recurring inputs, time units and exclusions. Use the agr
 ## Change an item count
 
 Scope changes to the selected item and variant. Validate allowed steps and available quantity. Define whether reaching zero removes the entry. Reconcile the row, badge and totals from one revision. Restore the confirmed quantity after a rejection.
+
+## Express a value on a scale
+
+State the minimum, maximum and scale direction. Convert a value by its relative position only between compatible scales. Present a numeric result with its denominator, chosen precision and accessible text. Distinguish unrated from a real zero.
