@@ -11,3 +11,7 @@ Separate queued, transferring, remote processing, ready, failed and canceled sta
 ## Use an existing attachment
 
 Expose a meaningful name, version, type and size alongside an accessible preview or download. Distinguish detaching a reference from deleting a shared source. Preview a replacement before committing and retain the working version until the new one is accepted. Check stale links, missing permission, concurrent replacement and rollback after failure.
+
+## Derive the featured item from order
+
+When order determines prominence, derive the featured item from the first eligible entry in the current sequence. Show which item is primary and how moving or removing items changes it. Preserve order independently of upload completion. Reconcile rejected moves and an empty sequence.

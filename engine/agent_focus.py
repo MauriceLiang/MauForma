@@ -79,31 +79,41 @@ def focus_map(graph, keys=(), lines=None):
         yield addresses[address], owner, bool(sid), label
 
 
-def route_focus(graph, query, task, routes, lines):
+def route_focus(graph, query, task, routes, lines, *, compound=False):
     """Keep the user's text and explicitly account for each requested chapter."""
     codes = _addresses(graph)
-    choices = []
-    pins = []
-    for code_list, quote in routes:
-        for token in dict.fromkeys(code_list.split(",")):
+    requests = []
+    for number, (code_list, quote) in enumerate(routes, 1):
+        for priority, token in enumerate(dict.fromkeys(code_list.split(","))):
             code, sep, line = token.partition("@")
             if sep and (code == "?" or not re.fullmatch(r"[1-9][0-9]{0,8}", line)):
                 raise ValueError("Expected a chapter code followed by @ and a source line")
-            pins.append(int(line) if sep else None)
             if code == "?":
-                choices.append(("?", quote))
+                address = "?"
             elif "#" not in codes.get(code, ""):
                 raise ValueError(f"Expected a chapter code. Check decisions --focus-map for {code!r}")
             else:
-                choices.append((codes[code], quote))
-    _, guards = separate_effects(query)
+                address = codes[code]
+            requests.append((priority, number, (address, quote), int(line) if sep else None))
+    # Cover a distinct outcome before admitting another chapter for the
+    # same span. Keep the legacy traversal for callers requesting one batch.
+    if compound:
+        requests.sort(key=lambda item: item[0])
+    active, guards = separate_effects(query)
     excluded = set()
     if guards:
         index = build_section_index(graph, guide_lines=lines)
         excluded = excluded_decisions(graph, query, index)
-    _, goals, unused = plan_outcomes(graph, query, choices, task, excluded)
+    choices = [item[2] for item in requests]
+    limit = 3
+    if compound:
+        limit = max(limit, len({quote for address, quote in choices
+                                if address != "?" and quote in active}))
+    _, goals, unused = plan_outcomes(graph, query, choices, task, excluded, guide_limit=limit)
     chapters = defaultdict(dict)
-    for goal, pin in zip(goals, pins):
+    for goal, (_, number, _, pin) in zip(goals, requests):
+        if compound:
+            goal["outcome"] = number
         if goal["status"] == "reader-selected":
             if pin is not None:
                 owner = goal["id"]
@@ -117,8 +127,12 @@ def route_focus(graph, query, task, routes, lines):
         first, *extra = ids
         suggestions.append({"id": owner, "section": first, "related_sections": extra,
                             "path": graph["nodes"][owner]["path"]})
-    return {"query": query, "goals": goals, "suggestions": suggestions, "selection_required": True,
-            "unassigned_text": [row["text"] for row in unused], "excluded_effects": guards}
+    result = {"query": query, "goals": goals, "suggestions": suggestions, "selection_required": True,
+              "unassigned_text": [row["text"] for row in unused], "excluded_effects": guards}
+    if compound:
+        owners = list(chapters)
+        result["batches"] = [owners[i:i+3] for i in range(0, len(owners), 3)]
+    return result
 
 
 def review_routes(brief):
@@ -136,3 +150,6 @@ def review_routes(brief):
         if not goal["served"] or goal.get("ambiguous_span"):
             review.append(goal["number"])
     brief["needs_review"] = review
+    if "batches" in brief:
+        brief["review_outcomes"] = sorted({g["outcome"] for g in brief["goals"]
+                                           if not g["served"] or g.get("ambiguous_span")})

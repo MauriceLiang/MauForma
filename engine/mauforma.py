@@ -87,6 +87,8 @@ def main():
                                   help="retain a useful chapter and flag its remaining gap")
             resource.add_argument("--cue", action="append", nargs=2, metavar=("NUMBER", "BEHAVIOR"),
                                   help="compare source passages for a brief goal using a semantic paraphrase")
+            resource.add_argument("--compound", action="store_true",
+                                  help="prioritize each routed outcome within one shared 4096-byte brief")
             resource.add_argument("--route", action="append", nargs=2, metavar=("CODES", "QUOTE"),
                                   help="read comma-separated CODE or CODE@LINE choices for a verbatim request span")
             resource.add_argument("--goal", action="append", nargs=2, metavar=("KEY", "QUOTE"),
@@ -153,6 +155,8 @@ def main():
         p.error("--cue and --partial require --brief with --goal")
     if getattr(a, "brief", False) and (not a.focus or a.explain or a.intent or a.decision or a.auto_intents):
         p.error("--brief requires --focus alone or with --goal")
+    if getattr(a, "compound", False) and not a.route:
+        p.error("--compound requires explicit --route choices")
     if getattr(a, "route", None) and (not a.brief or a.goal or a.semantic_index or a.selector_stdio):
         p.error("--route requires --focus --brief and cannot be mixed with another selector")
     if getattr(a, "selector_stdio", False) and (not a.brief or a.goal or a.semantic_index):
@@ -216,7 +220,7 @@ def main():
             if a.cmd=="search-sections":
                 direct = direct_choices(graph, a.query, a.goal, task) if a.brief and a.goal and semantic is None else None
                 if a.route:
-                    result = route_focus(graph, a.query, task, a.route, lines)
+                    result = route_focus(graph, a.query, task, a.route, lines, compound=a.compound)
                 elif direct is not None:
                     result = direct
                 else:

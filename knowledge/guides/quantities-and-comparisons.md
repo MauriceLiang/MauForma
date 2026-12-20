@@ -27,3 +27,11 @@ State units and assumptions beside the result. Handle zero or missing divisors w
 ## Make the decisive reading legible
 
 Put the value, unit and identifying label together. Reserve width for the largest expected value and sign. Choose distinguishable digits and stable advances for a changing display. Let secondary precision or contextual notes occupy a quieter line. Check the actual viewing distance, display size and lighting. Add an explicit state or direction marker when color alone would hide a change.
+
+## Edit an amount and propagate the result
+
+Pair the editable amount with named increment and decrement controls. Use one domain step and range for keyboard, pointer and typed values. Keep incomplete text editable. Derive every dependent figure from the same accepted value. Explain limits and preserve precision across repeated changes.
+
+## Reconcile a target and its parts
+
+Compute the signed difference between the target and the sum of eligible parts in one unit. Show the remaining amount during edits. Distinguish shortfall, target reached and excess. Identify excluded items and allocate rounding residue explicitly. Recompute after a part changes or disappears.

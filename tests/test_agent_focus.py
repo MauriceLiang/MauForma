@@ -126,6 +126,29 @@ class AgentFocusTests(unittest.TestCase):
         self.assertFalse(result["reading"])
         self.assertEqual(result["needs_review"], [1])
 
+    def test_compound_prioritizes_independent_routes_with_one_shared_budget(self):
+        codes = [chapters[0] for chapters in list(self.codes.values())[:5]]
+        query = "alpha beta gamma delta"
+        routes = list(zip(codes, query.split()))
+        routes[0] = (codes[0] + "," + codes[4], "alpha")
+        out = route_focus(self.graph, query, {"permissions": []}, routes, self.lines, compound=True)
+        self.assertEqual([g["outcome"] for g in out["goals"]], [1, 2, 3, 4, 1])
+        self.assertEqual(list(map(len, out["batches"])), [3, 1])
+        self.assertEqual(out["goals"][-1]["status"], "deferred")
+        brief = automatic_brief(out, self.graph, self.lines, self.topics, 512)
+        review_routes(brief)
+        self.assertLessEqual(sum(len(row["text"].encode()) for row in brief["reading"]), 512)
+        self.assertIn(1, brief["review_outcomes"])
+        self.assertEqual(brief["review_outcomes"], sorted({g["outcome"] for g in brief["goals"]
+                                                          if not g["served"]}))
+
+    def test_compound_repeated_or_unassigned_spans_cannot_expand_scope(self):
+        codes = [chapters[0] for chapters in list(self.codes.values())[:5]]
+        routes = [(code, "x") for code in codes] + [("?", word) for word in "abcd"]
+        out = route_focus(self.graph, "x a b c d", {}, routes, self.lines, compound=True)
+        self.assertEqual(len(out["suggestions"]), 3)
+        self.assertEqual(out["goals"][-1]["status"], "unassigned")
+
     def test_cli_route_is_independent_of_other_selectors(self):
         code = self.codes["guide.durable-work"][0]
         cmd = [sys.executable, "-B", ROOT / "engine/mauforma.py", "search-sections",

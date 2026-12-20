@@ -6,7 +6,7 @@ from chapters import resolve_chapter
 from relevance import separate_effects
 
 
-def plan_outcomes(graph, query, goals, task, excluded):
+def plan_outcomes(graph, query, goals, task, excluded, *, guide_limit=3):
     """Retain every goal, even when several share a guide or exceed the batch."""
     entries = graph["retrieval_concepts"]
     active, refusals = separate_effects(query)
@@ -43,7 +43,7 @@ def plan_outcomes(graph, query, goals, task, excluded):
         blocked = incompatibilities(graph["nodes"][owner], task)
         if blocked:
             row.update(status="incompatible", reasons=blocked)
-        elif owner not in chosen and len(chosen) >= 3:
+        elif owner not in chosen and len(chosen) >= guide_limit:
             row["status"] = "deferred"
         else:
             chosen.setdefault(owner, key)

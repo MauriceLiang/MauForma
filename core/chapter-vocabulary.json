@@ -84,7 +84,9 @@
     "s-choose-a-variant": "swatch variant combination unavailable size_option 规格 样式 色块 色卡 款式 尺码 变体",
     "s-use-a-temporary-alternate-view": "press_and_hold hold_down keyup temporary release 按住 松开 临时 长按",
     "s-layer-dismissible-controls": "nested_dialog overlay dismissal escape 嵌套浮层 逐层 关闭弹窗 外部点击",
-    "s-make-actions-independent-inside-a-row": "clickable_card row_click propagation 冒泡 整行点击 误跳转"
+    "s-make-actions-independent-inside-a-row": "clickable_card row_click propagation 冒泡 整行点击 误跳转",
+    "s-separate-draft-and-applied-choices": "apply_filters pending_choices staged 筛选确认 应用条件 重置条件",
+    "s-keep-shared-controls-consistent": "synchronize shared_preference linked_controls 同步切换 共享选项 统一切换"
   },
   "guide.linked-reading": {
     "s-coordinate-views-by-identity": "sync highlighted selection list detail corresponding map chart row linked 联动 高亮 对应 同步 选中 定位 详情 明细",
@@ -150,7 +152,9 @@
     "s-compare-records-fairly": "compare comparison side_by_side difference rank score vote percentage distribution 比较 对比 并排 差异 不同 得分 排名 投票 占比",
     "s-switch-display-scales": "units conversion currency switch original values rate 单位 切换 换算 汇率 币种 保留精度",
     "s-scale-quantities-and-discrete-units": "calculator estimate how_many how_much estimator ratio multiply formula amount total round_up 数量 用量 计算 多少 估算 比例 总共 换算",
-    "s-make-the-decisive-reading-legible": "readable legible at_a_glance distance digits prominent numbers bigger larger glance 醒目 数字 远处 清楚 清晰 看清 看得清 放大 一眼"
+    "s-make-the-decisive-reading-legible": "readable legible at_a_glance distance digits prominent numbers bigger larger glance 醒目 数字 远处 清楚 清晰 看清 看得清 放大 一眼",
+    "s-edit-an-amount-and-propagate-the-result": "stepper increment decrement change_quantity 数量加减 增减 步进器 份数",
+    "s-reconcile-a-target-and-its-parts": "split_amount allocate remaining_balance shortfall threshold 分摊 分配 还差 剩余额度 达标"
   },
   "guide.responsive-collections": {
     "s-scan-changing-lists": "list table card rows grouping status sorting order mobile actions 列表 表格 卡片 分组 排序 行操作 状态 手机",
@@ -175,7 +179,9 @@
     "s-locate-differences-within-a-value": "diff mistake edit misspell spelling correction letter incorrect mark 错误 纠错 校对 错字 差异 拼写 正误",
     "s-validate-structured-expressions": "expression syntax parser token grammar delimiter malformed line column 表达式 语法 括号 公式 报错 位置",
     "s-measure-a-text-allowance": "word_count character_count length limit remaining allowance count 字数 词数 字符数 上限 超限 还可输入",
-    "s-edit-a-fixed-set-of-values": "cell spreadsheet range paste editable grid inline 单元格 电子表格 整列 区域粘贴"
+    "s-edit-a-fixed-set-of-values": "cell spreadsheet range paste editable grid inline 单元格 电子表格 整列 区域粘贴",
+    "s-duplicate-an-editable-item": "duplicate_item clone copy_row 复制一行 复制条目 副本",
+    "s-insert-a-suggestion-at-the-caret": "caret snippet insert_command 光标 话术 快捷命令"
   },
   "guide.temporal-interfaces": {
     "s-place-events-on-a-calendar": "calendar schedule day week month shifts agenda slots events availability time dates overnight 日期 时间 日历 排班 日程 空闲 时段 跨天 周末 每天",
@@ -192,6 +198,7 @@
   "guide.upload-and-attachments": {
     "s-choose-and-inspect-files": "attach files images drop upload picker paste preview validation size format 附件 上传 文件 拖入 拖放 图片 预览 大小 格式",
     "s-manage-the-transfer-queue": "uploads progress failed retry cancel individual queue processing 上传 进度 失败 重试 单独 取消 队列",
-    "s-use-an-existing-attachment": "attachment file remove delete replace download restore preview 文件 附件 删除 恢复 替换 下载 查看"
+    "s-use-an-existing-attachment": "attachment file remove delete replace download restore preview 文件 附件 删除 恢复 替换 下载 查看",
+    "s-derive-the-featured-item-from-order": "cover featured primary_attachment 封面 主图 首图"
   }
 }

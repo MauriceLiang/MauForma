@@ -1896,29 +1896,29 @@
     {
       "guide": "guide.quantities-and-comparisons",
       "scope": "Quantities, totals and meaningful differences",
-      "findings": "Keeps canonical values distinct from formatted and converted amounts. Checks precision, itemized totals, comparative baselines and the provenance of conversion rates. Reviewed additional guidance on calculator, estimator, proportions, ratios, serving size, pack sizes, rounding and waste, prominent numeric display, readability at distance, changing values and status differences.",
+      "findings": "Keeps canonical values distinct from formatted and converted amounts. Checks precision, itemized totals, comparative baselines and the provenance of conversion rates. Reviewed additional guidance on calculator, estimator, proportions, ratios, serving size, pack sizes, rounding and waste, prominent numeric display, readability at distance, changing values and status differences. Reviewed additional guidance on quantity stepper, manual amount, keyboard increments and recalculating dependent values, allocate a total across items, remaining balance, progress thresholds and eligibility.",
       "peers": [
         "guide.comparison-page-design"
       ],
-      "fingerprint": "3a51a2a7dc42601425aea839411e8dead506bbd237ef2e2d39010a4e69028338"
+      "fingerprint": "cb8d561577d362bc2e4448e06725d93a3acf259ecb5164d5faa3d7d04d4067b3"
     },
     {
       "guide": "guide.structured-input",
       "scope": "Structured entry and branching forms",
-      "findings": "Covers edit repeated groups, accept structured strings, guide a multi-step task. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on inline validation, accessible errors, required fields, format checks, async validation and focus on submit, calculated fields, dependent inputs, two-way conversion, defaults, manual override and clearing. Reviewed additional guidance on text comparison, correction, spelling, per-character feedback, expected and actual values, expression editor, malformed tokens, matching delimiters, error locations and test runs. Reviewed additional guidance on live word or character count, limits, remaining space, Unicode and paste, editable grids, keyboard cell movement, paste ranges and per-cell validation.",
+      "findings": "Covers edit repeated groups, accept structured strings, guide a multi-step task. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on inline validation, accessible errors, required fields, format checks, async validation and focus on submit, calculated fields, dependent inputs, two-way conversion, defaults, manual override and clearing. Reviewed additional guidance on text comparison, correction, spelling, per-character feedback, expected and actual values, expression editor, malformed tokens, matching delimiters, error locations and test runs. Reviewed additional guidance on live word or character count, limits, remaining space, Unicode and paste, editable grids, keyboard cell movement, paste ranges and per-cell validation. Reviewed additional guidance on duplicate rows, templates, default values, insertion and immediate editing, inline commands, snippets, suggestions, selection replacement and caret position.",
       "peers": [
         "guide.entry-and-commit"
       ],
-      "fingerprint": "86cf47339f6d510b3138f6082ff88e5f7451e8b61461f8ba605f4981ddae4741"
+      "fingerprint": "ed0caed3e73cccd79990edf91ef11e2c57f8d970d023882ae239f90a6216d0b3"
     },
     {
       "guide": "guide.interactive-widgets",
       "scope": "Accessible choices and transient surfaces",
-      "findings": "Covers choose and search options, open and dismiss layers, move among related controls. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on switches, checkboxes, mutually exclusive modes, show or hide details, reveal optional fields, multi-select, select all, minimum and maximum choices, remaining capacity and deselection, combobox navigation, typeahead, active descendant, keyboard confirmation and custom values. Reviewed additional guidance on expand a row, card or item on demand, show inline details or collapse without navigation, swatches, size or format selection, picture and price changes, unavailable combinations, press and hold, momentary preview, keyboard release, pointer cancellation and persistent alternatives. Reviewed additional guidance on nested overlays, Escape order, outside clicks, focus restoration and unsaved changes, clickable cards, child buttons, event propagation and keyboard activation.",
+      "findings": "Covers choose and search options, open and dismiss layers, move among related controls. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on switches, checkboxes, mutually exclusive modes, show or hide details, reveal optional fields, multi-select, select all, minimum and maximum choices, remaining capacity and deselection, combobox navigation, typeahead, active descendant, keyboard confirmation and custom values. Reviewed additional guidance on expand a row, card or item on demand, show inline details or collapse without navigation, swatches, size or format selection, picture and price changes, unavailable combinations, press and hold, momentary preview, keyboard release, pointer cancellation and persistent alternatives. Reviewed additional guidance on nested overlays, Escape order, outside clicks, focus restoration and unsaved changes, clickable cards, child buttons, event propagation and keyboard activation. Reviewed additional guidance on stage filters, preview choices, apply together, cancel and restore defaults, repeated controls, synchronized settings, local overrides and independent panels.",
       "peers": [
         "guide.component-consistency-and-selection-gate"
       ],
-      "fingerprint": "1ba3b54e86549dcafe0d8498e515291ee87dad9e006bb00c6ca053a642ccad40"
+      "fingerprint": "945247afbe8543af934c6f877539591facda9cd576f5c80c72a2f6e715b3bded"
     },
     {
       "guide": "guide.media-capture-and-playback",
@@ -1968,11 +1968,11 @@
     {
       "guide": "guide.upload-and-attachments",
       "scope": "Select, validate and transfer files",
-      "findings": "Covers choose and inspect files, manage the transfer queue, use an existing attachment. Local implementation guidance only. Service capabilities and permissions remain external constraints.",
+      "findings": "Covers choose and inspect files, manage the transfer queue, use an existing attachment. Local implementation guidance only. Service capabilities and permissions remain external constraints. Reviewed additional guidance on ordered media, primary attachment, default cover, reordering and removal.",
       "peers": [
         "guide.durable-work"
       ],
-      "fingerprint": "3db051394d87d5605e4c6e35c8e30b667d7a06e262660b43c17830dbd982697a"
+      "fingerprint": "3e8cb50f1b52bf9761937e31dcc17516e1e1390e2138d2f45d07f4b3eae17afb"
     },
     {
       "guide": "guide.personal-settings",

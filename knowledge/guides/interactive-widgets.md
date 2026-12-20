@@ -47,3 +47,11 @@ Route dismissal to the highest active layer that owns the interaction. Consume a
 ## Make actions independent inside a row
 
 Provide a real link for navigation and sibling controls for secondary actions. Exclude interactive descendants, text selection and drag completion from background activation. Avoid nested interactive elements. Check that pointer, keyboard and touch each trigger only the intended action while modified clicks retain normal link behavior.
+
+## Separate draft and applied choices
+
+Keep pending choices separate from the last applied set. Preview scope locally. Commit the complete set once on Apply and reset invalid cursors. Cancel restores the applied set. Name which values Reset clears. Keep pending edits available after a failed commit.
+
+## Keep shared controls consistent
+
+Put a shared preference at the narrowest common owner. Bind every participating control to its stable value and update dependents in one change. Keep independent expansion and focus keyed locally. Define behavior when a panel lacks the chosen option or mounts late.

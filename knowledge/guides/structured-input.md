@@ -41,3 +41,11 @@ Define the unit with the service. Words need language-aware segmentation, visibl
 ## Edit a fixed set of values
 
 Keep focus, editing and range selection separate. Name a cell by row and column. Let keyboard users enter, commit or cancel editing without losing the active address. Preview the destination of a rectangular paste, flag protected or invalid cells and define whether a partial write is allowed. Preserve rejected edits alongside the original values. Treat a single paste as one undo unit where supported.
+
+## Duplicate an editable item
+
+Create an independent copy of editable values with a fresh identity. Exclude prior validation, submission state and private metadata. Insert at the indicated position, reveal the copy and focus its first intended field. Verify changing or removing it leaves the original intact.
+
+## Insert a suggestion at the caret
+
+Track the trigger and replacement range in the active draft. Defer matching during input composition. On acceptance replace only that range, preserve surrounding text and restore the caret after the insertion. Make insertion one undo step and keep submission separate.
