@@ -16,6 +16,12 @@ Read the screen once without the brief. Name the first thing you notice, the act
 
 Choose the highest-impact cause. With edit authority, change its owner and compare the same state again. Reopen affected checks when the source, data, environment or assumptions change. Stop when the task works, the hierarchy is clear and remaining changes are subjective alternatives. If an attempt reproduces the same failure, change the diagnosis before repeating it.
 
+## Inspect the whole page
+
+Read a full-page capture at the widest supported working width, then check both sides of the column transition, narrow layout and enlarged text. Trace headings, values, actions and the next section down the page. Compare collapsed and expanded content. Check for a stranded half-row before a full-width block, deep gaps below shorter peers, detached actions, inconsistent field alignment and awkward short final lines in the actual language. Keep natural wrapping and complete text.
+
+Use the page composition candidates from `audit_rendered_layout.mjs` to locate examples. For each consequential gap, identify what the space supports or compare a regrouped version. Verify the same data and open state after changes. Report a concrete location, effect and retained reason or repair. Geometry alone cannot establish intent.
+
 ## Apply the relevant checks
 
 Tools live in [verification/tools](../verification/tools). Use actual product artifacts and the tool's supported inputs. A scanner can surface candidates. Resolve their meaning in context.

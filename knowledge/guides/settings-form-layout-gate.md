@@ -15,6 +15,12 @@ Inspect each region: Does each setting **take effect independently** or do field
 
 First establish each region's true persistence semantics. For a narrow fix to an approved control, preserve inherited IA and tokens; do not restructure the full Settings page without authorization.
 
+## Mixed settings layout and control width
+
+Compare grouped rows with a two-column card grid using real values. For example, keep a refresh slider with its current interval, an upload limit with its unit and Save, and a retry count with its own Save. Align comparable controls within each group. Size numbers for the valid range and native steppers, sliders for useful precision and selects for translated options. Keep short command entry and Add together. Give the command list room for long entries. Bound the editing area when extra width only moves Add away.
+
+Expand a search provider from keyless to several credentials. Keep related fields, errors and their submit action together in document order. Check that this change leaves unrelated settings easy to reach. Separate permission changes by consequence. Place explanatory About content after the working groups when it would otherwise strand a half-row before data transfer. Never change save behavior to simplify alignment.
+
 ## SF1 — Independent setting rows
 
 - One identifiable setting normally occupies one row: left content has **visible label** and optional help; right side has Switch, Select, compact Button, status or navigation entry. Text, control and state share stable alignment.

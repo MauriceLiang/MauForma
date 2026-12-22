@@ -38,6 +38,41 @@ export async function auditPageComposition(page,{selector='body'}={}){
    add('CROSS_ROLE_PILL_SATURATION_REVIEW',shapes,'Capsule shape spans multiple roles; verify coherent shape tokens and intentional product-wide use.',{controls:semanticPills.length,navigation:navPills.length,badges:badges.length});
   const main=root.matches('main,[role="main"]')?root:root.querySelector('main,[role="main"]');
   const area=main&&shown(main)?main:root,ar=rect(area);
+  // Only infer a missing peer from an observed pair in the same grid.
+  for(const grid of [area,...area.querySelectorAll('*')]){
+   if(!['grid','inline-grid'].includes(style(grid).display)||!shown(grid)||rect(grid).width<600)continue;
+   const items=[...grid.children].filter(e=>shown(e)&&!['absolute','fixed'].includes(style(e).position))
+    .map(e=>({e,r:rect(e)})).sort((a,b)=>a.r.top-b.r.top||a.r.left-b.r.left);
+   const rows=[];
+   for(const item of items){
+    if(!rows.length||item.r.top-rows.at(-1)[0].r.top>3)rows.push([]);
+    rows.at(-1).push(item);
+   }
+   let pair;
+   for(const [i,row] of rows.entries()){
+    const [a,b]=row;
+    if(row.length===2 && a.r.width>=rect(grid).width*.4 && Math.abs(a.r.width-b.r.width)<=4 &&
+       a.r.right<=b.r.left && row.every(x=>painted(x.e)&&x.r.height>=64)){
+     pair=row;
+     const gap=Math.abs(a.r.bottom-b.r.bottom);
+     if(gap>=48 && gap>=Math.min(a.r.height,b.r.height)*.3)
+      add('GRID_PEER_GAP_REVIEW',[a.e,b.e],'Check the scan path below the shorter panel before stretching either surface.',{bottomDifference:Math.round(gap)});
+    }
+    const next=rows[i+1];
+    if(!pair||row.length!==1||next?.length!==1||a.r.height<64||!painted(a.e))continue;
+    const full=next[0].r;
+    if(Math.abs(full.left-pair[0].r.left)<=4 && Math.abs(full.right-pair[1].r.right)<=4 &&
+       pair.some(x=>Math.abs(x.r.left-a.r.left)<=4&&Math.abs(x.r.width-a.r.width)<=4))
+     add('GRID_SINGLE_BEFORE_SPAN_REVIEW',[a.e,next[0].e],'A lone panel precedes a spanning region. Check grouping and reading order.',{panelHeight:Math.round(a.r.height)});
+   }
+  }
+  for(const field of fields){
+   const r=rect(field);
+   if(r.width<Math.max(640,px(style(field).fontSize)*48)||!field.matches('input:is([type="text"],[type="url"],:not([type]))'))continue;
+   const sibling=field.nextElementSibling;
+   if(actions.includes(sibling)&&Math.abs(rect(sibling).top-r.top)<r.height/2)
+    add('FIELD_ACTION_DISTANCE_REVIEW',[field,sibling],'Check typical entry length and whether the adjacent action remains easy to find.',{fieldWidth:Math.round(r.width)});
+  }
   // Compare major normal-flow regions, not deliberately padded text within cards.
   // Descend through full-width wrappers only; inspect the inner shell/header separately.
   const regions=[];

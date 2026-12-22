@@ -19,6 +19,8 @@ Identify the user's outcome, inspect the real source and search the relevant top
 - **Review** — Lead with observed impact, location and smallest repair. Separate hypotheses from findings.
 - **Research** — Only on explicit request. Keep [benchmarks](knowledge/guides/real-project-benchmark.md), alternate builds and scoring out of ordinary delivery.
 
+For layout design and review, trace the whole page at its widest working size before polishing components. Follow [space allocation](core/DESIGN.md#allocate-space-by-task) and [whole-page checks](core/REVIEW.md#inspect-the-whole-page). For settings or mixed forms, apply [SF0](knowledge/guides/settings-form-layout-gate.md#sf0--identify-save-and-interaction-units-before-r1r2) to the actual save handlers first.
+
 Implement one usable path through real data before repeating patterns. Preserve public contracts and user input. Handle relevant empty, pending, error and retry states. Never invent successful operations. Component Library First — reuse accessible controls from the current stack. Keep dependencies within delegated implementation scope and respect licenses. See [component ownership](knowledge/guides/component-library-first-gate.md).
 
 ## Efficient on-demand reference routing

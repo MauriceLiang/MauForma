@@ -105,7 +105,7 @@
   "guide.semantic-boundaries.zh-CN": [["Chinese reference on permission, language and delivery constraints", "中文权限、语言与交付规则释义"]],
   "guide.semantic-copy-hygiene": [["Remove repeated wording, vague headings and unnecessary explanations while retaining necessary instructions", "文案精简、减少重复标题、空泛口号和无用说明，保留必要提示"]],
   "guide.semantic-spacing-rhythm-gate": [["Spacing, padding and visual rhythm that distinguish related elements from separate groups", "间距、内外边距、留白与节奏，明确组内和组间关系"]],
-  "guide.settings-form-layout-gate": [["Align form fields with labels and errors, distinguish immediate switches from a group saved together", "设置页、表单字段、标签和错误提示对齐，开关立即生效或统一保存"]],
+  "guide.settings-form-layout-gate": [["Mixed settings layout with stretched controls and detached save buttons", "设置页布局、设置项分组、输入框过长、滑块过宽、保存按钮离得太远", "s-mixed-settings-layout-and-control-width"], ["Align form fields with labels and errors, distinguish immediate switches from a group saved together", "设置页、表单字段、标签和错误提示对齐，开关立即生效或统一保存"]],
   "guide.sidebar-color-discovery": [["Choose a sidebar palette in context of the current product", "侧边栏配色方向和用户偏好"]],
   "guide.sidebar-color-reference-cases": [["Examples of sidebar color combinations", "侧栏颜色组合案例"]],
   "guide.sidebar-navigation-design": [["Organize side navigation, collapse groups, combine icons with text and adapt to mobile", "侧边栏菜单组织、分组折叠、图标文字与移动端导航"]],

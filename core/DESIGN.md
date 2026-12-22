@@ -25,6 +25,12 @@ Sketch competing arrangements mentally using the same actual content. Change wha
 
 Keep one continuous surface for items scanned together. Use a boundary when the enclosed object can be moved, selected, understood or acted on independently. Try removing the boundary first. If ownership disappears, restore the lightest cue that explains it. See [composition](../knowledge/guides/layout-archetype-selection.md) and [content priority](../knowledge/guides/page-density-and-content-priority.md).
 
+## Allocate space by task
+
+Walk the real content in reading order. Group what people scan, edit or submit together. Identify which object benefits from the next 300 px of width. A timeline may reveal more events, a table another useful column. When extra width only separates a value from its action, bound that group and leave the surplus outside the task.
+
+For each proposed split, name the comparison or simultaneous work it enables. Try the longest item beside the shortest, an odd count before a full-width section and one expanded item. Compare with a continuous flow at the same width. If the split repeatedly interrupts reading or pushes the next task down, regroup by purpose. Preserve meaningful empty space, independent galleries and deliberate asymmetric layouts. Avoid filler cards, forced heights and visual reordering that breaks keyboard order.
+
 ## Give the product a visual identity
 
 Pick a characteristic of the actual subject. Translate it into layout, type and one recognizable detail. Imagine removing the logo. Which decisions still identify this product?
