@@ -816,24 +816,24 @@
     {
       "guide": "guide.motion-craft-and-continuity",
       "scope": "Motion purpose, storyboards, component and data treatment, interruption, creative scope and independent review",
-      "findings": "Require evidence for model velocity only when the chosen mechanism promises it. Preserve immediate feedback, visible-state interruption, reduced motion and distinct evidence for production behavior and simulated stories.",
+      "findings": "Require evidence for model velocity only when the chosen mechanism promises it. Preserve immediate feedback, visible-state interruption, reduced motion and distinct evidence for production behavior and simulated stories. Treat weight, stagger budgets and overshoot as contextual starting points. Delay only the decorative follower.",
       "peers": [
         "guide.spatial-motion-continuity",
         "guide.motion-rehearsal-and-evidence",
         "guide.motion-governance"
       ],
-      "fingerprint": "1fc1650e468ee388f8811e9f055c2cdc86ae617bca40f24799804e3721a4677c"
+      "fingerprint": "c9426993e0ee06f8043baee573df79a58a54922b5738871305690226a3fed593"
     },
     {
       "guide": "guide.motion-rehearsal-and-evidence",
       "scope": "Scenario scope, screenshots, rAF and playback sampling, failure diagnosis, commands and evidence levels",
-      "findings": "Refer to the route owner for acceptance scenarios. Record adjacent DOM geometry timestamps and model retarget state when checking velocity. Preserve the tool's separate capture and review statuses and label synthetic runs.",
+      "findings": "Refer to the route owner for acceptance scenarios. Record adjacent DOM geometry timestamps and model retarget state when checking velocity. Preserve the tool's separate capture and review statuses and label synthetic runs. Measure contact, follower onset and settling separately from the simulation.",
       "peers": [
         "guide.motion-craft-and-continuity",
         "guide.spatial-motion-continuity",
         "guide.browser-qa-protocol"
       ],
-      "fingerprint": "3ccbda81e62647d7340f93fa8f043a93e534caa6888022e9d5dd01c64ff8e564"
+      "fingerprint": "d1564977ef5d323a9e30936c9e3b3f33a256038f7dc9dec2c8a34b46fa4aa37e"
     },
     {
       "guide": "guide.motion-governance",
@@ -1198,13 +1198,13 @@
     {
       "guide": "guide.settings-form-layout-gate",
       "scope": "Independent saves, multi-field transactions, hybrid settings, destructive actions and dynamic states",
-      "findings": "Save ownership governs row versus stacked design. Preserve label/help/error association, explicit failure and recovery, separately justified dangerous actions and reflow for long errors and constrained widths.",
+      "findings": "Save ownership governs row versus stacked design. Preserve label/help/error association, explicit failure and recovery, separately justified dangerous actions and reflow for long errors and constrained widths. Mixed groups keep their own commits and size controls for real values.",
       "peers": [
         "guide.product-experience-routing-gate",
         "guide.control-geometry-gate",
         "guide.interaction-archetype-selection"
       ],
-      "fingerprint": "7d99cf73411ef0fb082ae9495c1a3d6d1f71d501df287f6f44b584af2627bdb7"
+      "fingerprint": "99b331dcdd27e2f18d4053afdf09838bf53cbbffda43137df09c54686bf12b26"
     },
     {
       "guide": "guide.comparison-page-design",
@@ -1636,13 +1636,13 @@
     {
       "guide": "guide.expressive-motion-vocabulary",
       "scope": "Terms and recipes, contextual creative concepts, narrative composition, compatibility and verification",
-      "findings": "Keep meaningful contrasts between time-triggered and scroll-linked movement, scroll snap behavior and feedback, and directed typography versus chart/data changes. Story examples are optional and honor real assets, input and approval.",
+      "findings": "Keep meaningful contrasts between time-triggered and scroll-linked movement, scroll snap behavior and feedback, and directed typography versus chart/data changes. Story examples are optional and honor real assets, input and approval. Defer timing and driven-axis behavior to motion craft and direct manipulation.",
       "peers": [
         "guide.animejs-motion-recipes",
         "guide.scroll-scene-design",
         "guide.motion-rehearsal-and-evidence"
       ],
-      "fingerprint": "1b738aa6c6538528cbdf463b7546507289fd2258710a141ec0308b83d3d01692"
+      "fingerprint": "da79931677547491db803b0307a17394e5d89b8f269b11dd479b2467d5e89eb7"
     },
     {
       "guide": "guide.measured-design-heuristics",
@@ -1860,11 +1860,11 @@
     {
       "guide": "guide.direct-manipulation",
       "scope": "Continuous control input",
-      "findings": "Covers pointer capture, keyboard alternatives, cancellation and precision. View transforms preserve model identity. Selective edits respect protected properties and provide reproducible undo. Reviewed additional guidance on rulers, units, guides, snap points, grid and coordinate readouts, preserve zoom or center between pages, fit bounds, reset and pan, draw or resize regions, rectangular selection, lasso and multiple selection. Reviewed additional guidance on canvas geometry, grid shapes, brush strokes, sample colors and undo, drag handles, resize, snapping, keyboard steps, reset and remembered geometry. Reviewed additional guidance on native image scale, fit to window, zoom to point, reset and panning. Reviewed additional guidance on pinch zoom, drag to pan, touch targets, bounds and fallback, before and after slider, clipping, synchronized images, side labels and keyboard.",
+      "findings": "Covers pointer capture, keyboard alternatives, cancellation and precision. View transforms preserve model identity. Selective edits respect protected properties and provide reproducible undo. Reviewed additional guidance on rulers, units, guides, snap points, grid and coordinate readouts, preserve zoom or center between pages, fit bounds, reset and pan, draw or resize regions, rectangular selection, lasso and multiple selection. Reviewed additional guidance on canvas geometry, grid shapes, brush strokes, sample colors and undo, drag handles, resize, snapping, keyboard steps, reset and remembered geometry. Reviewed additional guidance on native image scale, fit to window, zoom to point, reset and panning. Reviewed additional guidance on pinch zoom, drag to pan, touch targets, bounds and fallback, before and after slider, clipping, synchronized images, side labels and keyboard. Preserve direct thumb tracking on reversal. Restrict inertia to released free surfaces.",
       "peers": [
         "guide.interaction-archetype-selection"
       ],
-      "fingerprint": "4082e11f02c8b5b46dffa402ad80507941982c6b0d1f25801f297533e65eedec"
+      "fingerprint": "8c074714d934372f8e4ff1442d36413cea7879548eb143ea54c0d345ff59b005"
     },
     {
       "guide": "guide.linked-reading",

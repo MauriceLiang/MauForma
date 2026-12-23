@@ -12,6 +12,10 @@ Track the active pointer and capture it for the gesture. Reject incidental touch
 
 During reordering, show the intended insertion point. Scroll the owning container near its edges using bounded speed, recompute targets after scroll and stop on drop, cancellation or lost capture. Offer move before, move after or move to destination without dragging. Keep focus on the moved item and announce the result. Escape or interruption should cancel uncommitted changes.
 
+## Keep the thumb under the pointer
+
+For a lagging slider prefer a native range. For custom controls preserve the grab offset and map the latest pointer position directly to the clamped, stepped value each paint. Reverse immediately. Remove easing on the driven axis and keep expensive work off the input path. Limit resistance to decorative stretch beyond an edge. Release may carry bounded inertia on a free surface. Precision values stop exactly. Cancel pending frames on lost capture and stop inertia on re-grab. Check both directions, endpoints and keyboard steps with and without reduced motion.
+
 ## Keep coordinates stable
 
 Store annotations relative to the source, including orientation, rather than the display pixels. Invert pan, crop and scale transforms when interpreting input. Offer undo and an accessible list of marks with labels and locations. Verify resize, device rotation, pointer exit, accidental multitouch, keyboard-only operation and cancellation mid-gesture.

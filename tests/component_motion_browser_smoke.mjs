@@ -6,6 +6,61 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 const dir=path.dirname(fileURLToPath(import.meta.url));
 const url=pathToFileURL(path.join(dir,'../laboratory/diagnostics/component-motion-lab.html')).href;
+// Sample in the page from the click so automation latency cannot hide early frames.
+async function sampleOnClick(control, selector, axis) {
+  await control.evaluate((button, {selector,axis}) => {
+    button.addEventListener('click', () => {
+      const el = document.querySelector(selector);
+      el.motionSamples = new Promise(resolve => {
+        const samples = [];
+        function sample() {
+          samples.push(axis === 'translateX' ? new DOMMatrix(getComputedStyle(el).transform).m41 :
+            el.getBoundingClientRect()[axis]);
+          if (el.getAnimations().length && samples.length < 120) requestAnimationFrame(sample);
+          else resolve(samples);
+        }
+        requestAnimationFrame(sample);
+      });
+    }, {once:true});
+  }, {selector,axis});
+}
+
+async function checkTrackMotion(page, pref) {
+  await page.goto(new URL('track-motion.html',url).href);
+  await page.click('#queue');
+  const delays = await page.locator('#tracks button').evaluateAll(rows =>
+    rows.map(row => getComputedStyle(row).animationDelay));
+  assert.deepEqual(delays, pref === 'reduce' ? ['0s','0s','0s'] : ['0s','0.04s','0.08s']);
+  const first = await page.evaluate(() => {
+    document.querySelector('#next').click();
+    const panel = document.querySelector('main');
+    return [document.querySelector('h1').textContent, getComputedStyle(panel).backgroundColor,
+      document.querySelector('#art').getAnimations().length];
+  });
+  assert.deepEqual(first, pref === 'reduce' ? ['Afterglow','rgb(119, 52, 38)',0] :
+    ['Afterglow','rgb(34, 81, 100)',1]);
+  await page.evaluate(async () => {
+    document.querySelector('#next').click();
+    await Promise.all(document.getAnimations().map(animation => animation.finished));
+  });
+  assert.equal(await page.textContent('h1'),'Pine Shadow');
+  assert.equal(await page.locator('main').evaluate(el => getComputedStyle(el).backgroundColor),'rgb(37, 84, 64)');
+  const slider = page.locator('input');
+  const {x,y,width,height} = await slider.boundingBox();
+  await page.mouse.move(x + 8, y + height / 2);
+  await page.mouse.down();
+  for (const fraction of [.8,.3]) {
+    await page.mouse.move(x + width * fraction, y + height / 2);
+    const value = Number(await slider.inputValue());
+    assert.ok(Math.abs(value - fraction * 100) < 6);
+    assert.equal(await page.textContent('output'),value + '%');
+  }
+  await page.mouse.up();
+  await slider.press('End');
+  assert.equal(await page.textContent('output'),'100%');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+}
+
 async function run(){
  const browser=await chromium.launch({headless:true});
  const out=path.resolve('component-motion-browser-artifacts');fs.mkdirSync(out,{recursive:true});
@@ -19,47 +74,44 @@ async function run(){
      const moving=level==='balanced' && pref==='no-preference';
      await page.waitForTimeout(290); // settle any previous reverse transition
      const initial=await page.locator('#indicator').evaluate(x=>x.getBoundingClientRect().left);
+     await sampleOnClick(page.locator('#tab-activity'),'#indicator','left');
      await page.locator('#tab-activity').click();
      assert.equal(await page.locator('#tab-result').innerText(),'展示最近活动');
      assert.equal(await page.locator('#tab-activity').getAttribute('aria-selected'),'true');
      const duration=await page.locator('#indicator').evaluate(x=>parseFloat(getComputedStyle(x).transitionDuration));
      assert.equal(duration>0,moving,'indicator transition mismatch');
-     await page.waitForTimeout(65);
-     const mid=await page.locator('#indicator').evaluate(x=>x.getBoundingClientRect().left);
-     await page.waitForTimeout(290);
+     const positions=await page.locator('#indicator').evaluate(el=>el.motionSamples);
      const final=await page.locator('#indicator').evaluate(x=>x.getBoundingClientRect().left);
      assert.ok(final>initial+10,'tab indicator must move to different position');
-     if(moving)assert.ok(mid>initial+1 && mid<final-1,'indicator must pass through an intermediate position');
+     if(moving)assert.ok(positions.some(mid=>mid>initial+1 && mid<final-1),'indicator must pass through an intermediate position');
      await page.locator('#tab-summary').click();
      assert.equal(await page.locator('#tab-result').innerText(),'展示概览信息');
      const a=page.locator('#accordion');
      const panel=page.locator('#reveal');
      assert.equal(await a.getAttribute('aria-expanded'),'false');
+     await sampleOnClick(a,"#reveal","height");
      await a.click();
      assert.equal(await a.getAttribute('aria-expanded'),'true');
      const disclosureDuration=await panel.evaluate(x=>parseFloat(getComputedStyle(x).transitionDuration));
      assert.equal(disclosureDuration>0,moving,'accordion transition mismatch');
-     await page.waitForTimeout(55);
-     const halfway=(await panel.boundingBox()).height;
-     await page.waitForTimeout(290);
+     const heights=await panel.evaluate(el=>el.motionSamples);
      const fullyOpen=(await panel.boundingBox()).height;
      assert.ok(fullyOpen>35,'expanded disclosure must take space');
-     if(moving)assert.ok(halfway>1 && halfway<fullyOpen-1,'disclosure must actually open through intermediate geometry');
+     if(moving)assert.ok(heights.some(h=>h>1 && h<fullyOpen-1),'disclosure must actually open through intermediate geometry: '+heights);
      await a.click();
      await page.waitForTimeout(320);
      assert.ok((await panel.boundingBox()).height<1,'disclosure must collapse');
      const sw=page.locator('#switch'),thumb=page.locator('#thumb');
+     await sampleOnClick(sw,'#thumb','translateX');
      await sw.click();
      assert.equal(await sw.getAttribute('aria-checked'),'true');
      assert.equal(await page.locator('#switch-label').innerText(),'自动刷新：开启');
      const thumbDuration=await thumb.evaluate(x=>parseFloat(getComputedStyle(x).transitionDuration));
      assert.equal(thumbDuration>0,moving,'switch motion mismatch');
-     await page.waitForTimeout(55);
-     const thumbMid=await thumb.evaluate(x=>new DOMMatrix(getComputedStyle(x).transform).m41);
-     await page.waitForTimeout(290);
+     const offsets=await thumb.evaluate(el=>el.motionSamples);
      const thumbEnd=await thumb.evaluate(x=>new DOMMatrix(getComputedStyle(x).transform).m41);
      assert.ok(thumbEnd>15,'thumb must track state');
-     if(moving)assert.ok(thumbMid>1 && thumbMid<thumbEnd-1,'switch thumb must move through intermediate positions');
+     if(moving)assert.ok(offsets.some(x=>x>1 && x<thumbEnd-1),'switch thumb must move through intermediate positions');
      await sw.click();
      assert.equal(await sw.getAttribute('aria-checked'),'false');
      const prev=await page.locator('#records li').count();
@@ -92,6 +144,7 @@ async function run(){
       assert.equal(await page.locator('#tab-result').innerText(),'展示最近活动');
     }
     await page.screenshot({path:path.join(out,width+'-'+pref+'.png'),fullPage:true});
+    await checkTrackMotion(page,pref);
     await page.close();
    }
   }

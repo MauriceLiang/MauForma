@@ -41,7 +41,7 @@ See [workflow](core/WORKFLOW.md) for optional plans and recovery. Save progress 
 
 ### Opt-in tools
 
-- For transitions, preserve identity, focus and `prefers-reduced-motion`. See [motion](knowledge/guides/motion-craft-and-continuity.md), [continuity](knowledge/guides/spatial-motion-continuity.md) and [evidence](knowledge/guides/motion-rehearsal-and-evidence.md). When expressive motion is authorized, proactively propose a [signature gesture](knowledge/guides/expressive-motion-vocabulary.md) or [scroll scene](knowledge/guides/scroll-scene-design.md) grounded in the subject.
+- For transitions, preserve identity, focus and `prefers-reduced-motion`. For stiff or laggy motion, check input ownership, weight and timing in [motion](knowledge/guides/motion-craft-and-continuity.md), [continuity](knowledge/guides/spatial-motion-continuity.md) and [evidence](knowledge/guides/motion-rehearsal-and-evidence.md). When expressive motion is authorized, proactively propose a [signature gesture](knowledge/guides/expressive-motion-vocabulary.md) or [scroll scene](knowledge/guides/scroll-scene-design.md) grounded in the subject.
 - Use [optical liquid glass](knowledge/guides/liquid-glass-optics.md) only when explicitly requested or inherited from a confirmed design brief, or specifically authorized within delegation. Ensure readable fallback. See [Glisse controls](knowledge/guides/glisse-component-reference.md).
 
 ## Acceptance and escalation

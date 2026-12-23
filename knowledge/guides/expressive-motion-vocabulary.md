@@ -45,6 +45,8 @@
 | **Scroll snap 滚动吸附** | Settle naturally to an item after direct scroll/swipe | **New** `scroll-snap`; NOT `scroll-snap-feedback` | Version galleries; no force-jump traps |
 | **Marquee 跑马灯** | Seamless brand/review strip with pause and static fallback | **New** `marquee` | Social proof; no false endorsements |
 
+Choose [press rhythm, weight and follow through](motion-craft-and-continuity.md#press-rhythm-and-visual-weight) before combining springs and staggers. During [direct control](direct-manipulation.md#keep-the-thumb-under-the-pointer) give the pointer priority.
+
 **Distinctions that matter:** Scroll-triggered is time-based after a trigger; scroll-linked is progress-based and reversible. Text shimmer is NOT loading shimmer. Text morph is a typography transition, not SVG shape morph. Horizontal scroll must remain usable by touch, pointer and keyboard. Scroll snap is the actual landing behavior, not just the indicator animation. Easing/Spring are motion physics; stagger is a timing relationship.
 
 ## 2. Creativity-first motion design workflow

@@ -29,7 +29,13 @@
     "s-move-between-aggregates-and-records": "drill_down details underlying breakdown record select drilldown 明细 下钻 详情 细项 展开",
     "s-annotate-intervals-and-exceptional-values": "highlight annotation reference threshold band extrema target 突出 高亮 标注 区间 底色 阈值 目标值"
   },
+  "guide.motion-craft-and-continuity": {
+    "s-press-rhythm-and-visual-weight": "Stiff switch press and release, light toast and heavy panel 动效生硬、开关蓄力、按下压缩、面板太飘、视觉重量",
+    "s-stagger-and-follow-through": "Stagger list entrances and let background color follow album art 列表错峰、同时出现、切歌时封面先换、背景慢半拍跟随",
+    "s-limit-overshoot": "Jelly bounce, limit overshoot and settle once 果冻感、回弹幅度、只弹一次、停稳"
+  },
   "guide.direct-manipulation": {
+    "s-keep-the-thumb-under-the-pointer": "slider thumb lag reversal 滑块 滑杆 不跟手 滞后 掉头",
     "s-offer-equivalent-actions": "slider dial thumb range keyboard step accessible 滑块 滑条 滑动 调节 键盘 按键",
     "s-handle-pointer-and-keyboard-input": "drag drop drag_and_drop reorder arrange move swap position sortable keyboard alternative 拖动 拖放 拖拽 拖到 拖着 顺序 换位 移动 排序 上下移 调序",
     "s-keep-coordinates-stable": "canvas draw mark pin annotation coordinates pan zoom resize 标注 画布 画笔 标记 画图 圈出 拖动 放大 缩小 缩放",

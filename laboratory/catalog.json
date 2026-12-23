@@ -38,6 +38,15 @@
       "launch": "static"
     },
     {
+      "id": "assets.track-motion",
+      "title": "Track changes · 切歌与跟手反馈",
+      "path": "laboratory/diagnostics/track-motion.html",
+      "kind": "diagnostic",
+      "category": "motion",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
       "id": "assets.composition-layout-lab",
       "title": "composition layout lab",
       "path": "laboratory/diagnostics/composition-layout-lab.html",

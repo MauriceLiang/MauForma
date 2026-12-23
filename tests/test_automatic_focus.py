@@ -23,6 +23,21 @@ class AutomaticFocusTests(unittest.TestCase):
         cls.index = build_section_index(cls.graph, guide_lines=cls.lines)
         cls.task = {"permissions": []}
 
+    def test_natural_motion_chapters(self):
+        cases = {
+            "press-rhythm-and-visual-weight": ["开关动效生硬", "面板太飘了", "stiff switch press"],
+            "stagger-and-follow-through": ["切歌时背景慢半拍", "列表错峰出现", "stagger list entrances"],
+            "limit-overshoot": ["回弹像果冻感", "jelly bounce"],
+            "keep-the-thumb-under-the-pointer": ["滑块拖着不跟手", "slider thumb lags behind the finger"],
+        }
+        for chapter, queries in cases.items():
+            for query in queries:
+                with self.subTest(query=query):
+                    focus = focus_sections(self.graph, query, self.task, index=self.index)
+                    brief = automatic_brief(focus, self.graph, self.lines, self.index.topics)
+                    self.assertEqual(brief["suggestions"][0]["section"], "s-" + chapter)
+                    self.assertLessEqual(brief["text_bytes"], 4096)
+
     def assert_sources(self, brief, budget):
         owners = {s["id"] for s in brief["suggestions"]}
         self.assertLessEqual(len(owners), 3)

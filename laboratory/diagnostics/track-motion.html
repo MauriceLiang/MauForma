@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track changes · Motion study</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; min-height:100svh; display:grid; place-items:center; color:#fff; background:#101214;
+  font:16px/1.45 system-ui }
+main { width:min(100%,32rem); padding:1.5rem; background:linear-gradient(transparent,#121416 72%);
+  background-color:#225164; transition:background-color 340ms ease-out 80ms }
+header,label,nav { display:flex; justify-content:space-between; align-items:center; gap:12px }
+header { font:12px monospace; letter-spacing:.12em }
+#art { width:min(70%,15rem); aspect-ratio:1; margin:2rem auto; border-radius:6px;
+  background:repeating-radial-gradient(circle at var(--origin,30% 80%), transparent 0 6px,#fff9 7px 8px),
+  linear-gradient(135deg,var(--ink,#68d7ee),#101828); box-shadow:0 16px 32px #0004 }
+h1 { font-size:2rem; margin:0 }
+button { font:inherit; color:inherit; background:#ffffff12; border:0; padding:.8rem; border-radius:6px; cursor:pointer }
+button:focus-visible,input:focus-visible { outline:2px solid white; outline-offset:3px }
+nav button,input { flex:1; min-width:0; accent-color:white }
+label { margin:1rem 0 }
+#tracks { margin-top:.6rem }
+#tracks button { display:block; width:100%; text-align:left; background:transparent }
+[aria-current=true]::before { content:'●  ' }
+@media (prefers-reduced-motion:no-preference) {
+  nav button { transition:transform 100ms ease-out }
+  nav button:active { transform:scale(.96) }
+  #tracks button { animation:arrive 160ms ease-out var(--delay) backwards }
+  #tracks button:focus { animation-duration:0s; animation-delay:0s }
+  @keyframes arrive { from { transform:translateY(6px); opacity:.45 } }
+}
+@media (prefers-reduced-motion:reduce) { main { transition:none } }
+</style>
+<main>
+<header>TRACK STUDY <span>SIMULATION</span></header>
+<div id="art" aria-hidden="true"></div>
+<h1 aria-live="polite">Tidal Lines</h1>
+<label>Seek <input type="range" value="0"> <output aria-live="off">0%</output></label>
+<nav aria-label="Track controls">
+<button id="previous">Previous</button>
+<button id="next">Next</button>
+<button id="queue" aria-expanded="false" aria-controls="tracks">Queue</button>
+</nav>
+<div id="tracks" hidden></div>
+</main>
+<script>
+const find = selector => document.querySelector(selector)
+const songs = [
+  ['Tidal Lines','#225164','#68d7ee','30% 80%'],
+  ['Afterglow','#773426','#ffac70','70% 30%'],
+  ['Pine Shadow','#255440','#a3e88b','50% 50%']
+]
+const art = find('#art'), tracks = find('#tracks'), range = find('input')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+let current = 0, landing
+function updateValue() {
+  find('output').value = range.value + '%'
+}
+range.oninput = updateValue
+reduced.onchange = () => landing?.cancel()
+function select(index) {
+  if (index === current) return
+  current = index
+  const [title, color, ink, origin] = songs[index]
+  find('h1').textContent = title
+  art.style.setProperty('--ink', ink)
+  art.style.setProperty('--origin', origin)
+  find('main').style.backgroundColor = color
+  range.value = 0
+  updateValue()
+  Array.from(tracks.children).forEach((row,i) => row.setAttribute('aria-current',i === index))
+  const pose = getComputedStyle(art).transform
+  landing?.cancel()
+  if (!reduced.matches && art.animate) {
+    landing = art.animate([
+      {transform:pose, easing:'ease-out'},
+      {transform:'scale(.95)', offset:.25, easing:'ease-out'},
+      {transform:'scale(1.003)', offset:.78, easing:'ease-in-out'},
+      {transform:'scale(1)'}
+    ], 280)
+  }
+}
+songs.forEach(([title], index) => {
+  const row = document.createElement('button')
+  row.textContent = title
+  row.setAttribute('aria-current',index === current)
+  row.style.setProperty('--delay',index * 40 + 'ms')
+  row.onclick = () => select(index)
+  tracks.append(row)
+})
+find('#queue').onclick = event => {
+  tracks.hidden = !tracks.hidden
+  event.currentTarget.setAttribute('aria-expanded',!tracks.hidden)
+}
+find('#previous').onclick = () => select((current + songs.length - 1) % songs.length)
+find('#next').onclick = () => select((current + 1) % songs.length)
+</script>
+</html>

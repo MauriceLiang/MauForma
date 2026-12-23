@@ -60,6 +60,22 @@ Do not copy `transition: all 300ms ease` onto every node.
 - **Start and rest are designed states.** The pre-motion frame must remain readable; after the result, genuinely stop. Endless pulsing, repeated counts and floating are not substitutes for conveying the result. Optional showcase loops need a recognizable poster and comprehensible reset.
 - Use elasticity, overshoot or arc paths sparingly for a few meaningful identity moments. Paragraphs, tables and dangerous actions should not bounce. Avoid site-wide `will-change`, constantly running effects or purposeless loops.
 
+## Press rhythm and visual weight
+
+For stiff controls, separate contact from travel. Show pressure on the next paint (investigate silence near 100 ms). A switch thumb can compress on press, stretch along travel on activation and recover as it decelerates. Never wait for anticipation to finish. Keep the hit box stable, release pressure on cancel and let keyboard activation skip the windup.
+
+Choose weight from area, travel and frequency. Try a light hint over 120–180 ms and a large anchored panel over 220–320 ms with a smooth stop. Shorten frequent actions. Keep text stable. These are tuning starts for permitted motion. Under reduced motion show the state directly.
+
+## Stagger and follow through
+
+When everything arrives together, pick the cause, the subject and one follower. Commit the real state immediately. Let only secondary decoration trail. On track change, update title and artwork together, then blend the ambient color from its visible value about 80 ms later while the cover settles. Cancel superseded work, including late palette results. Repeated skips must land on the latest track.
+
+For a short playlist, try 30–60 ms between visible rows in reading order. With a 200 ms start budget, use at most 1 + floor(200 / gap) animated rows. For longer groups reveal together or animate the group once. Skip delays on filtering, repeated updates, focus and reduced motion. Keep actions usable throughout. Try the [interactive track study](../../laboratory/diagnostics/track-motion.html).
+
+## Limit overshoot
+
+For jelly-like motion remove repeated crossings first. Default to zero overshoot on panels, destructive actions, exact values and reduced motion. For a playful accent try one small overshoot and a monotonic return. Even 5–10% of travel can be excessive. On a 20 px path this means 1–2 px past the target along the travel axis. Cap by available clearance. For scale, measure relative to the scale change, never the whole element. Skip the ratio for zero travel. On reversal start at the visible pose and discard the old landing.
+
 ## Gate MC4 — Motion of text, numbers and charts is information design
 
 - Glyphs and icons reveal defects more clearly than their bounding Cards: inspect rasterization, font weight changes, baseline jumps, clipping and stroke jitter before/during/after transforms.

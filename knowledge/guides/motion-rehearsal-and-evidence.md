@@ -96,3 +96,9 @@ Minimum delivery summary:
 This tool/report targets real products across frameworks. Promotional demo choreography must not be passed off as verified business interactions. Open-source credits and upstream references remain in repository README.
 
 For material route, subject and theme transitions, use the [spatial continuity acceptance checklist](spatial-motion-continuity.md#5-evidence-and-acceptance). If the implementation promises velocity inheritance, record the model velocity before and after retarget and estimate visible velocity from consecutive DOM geometry samples on each side. Report sample intervals and gaps so readers can judge the estimate. Inspect normal-speed playback alongside the geometry trace.
+
+## Check contact and settling
+
+Use the [track study](../../laboratory/diagnostics/track-motion.html) to rehearse, then repeat on the actual product. Record input, first visible response, subject and follower starts, peak and rest. Check the last row start against the group budget. Reverse a drag before release and compare pointer and thumb at each paint allowing for grab offset, bounds and quantization. A trailing thumb fails even if the endpoint matches.
+
+Project positions onto the travel axis. Count distinct excursions beyond the target above measurement noise and report peak excess in px and as a fraction of nonzero travel. Expect zero for precise values and at most one for an intentional accent. Skip twice during a color blend, cancel a press and focus a revealing row. Check for stale colors, trapped focus and residual motion. Repeat with reduced motion. Report unsampled behavior explicitly.
