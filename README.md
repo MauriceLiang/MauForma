@@ -70,6 +70,8 @@ Invoke `mauforma` through the host's Skill mechanism. If discovery is unavailabl
 | :--- | :--- |
 | [Design craft](knowledge/guides/design-craft-loop.md) · [Figma fidelity](knowledge/guides/figma-fidelity-workflow.md) | Design decisions and authorized implementation |
 | [Original design studies](laboratory/examples/design-studies/README.md) | Product compositions and complete interactions |
+| [Two views of the tide](laboratory/examples/tide/index.html) · [Offline screenshot viewer](laboratory/diagnostics/sightline.html) | Compare task-specific compositions and inspect visual hierarchy locally |
+| [Paper Room](laboratory/examples/press/README.md) | One print collection as a gallery, a proofing studio and a production schedule |
 | [Spatial continuity](laboratory/examples/design-studies/continuity/index.html) · [Cross-document study](laboratory/examples/design-studies/continuity/documents/index.html) | Shared identity and transitions |
 | [Creative scenes](laboratory/examples/creative-scenes/README.md) | Scroll choreography, media and rendering |
 | [Glisse showcase](laboratory/examples/glisse-showcase/README.md) · [Motion Continuity Lab](laboratory/diagnostics/motion-continuity-lab.html) | Optical materials and motion diagnostics |

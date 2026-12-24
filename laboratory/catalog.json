@@ -2,6 +2,51 @@
   "schema": 1,
   "entries": [
     {
+      "id": "press-gallery",
+      "title": "纸间 · 版画展厅",
+      "path": "laboratory/examples/press/gallery.html",
+      "kind": "design-study",
+      "category": "product",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "press-studio",
+      "title": "纸间 · 分色工作台",
+      "path": "laboratory/examples/press/studio.html",
+      "kind": "design-study",
+      "category": "product",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "press-queue",
+      "title": "纸间 · 印刷排程",
+      "path": "laboratory/examples/press/queue.html",
+      "kind": "design-study",
+      "category": "product",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "tide",
+      "title": "潮汐档案 · 观潮与值守",
+      "path": "laboratory/examples/tide/index.html",
+      "kind": "design-study",
+      "category": "product",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
+      "id": "sightline",
+      "title": "画面对照 · 原色、灰度、模糊与滑动比较",
+      "path": "laboratory/diagnostics/sightline.html",
+      "kind": "diagnostic",
+      "category": "visual review",
+      "status": "review-required",
+      "launch": "static"
+    },
+    {
       "id": "glisse",
       "title": "Glisse · 液态玻璃与 23 类组件",
       "path": "laboratory/examples/glisse-showcase/README.md",

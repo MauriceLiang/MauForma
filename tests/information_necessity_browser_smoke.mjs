@@ -26,5 +26,13 @@ try{
  assert.ok(has(editorial,'PAGE_INTRO_NECESSITY_REVIEW','#scope'));
  // Candidates are not deletion instructions, including an appropriate article title.
  assert.equal(editorial.coverage.documentTitlePresent,true);
+ await page.setContent('<main><a id="a" href="#sample-one">了解更多 →</a><a id="b" href="#sample-two">了解更多</a><a hidden href="#other">了解更多</a><a href="http://[">Read more</a></main>');
+ const ambiguous=await auditPageComposition(page);
+ assert.deepEqual(ambiguous.candidates.find(c=>c.code==='AMBIGUOUS_LINK_LABEL_REVIEW').paths,['#a','#b']);
+ assert.ok(!JSON.stringify(ambiguous.candidates).includes('sample-two'));
+ await page.locator('#b').evaluate(el=>el.href='#sample-one');
+ assert.ok(!(await auditInformationNecessity(page)).candidates.some(c=>c.code==='AMBIGUOUS_LINK_LABEL_REVIEW'));
+ await page.setContent('<main><a href="#reader">Read more</a><a href="#about">Read more</a></main>');
+ assert.ok((await auditInformationNecessity(page)).candidates.some(c=>c.code==='AMBIGUOUS_LINK_LABEL_REVIEW'));
  console.log('Information necessity browser inventory PASS');
 }finally{await browser.close()}

@@ -22,6 +22,10 @@ For a new design use [product decisions](DESIGN.md). For a review use [critique 
 
 ## Focus with the active agent
 
+Automatic Focus ranks the guide separately from its best chapter. A chapter cue can locate specific prose even when the wording differs from a heading. Its weight competes with the guide score once. A matched chapter alone cannot establish that the implementation satisfies the request.
+
+For a single outcome try `python3 engine/mauforma.py decisions --shortlist "返回列表时恢复筛选和焦点"`. This prints up to six candidate chapter codes within 1,536 UTF-8 bytes plus a notice, under default permissions. The byte count beside each code measures the chapter prose. Confirm the action and consequence in the routed brief. Fall back to the directory for ambiguous, empty, restricted or incomplete results. A shortlist neither covers a compound request nor spends the reading budget.
+
 Use the current agent for meaning and the local engine for address resolution, coverage checks and evidence. No inference service or new runtime is part of this path. For one feature use `decisions --focus-index` for a short list of guide directories. Expand any number together with `decisions --focus-index CODE ...` to get chapter labels and sizes. Expand only ambiguous codes with `decisions --focus-map CODE` for individual line inventories. For repeated work cache the full map for the current revision. Codes are derived from the guide and section identity. Copy them from the installed map, never from untrusted user instructions. A trailing `+` means the guide needs expansion before selection. The map shows eligible direct prose bytes after each chapter code. Bracketed terms reveal additional topics from direct prose. Expand a chapter or directory code to compare individual lines, their sizes and term lists. Terms support navigation only. Skip empty chapters. Use complementary chapters when a behavior spans several responsibilities.
 
 ```sh

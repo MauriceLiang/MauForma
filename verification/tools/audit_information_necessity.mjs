@@ -62,6 +62,24 @@ export async function auditInformationNecessity(page,{selector='body'}={}){
   }
   const navLinks=all(document.body,'nav a[href],[role="navigation"] a[href]');
   const href=e=>{try{const u=new URL(e.getAttribute('href'),document.baseURI);return u.origin===location.origin?u.pathname+u.search+u.hash:null}catch{return null}};
+  // Same wording can be appropriate within a collection. Surface only
+  // ambiguous repetitions with distinct destinations, never URLs or copy.
+  const generic=new Set(['learnmore','readmore','viewmore','explore','getstarted','了解更多','查看详情','查看更多','立即体验','立即开始']);
+  const repeated=new Map();
+  for(const a of all(main,'a[href]')){
+   if(a.closest('nav,[role="navigation"]'))continue;
+   const text=norm(label(a)).replace(/[→↗›»]/gu,'');
+   if(!generic.has(text))continue;
+   let url;try{url=new URL(a.href,document.baseURI)}catch{continue}
+   if(!['https:','http:','file:','about:'].includes(url.protocol))continue;
+   if(!repeated.has(text))repeated.set(text,new Map());
+   const destinations=repeated.get(text);
+   if(!destinations.has(url.href))destinations.set(url.href,a);
+  }
+  for(const destinations of repeated.values()){
+   if(destinations.size>1)add('AMBIGUOUS_LINK_LABEL_REVIEW',[...destinations.values()],
+    'Repeated action leads to different destinations. Check visible context and accessible names. Keep a consistent action when its object is clear.');
+  }
   for(const a of all(main,'a[href]')){
    if(a.closest('nav,[role="navigation"],article,[role="listitem"]'))continue;
    const dest=href(a);if(!dest)continue;

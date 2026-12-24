@@ -11,7 +11,7 @@ from evidence import contrast, mark_partial, project_checks
 from graph import compile_graph, read, retrieve, find_resources, lookup_knowledge, ROOT
 from indexing import bundle, audit, render_map
 from automatic import automatic_brief
-from agent_focus import focus_map, review_routes, route_focus
+from agent_focus import focus_map, review_routes, route_focus, shortlist
 from topic_search import TopicIndex
 from selector import selector_focus
 from section_search import build_section_index, decision_catalog, focus_sections, search_intents, search_sections, suggest_intents
@@ -56,6 +56,8 @@ def main():
     sub=p.add_subparsers(dest="cmd",required=True)
     decisions = sub.add_parser("decisions", help="list design decisions for focused reading")
     catalog = decisions.add_mutually_exclusive_group()
+    catalog.add_argument("--shortlist", metavar="REQUEST",
+                         help="suggest up to six chapter codes for a single outcome")
     catalog.add_argument("--chapters", nargs="*", metavar="KEY",
                          help="list direct chapter choices or expand selected guide keys")
     catalog.add_argument("--focus-index", nargs="*", metavar="CODE",
@@ -174,7 +176,9 @@ def main():
         p.error("reading limits on state updates require --checkpoint")
     try:
         focus = getattr(a, "focus", False)
-        lines = {} if focus or a.cmd == "search-sections" or getattr(a, "focus_map", None) is not None or getattr(a, "focus_index", None) is not None else None
+        catalog_read = any(getattr(a, name, None) is not None
+                           for name in ("shortlist", "focus_map", "focus_index"))
+        lines = {} if focus or a.cmd == "search-sections" or catalog_read else None
         graph=compile_graph(check_compatibility=a.cmd!="legacy-index", guide_lines=lines)
         semantic = None
         if a.cmd == "semantic-index" or getattr(a, "semantic_index", None):
@@ -190,6 +194,11 @@ def main():
                 if (ROOT/"maps"/(domain+".md")).read_text(encoding="utf-8")!=render_map(graph,domain):raise ValueError("Stale generated domain map: "+domain)
             result={"nodes":len(graph["nodes"]),"relations":len(graph["relations"]),"status":"PASS","scope":"graph and workflow contracts only"}
         elif a.cmd=="decisions":
+            if a.shortlist is not None:
+                print("Candidates only. Check the fit or expand with --focus-index.")
+                for row in shortlist(graph, a.shortlist, lines):
+                    print(row)
+                return 0
             if a.focus_map is not None or a.focus_index is not None:
                 compact = a.focus_index is not None
                 previous = None

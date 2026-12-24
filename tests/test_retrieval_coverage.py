@@ -67,6 +67,15 @@ class RetrievalCoverageTests(unittest.TestCase):
             with patch.dict(self.graph["nodes"][owner], permission="blocked"):
                 self.assertFalse(self.focus(marker)["suggestions"])
 
+    def test_incidental_chapter_word_cannot_outvote_a_specific_guide(self):
+        query = "Restore keyboard focus when returning to the filtered list"
+        owners = [row["id"] for row in self.focus(query)["suggestions"]]
+        owner = "guide.durable-work"
+        self.assertNotIn(owner, owners)
+        sid = next(s["id"] for s in self.graph["sections"][owner] if s["level"] > 1)
+        with patch.object(self.index.topics, "grounded", return_value={(owner, sid): {"return": 1}}):
+            self.assertEqual([h["id"] for h in self.focus(query)["suggestions"]], owners)
+
     def test_unselected_sibling_cannot_claim_a_coverage_vote(self):
         owner = "guide.durable-work"
         first, second = [s["id"] for s in self.graph["sections"][owner] if s["level"] > 1][:2]

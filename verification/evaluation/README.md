@@ -76,3 +76,29 @@ For an assisted run, let a fresh reader see only the Skill entrypoint, the outpu
 ### Chapter selection
 
 Keep the reader's catalog and original queries separate from independently recorded guide IDs and source lines. For each run, report whole requests covered by the first three compatible guides, then check the narrower question of whether each goal has supporting lines inside the selected non-root chapters. Count only `reader-selected` and `located` sections. Empty reference groups stay in the denominator. Compare the actual text in `--brief` separately because a source line can fall beyond the excerpt budget. Report unresolved goals and costs alongside hits. A reader's selection is never ground truth.
+
+## Triage product feedback
+
+Optional maintenance step for recorded applications. In the local report add a reviewer hypothesis to a failed check when the evidence supports it. Keep the reason, reproduction and private data in the authorized project. Use a minimal regression that distinguishes two plausible designs.
+
+```json
+{
+  "status": "FAIL",
+  "evidence": "checks/return.txt",
+  "feedback": {
+    "cause": "judgment",
+    "reason": "The brief included return context but the chosen detail view discarded the working set.",
+    "regression": "Filter to two results, open the second, return and verify selection, focus and scroll."
+  }
+}
+```
+
+Choose the earliest supported cause. Use `knowledge` for missing guidance, `retrieval` for absent relevant passages, `judgment` for a poor choice despite available guidance, `implementation` for divergence from the intended behavior, and `review` for an omitted acceptance check. Leave uncertain failures unclassified. A preference alone belongs in the project record.
+
+Use the existing application validation and manifest step before aggregation. Supply reports that share an evidence root.
+
+```sh
+python3 verification/evaluation/triage.py --evidence-root "$EVIDENCE" "$REPORT_A" "$REPORT_B"
+```
+
+The command verifies recorded file hashes and groups observations by Skill revision and intent. It reports check counts and the observed sample size per metric. Missing measurements stay missing. It rejects duplicate task records, leaves unclassified failures visible, and emits no task text, screenshots or free-form reviewer notes. Reviewers must separately confirm the content and attribution of each finding. Compare like tasks under controlled conditions before attributing improvements to the Skill. Add a reusable case only after checking the opposite condition. Never promote a customer's preference automatically.

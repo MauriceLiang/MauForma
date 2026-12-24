@@ -12,6 +12,19 @@
 
 Do not default to handwritten `div + click + absolute` dropdowns merely because the user did not explicitly request a component library. Do not give every page different Select, Button or selected-state implementations. The Agent must act proactively rather than wait for the user to point out a weak first version.
 
+## Match the control to the decision
+
+For a few short, mutually exclusive choices that benefit from comparison, show a segmented radio group. Tabs change views. A switch applies one independent change immediately. Checkboxes collect independent choices for submission or bulk work. Keep an explicit action for costly commitments. If options wrap at large type, use labeled rows or the project's accessible picker. Preserve the selected value and keyboard path across breakpoints.
+
+Use Select for a bounded list, Combobox when people need search, and a command menu for actions. Separate the current value from the highlighted option. For continuous adjustment, preview under the pointer and offer a keyboard step or exact field when precision matters. Do not use a slider alone for arbitrary monetary input. For repeated operations choose a named inline action, keeping rare alternatives in an accessible menu.
+
+## Unify visible control surfaces
+
+Inspect the component that owns each behavior on a real route. Use the project's mature controls and icon set. Do not draw a substitute switch, popup, date grid or icon with canvas, SVG paths or positioned boxes. For a custom visual brief, replace browser-default appearance with a themed component, including the open surface. Keep real form semantics, assistive names and focus handling. When a platform picker cannot be themed, use an authorized accessible primitive or an equivalent visible choice group. Respect explicit system-UI requirements and forced colors.
+
+Compare two equivalent instances in context. Align type baseline, control height, icon box, stroke, padding, radius, focus ring and disabled treatment through a shared size variant. Let a compact toolbar and a touch form use distinct named sizes. Check portal roots for inherited tokens, stacking, clipping, keyboard highlights and selected marks. A pressed control must remain distinguishable from persistent selection. If installation is restricted, reuse what is available and state any unresolved gap.
+
+
 ## Gate 0 — Inventory and selection, before the first business page
 
 1. **Existing constraints:** Inspect `package.json`, lockfile, actual imports, `components/ui/`, providers and theme files. Identify framework, main styled library, headless primitives, wrappers, existing design system and the user's approved library/visual direction.

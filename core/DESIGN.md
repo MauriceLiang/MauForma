@@ -25,6 +25,19 @@ Sketch competing arrangements mentally using the same actual content. Change wha
 
 Keep one continuous surface for items scanned together. Use a boundary when the enclosed object can be moved, selected, understood or acted on independently. Try removing the boundary first. If ownership disappears, restore the lightest cue that explains it. See [composition](../knowledge/guides/layout-archetype-selection.md) and [content priority](../knowledge/guides/page-density-and-content-priority.md).
 
+## Resolve a close call
+
+When two directions both work, change one fact about the task. If the same layout always wins, check whether habit picked it. Preserve explicit constraints, accessibility, data truth and recovery in both. Let the cost of a wrong action break a tie. Keep the prediction short and internal. No new form or approval step.
+
+| Competing goals | Fact that changes the choice | What would overturn it on screen |
+| --- | --- | --- |
+| Density and ease | A reviewer reconciles many amounts. Keep aligned rows and persistent units. A claimant checks one disputed charge. Put the explanation beside the amount and appeal action. | The reviewer must open each row to compare, or the claimant cannot see which charge the action affects. |
+| Speed and safety | Apply a reversible filter immediately. For a destructive batch, show the actual affected scope and a safe exit before committing. | Selection changes under a pending request or the confirmation hides exclusions. |
+| Expression and trust | A tide exhibit can use the water profile as its time axis. A field team deciding which station needs attention needs comparable deviations and missing readings first. | A vivid curve implies continuity across a sensor outage or hides the one reading that changes the decision. |
+| Consistency and exception | Keep the existing picker for ordinary dates. If the task compares overlapping bookings, put the same editable endpoints on a shared time scale with a keyboard path. | The exception duplicates state or makes a one-day edit need extra navigation. |
+
+See the [two views of one tide record](../laboratory/examples/tide/index.html) for a runnable example. Apply the decision to real project data. The example's palette and shapes belong to its subject.
+
 ## Allocate space by task
 
 Walk the real content in reading order. Group what people scan, edit or submit together. Identify which object benefits from the next 300 px of width. A timeline may reveal more events, a table another useful column. When extra width only separates a value from its action, bound that group and leave the surplus outside the task.
@@ -51,6 +64,25 @@ Transfer the reasoning to the current subject. Avoid importing the examples' lay
 
 For detailed decisions use [typography](../knowledge/guides/typography-hierarchy.md), [palette](../knowledge/guides/palette-art-direction.md), [icon direction](../knowledge/guides/icon-art-direction-gate.md) or [creative scenes](../knowledge/guides/creative-scene-selection.md) as needed.
 
+### When the brief asks for a striking result
+
+Pick the moment the user should remember. Choose one visual relationship that makes it possible. Design the first settled frame and the useful state after the first action together. Inherit the project's brand and any approved design. Make the strongest move where you have freedom.
+
+- **An object with detail.** For a camera lens, let a macro crop expose the aperture blades. Use the same center for the aperture control and the live depth preview. Keep the price and fit information stable. If no authorized photography exists, use an accurate diagram from known dimensions or feature the user's own sample images.
+- **A change over time.** For a restoration story, register the before and after views to the same landmark. Move a seam through that landmark under direct control. Offer labeled stills and keyboard operation. If the angles disagree, use aligned captions and separate frames.
+- **Many objects with one exception.** For an audio archive, align transcript lines to a shared time scale and let silence form real gaps. Selecting an annotation reveals its passage without losing the time reference. When durations are missing, switch to an ordered transcript with explicit unknowns.
+- **A product used all day.** In a production queue, let order, stable numeric columns and one clear exception carry the design. Reserve the strongest contrast for the next decision. Protect position during updates and offer a way to inspect incoming changes.
+
+Use a real asset at its intended crop before decorating around it. Check the framing at both ends of the responsive range, including when the focal point falls behind text. If the concept collapses with the image missing, design its loading and unavailable states around the remaining content. For a broad creative brief, follow [advanced craft](../knowledge/guides/advanced-design-craft.md) or [creative scene selection](../knowledge/guides/creative-scene-selection.md) according to the need.
+
+At the first rendered checkpoint, try the first useful action. Can someone still recognize what they just touched and see the consequence? If the initial spectacle delays that action, make the useful state available immediately. If the result still feels interchangeable, revisit scale, framing or reading order before applying more effects.
+
+### Test whether the idea travels
+
+Take one relationship from the subject and follow it across scale. In an archive of printed editions the trim size can govern the shelf, a shared baseline can reveal size differences, and opening a spread can retain the selected edition and page. If dimensions are unknown, use a neutral preview and mark the missing measurement. Never imply scale through arbitrary cropping. On a phone, preserve the comparison through dimensions and a stable selection even if the shelf disappears.
+
+For a reference, identify the mechanism, what it depends on, and a case where it fails. A large product photograph earns space when it reveals a material difference. When a buyer is choosing by compatibility, a part number and fit diagram may deserve that space. Test with the least photogenic real record. Remove flourishes that obscure the action or make weak content look like verified evidence.
+
 ## Build the first complete interaction
 
 Trace one real input through its owner, request, rendered outcome and return path. Decide what survives each interruption.
@@ -66,6 +98,16 @@ Use actual contracts. Represent stale, absent, zero and failed data distinctly. 
 
 Implement the shared primitive where its behavior is owned. Bind it to the real route, adapt to narrow widths and keyboard access, then reuse it. Save the change before optional enhancements.
 
+### Rehearse the interruption
+
+At the first point where a second action could race the first, try it. Switch A → B while A loads, reverse an opening panel, or retry only the failed rows in a batch. Observe the pending owner, what takes focus, which result wins and whether completed work repeats. Use controlled data for destructive or financial paths. After a return, verify the same object and offset. If it disappeared, focus the nearest meaningful survivor and explain the change. Recheck with motion reduced. Preserve an immediate way through even when animation or media fails.
+
 ## Keep decisions useful
 
 Prefer the project's existing design record. Save only reusable choices with their rationale, scope, source owner and reconsideration trigger. For example, “The scan list sorts by last safe action time because dispatchers act across routes. Revisit if the service removes that timestamp.” Separate inherited behavior from user approval. Reconcile stale notes with current instructions and code. Keep private data and temporary progress out of the shared design record.
+
+On the next related edit, look up the decision for this surface only. Check its trigger against the current owner before reuse. A new requirement supersedes the conflicting part. Update the existing entry when authorized, retaining the reason for the change. Keep proposals separate from confirmed preferences. A one-off fix stays local.
+
+Example project entry
+
+> **Results / inherited** · The URL owns filters and the selected edition so Back restores the same comparison. Source is the results route. Tested with an unavailable edition. Revisit if links become private or selection moves to a server session.

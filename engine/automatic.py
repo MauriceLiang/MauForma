@@ -5,7 +5,7 @@ from relevance import separate_effects
 from topic_search import features
 
 
-def _passage_candidates(graph, lines, owner, terms, grounded, preferred, matched_line):
+def passage_candidates(graph, lines, owner, terms, grounded, preferred, matched_line):
     """Keep headings out of the evidence. Score only direct prose, once per line."""
     result = []
     for section in graph["sections"][owner]:
@@ -46,7 +46,7 @@ def automatic_brief(result, graph, lines, topics, budget=4096):
         owner = suggestion["id"]
         chapters = [suggestion["section"], *suggestion.get("related_sections", [])]
         chapters.extend(item["section"] for item in result.get("coverage", []) if item["id"] == owner)
-        queues[owner] = _passage_candidates(graph, lines[owner], owner, terms, grounded,
+        queues[owner] = passage_candidates(graph, lines[owner], owner, terms, grounded,
                                             list(dict.fromkeys(chapters)), suggestion.get("matched_line"))
     selected = defaultdict(list)
     remaining = budget

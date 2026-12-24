@@ -251,6 +251,7 @@ def _rank(graph, query, task, index, *, explain, lexical_only=False, decisions=(
         features[key] = evidence
         signals[key] = matched_aliases, alias_score, concept_score, strength, direct, supporting
 
+    guide_scores = {}
     for key, section, lines, title_terms, heading, body, found, blocked, section_aliases in rows:
         start, end = section["start"], section["direct_end"]
         matched_aliases, alias_score, concept_score, strength, direct, supporting = signals[key]
@@ -293,9 +294,13 @@ def _rank(graph, query, task, index, *, explain, lexical_only=False, decisions=(
                    for _, cues, _, kind in concepts.get(key, [])):
                 section_bonus = max(2, section_bonus - concept_score)
         score += section_bonus
-        # Diffuse singleton cues should not overwhelm an explicit responsibility.
+        # Chapter words locate prose within a guide. Keep the guide's own
+        # strongest independent score so a common word cannot win two votes.
+        # A vocabulary-only match can still fill an otherwise empty slot.
         mass = sum(anchors.values())
         support = 35 * math.tanh(mass / 2) * min(1, mass)
+        if focused:
+            guide_scores[key] = max(guide_scores.get(key, 0), score, support)
         score += support
         hits.append({"id": key, "section": section["id"], "title": section["title"], "path": graph["nodes"][key]["path"],
                      "start": start, "end": end, "score": round(score, 3), "matched_line": line,
@@ -330,6 +335,12 @@ def _rank(graph, query, task, index, *, explain, lexical_only=False, decisions=(
         destination = secondary if hit["id"] in seen else primary
         destination.append(hit)
         seen.add(hit["id"])
+    if focused:
+        for row in primary:
+            if explain:
+                row["ranking"]["chapter_score"] = row["score"]
+            row["score"] = round(guide_scores[row["id"]], 3)
+        primary.sort(key=priority)
     return sorted(primary + secondary, key=lambda row: not row["compatible"]), features
 
 
@@ -395,18 +406,6 @@ def _retrieve(graph, query, task, index, intents, limit, explain, lexical_only=F
             # A supplied goal is more informative than a punctuation split.
             vote = min(40, peak) if explicit else min(24, max(0, peak - 12) * .55)
             features.setdefault(key, {})[("clause", text)] = vote * (hit["score"] / peak) ** 2
-    if focused:
-        # Only the final representative can claim coverage. Discount short
-        # isolated cues unless the topic or another term corroborates them.
-        topic_matches = index.topics.search(positive)
-        for (owner, sid), anchors in index.topics.grounded(positive).items():
-            if (owner not in first or first[owner]["section"] != sid
-                    or sum(anchors.values()) < 1):
-                continue
-            for term, weight in anchors.items():
-                isolated = len(anchors) == 1 and owner + "#" + sid not in topic_matches
-                discount = .35 if isolated and len(term) <= 2 else 1
-                features.setdefault(owner, {})["word", term] = 38 * weight * discount
     # If two semantic results are grounded by the same words, part of
     # their evidence belongs to that shared span. Pay it just once across
     # the reading batch. Unanchored vectors cannot claim a source span.

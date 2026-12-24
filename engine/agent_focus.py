@@ -58,6 +58,11 @@ def _chapter_summary(lines, section, label, expand, frequency):
     return f"{size}B {label}{suffix}"
 
 
+def _prose_size(lines, section):
+    return sum(len(lines[n-1].encode()) + 1
+               for n, _ in _prose(lines, section["start"], section["direct_end"]))
+
+
 def focus_map(graph, keys=(), lines=None, *, compact=False):
     codes = _addresses(graph)
     addresses = {address: code for code, address in codes.items()}
@@ -84,8 +89,7 @@ def focus_map(graph, keys=(), lines=None, *, compact=False):
         if sid and lines is not None:
             section = next(s for s in graph["sections"][owner] if s["id"] == sid)
             if compact:
-                size = sum(len(lines[owner][n-1].encode()) + 1
-                           for n, _ in _prose(lines[owner], section["start"], section["direct_end"]))
+                size = _prose_size(lines[owner], section)
                 label = f"{size}B {label}"
             else:
                 label = _chapter_summary(lines[owner], section, label, bool(keys), frequency)
@@ -182,3 +186,65 @@ def review_routes(brief):
         brief["evidence_by_outcome"] = list(evidence.values())
         brief["review_outcomes"] = sorted({g["outcome"] for g in brief["goals"]
                                            if not g["served"] or g.get("ambiguous_span")})
+
+
+def shortlist(graph, query, lines, *, byte_limit=1536):
+    """List a few directly routable chapters without loading a directory into chat."""
+    from section_search import focus_sections
+    from automatic import passage_candidates
+    from topic_search import features
+
+    if not query.strip():
+        raise ValueError("Expected a non-empty request")
+    index = build_section_index(graph, guide_lines=lines)
+    denied = excluded_decisions(graph, query, index)
+    codes = {address: code for code, address in _addresses(graph).items()}
+    handles = {item["guides"][0]: key for key, item in graph["retrieval_concepts"].items()
+               if item.get("manual")}
+    # Use the same eligible owners and direct prose as Focus. Surface the best
+    # chapter from each owner before offering a second from the same guide.
+    positive, _ = separate_effects(query)
+    terms = features(positive)
+    grounded = index.topics.grounded(positive)
+    topics = index.topics.search(positive)
+    choices = focus_sections(graph, query, {}, index=index)
+    queues = []
+    for hit in choices["suggestions"]:
+        owner = hit["id"]
+        key = handles.get(owner)
+        if not key or key in denied:
+            continue
+        # A guide introduction can win on general language. Keep a direct
+        # bilingual chapter match ahead of incidental body overlap.
+        chapters = [address.partition("#")[2] for address in
+                    sorted(topics, key=lambda k: -topics[k][0])
+                    if address.startswith(owner + "#")]
+        preferred = list(dict.fromkeys([hit["section"], *chapters,
+                                         *hit.get("related_sections", [])]))
+        passages = passage_candidates(graph, lines[owner], owner, terms, grounded,
+                                      preferred, hit.get("matched_line"))
+        sections = {s["id"]: s for s in graph["sections"][owner]}
+        queue = []
+        for sid in dict.fromkeys(row[2] for row in passages):
+            code = codes.get(key + "#" + sid)
+            if not code:
+                continue
+            chapter = sections[sid]
+            size = _prose_size(lines[owner], chapter)
+            queue.append(f"{code} {size}B [{owner.removeprefix('guide.')}] {chapter['title']}")
+            if len(queue) == 6:
+                break
+        queues.append(queue)
+    count = 0
+    for i in range(6):
+        for queue in queues:
+            if i >= len(queue):
+                continue
+            row = queue[i]
+            cost = len(row.encode()) + 1
+            if cost <= byte_limit:
+                yield row
+                byte_limit -= cost
+                count += 1
+                if count == 6:
+                    return

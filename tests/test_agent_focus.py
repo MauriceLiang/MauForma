@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
 import graph
-from agent_focus import focus_map, review_routes, route_focus
+from agent_focus import focus_map, review_routes, route_focus, shortlist
 from automatic import automatic_brief
 from topic_search import TopicIndex
 
@@ -45,6 +45,54 @@ class AgentFocusTests(unittest.TestCase):
         self.assertEqual([(k, o, v.split()[0]) for k, o, _, v in short],
                          [(k, o, v.split()[0]) for k, o, _, v in long])
         self.assertTrue(all("\n" not in v for _, _, _, v in short))
+
+    def test_shortlist_addresses_route_to_real_prose(self):
+        for query, owner in [("返回列表时恢复筛选和焦点", "navigation-architecture"),
+                             ("fix stretched form fields and detached save buttons", "settings-form-layout-gate")]:
+            rows = list(shortlist(self.graph, query, self.lines))
+            self.assertLessEqual(len(rows), 6)
+            self.assertLessEqual(sum(len(row.encode())+1 for row in rows), 1536)
+            self.assertEqual(len({r.split()[0] for r in rows}), len(rows))
+            code = next(r.split()[0] for r in rows if f"[{owner}]" in r)
+            if owner == "settings-form-layout-gate":
+                self.assertIn("Mixed settings layout", rows[0])
+            brief = self.brief(query, [(code, query)])
+            self.assertTrue(brief["goals"][0]["served"])
+            self.assertEqual(brief["reading"][0]["id"], "guide." + owner)
+
+    def test_generic_composition_and_copy_reach_different_instructions(self):
+        for query, chapter in [
+            ("去掉AI味，别像通用模板，做出品牌辨识度", "Break a generic layout"),
+            ("This feels like a cookie-cutter template", "Break a generic layout"),
+            ("不要宣传腔，文案太空洞", "Write for the moment"),
+            ("Remove the generic copy and slogans", "Write for the moment"),
+        ]:
+            with self.subTest(query=query):
+                rows = list(shortlist(self.graph, query, self.lines))
+                self.assertIn(chapter, rows[0])
+                code = rows[0].split()[0]
+                brief = self.brief(query, [(code, query)])
+                self.assertTrue(brief["goals"][0]["served"])
+                self.assertEqual(brief["reading"][0]["id"], "guide.art-direction-critique")
+
+    def test_control_choice_paint_and_motion_reach_different_chapters(self):
+        for query, title in [("组件要统一，杜绝原生绘制", "Unify visible control surfaces"),
+                             ("选合适的组件", "Match the control to the decision"),
+                             ("交互动效要跟手", "Move the result with the control")]:
+            with self.subTest(query=query):
+                row = next(shortlist(self.graph, query, self.lines))
+                self.assertIn(title, row)
+                brief = self.brief(query, [(row.split()[0], query)])
+                self.assertTrue(brief["goals"][0]["served"])
+
+    def test_shortlist_limits_and_empty_input(self):
+        with self.assertRaises(ValueError):
+            list(shortlist(self.graph, "  ", self.lines))
+        self.assertEqual(list(shortlist(self.graph, "focus", self.lines, byte_limit=1)), [])
+        cli = [sys.executable, str(ROOT / "engine/mauforma.py"), "decisions", "--shortlist"]
+        output = subprocess.check_output([*cli, "返回列表时恢复筛选和焦点"], text=True)
+        self.assertIn("Candidates only", output)
+        self.assertIn("[navigation-architecture]", output)
 
     def test_cross_language_without_lexical_evidence(self):
         owner = "guide.durable-work"

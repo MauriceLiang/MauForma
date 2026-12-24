@@ -27,6 +27,34 @@ export async function auditFormControls(page,{selector='body'}={}){
   };
   const candidates=[],pairs=[];
   const add=(code,els,detail,metrics={})=>candidates.push({code,paths:els.map(loc).sort(),detail,metrics});
+  // A visually hidden semantic input can back a fully themed control.
+  // Forced colors deliberately restore platform rendering for some widgets.
+  const paintInputs=[...root.querySelectorAll('input[type="radio"],input[type="checkbox"],input[type="range"]')]
+   .filter(e=>visible(e)&&rect(e).width>3&&rect(e).height>3&&style(e).clipPath==='none'&&style(e).clip==='auto');
+  if(!matchMedia('(forced-colors: active)').matches){
+   for(const e of paintInputs){
+    if(style(e).appearance!=='none')add('PLATFORM_CONTROL_PAINT_REVIEW',[e],
+      'Inspect the visible '+e.type+' at rest, active and keyboard focus. Check shared component ownership and platform paint before changing semantics.');
+   }
+  }
+  // Compare only explicitly equivalent variants. Different hierarchies or
+  // sizes should not be coerced into a single button style.
+  const variants=new Map();
+  for(const e of root.querySelectorAll('[data-mf-variant]')){
+   const variant=e.dataset.mfVariant.trim();
+   if(!variant||!visible(e))continue;
+   if(!variants.has(variant))variants.set(variant,[]);
+   variants.get(variant).push(e);
+  }
+  for(const peers of variants.values()){
+   const shape=e=>{
+    const s=style(e);
+    return [s.fontFamily,s.fontSize,s.fontWeight,s.borderRadius,s.paddingInlineStart,s.paddingInlineEnd,
+            s.minHeight,Math.round(rect(e).height)].join('|');
+   };
+   if(new Set(peers.map(shape)).size>1)add('SHARED_VARIANT_DRIFT_REVIEW',peers,
+     'Same declared variant differs in metrics. Compare wrapping, density, actual source and tokens across groups.');
+  }
   for(let i=0;i<controls.length;i++)for(let j=i+1;j<controls.length;j++){
    const a=controls[i],b=controls[j],ar=rect(a),br=rect(b),ra=role(a),rb=role(b);
    if(ra==='action'&&rb==='action'||a.contains(b)||b.contains(a))continue;
@@ -62,7 +90,7 @@ export async function auditFormControls(page,{selector='body'}={}){
     else {const pr=rect(popup);if(pr.left< -2||pr.right>document.documentElement.clientWidth+2)add('OPEN_SELECTION_POPUP_BOUNDS',[e],'Linked expanded popup exceeds viewport width; inspect placement and scrolling.')}
    }
   }
-  return {coverage:{controls:controls.length,pairs:pairs.length,rootFound:true},candidates,pairs};
+  return {coverage:{controls:controls.length,paintInputs:paintInputs.length,variantGroups:variants.size,pairs:pairs.length,rootFound:true},candidates,pairs};
  },selector);
  const candidates=[...layout.candidates];
  for(const c of inventory.controls.filter(c=>c.implementation==='native_select'))

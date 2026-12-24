@@ -1,6 +1,24 @@
 # Art Direction — Composition, Page Modes and Independent Critique
 
-Read `knowledge/guides/design-discovery-interview.md` and `resources/data/style-knowledge.json` when relevant. If the user has not chosen a direction, ask about purpose and available showcase content before suggesting **2–3 genuinely different first-screen compositions**. Do not offer ten vague style adjectives instead.
+Read `knowledge/guides/design-discovery-interview.md` and `resources/data/style-knowledge.json` when relevant. Infer purpose and available content from the brief, assets and current product. Compare 2–3 genuinely different first-screen compositions internally for broad creation. Do not offer ten vague style adjectives in place of a composition. Ask only when a missing decision materially changes scope or an essential promise. Use the relevant check directly for a narrow edit.
+
+## Break a generic layout
+
+When a page feels AI-generated, hide its branding mentally and name the object, the next action and what makes that action worth taking. If only a slogan, a row of benefits and a button remain, put the actual object in the first reading path. A saved search can open on the last useful result. A print collection can use the works' true proportions and a common baseline. Keep a familiar shell where it improves navigation.
+
+Change the relationship that makes the composition generic. If a headline promises speed while a decorative mockup occupies the screen, show the actual interaction or a truthful worked example. Let its result take the space. If equal panels hide the exception, bring the exception and its consequence together. Preserve deliberately uniform items when users compare peers. Recheck in grayscale with the logo hidden. A recolor alone cannot repair missing hierarchy.
+
+## Write for the moment
+
+Read every label aloud in the target language. Replace interchangeable claims with a specific object, condition or consequence grounded in the record. On an edition page, “Experience exceptional quality” can give way to “Two inks on cotton paper” only when those details are known. For a blank import, name the accepted file and the first step. If the button already says exactly that, omit the paragraph. Keep legal terms, prices, uncertainty and recovery information.
+
+Name the actual next state. “Download SVG” must download a file, “Preview” must leave work unchanged. After a failed action, say what survived and what the person can retry. In Chinese, keep a value and its unit readable as one phrase. On narrow screens restore labels where removing a table heading would leave two times or amounts indistinguishable. Check real text at enlarged size.
+
+## Give the first action a consequence
+
+Carry one property of the subject from the initial view through manipulation and recovery. A print's dimensions control the space it occupies. In its proof, offsetting a plate moves that ink alone. In a press schedule, duration controls width and moving a job recalculates its neighbors. Preserve the relevant object, focus and ordering on return. When the action just changes a highlight, check whether the underlying result also changed.
+
+Use [the three press studies](../../laboratory/examples/press/README.md) to compare these decisions. Before shipping, switch to a difficult record, interrupt the first action and try again with a keyboard. Inspect the outcome in the rendered product. Keep useful familiar controls even in an expressive composition.
 
 ## Visitor success modes — inspired by Impeccable, independently specified by MauForma
 
@@ -18,10 +36,12 @@ One page can have a principal and secondary mode. Decide **per page**, not by as
 1. **Subject:** What specific entity/content must draw the first glance? Explain genuinely coequal subjects when present.
 2. **Actual assets:** Are there real product photos, quality video, functional screenshots, usable copy and data columns? If missing, propose a workable alternative without manufacturing facts.
 3. **Composition:** Full-bleed photography, split columns, offset editorial layout, project gallery, data grid or reading article. Describe meaningful alternatives and tradeoffs.
-4. **Expression intensity:** Three 0–10 controls (variance/motion/density), with different acceptable ranges per page; respect reduced-motion.
+4. **Expression intensity:** Choose variance, motion and density for the task. The 0–10 scales are optional comparison aids. Respect reduced motion.
 5. **Component contract:** Shared tokens, baseline styles and states across pages; variation belongs mainly in page composition.
 
 ## Decision card for each candidate
+
+Use these prompts internally. Write them down only when comparing options is part of the deliverable.
 
 - Option ID, source style, visitor mode and homepage focal point.
 - Textual sketch of first-screen geometry and media-to-copy proportion.
@@ -64,6 +84,6 @@ A user who explicitly approved strong visual art direction keeps that expression
 
 ## v6.4 — Composition before style polish
 
-This document's art direction **must not bypass actual content architecture**. For new sites/major redesigns, run [Composition First](composition-first-design.md) before Critique, create grayscale composition and 2–3 candidates that genuinely differ in **dominant region, order or grouping**. Three recolors of one blue/purple/green layout do not count as choices. If an old screenshot shows an oversized gradient Hero or ornamental 3D cube dominating real trends, reconsider region area and evidence; changing color, glow or corners is not a structural fix.
+This document's art direction **must not bypass actual content architecture**. For new sites/major redesigns, run [Composition First](composition-first-design.md) before Critique, consider grayscale composition and 2–3 candidates that genuinely differ in **dominant region, order or grouping**. Three recolors of one blue/purple/green layout do not count as choices. If an old screenshot shows an oversized gradient Hero or ornamental 3D cube dominating real trends, reconsider region area and evidence; changing color, glow or corners is not a structural fix.
 
 See [Palette Art Direction](palette-art-direction.md) for semantic palette choices and [Visual Critique Loop](visual-critique-loop.md) for real-browser checks. Keep intentional large imagery/unique colors on authorized creative/brand/launch pages; never blindly impose operations rules on the whole site.

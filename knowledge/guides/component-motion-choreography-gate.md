@@ -36,6 +36,15 @@ Choose only mechanisms relevant to the component; **not every component needs ev
 
 **Text, usability and accessibility must survive:** Short Button labels must not break character by character; numbers/errors should update promptly; keyboard focus remains visible; never mark essential readable information aria-hidden; important controls must not be discoverable only on hover.
 
+## Move the result with the control
+
+Start with the outcome. On press, acknowledge contact immediately. A switch moves its thumb and changes the affected layer in the same update. A direct drag writes the current position on each input, without easing the value behind the pointer. Soften the grip or shadow separately. If a write fails, restore the last confirmed value, retain the user's context and announce the error. Never time a success message to a transition.
+
+For a reorder, read each visible item's current rectangle keyed by stable identity before changing order. Commit the new layout and focus immediately. Measure again, animate the inverse displacement to zero, and start a reversal from the current on-screen position. Keep the same identity in a linked chart. Avoid animating hidden or far-offscreen rows. For a popup use the actual placement after collision handling. On dismissal restore focus and prevent stale animation callbacks from reopening the surface.
+
+Check a fast A → B → A reversal at mid-travel. Sample the affected object during movement and after settling. Verify position, label, data, focus and next action together. Reduced motion skips travel, keeps all outcomes and cancels live effects if the setting changes. See the [print studies](../../laboratory/examples/press/README.md) for linked controls and layout changes.
+
+
 ## Gate CM2 — Recommend an experience before implementing it
 
 - For new projects or major interactive redesigns, retain the v6.14 user-choice gate for motion intensity. When the user selects a B/C intensity, the Agent **must also propose product-specific component mechanisms**, not ask the user to specify each Button. A workbench may feature smooth segmented-indicator motion plus local row reflow; learning content may use chapter disclosure and answer feedback; commerce may emphasize continuity between variant images.

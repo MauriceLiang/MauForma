@@ -138,14 +138,19 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/retrieval"
           failed=0
-          for suite in retrieval-cases retrieval-challenge retrieval-generalization; do
-            python3 verification/evaluation/benchmark_retrieval.py --strict \
-              --cases "verification/evaluation/$suite.json" \
-              > "$RUNNER_TEMP/retrieval/$suite.json" || failed=1
+          for suite in retrieval-cases retrieval-challenge retrieval-generalization retrieval-expanded; do
+            for mode in default focus; do
+              flags=()
+              prefix=""
+              if [ "$mode" = focus ]; then
+                flags=(--focus)
+                prefix="focus-"
+              fi
+              python3 verification/evaluation/benchmark_retrieval.py --strict "${flags[@]}" \
+                --cases "verification/evaluation/$suite.json" \
+                > "$RUNNER_TEMP/retrieval/$prefix$suite.json" || failed=1
+            done
           done
-          python3 verification/evaluation/benchmark_retrieval.py --strict \
-            --cases verification/evaluation/retrieval-expanded.json \
-            > "$RUNNER_TEMP/retrieval/retrieval-expanded.json" || failed=1
           exit "$failed"
       - name: Upload retrieval results
         if: ${{ !cancelled() }}
@@ -261,6 +266,16 @@ jobs:
       - name: Validate continuous spring interactions in Chromium
         if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
         run: node tests/spring_browser_smoke.mjs
+      - name: Validate task-specific tide views and offline review controls
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: |
+          node tests/tide_browser_smoke.mjs
+          node tests/sightline_browser_smoke.mjs
+      - name: Validate print gallery, plate export and schedule reordering
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: |
+          node tests/press_browser_smoke.mjs
+          node tests/press_motion_browser_smoke.mjs
       - name: Validate unified laboratory navigation and filters
         if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
         run: node tests/laboratory_browser_smoke.mjs
@@ -293,4 +308,6 @@ jobs:
             sidebar-indicator-browser-artifacts/
             reference-learning-browser-artifacts/
             glisse-showcase-browser-artifacts/
+            press-browser-artifacts/
+            laboratory-browser-artifacts/
           if-no-files-found: ignore

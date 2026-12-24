@@ -70,6 +70,8 @@ git clone https://github.com/MauriceLiang/MauForma.git mauforma
 | :--- | :--- |
 | [设计方法](knowledge/guides/design-craft-loop.md) · [Figma 还原](knowledge/guides/figma-fidelity-workflow.md) | 设计决策与授权实现 |
 | [原创设计研究](laboratory/examples/design-studies/README.md) | 产品构图与完整交互 |
+| [潮汐档案](laboratory/examples/tide/index.html) · [离线画面对照](laboratory/diagnostics/sightline.html) | 用同一组数据对照两种任务布局，在本地检查视觉层级 |
+| [纸间版画研究](laboratory/examples/press/README.md) | 同一组作品如何决定展厅、套色台和印刷排程的构图与操作 |
 | [空间连续性](laboratory/examples/design-studies/continuity/index.html) · [跨文档研究](laboratory/examples/design-studies/continuity/documents/index.html) | 共享身份与空间转场 |
 | [创意场景](laboratory/examples/creative-scenes/README.md) | 滚动编排、媒体与渲染 |
 | [Glisse 展示](laboratory/examples/glisse-showcase/README.md) · [动效实验室](laboratory/diagnostics/motion-continuity-lab.html) | 光学材质与动效诊断 |

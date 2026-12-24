@@ -1,4 +1,9 @@
 {
+  "guide.art-direction-critique": {
+    "s-break-a-generic-layout": "generic templated interchangeable template cookie-cutter 同质化 千篇一律 模板感 辨识度 套模板",
+    "s-write-for-the-moment": "slogans buzzwords boilerplate marketing copy 口号 套话 宣传腔 机器味 空洞",
+    "s-give-the-first-action-a-consequence": "memorable consequence 记忆点 标志性交互"
+  },
   "guide.collection-operations": {
     "s-find-and-retain-a-working-set": "filter sort refine query results pagination checked retain selection scroll offset back page 筛选 过滤 排序 翻页 勾选 选中 返回 原位 列表 条件 页码",
     "s-preview-bulk-changes": "spreadsheet CSV duplicates merge deduplicate delimiter import mapping 导入 去重 合并 重复 数据列 映射",

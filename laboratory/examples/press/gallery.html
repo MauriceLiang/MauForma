@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>纸间 · 版画藏品</title>
+<link rel="stylesheet" href="../controls.css">
+<style>
+:root{--control-ink:#241e19;--control-bed:#ece9e2}
+*{box-sizing:border-box}body{margin:auto;max-width:1780px;padding:0 5%;background:#faf9f5;color:#241e19;font:16px/1.65 Georgia,"Songti SC",serif}
+header,nav,footer,section{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{padding:1.4rem 0;border-bottom:1px solid #b0aba1}
+b{letter-spacing:.12em;font-size:1.4rem}header span{font-style:italic;font-size:1.1rem}
+section{margin:1.6rem 0 1rem}h1{font-size:clamp(2rem,4.5vw,5rem);font-weight:400;letter-spacing:-.04em;line-height:1.1;margin:0}
+button{color:inherit;font:inherit;cursor:pointer;padding:.5rem .25rem;border:0;background:none}
+button:is(:hover,[aria-pressed=true]){text-decoration:underline;text-underline-offset:.4rem}
+button:focus-visible{outline:3px solid #0a52a9;outline-offset:4px}
+#works{display:flex;align-items:end;gap:3vw;min-height:22rem;padding:2rem 0 3rem}
+article{min-width:0}article button{display:block;text-align:left;padding:0;width:100%}
+svg{display:block;width:100%;height:auto;box-shadow:0 8px 16px #553f2718,0 1px 2px #553f2729;transition:transform .35s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){article button:hover svg{transform:translateY(-6px)}}
+article span{display:block;margin-top:1.2rem;font-size:1.25rem}
+small,footer,p{color:#655f58;font: .9rem/1.8 system-ui,sans-serif}
+footer{border-top:1px solid #b0aba1;padding:1.2rem 0}dialog{overflow:visible;max-width:min(94vw,950px);border:none;background:#faf9f5;color:inherit;padding:2.1rem}
+@media(max-height:720px),(max-width:700px){dialog{overflow:auto}}dialog::backdrop{background:#1e160fba}#inside{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+#inside svg{max-height:70vh;box-shadow:none}h2{font-size:2rem;font-weight:400;margin:0}dialog nav{margin-top:2rem;border-top:1px solid #b0aba1;padding-top:.75rem}
+@media(max-width:700px){header{padding:1rem 0}header span{font-size:1rem}#works{display:grid;gap:2.5rem;padding:1rem 0 2rem}
+article{width:var(--w);margin:auto}#inside{grid-template-columns:1fr;gap:1.5rem}#inside svg{max-height:41vh}dialog{padding:1.1rem}dialog nav{margin-top:1rem}}
+</style>
+<header><b>纸间</b><span>Paper Room</span></header>
+<main>
+<section><h1>套色版画</h1><nav aria-label="藏品排序"><button aria-pressed="true" id="year">按年代 ↓</button><button aria-pressed="false" id="size">按幅面 ↓</button></nav></section>
+<div id="works"></div>
+</main>
+<footer>纸间藏品研究 · 虚构馆藏<span>尺寸以厘米计</span></footer>
+<dialog aria-labelledby="title"><div id="inside"></div><nav><button id="close" class="action">返回展厅</button><button id="open" class="action primary">查看分色 →</button></nav></dialog>
+<script src="movement.js"></script>
+<script src="prints.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const order=new URLSearchParams(location.search).get('order');
+function hang(mode){
+  const byYear=mode==='year';
+  const area=art=>art.size[0]*art.size[1];
+  $('#year').setAttribute('aria-pressed',byYear);
+  $('#size').setAttribute('aria-pressed',!byYear);
+  rearrange($('#works'),[...editions].sort((a,b)=>byYear?b.year-a.year:area(b)-area(a)).map(art=>{
+    const wrap=document.createElement('article');
+    wrap.dataset.key=art.id;
+    wrap.style.flex=art.size[0];
+    wrap.style.setProperty('--w',art.size[0]*2+'%');
+    wrap.innerHTML=`<button aria-haspopup="dialog" aria-label="查看${art.name}">${printSVG(art)}<span>${art.name}　<i lang="en">${art.en}</i></span></button><small>${art.year}　 /　${art.size.join(' × ')} cm</small>`;
+    const button=wrap.querySelector('button');
+    button.id=art.id;
+    button.onclick=()=>{
+      $('#inside').innerHTML=printSVG(art)+`<div><h2 id="title">${art.name}　<i lang="en">${art.en}</i></h2><p>${art.year} 年 · ${art.size.join(' × ')} cm · 印量 ${art.copies} 张</p><p>${art.note}</p></div>`;
+      $('#open').onclick=()=>location.href='studio.html?id='+art.id+'&order='+mode;
+      const source=button.querySelector('svg').getBoundingClientRect();
+      $('dialog').showModal();
+      const target=$('#inside svg'), dest=target.getBoundingClientRect();
+      const dx=source.x+source.width/2-dest.x-dest.width/2;
+      const dy=source.y+source.height/2-dest.y-dest.height/2;
+      travel(target,[{transform:`translate(${dx}px,${dy}px) scale(${source.width/dest.width})`},{transform:'none'}],300);
+    };
+    return wrap;
+  }));
+}
+$('#close').onclick=()=>$('dialog').close();
+$('#year').onclick=()=>hang('year');$('#size').onclick=()=>hang('size');
+hang(order==='size'?'size':'year');
+document.getElementById(location.hash.slice(1))?.focus();
+</script>
+</html>

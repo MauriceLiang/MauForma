@@ -16,11 +16,39 @@ Read the screen once without the brief. Name the first thing you notice, the act
 
 Choose the highest-impact cause. With edit authority, change its owner and compare the same state again. Reopen affected checks when the source, data, environment or assumptions change. Stop when the task works, the hierarchy is clear and remaining changes are subjective alternatives. If an attempt reproduces the same failure, change the diagnosis before repeating it.
 
+## Try to disprove the design
+
+For broad work compare one prediction from [the design choice](DESIGN.md#resolve-a-close-call) with the rendered result. On an existing page derive the expected outcome from the task first. Use the cheapest observation that could change the decision.
+
+| Doubt | Experiment | Return to the real page |
+| --- | --- | --- |
+| The main subject disappears | View the first viewport at quarter scale or blur it. Locate the strongest mass before reading. | If navigation dominates, compare its weight with the actual object. Preserve urgent warnings even when visually louder. |
+| State relies on hue | Compare the selected, failed and unavailable states in grayscale. | Confirm text, shape, focus and accessible names. Measure contrast separately. |
+| The design feels interchangeable | Mentally hide the logo. Trace one meaningful alignment, crop or interaction back to the subject. | Retain inherited identity. Change a generic arrangement only if a concrete alternative improves the task. |
+| Decoration masks weak grouping | Temporarily disable a suspect fill or shadow in an isolated preview. | Restore it before testing. Keep it if ownership, elevation or contrast depends on it. |
+| A polish pass introduced friction | Replay a frequent task with keyboard and pointer, including an interruption. | Compare lost context, extra actions and recovery with the baseline. Preserve the simpler path. |
+
+Use the optional [offline comparison viewer](../laboratory/diagnostics/sightline.html) with authorized local PNG/JPEG captures. Match route, viewport, pixel ratio, data, theme, scroll and focus first. A size match alone proves nothing. Never upload captures. If no viewer is available, inspect the originals.
+
+For a consequential change compare the same state again plus one neighboring state that might regress. Keep the repair if the predicted improvement is visible and the protected behavior still works. Otherwise narrow or revert your own change. In review-only work describe the experiment and smallest repair without editing. Report remaining uncertainty. For maintenance, [triage recorded feedback](../verification/evaluation/README.md#triage-product-feedback) outside ordinary delivery.
+
+### Check the words in context
+
+For a generic result, [review the first action and its wording](../knowledge/guides/art-direction-critique.md#write-for-the-moment). The page composition audit flags repeated vague links to different destinations as `AMBIGUOUS_LINK_LABEL_REVIEW`. Tab to each link and check the visible object and accessible name. Keep consistent labels when their contexts distinguish them. Otherwise name the actual destinations. Open the links only within scope. An empty report cannot establish good copy.
+
+When columns stack, ask what each orphaned value means without the header. Preserve units and add local labels if two readings could be confused. Retest at narrow width with the longest realistic result and a warning.
+
 ## Inspect the whole page
 
 Read a full-page capture at the widest supported working width, then check both sides of the column transition, narrow layout and enlarged text. Trace headings, values, actions and the next section down the page. Compare collapsed and expanded content. Check for a stranded half-row before a full-width block, deep gaps below shorter peers, detached actions, inconsistent field alignment and awkward short final lines in the actual language. Keep natural wrapping and complete text.
 
 Use the page composition candidates from `audit_rendered_layout.mjs` to locate examples. For each consequential gap, identify what the space supports or compare a regrouped version. Verify the same data and open state after changes. Report a concrete location, effect and retained reason or repair. Geometry alone cannot establish intent.
+
+## Inspect equivalent components
+
+Open the actual menu, sheet or picker. Check that the surface belongs to the same theme as its trigger even when mounted outside the page root. Compare two instances of one variant in different regions, then use keyboard and touch. Verify the effect on the edited object before polishing the control. Sample a reversal and check focus after closing.
+
+`audit_form_controls.mjs` flags visible checkboxes, radios and ranges that may retain platform paint. Inspect the actual rendering. Hidden semantic inputs and forced-color fallbacks serve accessibility. Use the same `data-mf-variant` on equivalent size and role instances in a fixture to compare their shapes across groups. A difference is a review candidate. Never flatten deliberate hierarchy or infer component reuse from matching CSS.
 
 ## Apply the relevant checks
 

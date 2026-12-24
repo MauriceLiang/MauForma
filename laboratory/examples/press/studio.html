@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>套色台 · 纸间</title>
+<link rel="stylesheet" href="../controls.css">
+<style>
+*{box-sizing:border-box}
+:root{--control-ink:#cffa74;--control-on:#18220b;--control-bed:#323337;--control-muted:#85878d;--control-ring:#f6ffcf}
+body{margin:0;color-scheme:dark;background:#232427;color:#f4f4f3;font:16px/1.5 system-ui,sans-serif}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(375px,31vw,490px);min-height:100svh}
+figure{display:grid;position:relative;place-items:center;margin:0;padding:4rem 2rem;background:radial-gradient(#47494c .8px,transparent 1px) center / 17px 17px}
+svg{display:block;width:auto;height:auto;max-height:76svh;max-width:100%;box-shadow:0 20px 45px #0007}
+#proof{width:fit-content;max-width:100%;position:relative}
+figcaption{position:absolute;bottom:1.2rem;font: .86rem ui-monospace,monospace;color:#c1c2c5;letter-spacing:.05em}
+#proof:before{content:'';position:absolute;inset:-18px;pointer-events:none;background:
+ linear-gradient(white 0 0) left top 12px/12px 1px,linear-gradient(white 0 0) left 12px top/1px 12px,
+ linear-gradient(white 0 0) right top 12px/12px 1px,linear-gradient(white 0 0) right 12px top/1px 12px,
+ linear-gradient(white 0 0) left bottom 12px/12px 1px,linear-gradient(white 0 0) left 12px bottom/1px 12px,
+ linear-gradient(white 0 0) right bottom 12px/12px 1px,linear-gradient(white 0 0) right 12px bottom/1px 12px;background-repeat:no-repeat}
+section{background:#17181a;padding:clamp(1.5rem,2.6vw,3.1rem);display:flex;flex-direction:column;gap:1.5rem}
+h1{font-size:2rem;margin:0;font-weight:580;letter-spacing:-.04em}
+a{color:#c6c6cb;text-decoration:none;font-size:.92rem}
+a:hover{text-decoration:underline;text-underline-offset:.3rem}
+.line,.plate{display:flex;align-items:center;gap:.85rem;justify-content:space-between}
+.plate{padding:.9rem 0;cursor:pointer;border-block-end:1px solid #353639}
+.plate i{width:2rem;height:2rem;border:1px solid #ffffff50;border-radius:50%}
+.plate input{margin-left:auto}
+.plate small{display:block;font: .78rem/1.5 ui-monospace,monospace;letter-spacing:.04em}
+.plate:has(:not(:checked).rocker) i{opacity:.45}
+output{font:1rem ui-monospace,monospace;color:var(--control-ink)}
+small{color:#b0afb7;font-size:.83rem}
+#export{min-height:50px;margin-top:auto}
+#export+small{margin-top:-.8rem;text-align:center}
+:focus-visible{outline:3px solid white;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){#proof g{transition:opacity .16s ease}.plate i{transition:opacity .16s ease}}
+@media(max-width:760px){
+ main{display:block}figure{padding:1.65rem 2rem 2.55rem}svg{max-height:35svh}
+ section{gap:1rem;padding:1.25rem}h1{font-size:1.55rem}
+ figcaption{font-size:.77rem;bottom:.45rem}.plate{padding:.55rem 0}
+}
+</style>
+<main>
+<figure><div id="proof"></div><figcaption></figcaption></figure>
+<section>
+<div class="line"><h1>套色台</h1><a id="home" href="gallery.html">返回展厅 ↗</a></div>
+<fieldset class="choices"><legend>原稿</legend><div class="segments" id="work"></div></fieldset>
+<fieldset class="choices"><legend>印版</legend>
+<label class="plate"><i></i><span></span><input class="rocker" type="checkbox" role="switch" checked></label>
+<label class="plate"><i></i><span></span><input class="rocker" type="checkbox" role="switch" checked></label>
+</fieldset>
+<div><label class="line" for="shift">第二版横向偏移<output></output></label>
+<input id="shift" class="rail" type="range" min="-6" max="6" value="0" step=".5">
+<small class="line"><span>−6 mm</span><span>套准</span><span>+6 mm</span></small></div>
+<div class="line"><small id="status" role="status"></small><button class="action" id="reset">复位</button></div>
+<button class="action primary" id="export">导出 SVG</button>
+<small>屏幕模拟仅供预览，印刷色以实际打样为准。</small>
+</section>
+</main>
+<script src="prints.js"></script>
+<script src="movement.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const work=$('#work'), shift=$('#shift'), layers=[...document.querySelectorAll('.plate input')];
+const params=new URLSearchParams(location.search);
+const initial=editions.find(e=>e.id===params.get('id'))??editions[0];
+work.innerHTML=editions.map(e=>`<label><input type="radio" name="work" value="${e.id}" ${initial===e?'checked':''}>${e.name}</label>`).join('');
+const current=()=>editions.find(e=>e.id===$('#work :checked').value);
+const state=new Map();
+function update(){
+  const art=current();
+  const plates=layers.map(input=>input.checked);
+  const mm=Number(shift.value);
+  state.set(art.id,{plates,mm});
+  const proof=$('#proof');
+  if(proof.dataset.key!==art.id){
+    if(proof.dataset.key)travel(proof,[{opacity:.72,transform:'translateY(6px)'},{opacity:1,transform:'none'}],180);
+    proof.dataset.key=art.id;
+    proof.innerHTML=printSVG(art);
+    $('figcaption').textContent=art.en+'　/　'+art.size.join(' × ')+' cm';
+    layers.forEach((input,i)=>{
+      const label=input.closest('label');
+      const [name,ink]=art.inks[i];
+      label.querySelector('i').style.background=ink;
+      label.querySelector('span').innerHTML=name+'<small>'+ink.toUpperCase()+'</small>';
+    });
+    $('#home').href='gallery.html?order='+(params.get('order')==='size'?'size':'year')+'#'+art.id;
+  }
+  // Keep the artwork mounted. Dragging changes one transform without easing.
+  const groups=proof.querySelectorAll('g');
+  groups.forEach((g,i)=>g.style.opacity=Number(plates[i]));
+  groups[1].setAttribute('transform','translate('+mm*600/(10*art.size[0])+' 0)');
+  const status=['仅纸张','单色预览','双色叠印'][plates.filter(Boolean).length];
+  proof.querySelector('svg').setAttribute('aria-label',art.name+' · '+status);
+  shift.disabled=!plates[1];
+  shift.style.setProperty('--progress',(mm+6)/12);
+  $('output').textContent=shift.disabled?'已关闭':mm+' mm';
+  shift.setAttribute('aria-valuetext',mm+' 毫米');
+  $('#status').textContent=status;
+  $('#export').disabled=!plates.some(Boolean);
+}
+function restore(saved){
+  layers.forEach((input,i)=>input.checked=saved?.plates[i]??true);
+  shift.value=saved?.mm??0;
+  update();
+}
+work.onchange=()=>restore(state.get(current().id));
+layers.forEach(input=>input.onchange=update);shift.oninput=update;
+$('#reset').onclick=()=>restore();
+$('#export').onclick=()=>{
+  const art=current(), {plates,mm}=state.get(art.id);
+  const file=new Blob([printSVG(art,plates,mm*600/(10*art.size[0]))],{type:'image/svg+xml'});
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(file);link.download=art.id+'.svg';link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+update();
+</script>
+</html>

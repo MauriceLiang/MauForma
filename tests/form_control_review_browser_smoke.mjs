@@ -22,5 +22,21 @@ try{
   assert.ok(broken.candidates.some(c=>c.code==='OPEN_SELECTION_POPUP_REVIEW'),JSON.stringify(broken));
   await page.close();
  }
+ const probe=await browser.newPage();
+ await probe.setContent(`<main>
+  <input id="raw" type="range"><input id="check" type="checkbox"><input id="radio" type="radio">
+  <input type="checkbox" style="opacity:0"><input type="radio" style="clip-path:inset(50%)">
+  <input type="range" style="appearance:none">
+  <section><button data-mf-variant="action.compact">One</button></section>
+  <section><button data-mf-variant="action.compact" style="border-radius:33px">Two</button></section>
+  <button data-mf-variant="action.large" style="height:80px">Three</button>
+ </main>`);
+ const report=await auditFormControls(probe);
+ assert.deepEqual(report.candidates.filter(x=>x.code==='PLATFORM_CONTROL_PAINT_REVIEW').flatMap(x=>x.paths).sort(),['#check','#radio','#raw']);
+ assert.equal(report.candidates.find(x=>x.code==='SHARED_VARIANT_DRIFT_REVIEW').paths.length,2);
+ await probe.emulateMedia({forcedColors:'active'});
+ await probe.locator('button').nth(1).evaluate(e=>e.style.borderRadius='');
+ assert.deepEqual((await auditFormControls(probe)).candidates,[]);
+ await probe.close();
  console.log('Form-control review synthetic regression PASS');
 }finally{await browser.close()}

@@ -9,19 +9,27 @@ await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const browser=await chromium.launch({headless:true});
 try{
  const catalog=JSON.parse(fs.readFileSync("laboratory/catalog.json","utf8"));
- for(const width of [1280,390]){
+ for(const width of [1280,390,320]){
   const page=await browser.newPage({viewport:{width,height:900}}),errors=[];page.on("pageerror",e=>errors.push(e.message));
   await page.goto("http://127.0.0.1:"+server.address().port+"/laboratory/");
   await page.locator(".entry").first().waitFor();
   assert.equal(await page.locator(".entry").count(),catalog.entries.filter(e=>e.launch==="static").length);
-  await page.locator("#kind").selectOption("design-study");
-  assert.equal(await page.locator(".entry").count(),7);
+  fs.mkdirSync('laboratory-browser-artifacts',{recursive:true});
+  await page.locator('#split').press('Space');
+  assert.ok(await page.locator('.stage').evaluate(el=>el.classList.contains('split')));
+  await page.evaluate(()=>Promise.all(document.getAnimations().map(a=>a.finished)));
+  await page.screenshot({path:'laboratory-browser-artifacts/lab-'+width+'.png'});
+  await page.locator('#kind input:checked').press('ArrowRight');
+  assert.equal(await page.locator(".entry").count(),catalog.entries.filter(e=>e.launch==="static"&&e.kind==="design-study").length);
+  assert.equal(await page.locator('.entry a[href$="tide/index.html"]').count(),1);
   await page.locator("#query").fill("continuity");
   assert.equal(await page.locator(".entry").count(),1);
   assert.equal(await page.locator(".entry a").getAttribute("href"),"../laboratory/examples/design-studies/continuity/index.html");
   await page.locator("#query").fill("no-such-lab-xyz");
   assert.equal(await page.locator(".entry").count(),0);
-  await page.locator("#query").clear();await page.locator("#kind").selectOption("");
+  await page.locator('#clear').click();
+  assert.equal(await page.locator('.entry').count(),catalog.entries.filter(e=>e.launch==='static').length);
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'query');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   assert.deepEqual(errors,[]);await page.close();
  }

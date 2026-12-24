@@ -85,6 +85,8 @@ class ActiveDocumentationTests(unittest.TestCase):
         # A preview/sample is still allowed, but its links must remain valid.
         broken = []
         for doc in sorted(ROOT.glob("*.md")) + sorted((ROOT / "knowledge/guides").rglob("*.md")) + sorted((ROOT / "laboratory/examples").rglob("*.md")):
+            if "node_modules" in doc.relative_to(ROOT).parts:
+                continue  # Third-party package docs are outside the project link contract.
             for ref in linked_paths(doc):
                 target = (doc.parent / ref).resolve()
                 if not target.is_relative_to(ROOT):

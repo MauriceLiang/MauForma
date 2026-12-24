@@ -890,12 +890,12 @@
     {
       "guide": "guide.component-library-first-gate",
       "scope": "Control and dependency authority, inventory, native exceptions, shared semantics and first delivery",
-      "findings": "Review-only mentions belong to inventory and findings. Restricted dependency changes during implementation may still use mature installed or eligible native controls. Keep actual integration, keyboard and opened-state verification.",
+      "findings": "Separate browser paint from form semantics. Choose by comparison, commitment and search, and check shared surfaces across portal boundaries. Review-only mentions belong to inventory and findings. Restricted dependency changes during implementation may still use mature installed or eligible native controls. Keep actual integration, keyboard and opened-state verification.",
       "peers": [
         "guide.framework-support-matrix",
         "guide.component-consistency-and-selection-gate"
       ],
-      "fingerprint": "2b26d3a4d1923f01a702c76414be70466e7149dc8f3d40d7599f119c6661eaf3"
+      "fingerprint": "93e289a7287c466eda8833036446d68fe614cda087721bc7948d80ecbc68b7db"
     },
     {
       "guide": "guide.component-consistency-and-selection-gate",
@@ -1336,12 +1336,12 @@
     {
       "guide": "guide.art-direction-critique",
       "scope": "Four modes, first-screen intent, choice at open scope, candidate evidence and critique",
-      "findings": "Removed the quota of three good and three bad findings. Preserve four-mode tradeoffs, coequal focal subjects when justified and precise evidence instead of manufacturing issues or stopping at gradients. A broad review may consider three real decisions; a narrow fix may have fewer and never fabricates findings.",
+      "findings": "Separate generic composition, interchangeable copy and empty interactions. Preserve useful uniformity for comparison and keep narrow edits local. The four modes guide the first action. Candidate notes and numeric dials remain optional. Recheck responsive meaning and the visible consequence with real content.",
       "peers": [
         "guide.composition-first-design",
         "guide.visual-critique-loop"
       ],
-      "fingerprint": "0a8ff926d0c818e1279ae5ad8d1d5a0ac6ae5d68192f646ff1b19defab54d77d"
+      "fingerprint": "6567bb61749ee1e868dfa519bbda3a333b86fb3ab20b2fdfdd9a285f1b399788"
     },
     {
       "guide": "guide.composition-first-design",
@@ -1614,13 +1614,13 @@
     {
       "guide": "guide.component-motion-choreography-gate",
       "scope": "Real inventory, mechanism roles, component showcase, immediate feedback and browser replay",
-      "findings": "Distinguish chosen visual motion from required semantic state feedback. Keep visible focus and low-cost reduced-motion support, and scope a showcase to relevant controls. Link directly to the accessibility and motion references. A page fade alone cannot provide state-level evidence.",
+      "findings": "Check linked outcomes and direct manipulation without lag. Preserve the visible position on reversal and compare reduced-motion results. Distinguish chosen visual motion from required semantic state feedback. Keep visible focus and low-cost reduced-motion support, and scope a showcase to relevant controls. Link directly to the accessibility and motion references. A page fade alone cannot provide state-level evidence.",
       "peers": [
         "guide.motion-consent-experience-gate",
         "guide.motion-craft-and-continuity",
         "guide.component-craft-gate"
       ],
-      "fingerprint": "16f89a14642582ee0f1e3462cb2c2ed64a92bbe6601f56d92bc2bc616505888f"
+      "fingerprint": "c3ffa144d0f6079369f47535e64b3a1cf74ee80e30ea4727a88983e62aacf6dd"
     },
     {
       "guide": "guide.creative-component-libraries",
