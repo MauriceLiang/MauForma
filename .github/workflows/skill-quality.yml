@@ -279,6 +279,9 @@ jobs:
       - name: Validate unified laboratory navigation and filters
         if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
         run: node tests/laboratory_browser_smoke.mjs
+      - name: Check laboratory pages against MauForma rendered audits
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: node tests/laboratory_quality_browser_smoke.mjs
       - name: Validate real Glisse showcase rendering and local interactions
         if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
         run: node tests/glisse_showcase_browser_smoke.mjs
@@ -310,4 +313,6 @@ jobs:
             glisse-showcase-browser-artifacts/
             press-browser-artifacts/
             laboratory-browser-artifacts/
+            quality-browser-artifacts/
+            sightline-browser-artifacts/
           if-no-files-found: ignore

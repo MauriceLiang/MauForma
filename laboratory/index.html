@@ -11,19 +11,19 @@
 <main>
 <header>
   <h1><b lang="en">MauForma</b> 设计实验室</h1>
-  <nav aria-label="实验室导航"><a href="#collection">实验目录</a><a href="#glass">Glisse</a><a href="../maps/README.md">知识地图 ↗</a></nav>
+  <nav aria-label="实验室导航"><a href="#collection">实验目录</a><a href="#glass">Glisse</a><a href="../maps/README.md">知识地图</a></nav>
 </header>
 <section class="featured" aria-labelledby="feature-title">
   <div class="description">
     <h2 id="feature-title">纸间<span lang="en">Paper Room</span></h2>
-    <p>《折光》只用了朱红和群青。分开两块印版，看看第三种颜色如何出现。</p>
+    <p>《折光》用朱红印落日，用群青印海浪。分开两块印版，看看透镜里的光是怎么叠出来的。</p>
     <div class="actions">
-      <a class="action primary" href="examples/press/studio.html">进入套色台　↗</a>
+      <a class="action primary" href="examples/press/studio.html">进入套色台</a>
       <a href="examples/press/gallery.html">看全套版画</a>
     </div>
   </div>
   <figure>
-    <div class="stage" role="img" aria-label="折光，群青波纹与朱红圆形叠印">
+    <div class="stage" role="img" aria-label="折光，透镜中的落日与海浪">
       <div class="stack"><div class="paper"></div><div id="red"></div><div id="blue"></div></div>
     </div>
     <figcaption>
@@ -31,6 +31,9 @@
       <label>分开印版<input type="checkbox" role="switch" class="rocker" id="split"></label>
     </figcaption>
   </figure>
+</section>
+<section class="seascape" aria-labelledby="sound-title">
+  <div><h2 id="sound-title">北湾潮位</h2><a href="examples/tide/index.html">看一天的潮起潮落</a></div>
 </section>
 <section id="collection" aria-labelledby="collection-title">
   <div class="heading"><h2 id="collection-title">实验目录</h2><span id="count" role="status"></span></div>
@@ -52,10 +55,11 @@
   <pre>cd laboratory/examples/glisse-showcase
 npm install
 npm run dev</pre>
-  <div class="actions"><a class="action primary" href="http://127.0.0.1:5199/" target="_blank" rel="noopener">打开 Glisse ↗</a><a href="examples/glisse-showcase/README.md">启动说明</a></div>
+  <div class="actions"><a class="action primary" href="http://127.0.0.1:5199/" target="_blank" rel="noopener">打开 Glisse</a><a href="examples/glisse-showcase/README.md">启动说明</a></div>
 </section>
-<footer>研究案例和机制诊断均需独立视觉评审。</footer>
+<footer><a href="#collection">返回实验目录</a></footer>
 </main>
+<script src="examples/press/refraction.js"></script>
 <script src="examples/press/prints.js"></script>
 <script src="app.js"></script>
 </body></html>

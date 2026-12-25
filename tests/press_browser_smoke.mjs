@@ -55,6 +55,35 @@ try {
     await $('#pool').waitFor();
     assert.equal(await page.evaluate(()=>document.activeElement.id),'pool');
     assert.equal(await $('article button').first().getAttribute('id'),'pool');
+    if(width===1360){
+      await open('studio');
+      for(const [key,blue,red] of [['both',true,true],['blue',true,false],['red',false,true]]){
+        await $('.plate input').last().setChecked(red);
+        await $('.plate input').first().setChecked(blue);
+        const waiting=page.waitForEvent('download');
+        await $('#export').click();
+        const artwork=await readFile(await (await waiting).path(),'base64');
+        // Reopen offline, independently of the studio DOM, and measure the actual inks.
+        const pixels=await page.evaluate(async data=>{
+          const image=new Image();
+          image.src='data:image/svg+xml;base64,'+data;
+          await image.decode();
+          const canvas=document.createElement('canvas');
+          canvas.width=120;canvas.height=170;
+          const ctx=canvas.getContext('2d');
+          ctx.drawImage(image,0,0,120,170);
+          const rgb=ctx.getImageData(0,0,120,170).data;
+          let blue=0,red=0;
+          for(let i=0;i<rgb.length;i+=4){
+            if(rgb[i+2]-rgb[i]>60)blue++;
+            if(rgb[i]-rgb[i+1]>90)red++;
+          }
+          return {blue,red};
+        },artwork);
+        assert.equal(pixels.blue>200,blue,key+' '+JSON.stringify(pixels));
+        assert.equal(pixels.red>200,red,key+' '+JSON.stringify(pixels));
+      }
+    }
     await open('queue');
     await inspect('queue');
     assert.match(await $('#finish').innerText(),/跨班 10 分/);

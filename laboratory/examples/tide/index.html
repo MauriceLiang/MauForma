@@ -6,48 +6,87 @@
 <link rel="stylesheet" href="../controls.css">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--ink:#eefaf6;--muted:#a0bfc6;--paper:#061820;--line:#26434d;--mark:#ffbd79}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+:root{color-scheme:dark;--ink:#eefaf6;--muted:#a0bfc6;--paper:#041424;--line:#26434d;--mark:#ffbe87}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 body.field{color-scheme:light;--ink:#102e33;--muted:#3c6063;--paper:#f3f3e9;--line:#bdccc5;--mark:#9d3d14}
 main{width:min(90%,1340px);margin:auto;padding:0 0 3rem}
-header,nav,.row,.station,.timing,.ticks,footer,.brand{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-header{padding:1.4rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header,nav,.row,.timing,.ticks,footer,.brand{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{padding:1.4rem 0;flex-wrap:wrap}
+body:not(.field) nav{background:#021427a8;border-color:#c9deef66}
+.field header{border-bottom:1px solid var(--line)}
+body:not(.field){position:relative;isolation:isolate;--scene:clamp(500px,43vw,810px)}
+body:not(.field):before{content:"";position:absolute;z-index:-1;inset:42px 0 auto;height:calc(var(--scene) - 42px);
+ background:linear-gradient(to top,var(--paper),transparent 32%),linear-gradient(90deg,#021122bc,transparent 64%),linear-gradient(var(--paper),transparent 12%),url(sound.webp) 86% 0%/cover;
+ filter:saturate(var(--saturation,1));opacity:var(--light,1)}
+@media(prefers-reduced-motion:no-preference){body:before{transition:filter .38s ease,opacity .38s ease}}
+.shortcuts{display:flex;gap:1.4rem;flex-wrap:wrap}
+.shortcuts button{border-radius:5px;padding:.35rem .55rem;font-variant-numeric:tabular-nums}
+.shortcuts button span{color:#94c5d3;margin-right:.6em}
+.shortcuts button:hover{background:#153148;box-shadow:none}
+.shortcuts button:active{background:#23425d}
+#story .row{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:calc(var(--scene) - 9rem);margin:0;gap:1.2rem}
+#story .measure{display:flex;align-items:baseline;gap:.45rem 1.25rem;margin:0;text-align:left}
+#direction{font-size:1rem}
+#story figcaption{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;margin:0 0 .45rem}
+#story figure{display:flex;flex-direction:column;margin:0 0 .5rem}
+#story canvas{height:clamp(145px,18vh,235px)}
+#story #bay{font-size:clamp(3rem,6.2vw,7rem);letter-spacing:.03em}
+#story #height{font-size:clamp(2.25rem,4vw,4.5rem)}
+
 .brand{gap:.7rem;font:600 1.35rem Georgia,serif;letter-spacing:-.04em}
 .brand svg{width:2.2rem}
 button,input{font:inherit;color:inherit;cursor:pointer}
-button{background:none;border:0;padding:.65rem .95rem;font-size:.9rem;border-radius:2rem}
+button{background:none;border:0;padding:.65rem .95rem;min-height:44px;font-size:.9rem;border-radius:2rem}
 nav{border:1px solid var(--line);border-radius:2rem;padding:3px;gap:.25rem}
 button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .16s,color .16s,box-shadow .16s}}
 button:hover{box-shadow:inset 0 0 0 1px var(--muted)}
 :focus-visible{outline:3px solid var(--mark);outline-offset:3px}
 small,.meta,.ticks,footer{color:var(--muted);font: .82rem/1.6 ui-monospace,monospace;letter-spacing:.05em}
-.row{align-items:flex-end;margin:clamp(2rem,5vw,5rem) 0 0;flex-wrap:wrap}
-h1,h2,p,figure{margin:0}
-h1{font:normal clamp(3rem,8vw,7.8rem)/1 Georgia,serif;letter-spacing:-.06em;margin:.08em 0}
-.measure{text-align:right}
+h1,p,figure{margin:0}
+#bay{font:400 1rem/1.15 "Songti SC","Noto Serif CJK SC",serif;margin:.08em 0}
 #height{font:normal clamp(2rem,5vw,4.5rem)/1.1 Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
 #height small{font:italic .5em Georgia,serif;color:inherit}
 #direction,.exc{color:var(--mark)}
-figure{position:relative;margin:1rem 0}
-canvas{touch-action:pan-y;cursor:crosshair;width:100%;height:clamp(240px,33vh,460px);display:block}
-.timing{align-items:baseline}
+canvas{touch-action:pan-y;cursor:crosshair;width:100%;display:block}
+.timing,.measure{flex-wrap:wrap}.timing{align-items:baseline}.timing label{display:flex;align-items:baseline;flex-wrap:wrap;gap:.6rem}
 time{color:var(--mark);font:1.55rem ui-monospace,monospace}
 .rail{--control-ink:var(--mark);--control-on:var(--paper);--control-ring:var(--mark)}
-.ticks{margin:0 5px}
-.ticks span{width:2em;text-align:center;margin:0 -1em}
+.ticks{margin:0 10px;gap:0}
+.ticks span{width:1.4em;text-align:center;margin:0 -.7em}
 footer{border-top:1px solid var(--line);padding-top:1rem;margin-top:2rem;flex-wrap:wrap}
 #dispatch{margin:3rem 0 1.5rem}
-h2{font-size:clamp(1.6rem,3.6vw,3.7rem);font-weight:540;letter-spacing:-.035em;line-height:1.2}
+#priority{font-size:clamp(1.6rem,3.6vw,3.7rem);font-weight:540;letter-spacing:-.035em;line-height:1.2}
 #dispatch p{color:var(--muted);margin:1rem 0 2.2rem}
-.station{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:.5rem;padding:1.35rem 0;border-bottom:1px solid var(--line);text-align:right;font-size:1.12rem}
-.station :first-child{text-align:left}
-.labels{padding:.6rem 0;font-size:.82rem;color:var(--muted)}
-.station strong{font-weight:550}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+.station{font-size:1.12rem;text-align:right;border-bottom:1px solid var(--line)}
+.station>*{width:25%;padding:1.35rem 0;font-weight:550}
+.station>:first-child{text-align:left}
+.labels{font-size:.82rem;color:var(--muted)}
+.labels th{padding:.6rem 0;font-weight:400}
+.labels small{font:inherit;margin-left:.4em}
 @media(max-width:650px){
-header{gap:.8rem;padding:1rem 0}.brand{font-size:1rem;gap:.4rem}.brand svg{width:1.6rem}button{padding:.6rem .65rem;font-size:.8rem}
-.row{margin-top:1.8rem;display:block}.measure{display:flex;align-items:baseline;gap:.8rem;margin-top:1rem;text-align:left}h1{font-size:clamp(2.6rem,12vw,4rem)}
-.station{font-size:.86rem;gap:4px;padding:1rem 0}.labels,.ticks,footer,.meta{font-size:.73rem}
-#dispatch{margin-top:2rem}canvas{height:235px}.timing{flex-wrap:wrap;gap:.25rem 1rem}
+header{gap:.8rem;padding:1rem 0}.brand{font-size:1rem;gap:.4rem}.brand svg{width:1.6rem}button{padding:.6rem 1rem;font-size:.8rem}
+body:not(.field){--scene:clamp(390px,57svh,550px)}
+body:not(.field):before{background-position:center,center,center,85% 0%;background-image:linear-gradient(to top,var(--paper),#0313246e 24%,transparent 51%),linear-gradient(90deg,#021122a8,transparent),linear-gradient(var(--paper),transparent 15%),url(sound.webp)}
+#story .row{min-height:calc(var(--scene) - 6.5rem);justify-content:flex-end;padding-bottom:1.6rem;gap:.8rem}
+#story #bay{font-size:clamp(2rem,11.5vw,4rem)}
+.shortcuts{gap:.4rem;justify-content:space-between;width:100%}
+.shortcuts button{padding:.35rem 0}
+#story canvas{height:135px}
+.station{font-size:.86rem}.station>*{padding:1rem 0}.labels,.ticks,footer,.meta{font-size:.73rem}
+#dispatch{margin-top:2rem}.timing{flex-wrap:wrap;gap:.25rem 1rem}
+}
+main{container-type:inline-size}
+@container (width < 14rem){
+ .station{font-size:.73rem}
+ .station>*{width:auto}
+ .station>:not(:first-child){padding-left:6px}
+ .shortcuts{display:grid;gap:0}
+ #story .measure{gap:.4rem}
+ #story #height{font-size:1.85rem}
+ .labels small{display:block;font-size:.85em;margin:0}
+ .ticks span:nth-child(even){display:none}
 }
 </style>
 <main>
@@ -57,19 +96,23 @@ header{gap:.8rem;padding:1rem 0}.brand{font-size:1rem;gap:.4rem}.brand svg{width
 </header>
 <section id="story" aria-labelledby="bay">
 <div class="row">
-<div><div class="meta">北湾潮位档案　/　06.21</div><h1 id="bay" lang="en">North Sound</h1></div>
+<h1 id="bay">北湾潮位</h1>
 <div class="measure"><div id="height"></div><div id="direction"></div></div>
 </div>
-<figure><canvas aria-hidden="true"></canvas><figcaption class="meta">拖动曲线查看潮位，或用下方时间轴。亮线为观测值，断点表示缺测。</figcaption></figure>
+<figure>
+<figcaption><div class="shortcuts"><button id="high"></button><button id="low"></button></div>
+<span class="meta">拖动查看逐时潮位，断点表示缺测</span></figcaption>
+<canvas aria-hidden="true"></canvas>
+</figure>
 </section>
 <section hidden id="dispatch" aria-labelledby="priority">
-<h2 id="priority"></h2><p>先检查缺测，再核对绝对偏差达到 0.30 米的站点。按偏差大小排序。</p>
-<div role="table" aria-label="站点读数，单位米">
-<div class="station labels" role="row"><span role="columnheader">站点</span><span role="columnheader">实测 (米)</span><span role="columnheader">偏差 (米)</span><span role="columnheader">状态</span></div>
-<div id="records" role="rowgroup"></div>
-</div>
+<h1 id="priority"></h1><p>先查缺测，再核对绝对偏差达到 0.30 米的站点。</p>
+<table aria-label="站点读数，单位米">
+<thead><tr class="station labels"><th scope="col">站点</th><th scope="col">实测<small>米</small></th><th scope="col">偏差<small>米</small></th><th scope="col">状态</th></tr></thead>
+<tbody id="records"></tbody>
+</table>
 </section>
-<div class="timing"><label for="hour">观测时间　<time></time></label><small>当地时间 · 每小时</small></div>
+<div class="timing"><label for="hour">6 月 21 日 <time></time></label><small>当地时间 · 每小时</small></div>
 <input class="rail" type="range" min="0" max="24" value="15" id="hour" step="1">
 <div class="ticks" aria-hidden="true"><span>00</span><span>04</span><span>08</span><span>12</span><span>16</span><span>20</span><span>24</span></div>
 <footer><span>MAUFORMA　/　潮汐研究</span><span>模拟资料 · 不用于导航或实际值守</span></footer>
@@ -90,17 +133,23 @@ function duty(t){
   const rows=readings(t), first=rows[0];
   $('#priority').textContent=first.delta===null?first.name+'站缺测，请检查传感器':first.rank>=30?'优先核对'+first.name+'站':'各站偏差均在范围内';
   $('#records').replaceChildren(...rows.map(({name,level,delta,rank})=>{
-    const row=document.createElement('div');
-    row.setAttribute('role','row');row.className='station';
+    const row=document.createElement('tr');row.className='station';
     const status=delta===null?'缺测':rank>=30?'需核对':'正常';
     for(const text of [name,level?.toFixed(2)??'—',delta===null?'—':(delta>0?'+':'')+(delta/100).toFixed(2),status]){
-      const cell=document.createElement('strong');cell.setAttribute('role','cell');cell.textContent=text;row.append(cell);
+      const cell=document.createElement(row.cells.length?'td':'th');if(!row.cells.length)cell.scope='row';cell.textContent=text;row.append(cell);
     }
     if(rank>=30)row.lastChild.className='exc';
     return row;
   }));
 }
-// Draw observations as a broken polyline. Each contour is clipped to the same runs.
+const clock=t=>String(t).padStart(2,'0')+':00';
+const measured=north.filter(v=>v!==null);
+for(const [key,label,level] of [['high','最高',Math.max(...measured)],['low','最低',Math.min(...measured)]]){
+  const button=$('#'+key), t=north.indexOf(level);
+  button.innerHTML='<span>'+label+' '+clock(t)+'</span>'+level.toFixed(2)+' m';
+  button.onclick=()=>{hour.value=t;render()};
+}
+// Keep the gap visible. No line or area spans a missing observation.
 function chart(){
   if($('#story').hidden)return;
   const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2);
@@ -111,23 +160,18 @@ function chart(){
     c.beginPath();for(const [a,b] of points)c.lineTo(a,b);
     c.strokeStyle=color;c.lineWidth=width;c.stroke();
   }
-  for(let i=0;i<=24;i+=2)stroke([[x(i),7],[x(i),h-4]],'#17313a');
-  for(let m=1;m<=3;m++)stroke([[0,y(m)],[w,y(m)]],'#193942');
-  for(let k=68;k>=0;k--){
-    const f=k/68;
-    let points=[];
-    const paint=()=>stroke(points,k?'rgba(75,219,211,'+(.06+.56*(1-f)**2)+')':'#a3fff0',k?.85:2.5);
-    for(let i=0;i<24;i++){
-      const a=north[i],b=north[i+1];
-      if(a===null||b===null){paint();points=[];continue}
-      for(let j=0;j<=20;j++){
-        const t=i+j/20, depth=f**.85;
-        const wave=.09*Math.sin(t*.95+f*6)+.04*Math.cos(t*2-f*5);
-        points.push([x(t),y(a+(b-a)*j/20)*(1-depth)+h*depth*(1.12+wave)]);
-      }
-    }
-    paint();
+  for(let i=0;i<=24;i+=4)stroke([[x(i),7],[x(i),h]],'#173347');
+  const area=c.createLinearGradient(0,0,0,h);
+  area.addColorStop(0,'#39c9db99');area.addColorStop(1,'#098db708');
+  let points=[];
+  function fillRun(){
+    if(!points.length)return;
+    stroke(points,'#8fe5e9',2);
+    c.lineTo(points.at(-1)[0],h);c.lineTo(points[0][0],h);c.closePath();
+    c.fillStyle=area;c.fill();points=[];
   }
+  north.forEach((v,i)=>v===null?fillRun():points.push([x(i),y(v)]));
+  fillRun();
   const t=+hour.value, at=x(t);
   north.forEach((v,i)=>{
     if(v===null)return;
@@ -135,6 +179,7 @@ function chart(){
   });
   c.setLineDash([3,4]);stroke([[at,0],[at,h]],'#ffbd79');c.setLineDash([]);
   if(north[t]!==null){
+    c.beginPath();c.arc(at,y(north[t]),13,0,2*Math.PI);c.fillStyle='#ffbd7938';c.fill();
     c.beginPath();c.arc(at,y(north[t]),6,0,2*Math.PI);c.fillStyle='#ffbd79';c.fill();
     c.lineWidth=2;c.strokeStyle='#061820';c.stroke();
   }
@@ -142,12 +187,16 @@ function chart(){
 function render(){
   const t=+hour.value, value=north[t], prev=north[t-1];
   hour.style.setProperty('--progress',t/24);
-  const time=String(t).padStart(2,'0')+':00';
+  const time=clock(t);
+  const sun=Math.max(0,Math.sin(Math.PI*(t-5)/15));
+  document.body.style.setProperty('--light',.64+.36*sun);
+  document.body.style.setProperty('--saturation',.6+.5*sun);
   $('time').textContent=time;
-  const trend=value===null?'未收到读数':prev==null?'无前一小时读数':value>prev?'↗ 涨潮':'↘ 落潮';
+  const trend=value===null?'未收到读数':prev==null?'无前一小时读数':
+    (value>prev?'涨潮　+':'落潮　−')+Math.abs(value-prev).toFixed(2)+' m/h';
   $('#height').innerHTML=value===null?'缺测':value.toFixed(2)+' <small>m</small>';
   $('#direction').textContent=trend;
-  duty(t);chart();
+  if($('#story').hidden)duty(t);else chart();
   hour.setAttribute('aria-valuetext',time+' '+($('#story').hidden?$('#priority').textContent:
     (value===null?'缺测':value.toFixed(2)+' 米')+' '+trend));
 }

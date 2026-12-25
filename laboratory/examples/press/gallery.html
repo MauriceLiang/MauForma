@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../controls.css">
 <style>
 :root{--control-ink:#241e19;--control-bed:#ece9e2}
-*{box-sizing:border-box}body{margin:auto;max-width:1780px;padding:0 5%;background:#faf9f5;color:#241e19;font:16px/1.65 Georgia,"Songti SC",serif}
+*{box-sizing:border-box}body{margin:auto;max-width:1780px;padding:0 5%;background:#faf9f5;color:#241e19;font:1rem/1.65 Georgia,"Songti SC",serif}
 header,nav,footer,section{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 header{padding:1.4rem 0;border-bottom:1px solid #b0aba1}
 b{letter-spacing:.12em;font-size:1.4rem}header span{font-style:italic;font-size:1.1rem}
@@ -19,11 +19,20 @@ svg{display:block;width:100%;height:auto;box-shadow:0 8px 16px #553f2718,0 1px 2
 @media(hover:hover) and (prefers-reduced-motion:no-preference){article button:hover svg{transform:translateY(-6px)}}
 article span{display:block;margin-top:1.2rem;font-size:1.25rem}
 small,footer,p{color:#655f58;font: .9rem/1.8 system-ui,sans-serif}
-footer{border-top:1px solid #b0aba1;padding:1.2rem 0}dialog{overflow:visible;max-width:min(94vw,950px);border:none;background:#faf9f5;color:inherit;padding:2.1rem}
-@media(max-height:720px),(max-width:700px){dialog{overflow:auto}}dialog::backdrop{background:#1e160fba}#inside{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-#inside svg{max-height:70vh;box-shadow:none}h2{font-size:2rem;font-weight:400;margin:0}dialog nav{margin-top:2rem;border-top:1px solid #b0aba1;padding-top:.75rem}
+footer{border-top:1px solid #b0aba1;padding:1.2rem 0}dialog{overflow:auto;max-height:92dvh;overscroll-behavior:contain;max-width:min(94vw,950px);border:none;background:#faf9f5;color:inherit;padding:2.1rem}
+dialog::backdrop{background:#1e160fba}#inside{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+#inside svg{max-height:70vh;box-shadow:none}h2{line-height:1.2;font-size:2rem;font-weight:400;margin:0}dialog nav{margin-top:2rem;border-top:1px solid #b0aba1;padding-top:.75rem}
 @media(max-width:700px){header{padding:1rem 0}header span{font-size:1rem}#works{display:grid;gap:2.5rem;padding:1rem 0 2rem}
-article{width:var(--w);margin:auto}#inside{grid-template-columns:1fr;gap:1.5rem}#inside svg{max-height:41vh}dialog{padding:1.1rem}dialog nav{margin-top:1rem}}
+article{width:var(--w);margin:auto}#inside{grid-template-columns:1fr;gap:1.5rem}#inside svg{max-height:41vh}dialog{padding:min(1.1rem,5vw)}dialog nav{margin-top:1rem}}
+dialog:modal{scroll-padding-block:1rem}
+html:has(dialog[open]){overflow:hidden}
+article i,dialog i{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:480px){
+ dialog nav{gap:.6rem}
+ dialog nav button{flex:1 0 max-content}
+ h2 i{display:block;font-size:.7em}
+ article i{font-size:.8em}
+}
 </style>
 <header><b>纸间</b><span>Paper Room</span></header>
 <main>
@@ -33,6 +42,7 @@ article{width:var(--w);margin:auto}#inside{grid-template-columns:1fr;gap:1.5rem}
 <footer>纸间藏品研究 · 虚构馆藏<span>尺寸以厘米计</span></footer>
 <dialog aria-labelledby="title"><div id="inside"></div><nav><button id="close" class="action">返回展厅</button><button id="open" class="action primary">查看分色 →</button></nav></dialog>
 <script src="movement.js"></script>
+<script src="refraction.js"></script>
 <script src="prints.js"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -51,7 +61,7 @@ function hang(mode){
     const button=wrap.querySelector('button');
     button.id=art.id;
     button.onclick=()=>{
-      $('#inside').innerHTML=printSVG(art)+`<div><h2 id="title">${art.name}　<i lang="en">${art.en}</i></h2><p>${art.year} 年 · ${art.size.join(' × ')} cm · 印量 ${art.copies} 张</p><p>${art.note}</p></div>`;
+      $('#inside').innerHTML=printSVG(art)+`<div><h2 id="title" tabindex="-1" autofocus>${art.name}　<i lang="en">${art.en}</i></h2><p>${art.year} 年 · ${art.size.join(' × ')} cm · 印量 ${art.copies} 张</p><p>${art.note}</p></div>`;
       $('#open').onclick=()=>location.href='studio.html?id='+art.id+'&order='+mode;
       const source=button.querySelector('svg').getBoundingClientRect();
       $('dialog').showModal();

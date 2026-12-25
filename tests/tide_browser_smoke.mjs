@@ -17,6 +17,14 @@ try {
     await fits();
     await page.screenshot({path:dir+'/story-'+width+'.png',fullPage:true});
     assert.match(await text('#height'),/1.84/);
+    await page.locator('#high').press('Enter');
+    assert.equal(await text('time'),'18:00');
+    assert.match(await text('#height'),/3.18/);
+    await page.locator('#low').click();
+    assert.equal(await text('time'),'12:00');
+    assert.match(await text('#height'),/0.56/);
+    for(let i=0;i<3;i++)await hour.press('ArrowRight');
+    assert.match(await text('#direction'),/涨潮.*0.80/);
     await page.locator('#work').click();
     await fits();
     await page.screenshot({path:dir+'/field-'+width+'.png',fullPage:true});

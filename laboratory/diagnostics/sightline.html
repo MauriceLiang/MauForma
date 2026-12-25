@@ -6,66 +6,91 @@
 <title>画面对照 · MauForma</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#efeee9;color:#1c2527;font:16px/1.6 system-ui,sans-serif}
+body{margin:0;background:#efeee9;color:#1c2527;font:1rem/1.6 system-ui,sans-serif}
 main{width:min(94%,1640px);margin:0 auto;padding:2rem 0}
-header,.controls,.pair,figcaption{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header,.controls,#mode,figcaption{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 header{border-bottom:1px solid #c4c6be;padding-bottom:1.2rem}
 h1,p,figure{margin:0}
 h1{font-size:clamp(1.6rem,4vw,2.8rem);letter-spacing:-.04em;font-weight:550}
-small,.number{font: .8rem/1.5 ui-monospace,monospace;letter-spacing:.06em;color:#465955}
+small,.number{font: .8rem/1.5 ui-monospace,monospace;letter-spacing:.02em;color:#465955}
 label{display:flex;align-items:center;gap:.65rem;font-size:.92rem}
-button,select,input::file-selector-button{font:inherit;padding:.55rem .85rem;border:1px solid #aab2ae;color:inherit;background:transparent;border-radius:6px;cursor:pointer}
-button:hover,select:hover,input::file-selector-button:hover{background:#dfe3da}
-.controls{padding:1rem 0;justify-content:flex-start}
-input{font:inherit;accent-color:#185f4d;min-width:0;max-width:100%}
-input::file-selector-button{margin-right:.6rem}
+button,.pick,#mode label{appearance:none;position:relative;cursor:pointer;min-height:44px;display:grid;place-items:center;font:550 .92rem/1.35 system-ui,sans-serif;padding:.6rem .95rem;border-radius:8px;color:inherit;background:transparent;border:1px solid transparent}
+button:enabled:hover,#mode label:hover:has(:enabled:not(:checked)){background:#dbe0d7}
+button:disabled,#mode label:has(:disabled){color:#65706a;cursor:default}
+.pick{border-color:#86958d}
+.pick:hover{background:#dfe5dc}
+.pick input,#mode input{appearance:none;position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:inherit}
+.pick:has(:focus-visible),#mode label:has(:focus-visible){outline:3px solid #047258;outline-offset:2px}
+.controls{margin:1.2rem 0;gap:.65rem}
+#mode{justify-content:flex-start;background:#e1e4dc;padding:4px;border-radius:12px;gap:4px}
+#mode label:has(:checked){color:#fff;background:#194f42}
+#slider{display:grid;grid-template-columns:auto minmax(60px,1fr) auto;margin-top:1rem;font-variant-numeric:tabular-nums}
+#slider input{margin:0;appearance:none;cursor:pointer;width:100%;height:44px;min-width:0;background:linear-gradient(to right,#194f42 var(--cut,50%),#86958d var(--cut,50%)) center/100% 4px no-repeat}
+#slider input::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border:3px solid #194f42;background:#fff;border-radius:50%}
+#slider input::-moz-range-thumb{box-sizing:border-box;width:20px;height:20px;border:3px solid #194f42;background:#fff;border-radius:50%}
+output{width:4ch;text-align:right}
+@media(prefers-reduced-motion:no-preference){button,.pick,#mode label{transition:background-color .15s,color .15s}}
+@media(forced-colors:active){#mode label:has(:checked){outline:2px solid Highlight}#slider input{appearance:auto}#slider input::-webkit-slider-thumb{appearance:auto}}
 #prompt{font-size:1.1rem;max-width:60em;margin:.3rem 0}
 #status{font-size:.9rem;color:#425557}
-#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1.25rem}
-figcaption{padding:.75rem 0;border-bottom:1px solid #c4c6be;margin:1.2rem 0 .8rem}
-.sheet{display:grid;justify-items:center;align-items:start;min-height:14rem;background-color:#e4e5df;background-image:radial-gradient(#c1c8bb .9px,transparent 1px);background-size:12px 12px}
-.sheet:empty:before{content:"选择 PNG 或 JPEG 截图";align-self:center;color:#465955;font-size:.92rem}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1.25rem;margin-top:1.25rem}
+figcaption{gap:.5rem;margin-bottom:.6rem}
+.number:empty{display:none}
+figure{position:relative}
+figure:has(.sheet:empty) figcaption{justify-content:center;margin:0}
+figure:has(.sheet:empty) .pick{background:#194f42;color:#fff;border-color:transparent;padding:.85rem 1.3rem;flex:none}
+figure:has(.sheet:empty) .pick:hover{background:#103b31}
+.pick:before{content:"选择"}
+figure:has(img) .pick:before{content:"替换"}
+.pick{display:flex;gap:0;justify-content:center;text-wrap:balance}
+.sheet{display:grid;justify-items:center;align-items:start}
+.sheet:empty{display:none}
+.sheet:not(:empty),figure:has(.sheet:empty) figcaption{background-color:#e4e5df;background-image:radial-gradient(#c1c8bb .9px,transparent 1px);background-size:12px 12px}
+figure:has(.sheet:empty) figcaption{min-height:clamp(200px,51vh,660px)}
 img{display:block;max-width:100%;width:100%;height:auto}
 [data-mode=mono] img{filter:grayscale(1)}
 [data-mode=blur] img{filter:blur(6px);clip-path:inset(0)}
 [data-mode=small] img{width:var(--quarter)}
-[data-mode=wipe] #pair{grid-template-columns:1fr}
-[data-mode=wipe] #pair figure{grid-area:1/1}
-[data-mode=wipe] figure:last-child{pointer-events:none}
+[data-mode=wipe] #pair{position:relative;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:.4rem}
+[data-mode=wipe] figure{display:contents}
+[data-mode=wipe] figcaption{grid-row:1}
+[data-mode=wipe] .sheet{grid-area:2/1/3/-1}
 [data-mode=wipe] figure:last-child .sheet{clip-path:inset(0 0 0 var(--cut,50%))}
-[data-mode=wipe] figcaption{visibility:hidden}
-[data-mode=wipe] figure:first-child figcaption:before{content:"A　←　分界　→　B";visibility:visible}
+[data-mode=wipe] #pair:after{content:"";position:absolute;grid-area:2/1/3/-1;inset:0 auto 0 var(--cut,50%);width:1px;background:white;box-shadow:0 0 0 1px #122a23;pointer-events:none}
 :focus-visible{outline:3px solid #047258;outline-offset:3px}
-[hidden]{display:none}
-@media(max-width:760px){#pair{grid-template-columns:1fr}.pair{align-items:stretch;flex-direction:column}.pair label{flex-wrap:wrap}main{padding:1rem 0}.controls{gap:.7rem}input[type=file]{width:100%}}
+[hidden],#slider[hidden]{display:none}
+@media(max-width:760px){
+ figure:has(.sheet:empty) figcaption{min-height:clamp(150px,25vh,300px)}
+ [data-mode=wipe] #pair{grid-template-columns:minmax(0,1fr)}
+ [data-mode=wipe] figcaption{grid-row:auto}
+ [data-mode=wipe] .sheet,[data-mode=wipe] #pair:after{grid-row:3}
+ #pair{grid-template-columns:minmax(0,1fr)}main{padding:1rem 0}.controls{gap:.5rem}#mode label,.pick{flex:auto}.pick{padding-inline:.5rem}#mode{width:100%}}
 </style>
 <main data-mode="normal">
-<header><div><small>MAUFORMA　/　SIGHTLINE</small><h1>画面对照</h1></div><button id="clear">清空截图</button></header>
-<div class="controls pair">
-<label>原始画面 A<input type="file" accept="image/png,image/jpeg"></label>
-<label>修改之后 B<input type="file" accept="image/png,image/jpeg"></label>
-</div>
+<header><h1>画面对照</h1><small>截图仅在本页读取，不上传或保存</small></header>
 <div class="controls">
-<label>观察方式<select id="mode">
-<option value="normal">并排原色</option><option value="mono">灰度</option>
-<option value="blur">模糊</option><option value="small">25% 缩略</option>
-<option value="wipe" disabled>滑动对照</option>
-</select></label>
-<label hidden id="slider">分界<input type="range" value="50" min="0" max="100"><output>50%</output></label>
-<small>仅在本页读取 · 无上传或保存</small>
+<div id="mode" role="radiogroup" aria-label="观察方式">
+<label><input type="radio" name="mode" value="normal" checked>原色</label>
+<label><input type="radio" name="mode" value="mono">灰度</label>
+<label><input type="radio" name="mode" value="blur">模糊</label>
+<label><input type="radio" name="mode" value="small">25% 缩略</label>
+<label><input type="radio" name="mode" value="wipe" disabled>滑动对照</label>
+</div>
+<button id="clear">清空截图</button>
 </div>
 <p id="prompt" aria-live="polite"></p>
 <p id="status" role="status"></p>
+<label hidden id="slider">分界<input type="range" value="50" min="0" max="100"><output>50%</output></label>
 <div id="pair">
-<figure><figcaption>原始画面 A<span class="number"></span></figcaption><div class="sheet"></div></figure>
-<figure><figcaption>修改之后 B<span class="number"></span></figcaption><div class="sheet"></div></figure>
+<figure><figcaption><label class="pick">原图 A<input type="file" accept="image/png,image/jpeg"></label><span class="number"></span></figcaption><div class="sheet"></div></figure>
+<figure><figcaption><label class="pick">改稿 B<input type="file" accept="image/png,image/jpeg"></label><span class="number"></span></figcaption><div class="sheet"></div></figure>
 </div>
 </main>
 <script>
 const $=s=>document.querySelector(s);
 const mode=$('#mode'), range=$('#slider input'), main=$('main');
-const slots=Array.from(document.querySelectorAll('figure'),(fig,i)=>({
-  input:document.querySelectorAll('input[type=file]')[i],
+const slots=Array.from(document.querySelectorAll('figure'),(fig)=>({
+  input:fig.querySelector('input[type=file]'),
   sheet:fig.querySelector('.sheet'),caption:fig.querySelector('.number'),url:null
 }));
 const prompts={
@@ -78,14 +103,17 @@ const prompts={
 function refresh(){
   const [a,b]=slots.map(s=>s.sheet.firstElementChild);
   const ready=a&&b&&a.naturalWidth===b.naturalWidth&&a.naturalHeight===b.naturalHeight;
-  $('option[value=wipe]').disabled=!ready;
-  if(!ready&&mode.value==='wipe')mode.value='normal';
-  $('#slider').hidden=mode.value!=='wipe';
-  main.dataset.mode=mode.value;
-  $('#prompt').textContent=prompts[mode.value];
+  $('[value=wipe]').disabled=!ready;
+  $('#clear').disabled=!slots.some(s=>s.url||s.error);
+  if(!ready&&$('[value=wipe]').checked)$('[value=normal]').checked=true;
+  const value=mode.querySelector(':checked').value;
+  $('#slider').hidden=value!=='wipe';
+  main.dataset.mode=value;
+  $('#prompt').textContent=a||b?prompts[value]:'选择 PNG 或 JPEG 截图。';
   $('#status').textContent=slots.some(s=>s.error)?'截图读取失败，请选择有效的 PNG 或 JPEG。':
     a&&b&&!ready?'两图尺寸不同，滑动对照已停用。请重新采集相同视口和像素比的截图。':
-    '请核对页面、数据、主题、滚动和焦点状态。视觉对照不能验证操作是否正常。';
+    !ready?'两张截图尺寸相同时，可用滑动对照。':
+    value==='wipe'?'左侧为原图 A，右侧为改稿 B。':'请核对页面、数据、主题、滚动和焦点状态。';
 }
 function release(slot){
   if(slot.url)URL.revokeObjectURL(slot.url);
@@ -96,9 +124,9 @@ for(const slot of slots){
     const file=slot.input.files[0];
     release(slot);refresh();
     if(!file)return;
-    if(!['image/png','image/jpeg'].includes(file.type)){slot.error=true;refresh();return}
+    if(!['image/png','image/jpeg'].includes(file.type)){slot.input.value='';slot.error=true;refresh();return}
     const img=new Image(), url=URL.createObjectURL(file);
-    slot.url=url;img.src=url;img.alt=slot===slots[0]?'原始画面':'修改之后';
+    slot.url=url;refresh();img.src=url;img.alt=slot===slots[0]?'原始画面':'修改之后';
     try{
       await img.decode();
       if(slot.url!==url)return;
@@ -107,7 +135,7 @@ for(const slot of slots){
       slot.sheet.replaceChildren(img);
     }catch{
       if(slot.url!==url)return;
-      release(slot);slot.error=true;
+      release(slot);slot.input.value='';slot.error=true;
     }
     refresh();
   };
@@ -116,7 +144,7 @@ range.oninput=()=>{main.style.setProperty('--cut',range.value+'%');$('output').t
 mode.onchange=refresh;
 $('#clear').onclick=()=>{
   for(const slot of slots){release(slot);slot.input.value=''}
-  range.value=50;range.oninput();mode.value='normal';refresh();
+  range.value=50;range.oninput();$('[value=normal]').checked=true;refresh();slots[0].input.focus();
 };
 refresh();
 </script>

@@ -6,12 +6,12 @@
 <style>
 *{box-sizing:border-box}
 :root{--control-ink:#cffa74;--control-on:#18220b;--control-bed:#323337;--control-muted:#85878d;--control-ring:#f6ffcf}
-body{margin:0;color-scheme:dark;background:#232427;color:#f4f4f3;font:16px/1.5 system-ui,sans-serif}
+body{margin:0;color-scheme:dark;background:#232427;color:#f4f4f3;font:1rem/1.5 system-ui,sans-serif}
 main{display:grid;grid-template-columns:minmax(0,1fr) clamp(375px,31vw,490px);min-height:100svh}
-figure{display:grid;position:relative;place-items:center;margin:0;padding:4rem 2rem;background:radial-gradient(#47494c .8px,transparent 1px) center / 17px 17px}
+figure{display:grid;place-items:center;align-content:center;gap:max(28px,1.9rem);margin:0;padding:3rem 2rem 1.5rem;background:radial-gradient(#47494c .8px,transparent 1px) center / 17px 17px}
 svg{display:block;width:auto;height:auto;max-height:76svh;max-width:100%;box-shadow:0 20px 45px #0007}
 #proof{width:fit-content;max-width:100%;position:relative}
-figcaption{position:absolute;bottom:1.2rem;font: .86rem ui-monospace,monospace;color:#c1c2c5;letter-spacing:.05em}
+figcaption{display:flex;justify-content:center;flex-wrap:wrap;gap:.4em 1em;text-align:center;font: .86rem ui-monospace,monospace;color:#c1c2c5;letter-spacing:.05em}
 #proof:before{content:'';position:absolute;inset:-18px;pointer-events:none;background:
  linear-gradient(white 0 0) left top 12px/12px 1px,linear-gradient(white 0 0) left 12px top/1px 12px,
  linear-gradient(white 0 0) right top 12px/12px 1px,linear-gradient(white 0 0) right 12px top/1px 12px,
@@ -22,27 +22,37 @@ h1{font-size:2rem;margin:0;font-weight:580;letter-spacing:-.04em}
 a{color:#c6c6cb;text-decoration:none;font-size:.92rem}
 a:hover{text-decoration:underline;text-underline-offset:.3rem}
 .line,.plate{display:flex;align-items:center;gap:.85rem;justify-content:space-between}
-.plate{padding:.9rem 0;cursor:pointer;border-block-end:1px solid #353639}
-.plate i{width:2rem;height:2rem;border:1px solid #ffffff50;border-radius:50%}
+.plate{padding:.9rem 0;cursor:pointer}
+.plate i{flex:none;width:clamp(28px,2rem,40px);aspect-ratio:1;border:1px solid #ffffff50;border-radius:50%}
 .plate input{margin-left:auto}
 .plate small{display:block;font: .78rem/1.5 ui-monospace,monospace;letter-spacing:.04em}
 .plate:has(:not(:checked).rocker) i{opacity:.45}
 output{font:1rem ui-monospace,monospace;color:var(--control-ink)}
 small{color:#b0afb7;font-size:.83rem}
-#export{min-height:50px;margin-top:auto}
+#export{min-height:50px}
 #export+small{margin-top:-.8rem;text-align:center}
 :focus-visible{outline:3px solid white;outline-offset:4px}
 @media(prefers-reduced-motion:no-preference){#proof g{transition:opacity .16s ease}.plate i{transition:opacity .16s ease}}
 @media(max-width:760px){
- main{display:block}figure{padding:1.65rem 2rem 2.55rem}svg{max-height:35svh}
+ main{display:block}figure{padding:max(26px,1.65rem) max(26px,6vw) .85rem}svg{max-height:35svh}
  section{gap:1rem;padding:1.25rem}h1{font-size:1.55rem}
- figcaption{font-size:.77rem;bottom:.45rem}.plate{padding:.55rem 0}
+ figcaption{font-size:.77rem}.plate{padding:.55rem 0}
+}
+.line{flex-wrap:wrap}
+.line>*{flex-shrink:0}
+small.line{gap:.2rem}
+section{justify-content:center}
+@media(max-width:480px){
+ section{padding:1.2rem 5vw}
+ .plate{gap:.4rem}
+ .plate small{letter-spacing:0}
+ small.line{font-size:.76rem}
 }
 </style>
 <main>
 <figure><div id="proof"></div><figcaption></figcaption></figure>
 <section>
-<div class="line"><h1>套色台</h1><a id="home" href="gallery.html">返回展厅 ↗</a></div>
+<div class="line"><h1>套色台</h1><a id="home" href="gallery.html">返回展厅</a></div>
 <fieldset class="choices"><legend>原稿</legend><div class="segments" id="work"></div></fieldset>
 <fieldset class="choices"><legend>印版</legend>
 <label class="plate"><i></i><span></span><input class="rocker" type="checkbox" role="switch" checked></label>
@@ -56,6 +66,7 @@ small{color:#b0afb7;font-size:.83rem}
 <small>屏幕模拟仅供预览，印刷色以实际打样为准。</small>
 </section>
 </main>
+<script src="refraction.js"></script>
 <script src="prints.js"></script>
 <script src="movement.js"></script>
 <script>
@@ -76,7 +87,7 @@ function update(){
     if(proof.dataset.key)travel(proof,[{opacity:.72,transform:'translateY(6px)'},{opacity:1,transform:'none'}],180);
     proof.dataset.key=art.id;
     proof.innerHTML=printSVG(art);
-    $('figcaption').textContent=art.en+'　/　'+art.size.join(' × ')+' cm';
+    $('figcaption').innerHTML='<span lang="en">'+art.en+'</span><span>'+art.size.join(' × ')+'&nbsp;cm</span>';
     layers.forEach((input,i)=>{
       const label=input.closest('label');
       const [name,ink]=art.inks[i];

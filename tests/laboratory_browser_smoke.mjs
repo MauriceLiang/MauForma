@@ -18,6 +18,14 @@ try{
   await page.locator('#split').press('Space');
   assert.ok(await page.locator('.stage').evaluate(el=>el.classList.contains('split')));
   await page.evaluate(()=>Promise.all(document.getAnimations().map(a=>a.finished)));
+  const fits=await page.locator('.stage').evaluate(stage=>{
+    const bounds=stage.getBoundingClientRect();
+    return ['#red','#blue'].every(selector=>{
+      const plate=stage.querySelector(selector).getBoundingClientRect();
+      return plate.left>=bounds.left&&plate.right<=bounds.right&&plate.top>=bounds.top&&plate.bottom<=bounds.bottom;
+    });
+  });
+  assert.ok(fits,'both separated plates fit at '+width);
   await page.screenshot({path:'laboratory-browser-artifacts/lab-'+width+'.png'});
   await page.locator('#kind input:checked').press('ArrowRight');
   assert.equal(await page.locator(".entry").count(),catalog.entries.filter(e=>e.launch==="static"&&e.kind==="design-study").length);
@@ -25,6 +33,9 @@ try{
   await page.locator("#query").fill("continuity");
   assert.equal(await page.locator(".entry").count(),1);
   assert.equal(await page.locator(".entry a").getAttribute("href"),"../laboratory/examples/design-studies/continuity/index.html");
+  await page.locator("#query").fill("光学仪器");
+  assert.equal(await page.locator(".entry a").getAttribute("href"),"../laboratory/examples/design-studies/continuity/index.html");
+  assert.equal(await page.locator("#items h3").count(),1);
   await page.locator("#query").fill("no-such-lab-xyz");
   assert.equal(await page.locator(".entry").count(),0);
   await page.locator('#clear').click();
