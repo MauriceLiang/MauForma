@@ -10,6 +10,8 @@ Open any study directly in a browser. Three fictional editions share the same na
 
 The gallery needs accurate sizes, the studio needs registration and the schedule needs actual durations. Swap the arrangements mentally. A grid of equally cropped thumbnails obscures scale. A gallery wall makes it hard to register ink layers. Beautiful pictures in a schedule cannot establish which job is late. Transfer the reasoning to the next product, leaving this palette and typography here.
 
+The studio keeps the proof in place as the tool area scrolls. At phone width, move the second plate and reset it without scrolling back to the artwork. Run `node tests/live_preview_browser_smoke.mjs` from the repository root for matched viewport captures. Supply another checkout path and a distinct output directory to replay against a previous build. Review the image, focus and printed units together. A visible rectangle alone cannot prove alignment.
+
 The mobile schedule repeats time labels where the desktop column headings disappear. This costs a little height and prevents confusing the assigned slot with the delivery deadline. Rendering the texts intact matters more than matching desktop row height.
 
 ## Component and motion studies

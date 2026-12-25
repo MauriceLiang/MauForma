@@ -276,6 +276,8 @@ jobs:
         if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
         run: |
           node tests/press_browser_smoke.mjs
+          node tests/live_preview_browser_smoke.mjs
+          node tests/blind_review_browser_smoke.mjs
           node tests/press_motion_browser_smoke.mjs
       - name: Validate unified laboratory navigation and filters
         if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
@@ -313,6 +315,7 @@ jobs:
             reference-learning-browser-artifacts/
             glisse-showcase-browser-artifacts/
             press-browser-artifacts/
+            live-preview-browser-artifacts/
             laboratory-browser-artifacts/
             quality-browser-artifacts/
             framing-browser-artifacts/

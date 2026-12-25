@@ -101,6 +101,34 @@ class AgentFocusTests(unittest.TestCase):
                 if quote != query:
                     self.assertTrue(brief["excluded_effects"])
 
+    def test_consequence_takes_priority_over_incidental_widget_terms(self):
+        cases = [
+            ("手机上首图把人头裁了，标题又压在脸上", "Frame images across sizes", "eyes or mouth"),
+            ("照片里的眼睛被导航挡住了", "Frame images across sizes", "eyes or mouth"),
+            ("The headline covers the face in the hero shot", "Frame images across sizes", "eyes or mouth"),
+            ("支付按钮按下去没反应，连点两次却扣了两笔", "Reconcile a repeated or uncertain action", "authoritative status"),
+            ("点了两次确认订单结果下了两单", "Reconcile a repeated or uncertain action", "authoritative status"),
+            ("The checkout spinner froze and I was charged twice", "Reconcile a repeated or uncertain action", "authoritative status"),
+            ("按下付款好像没成功，刷新之后钱已经扣了", "Reconcile a repeated or uncertain action", "authoritative status"),
+            ("做一个高级的手冲咖啡器具首页，别又是大字标语和三张卡片，要让人看懂这把壶为什么好用", "Make the product benefit visible", "Never simulate performance"),
+            ("产品大图很好看，可我一眼看不出卖什么，也不知道下一步该干嘛", "Make the product benefit visible", "Never simulate performance"),
+            ("别光告诉我快，让人看明白为什么值得买", "Make the product benefit visible", "Never simulate performance"),
+            ("Show why this product is worth buying instead of listing generic features", "Make the product benefit visible", "Never simulate performance"),
+            ("销售页和控制台别长得一样，但要一眼看出是同一个产品", "Carry identity across different tasks", "branding hidden"),
+            ("进入动画很酷，但我每次返回都得等它播完才能点", "Let repeat visitors act immediately", "interrupt it"),
+            ("拽动滑块时，我都看不到上面的预览", "Keep the live result in view", "Without scrolling back"),
+        ]
+        for query, title, instruction in cases:
+            with self.subTest(query=query):
+                row = next(shortlist(self.graph, query, self.lines))
+                self.assertIn(title, row)
+                quote = query if "，别又是" not in query else query.split("，")[-1]
+                brief = self.brief(query, [(row.split()[0], quote)])
+                self.assertTrue(brief["goals"][0]["served"])
+                self.assertIn(instruction, " ".join(r["text"] for r in brief["reading"]
+                                                    if not r.get("supporting")))
+                self.assertLessEqual(brief["text_bytes"], 4096)
+
     def test_expressive_animation_is_still_discoverable(self):
         for query in ["做一个震撼的入场动画", "A dramatic cinematic entrance animation"]:
             with self.subTest(query=query):

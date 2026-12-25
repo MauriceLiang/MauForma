@@ -12,6 +12,18 @@ Freeze the first useful frame. Trace what wins attention, what the product actua
 
 Compare the same content before and after at thumbnail size, at reading size and just past the first action. If the only visible change at a glance is the palette, revisit the subject or the composition. On narrow screens check the [protected part of the image](editorial-and-image-layout.md#frame-images-across-sizes) again.
 
+## Make the product benefit visible
+
+Find the choice the visitor cannot yet make. Connect a verified product feature to its observable effect and a next action on the same object. Try describing the effect without adjectives. If the only evidence is a slogan, change the material in the first screen.
+
+A kettle silhouette lets a buyer compare proportions. A close view of the spout and the stream can demonstrate pouring control. Use the second composition when the question is how the kettle pours and actual demonstration material exists. Keep the rim, water stream and landing point together at phone width. Let a visitor inspect that pour and still reach the correct model and price. Without footage, show a verified construction detail or dimension and narrow the claim. Never simulate performance to prove it.
+
+In software, show a representative input and its actual transformed result. Preserve the input when the visitor tries it. In an operations view, replace promotional claims with the exception that changes the next decision, the time left and its resolution. Verify the explanation against the first action. If a visitor can name the mood but cannot tell what is offered, move the evidence ahead of ornamental material.
+
+## Carry identity across different tasks
+
+Keep a recognizable type pairing, image treatment, naming and shared controls across routes. Let a sales page spend space on evidence and an operating console spend it on live comparisons. Carry the selected object, unit and meaningful state through the transition. Compare both routes with branding hidden. Restore a shared detail if they feel unrelated. Remove inherited presentation that makes repeated work slower.
+
 ## Break a generic layout
 
 When a page feels AI-generated, hide its branding mentally and name the object, the next action and what makes that action worth taking. If only a slogan, a row of benefits and a button remain, put the actual object in the first reading path. A saved search can open on the last useful result. A print collection can use the works' true proportions and a common baseline. Keep a familiar shell where it improves navigation.
@@ -23,6 +35,16 @@ Change the relationship that makes the composition generic. If a headline promis
 Read every label aloud in the target language. Replace interchangeable claims with a specific object, condition or consequence grounded in the record. On an edition page, “Experience exceptional quality” can give way to “Two inks on cotton paper” only when those details are known. For a blank import, name the accepted file and the first step. If the button already says exactly that, omit the paragraph. Keep legal terms, prices, uncertainty and recovery information.
 
 Name the actual next state. “Download SVG” must download a file, “Preview” must leave work unchanged. After a failed action, say what survived and what the person can retry. In Chinese, keep a value and its unit readable as one phrase. On narrow screens restore labels where removing a table heading would leave two times or amounts indistinguishable. Check real text at enlarged size.
+
+## Keep the live result in view
+
+Operate the control at the narrowest useful size. Without scrolling back, locate the detail that changed. If it disappears while the value stays visible, put the preview and its controls in the same view. A compact proof above a scrolling tool area can work on phones. For precise work, keep an enlarged detail or let the user expand the result. Reserve room for labels, units, focus rings, safe areas and the on-screen keyboard. Retain a normal scrolling fallback when the two regions cannot fit.
+
+Use the project's existing slider, switch or stepper with its shared focus and disabled states. Change the model and the corresponding part of the preview together. Check both endpoints, rapid reversal, reset and keyboard steps. For slow rendering, distinguish an approximate preview from the final result and discard stale responses. Confirm the actual output matches the latest setting.
+
+## Let repeat visitors act immediately
+
+On return, put the user back at the selected object with its controls ready. Run the entrance once where it helps explain the object. Let the next input interrupt it. Keep the action available even if animation completion never fires. Restore focus and scroll before adding optional movement. Try pressing during entry, going back, returning twice and using reduced motion. Compare the time to the first usable action and check for a late callback that overwrites the new selection.
 
 ## Give the first action a consequence
 

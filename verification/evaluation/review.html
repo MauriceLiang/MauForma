@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Visual review</title>
+<style>
+/*CONTROLS*/
+*{box-sizing:border-box}
+:root{--control-corner:6px;--control-ink:#253b86;--control-bed:#e9ecf3;color:#1a2030;font:1rem/1.45 system-ui,sans-serif}
+body{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(23rem,31vw)}
+main,aside{min-width:0;padding:1.4rem}
+main{background:#202227;color:#fff;display:grid;grid-template-rows:auto 1fr auto;gap:1rem;height:100dvh;position:sticky;top:0;--control-ink:#fff;--control-on:#18191c;--control-bed:#383b41;--control-ring:#92b7ff}
+nav,footer{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}
+nav{overflow:auto;max-height:20dvh;padding:6px;margin:-6px}
+.action{overflow-wrap:anywhere}
+[aria-pressed=true]{background:var(--control-ink);color:var(--control-on)}
+figure{min-height:0;min-width:0;overflow:auto;margin:0;display:flex}
+figure:not(.zoom){overflow:hidden}
+img{flex:none;max-height:100%;max-width:100%;margin:auto;cursor:zoom-in}
+figure.zoom img{max-width:none;max-height:none;cursor:zoom-out}
+h1{letter-spacing:-.035em;font-size:1.65rem;margin:0}
+p{color:#50586b;font-size:.94rem;margin:.4rem 0 1.2rem}
+fieldset{margin:0;padding:1.25rem 0;min-width:0;border:0;border-top:1px solid #dcdfe6}
+legend{float:left;font-weight:650;padding:0}
+.prompt{clear:both;font-size:.9rem;color:#50586b;padding:.3rem 0 .75rem}
+.segments{display:flex;flex-wrap:wrap}
+.segments:before{display:none}
+.segments label{flex:1}
+.segments label:has(:checked){background:var(--control-ink)}
+textarea{appearance:none;border:1px solid #81899b;border-radius:6px;display:block;width:100%;margin-top:.75rem;font:inherit;padding:.65rem;resize:vertical;background:#fff;color:inherit}
+textarea:focus-visible,img:focus-visible{outline:3px solid var(--control-ring);outline-offset:2px}
+footer{position:sticky;bottom:0;background:white;padding:.8rem 0;border-top:1px solid #dcdfe6;justify-content:space-between}
+output{font-variant-numeric:tabular-nums}
+@media(max-width:800px),(max-height:490px){
+ body{display:block}main{height:92dvh;min-height:24rem;position:static;padding:.9rem}aside{padding:1rem}
+ nav{max-height:max(7rem,20dvh)}footer{position:static}
+}
+</style>
+<main>
+<nav aria-label="Anonymous view" id="views"></nav>
+<figure><img id="frame" tabindex="0" role="button" aria-pressed="false" title="Toggle actual size"></figure>
+<nav aria-label="Capture state" id="states"></nav>
+</main>
+<aside>
+<h1 id="title"></h1>
+<p>Compare the same state across views. Select the image to inspect actual pixels. Score each dimension from 0 (fails) to 4 (excellent). Cite a visible detail in each note. Entries stay in memory until you close this page.</p>
+<div id="forms"></div>
+<footer><output id="progress" aria-live="polite"></output><button id="save" class="action primary" disabled>Export ratings</button></footer>
+</aside>
+<script>
+const packet=/*PACKET*/null;
+const prompts={
+  hierarchy:['Hierarchy','What draws the eye first and what follows?'],
+  composition:['Composition','How does the frame support the subject at each size?'],
+  alignment:['Alignment','Which edges or baselines help you compare?'],
+  shapeSpacing:['Shape and spacing','Do boundaries and gaps explain what belongs together?'],
+  typography:['Typography','Where do size, line breaks and contrast affect reading?'],
+  taskClarity:['Task clarity','Can you find the next action and see what changed?'],
+  componentConsistency:['Control consistency','Are similar actions and states expressed consistently?'],
+  visualCraft:['Visual craft','Which detail makes this feel specific or interchangeable?']
+};
+const byId=id=>document.getElementById(id);
+const aliases=Object.keys(packet.images),frame=byId('frame'),forms=new Map();
+let active=aliases[0],state=0;
+function el(parent,tag,content){
+  const node=document.createElement(tag);
+  if(content!==undefined)node.textContent=content;
+  parent.append(node);
+  return node;
+}
+function buildNav(id,items,choose){
+  items.forEach((item,i)=>{
+    const button=el(byId(id),'button',item);
+    button.className='action';
+    button.onclick=()=>{choose(i);render()};
+  });
+}
+function zoom(enabled){
+  frame.parentElement.classList.toggle('zoom',enabled);
+  frame.setAttribute('aria-pressed',enabled);
+}
+frame.onclick=()=>zoom(frame.getAttribute('aria-pressed')!=='true');
+frame.onkeydown=event=>{
+  if(['Enter',' '].includes(event.key)){event.preventDefault();frame.click()}
+};
+function render(){
+  for(const [id,selected] of [['views',aliases.indexOf(active)],['states',state]]){
+    [...byId(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===selected));
+  }
+  byId('title').textContent=active;
+  for(const [alias,form] of forms)form.hidden=alias!==active;
+  zoom(false);
+  frame.alt=active+' / '+packet.states[state]+' — toggle actual size';
+  frame.src='data:image/png;base64,'+packet.images[active][state];
+}
+function collect(){
+  const ratings={};
+  let count=0;
+  for(const [alias,form] of forms){
+    const data=new FormData(form);
+    ratings[alias]={};
+    for(const key of packet.dimensions){
+      const score=data.get(key),evidence=data.get(key+'Note').trim();
+      if(score===null||!evidence)continue;
+      ratings[alias][key]={score:Number(score),evidence};
+      count++;
+    }
+  }
+  const total=aliases.length*packet.dimensions.length;
+  byId('progress').textContent=count+' / '+total+' complete';
+  byId('save').disabled=count!==total;
+  if(count===total)return {packet:packet.packet,ratings};
+}
+for(const alias of aliases){
+  const form=el(byId('forms'),'form');
+  forms.set(alias,form);
+  form.oninput=collect;
+  for(const key of Object.keys(prompts)){
+    const [title,question]=prompts[key],group=el(form,'fieldset');
+    el(group,'legend',title);
+    el(group,'div',question).className='prompt';
+    const options=el(group,'div');
+    options.className='segments';
+    for(let i=0;i<=4;i++){
+      const input=el(el(options,'label',i),'input');
+      Object.assign(input,{type:'radio',name:key,value:i});
+    }
+    const note=el(group,'textarea');
+    Object.assign(note,{rows:2,name:key+'Note',placeholder:'State and visible detail'});
+    note.setAttribute('aria-label',title+' evidence');
+  }
+}
+byId('save').onclick=()=>{
+  const ballot=collect();
+  if(!ballot)return;
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(ballot,null,2)],{type:'application/json'}));
+  link.download='ratings.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+buildNav('views',aliases,i=>active=aliases[i]);
+buildNav('states',packet.states,i=>state=i);
+render();
+collect();
+</script>
+</html>

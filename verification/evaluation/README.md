@@ -54,6 +54,26 @@ Declare each metric's common basis and whether it is required for the intended c
 
 Use the same validator as above. Set `prompt` to the original prompt file path and `review.order_evidence` to the randomized review-order record so both can be bound to the study. A completed study needs the run, comparability, capture and review evidence. A missing required observation or insufficient ability to prove isolation means the study is incomplete. Ordinary Skill use and confirmed engineering checks can proceed independently. Publishing efficacy claims requires the actual study.
 
+### Prepare an offline visual review
+
+From the repository root, run `python3 verification/evaluation/blind_review.py pack study.json packet` with a new output directory. The tool uses each run's `id` and `after_capture` relative to the input JSON. For a sequence, use a separate manifest with the same IDs, neutral state labels and static PNG files in corresponding order. For example, this two-run rehearsal exercises the review process.
+
+```json
+{
+  "states": ["Opened", "Adjusted", "Reset"],
+  "runs": [
+    {"id": "before", "captures": ["a/open.png", "a/edit.png", "a/reset.png"]},
+    {"id": "after", "captures": ["b/open.png", "b/edit.png", "b/reset.png"]}
+  ]
+}
+```
+
+Keep data, scale, input and capture timing matched. Use sRGB screenshots, check each state for matching content and remove identifying details from the pixels and labels before packing. The tool checks corresponding pixel dimensions, strips PNG text and EXIF chunks and randomizes the run order once across states. Preserve original files. Check the generated page for decoding and color fidelity.
+
+Give only `packet/review.html` and the neutral task to the reviewer. Keep `packet/order.json` private until ratings are returned. The self-contained viewer switches runs at the same state. Click a capture for actual size. Each dimension needs a score and observable evidence. Export before closing or refreshing. Observe interaction, accessibility and performance separately.
+
+Run `python3 verification/evaluation/blind_review.py decode packet/order.json ratings.json` to map a completed ballot to `review.ratings`. Keep the ballot and use the private order file as `review.order_evidence`. Record reviewer identity and blinding from the actual process. The tool cannot certify either, infer treatment effects or complete a study. A two-version rehearsal with browser captures measures the particular implementation only.
+
 ### Optional external-command runner
 
 You can complete and import either kind of evidence manually. The optional runner prepares worktrees and invokes only commands you explicitly select. Copy [the runner configuration](runner-config.template.json) to a private workspace, replace the command placeholder, pin the repos and revisions, and describe the real execution policy. The schema 2 runner uses the same argument array for every arm. Vary the Skill exposure via the assigned condition, not the model, permissions, stopping rule or prompt.

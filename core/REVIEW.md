@@ -2,6 +2,14 @@
 
 Use the affected route with representative content. For an audit, report findings without editing. If checks were deferred, leave their status open. When browser access is unavailable, describe what source establishes and what remains unknown.
 
+## Replay the failure
+
+Start with the consequence. A slow-looking payment control with two receipts needs [transaction reconciliation](../knowledge/guides/entry-and-commit.md#reconcile-a-repeated-or-uncertain-action) before motion tuning. A slider whose result scrolls off screen needs [a visible preview](../knowledge/guides/art-direction-critique.md#keep-the-live-result-in-view) before changing its easing.
+
+For implementation, retain the failing frame or interaction trace. Name one observation that would show the problem is fixed. Change the cause and replay with identical data, viewport, zoom and input. Inspect the settled frame, the moment of input and the return or recovery. Try one nearby size or difficult record to catch a fix specific to the original screenshot. Rework again if the failure persists or the change hides another necessary detail.
+
+For live editing, call `auditLivePreview(page, {control, result})` from [the optional browser check](../verification/tools/audit_live_preview.mjs) immediately after input, before moving the viewport. Target the changing detail and verify its actual value separately. Review clipping candidates visually. Geometry cannot establish salience, occlusion by other layers or a correct result.
+
 ## Look before measuring
 
 Read the screen once without the brief. Name the first thing you notice, the action it suggests and the evidence that it worked. Compare those with the intended task. Inspect the actual narrow layout and the most difficult state, such as a long localized name, a partly failed request or an interrupted transition.

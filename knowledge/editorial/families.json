@@ -1336,12 +1336,12 @@
     {
       "guide": "guide.art-direction-critique",
       "scope": "Four modes, first-screen intent, choice at open scope, candidate evidence and critique",
-      "findings": "Separate generic composition, interchangeable copy and empty interactions. Preserve useful uniformity for comparison and keep narrow edits local. The four modes guide the first action. Candidate notes and numeric dials remain optional. Recheck responsive meaning and the visible consequence with real content. Diagnose a weak still before suggesting motion. Keep task-specific expression and distinguish illustrative media from evidence of product performance.",
+      "findings": "Separate generic composition, interchangeable copy and empty interactions. Preserve useful uniformity for comparison and keep narrow edits local. The four modes guide the first action. Candidate notes and numeric dials remain optional. Recheck responsive meaning and the visible consequence with real content. Diagnose a weak still before suggesting motion. Keep task-specific expression and distinguish illustrative media from evidence of product performance. Connect the benefit to an observable result and keep it visible during input. Shared identity allows different task layouts. Entrance playback must leave repeat actions available. Composition and critique peers retain layout planning and evidence review.",
       "peers": [
         "guide.composition-first-design",
         "guide.visual-critique-loop"
       ],
-      "fingerprint": "47480249f71f6da1b3781b26e9863c141ce132fbf5a4c00c61775d699356d427"
+      "fingerprint": "09ceadb3c7e6344823f4a092211625e75bbb8a468f7ebbcb4da509406d90d0ec"
     },
     {
       "guide": "guide.composition-first-design",
@@ -1833,11 +1833,11 @@
     {
       "guide": "guide.entry-and-commit",
       "scope": "Input and transaction behavior",
-      "findings": "Covers incomplete edits, validation timing, preview, confirmation and amendment. Form layout still owns save units. Keep authorization and actual service results authoritative. Covers conditional payloads, time semantics and capacity changes. Reviewed additional guidance on conditional confirmation, skip unnecessary prompts, risk, undo and safe defaults, waitlists, joining, leaving, rank, capacity and promotion notifications.",
+      "findings": "Covers incomplete edits, validation timing, preview, confirmation and amendment. Form layout still owns save units. Keep authorization and actual service results authoritative. Covers conditional payloads, time semantics and capacity changes. Reviewed additional guidance on conditional confirmation, skip unnecessary prompts, risk, undo and safe defaults, waitlists, joining, leaving, rank, capacity and promotion notifications. A pending guard belongs to the mutation owner. Reconcile ambiguous outcomes with the service and test duplicates without replaying real charges. Settings layout retains control grouping.",
       "peers": [
         "guide.settings-form-layout-gate"
       ],
-      "fingerprint": "554f7e4926aaa596d700e74bb3c07687c6cb5da0fc66ad7737d6b3c2e6ac3634"
+      "fingerprint": "4a508da2e7a0ced9f755f713dca5a6c758c64cdf653f8d86926b42cdc338d69e"
     },
     {
       "guide": "guide.collection-operations",
@@ -1941,11 +1941,11 @@
     {
       "guide": "guide.editorial-and-image-layout",
       "scope": "Compose photographs, illustrations and editorial text",
-      "findings": "Preserve the identifying region across source changes, crops and foreground controls. Separate image editing from display coordinates and geometric flags from visual judgments. Retain type, language direction, gallery selection, caption ownership, content disclosure, decoration and fallback checks. Advanced craft owns the broader choice of emphasis and medium.",
+      "findings": "Preserve the identifying region across source changes, crops and foreground controls. Separate image editing from display coordinates and geometric flags from visual judgments. Retain type, language direction, gallery selection, caption ownership, content disclosure, decoration and fallback checks. Advanced craft owns the broader choice of emphasis and medium. Check facial details against long translated headlines across widths. Medium and overall emphasis remain with advanced craft.",
       "peers": [
         "guide.advanced-design-craft"
       ],
-      "fingerprint": "cd90c6be0f0a939104f7e1e948e3f12b03abc1126532ca85bf86a27688d572c7"
+      "fingerprint": "b5cf4d0a315b4a2b267bd12a15f1d50f72bc2cfe454c6d843c1425d2b789ded0"
     },
     {
       "guide": "guide.live-feedback",

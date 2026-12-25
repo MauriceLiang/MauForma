@@ -68,6 +68,8 @@ For detailed decisions use [typography](../knowledge/guides/typography-hierarchy
 
 For a weak or interchangeable result, [diagnose the first impression](../knowledge/guides/art-direction-critique.md#recover-a-weak-first-impression). Look at the settled frame with motion paused. A request for visual impact alone leaves the choice of medium open.
 
+For a product page, decide [what demonstrates its value](../knowledge/guides/art-direction-critique.md#make-the-product-benefit-visible) before choosing a layout. For related pages, [carry identity across tasks](../knowledge/guides/art-direction-critique.md#carry-identity-across-different-tasks) with a shared control family, type and object details. Check what should change when a visitor becomes a repeat operator.
+
 Pick the moment the user should remember. Choose one visual relationship that makes it possible. Design the first settled frame and the useful state after the first action together. Inherit the project's brand and any approved design. Make the strongest move where you have freedom.
 
 - **An object with detail.** For a camera lens, let a macro crop expose the aperture blades. Use the same center for the aperture control and the live depth preview. Keep the price and fit information stable. If no authorized photography exists, use an accurate diagram from known dimensions or feature the user's own sample images.

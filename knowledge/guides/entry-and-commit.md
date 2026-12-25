@@ -14,6 +14,14 @@ Distinguish the actor from the account, subject and recipient. Show only eligibl
 
 Keep the review step editable and retain context when the user returns. Prevent repeated activation during a pending mutation. Reconcile a timeout with the authoritative result before retrying. For consequential changes, show the object, scope and permanence at confirmation and provide a real undo only if supported.
 
+## Reconcile a repeated or uncertain action
+
+When an action seems unresponsive and the user reports two charges, orders or messages, investigate the committed outcome first. Use existing records or a safe test double. Never replay a real purchase to reproduce a duplicate.
+
+Trace click, keyboard submission and retry to the same mutation owner. Acquire the pending guard synchronously before the first await. Show immediate progress and keep the user's draft. A disabled button alone cannot prevent a second request after reload. Reuse the service's existing idempotency contract for one intent. A new purchase needs a new identity.
+
+On timeout or interrupted navigation, show the outcome as unknown. Check the authoritative status using the existing reference before offering a retry. If lookup or safe deduplication is unavailable, expose the uncertainty and a recovery path. Never promise exactly-once delivery from a client lock. Verify rapid activation, slow response, lost acknowledgement, reload and rejection. Assert the committed count as well as the visible receipt.
+
 ## Confirm, amend and revoke
 
 Present the confirmed result, service reference, effective time with timezone and any pending steps. If changes remain permitted, open an amendment from the saved version, show differences and confirm the revised result. Explain locks or expired eligibility. Give preferences a persistent route back after a prompt disappears. Support withdrawal where available and show when it takes effect. Test cancellation, validation, double activation, server rejection, reload and reopening with changed authorization.

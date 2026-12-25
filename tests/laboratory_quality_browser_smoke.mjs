@@ -40,7 +40,7 @@ try{
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
       const report={edges,titles,labels,design,existing,overflow};
       // Capture the document and the actual scrolling surface, including modal overflow.
-      const scroller=page.locator(name==='detail'?'dialog':'html');
+      const scroller=page.locator(name==='detail'?'dialog':name==='studio'?'section':'html');
       const scroll=async fraction=>scroller.evaluate((el,f)=>{
         el.scrollTop=f*(el.scrollHeight-el.clientHeight);
         return {top:el.scrollTop,end:el.scrollHeight-el.clientHeight,overflow:el.scrollWidth-el.clientWidth};

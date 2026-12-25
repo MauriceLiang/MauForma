@@ -1,5 +1,9 @@
 {
   "guide.art-direction-critique": {
+    "s-keep-the-live-result-in-view": "live_preview preview disappears visible out_of_view slider 预览 滑块 拽动 看不到 看不见 预览区 滚出屏幕 调节 拖动",
+    "s-let-repeat-visitors-act-immediately": "replay intro wait entrance animation returning 播完 播放 开场 进场 入场 进入动画 每次返回 等待 才能点 重播",
+    "s-make-the-product-benefit-visible": "benefit value_proposition worth_buying selling_point demonstrate product_advantage 卖点 卖什么 值得买 为什么好用 看不出 看不懂 好在哪 好用 好在哪里 演示 优势",
+    "s-carry-identity-across-different-tasks": "family_resemblance same_product shared_identity 同一产品 同个产品 一个产品 同一品牌 一家人 两个产品 两套风格",
     "s-recover-a-weak-first-impression": "striking stunning breathtaking wow_factor first_impression visual_impact bland underwhelming flat uninspiring boring 震撼 惊艳 视觉冲击 第一眼 第一印象 眼前一亮 不好看 平淡 普通 美感 高级感 吸睛 不抓人 没有亮点",
     "s-break-a-generic-layout": "generic templated interchangeable template cookie-cutter 同质化 千篇一律 模板感 辨识度 套模板",
     "s-write-for-the-moment": "slogans buzzwords boilerplate marketing copy 口号 套话 宣传腔 机器味 空洞 文案",
@@ -61,7 +65,7 @@
     "s-make-undo-and-concurrent-edits-understandable": "undo redo history recent changes previous revert collaborative lock edits 撤销 撤回 撤消 撤掉 恢复 反悔 重做 上一步 误操作 改回 协作"
   },
   "guide.editorial-and-image-layout": {
-    "s-frame-images-across-sizes": "photos pictures images thumbnails crop framing cards gallery caption 照片 图片 配图 图像 相片 缩略图 裁掉 被裁 裁切 图注 说明 主图 产品图 商品图 产品主体 图片焦点 主体被 焦点被 挡住 被遮住 裁没 被切掉 人脸 裁掉了 focal_point crops cropped cut_off object_fit",
+    "s-frame-images-across-sizes": "photos pictures images thumbnails crop framing cards gallery caption 照片 图片 配图 图像 相片 缩略图 裁掉 被裁 裁切 图注 说明 主图 产品图 商品图 产品主体 图片焦点 主体被 焦点被 挡住 被遮住 裁没 被切掉 人脸 裁掉了 人头 裁了 首图 压在脸上 脸上 眼睛 face covers obscures obscured focal_point crops cropped cut_off object_fit",
     "s-preserve-intentional-typography": "poem text line breaks spacing wrap overflow scripts typography 文字 断行 换行 排版 长文 空格 标点",
     "s-inspect-and-edit-images": "photo picture image gallery lightbox fullscreen zoom pan crop rotate enlarge 查看大图 图片 照片 放大 大图 细节 裁剪 旋转 左右滑",
     "s-build-a-repeatable-surface-treatment": "texture pattern grain background lines ruled grid 纹理 纸感 背景 颗粒 横线 网格",
@@ -80,6 +84,7 @@
   },
   "guide.entry-and-commit": {
     "s-preserve-incomplete-input": "paste typing validation invalid format numbers input mistakes 粘贴 输错 输入 格式 报错 校验",
+    "s-reconcile-a-repeated-or-uncertain-action": "charged_twice duplicate_charge twice double_payment double_click double_submit idempotency retry timeout 重复扣款 连点 两笔 扣了 扣钱 扣两次 扣两笔 两单 重复下单 重试 幂等 多扣 重复支付",
     "s-preview-authorize-and-submit": "checkout confirm review purchase payment charge submit prevent duplicate irreversible destructive delete recipient 下单 付款 支付 重复 提交 扣款 确认 误点 核对 删除 二次确认",
     "s-confirm-amend-and-revoke": "success confirmation receipt submitted cancel change amendment revoke consent unsubscribe 成功 回执 取消 修改 撤回 退订",
     "s-branch-without-submitting-stale-values": "conditional dependent fields hide reveal based on choices reset 联动 选项 显示 隐藏 条件 根据 填写",
