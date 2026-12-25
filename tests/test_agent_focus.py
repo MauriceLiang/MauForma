@@ -75,6 +75,38 @@ class AgentFocusTests(unittest.TestCase):
                 self.assertTrue(brief["goals"][0]["served"])
                 self.assertEqual(brief["reading"][0]["id"], "guide.art-direction-critique")
 
+    def test_visual_requests_reach_the_responsible_chapter(self):
+        cases = [
+            ("感觉不到任何的震撼和美感", "Recover a weak first impression", "first useful frame"),
+            ("想让首屏更有视觉冲击力，别用动效", "Recover a weak first impression", "before choosing motion"),
+            ("Give the first screen a wow factor", "Recover a weak first impression", "decisive crop"),
+            ("Make this visually striking without using motion", "Recover a weak first impression", "first useful frame"),
+            ("手机上首页大图的焦点被标题挡住", "Frame images across sizes", "smallest rectangle"),
+            ("封面人脸刚好被标题挡住", "Frame images across sizes", "foreground selectors"),
+            ("Hero image crops the subject on mobile", "Frame images across sizes", "subject focus"),
+            ("这段文案一股AI味", "Write for the moment", "label aloud"),
+            ("首页按钮太丑了，别用原生的", "Unify visible control surfaces", "mature controls"),
+        ]
+        for query, title, instruction in cases:
+            with self.subTest(query=query):
+                row = next(shortlist(self.graph, query, self.lines))
+                self.assertIn(title, row)
+                # Explicit quotes must exclude the refused effect.
+                quote = query.split("，别用动效")[0].split(" without using")[0]
+                brief = self.brief(query, [(row.split()[0], quote)])
+                self.assertTrue(brief["goals"][0]["served"])
+                self.assertIn(instruction, " ".join(r["text"] for r in brief["reading"]
+                                                    if not r.get("supporting")))
+                self.assertLessEqual(brief["text_bytes"], 4096)
+                if quote != query:
+                    self.assertTrue(brief["excluded_effects"])
+
+    def test_expressive_animation_is_still_discoverable(self):
+        for query in ["做一个震撼的入场动画", "A dramatic cinematic entrance animation"]:
+            with self.subTest(query=query):
+                row = next(shortlist(self.graph, query, self.lines))
+                self.assertIn("[expressive-motion-vocabulary]", row)
+
     def test_control_choice_paint_and_motion_reach_different_chapters(self):
         for query, title in [("组件要统一，杜绝原生绘制", "Unify visible control surfaces"),
                              ("选合适的组件", "Match the control to the decision"),

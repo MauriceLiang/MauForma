@@ -1,8 +1,12 @@
 {
   "guide.art-direction-critique": {
+    "s-recover-a-weak-first-impression": "striking stunning breathtaking wow_factor first_impression visual_impact bland underwhelming flat uninspiring boring 震撼 惊艳 视觉冲击 第一眼 第一印象 眼前一亮 不好看 平淡 普通 美感 高级感 吸睛 不抓人 没有亮点",
     "s-break-a-generic-layout": "generic templated interchangeable template cookie-cutter 同质化 千篇一律 模板感 辨识度 套模板",
-    "s-write-for-the-moment": "slogans buzzwords boilerplate marketing copy 口号 套话 宣传腔 机器味 空洞",
+    "s-write-for-the-moment": "slogans buzzwords boilerplate marketing copy 口号 套话 宣传腔 机器味 空洞 文案",
     "s-give-the-first-action-a-consequence": "memorable consequence 记忆点 标志性交互"
+  },
+  "guide.component-library-first-gate": {
+    "s-unify-visible-control-surfaces": "native_button browser_default unstyled 原生 统一样式 默认样式 风格统一 不统一 原生控件"
   },
   "guide.collection-operations": {
     "s-find-and-retain-a-working-set": "filter sort refine query results pagination checked retain selection scroll offset back page 筛选 过滤 排序 翻页 勾选 选中 返回 原位 列表 条件 页码",
@@ -57,7 +61,7 @@
     "s-make-undo-and-concurrent-edits-understandable": "undo redo history recent changes previous revert collaborative lock edits 撤销 撤回 撤消 撤掉 恢复 反悔 重做 上一步 误操作 改回 协作"
   },
   "guide.editorial-and-image-layout": {
-    "s-frame-images-across-sizes": "photos pictures images thumbnails crop framing cards gallery caption 照片 图片 配图 图像 相片 缩略图 裁掉 被裁 裁切 图注 说明",
+    "s-frame-images-across-sizes": "photos pictures images thumbnails crop framing cards gallery caption 照片 图片 配图 图像 相片 缩略图 裁掉 被裁 裁切 图注 说明 主图 产品图 商品图 产品主体 图片焦点 主体被 焦点被 挡住 被遮住 裁没 被切掉 人脸 裁掉了 focal_point crops cropped cut_off object_fit",
     "s-preserve-intentional-typography": "poem text line breaks spacing wrap overflow scripts typography 文字 断行 换行 排版 长文 空格 标点",
     "s-inspect-and-edit-images": "photo picture image gallery lightbox fullscreen zoom pan crop rotate enlarge 查看大图 图片 照片 放大 大图 细节 裁剪 旋转 左右滑",
     "s-build-a-repeatable-surface-treatment": "texture pattern grain background lines ruled grid 纹理 纸感 背景 颗粒 横线 网格",
@@ -140,12 +144,12 @@
   },
   "guide.output-fidelity": {
     "s-fonts-and-language": "localization languages translations multilingual bilingual locale RTL Arabic overflow accents font glyph 多语言 双语 翻译 中英文 语言 英文 字符 乱码 阿拉伯",
-    "s-preview-the-delivered-representation": "preview publish render template email output fidelity 预览 发布 邮件 模板 效果",
-    "s-print-and-export": "print PDF page break paper split rows repeated header margins 打印 分页 纸张 导出 表头 跨页 页面",
+    "s-preview-the-delivered-representation": "preview publish render template email output fidelity 预览 发布 邮件 模板 成品",
+    "s-print-and-export": "print PDF page break paper split rows repeated header margins 打印 分页 纸张 导出 表头 跨页 页边距",
     "s-allocate-space-for-completion-after-export": "signature sign stamp approval blank handwritten paper 签名 手写 签字 盖章 留空 纸质",
     "s-share-a-file-or-link-intentionally": "share link copy access expiry download clipboard public 分享 链接 复制 访问 过期 下载",
     "s-copy-the-intended-representation": "copy clipboard code text formatting paste 复制 剪贴板 粘贴 格式 代码",
-    "s-keep-a-live-preview-faithful": "preview live update sync changes adjust settings reset edit instant 预览 实时 同步 调整 效果 重置 修改 即时",
+    "s-keep-a-live-preview-faithful": "preview live update sync changes adjust settings reset edit instant 预览 实时 同步 调整 预览效果 重置 修改 即时",
     "s-make-downloads-verifiable": "export download file generate CSV PDF spreadsheet filename format encoding 下载 导出 文件 生成 格式 保存到",
     "s-preserve-dynamic-content-across-variants": "translation placeholder interpolation variables substitution plural locale message 翻译 译文 模板 变量 参数 占位符 漏掉",
     "s-keep-synchronized-representations-comparable": "compare side_by_side parallel original changes revision diff translation proofread 并排 原文 对照 双栏 校对 修订 差异"

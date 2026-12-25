@@ -2,6 +2,16 @@
 
 Read `knowledge/guides/design-discovery-interview.md` and `resources/data/style-knowledge.json` when relevant. Infer purpose and available content from the brief, assets and current product. Compare 2–3 genuinely different first-screen compositions internally for broad creation. Do not offer ten vague style adjectives in place of a composition. Ask only when a missing decision materially changes scope or an essential promise. Use the relevant check directly for a narrow edit.
 
+## Recover a weak first impression
+
+Freeze the first useful frame. Trace what wins attention, what the product actually offers and where to act. When the brief asks for more impact, find what fails in the still before choosing motion. A strong first impression may come from a single revealing detail, a dramatic change of scale or the one exception that needs action.
+
+- **The subject is too small or anonymous.** Try the decisive crop against a complete silhouette at the actual viewport. For a folding chair, the hinge proves how it folds, the whole chair proves its proportions. Let the question choose. Replace an unrelated stock scene with authorized subject material or a truthful demonstration. A generated scene can set a mood. Never use it as evidence of a real feature, measurement or outcome.
+- **The image wins and the offer disappears.** Trace the eye from the distinguishing detail to the fact it proves and a usable action. Move competing copy or controls into quieter space. If the important detail and a readable title cannot coexist, change the frame or move the title outside. For working screens, devote that contrast and space to the difficult decision itself.
+- **The promise ends at the first click.** Make the same detail respond. A hinge study can reveal the folded footprint while retaining the scale reference. Keep a direct comparison for keyboard and reduced motion. Drop effects that delay the result.
+
+Compare the same content before and after at thumbnail size, at reading size and just past the first action. If the only visible change at a glance is the palette, revisit the subject or the composition. On narrow screens check the [protected part of the image](editorial-and-image-layout.md#frame-images-across-sizes) again.
+
 ## Break a generic layout
 
 When a page feels AI-generated, hide its branding mentally and name the object, the next action and what makes that action worth taking. If only a slogan, a row of benefits and a button remain, put the actual object in the first reading path. A saved search can open on the last useful result. A print collection can use the works' true proportions and a common baseline. Keep a familiar shell where it improves navigation.

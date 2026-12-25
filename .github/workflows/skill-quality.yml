@@ -270,6 +270,7 @@ jobs:
         if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
         run: |
           node tests/tide_browser_smoke.mjs
+          node tests/image_framing_browser_smoke.mjs
           node tests/sightline_browser_smoke.mjs
       - name: Validate print gallery, plate export and schedule reordering
         if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
@@ -314,5 +315,6 @@ jobs:
             press-browser-artifacts/
             laboratory-browser-artifacts/
             quality-browser-artifacts/
+            framing-browser-artifacts/
             sightline-browser-artifacts/
           if-no-files-found: ignore

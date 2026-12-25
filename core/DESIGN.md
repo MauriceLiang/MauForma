@@ -66,6 +66,8 @@ For detailed decisions use [typography](../knowledge/guides/typography-hierarchy
 
 ### When the brief asks for a striking result
 
+For a weak or interchangeable result, [diagnose the first impression](../knowledge/guides/art-direction-critique.md#recover-a-weak-first-impression). Look at the settled frame with motion paused. A request for visual impact alone leaves the choice of medium open.
+
 Pick the moment the user should remember. Choose one visual relationship that makes it possible. Design the first settled frame and the useful state after the first action together. Inherit the project's brand and any approved design. Make the strongest move where you have freedom.
 
 - **An object with detail.** For a camera lens, let a macro crop expose the aperture blades. Use the same center for the aperture control and the live depth preview. Keep the price and fit information stable. If no authorized photography exists, use an accurate diagram from known dimensions or feature the user's own sample images.

@@ -32,6 +32,20 @@ Use the optional [offline comparison viewer](../laboratory/diagnostics/sightline
 
 For a consequential change compare the same state again plus one neighboring state that might regress. Keep the repair if the predicted improvement is visible and the protected behavior still works. Otherwise narrow or revert your own change. In review-only work describe the experiment and smallest repair without editing. Report remaining uncertainty. For maintenance, [triage recorded feedback](../verification/evaluation/README.md#triage-product-feedback) outside ordinary delivery.
 
+### Check a protected image region
+
+For a prominent image, inspect the actual selected source at each breakpoint. Mark the important detail in source coordinates before checking the layout. Divide its left edge and width by the source width, and its top edge and height by the source height. Use the resulting fractions in that order as x, y, width, height. Recompute them when a picture source changes composition.
+
+For example, on the local laboratory server this checks the lantern and tower against the mobile crop and foreground. Replace the route, selectors and bounds for the project.
+
+```sh
+node verification/tools/audit_image_framing.mjs --url http://127.0.0.1:8000/laboratory/examples/tide/ \
+  --image '.coast img' --region 0.8692,0.1162,0.0268,0.1582 --avoid 'nav,.brand,#bay,.measure' \
+  --width 320 --height 900 --font 200 --screenshot /tmp/framing.png
+```
+
+Use `auditImageFraming(page,{image,region,avoid})` after settling a real state in Playwright. Pick one visible `img` and name the foreground elements that must stay clear. Check their inventory. The visible fraction measures crop within the image and clipping ancestors. Review intersections separately for actual stacking and contrast. The tool does not judge aesthetics, scrolling into view, CSS backgrounds, masks or canvas. Exit 1 requests inspection. Exit 2 means the check could not run. Verify the static and unavailable states manually, including the first action.
+
 ### Check the words in context
 
 For a generic result, [review the first action and its wording](../knowledge/guides/art-direction-critique.md#write-for-the-moment). The page composition audit flags repeated vague links to different destinations as `AMBIGUOUS_LINK_LABEL_REVIEW`. Tab to each link and check the visible object and accessible name. Keep consistent labels when their contexts distinguish them. Otherwise name the actual destinations. Open the links only within scope. An empty report cannot establish good copy.

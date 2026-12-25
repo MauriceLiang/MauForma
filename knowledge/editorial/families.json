@@ -1336,12 +1336,12 @@
     {
       "guide": "guide.art-direction-critique",
       "scope": "Four modes, first-screen intent, choice at open scope, candidate evidence and critique",
-      "findings": "Separate generic composition, interchangeable copy and empty interactions. Preserve useful uniformity for comparison and keep narrow edits local. The four modes guide the first action. Candidate notes and numeric dials remain optional. Recheck responsive meaning and the visible consequence with real content.",
+      "findings": "Separate generic composition, interchangeable copy and empty interactions. Preserve useful uniformity for comparison and keep narrow edits local. The four modes guide the first action. Candidate notes and numeric dials remain optional. Recheck responsive meaning and the visible consequence with real content. Diagnose a weak still before suggesting motion. Keep task-specific expression and distinguish illustrative media from evidence of product performance.",
       "peers": [
         "guide.composition-first-design",
         "guide.visual-critique-loop"
       ],
-      "fingerprint": "6567bb61749ee1e868dfa519bbda3a333b86fb3ab20b2fdfdd9a285f1b399788"
+      "fingerprint": "47480249f71f6da1b3781b26e9863c141ce132fbf5a4c00c61775d699356d427"
     },
     {
       "guide": "guide.composition-first-design",
@@ -1941,11 +1941,11 @@
     {
       "guide": "guide.editorial-and-image-layout",
       "scope": "Compose photographs, illustrations and editorial text",
-      "findings": "Keeps image framing and edits separate from source coordinates. Reviews the effect of type, wrapping, decorative layers and expandable previews on reading order and legibility. Reviewed additional guidance on reading width in characters, type scale, headline wrapping, line spacing, margins and mixed scripts, mixed aspect ratios, shared baseline, contain or crop, framing, silhouettes and captions, art direction, custom shapes, dividers, layered paper or ink effects, masks, ornamental edges and fallback, hero image, focal subject, first viewport, headline legibility, essential facts and main action. Reviewed additional guidance on editorial art direction, printed matter, posters, covers, typographic grids, monochrome and whitespace. Reviewed additional guidance on vertical writing, right to left columns, mixed scripts, punctuation and reading order, visual personality, color, typography, tone, warm or technical materials and hierarchy, visual priority, prominent action, dominant fact, grouping, quiet metadata and mobile hierarchy. Reviewed additional guidance on typeface pairing, display serif, sans, CJK Song or Ming forms, local fonts and fallback, full bleed cover, banner or hero, edge to edge imagery and independent text width, quote blocks, excerpts, speaker attribution, nested replies and citation links. Reviewed additional guidance on image scale, name beneath image, overlays, labels, ribbons and focal point, local hierarchy, alignment, placement, weight, emphasis and quiet detail. Reviewed additional guidance on requested position, alignment, identical emphasis, hidden decoration and protected content, color, shape, icon, pattern, line or text treatment for a specific condition, thumbnails, filmstrip placement, captions, active image and next item.",
+      "findings": "Preserve the identifying region across source changes, crops and foreground controls. Separate image editing from display coordinates and geometric flags from visual judgments. Retain type, language direction, gallery selection, caption ownership, content disclosure, decoration and fallback checks. Advanced craft owns the broader choice of emphasis and medium.",
       "peers": [
         "guide.advanced-design-craft"
       ],
-      "fingerprint": "006f1d313cbd3c7bd91128d498f1a76908148a954d4fab5e34197f14b2e29da9"
+      "fingerprint": "cd90c6be0f0a939104f7e1e948e3f12b03abc1126532ca85bf86a27688d572c7"
     },
     {
       "guide": "guide.live-feedback",
